@@ -92,6 +92,7 @@
   {
     "city": "Berlin",
     "streets": true,
+    "overture": true,
     "district": "Berlin (whole city)",
     "box": [
       52.3377,
@@ -128,6 +129,7 @@
   {
     "city": "Chicago",
     "streets": true,
+    "overture": true,
     "district": "Chicago (whole municipality + the old core)",
     "box": [
       41.6445,
@@ -177,6 +179,7 @@
   {
     "city": "Madrid",
     "streets": true,
+    "overture": true,
     "district": "Madrid (whole municipality)",
     "box": [
       40.3119,
@@ -736,6 +739,7 @@
   {
     "city": "Los Angeles",
     "streets": true,
+    "overture": true,
     "district": "Los Angeles (whole municipality + the old core)",
     "box": [
       33.7047,
@@ -832,6 +836,7 @@
   {
     "city": "Rome",
     "streets": true,
+    "overture": true,
     "district": "Rome (whole municipality)",
     "box": [
       41.6556,
@@ -914,6 +919,7 @@
   {
     "city": "Toronto",
     "streets": true,
+    "overture": true,
     "district": "Toronto (whole municipality + the old core)",
     "box": [
       43.58,
@@ -1238,6 +1244,7 @@
   {
     "city": "Sydney",
     "streets": true,
+    "overture": true,
     "district": "Sydney (whole municipality)",
     "box": [
       -33.9244,
@@ -1250,6 +1257,7 @@
   {
     "city": "Sydney",
     "streets": true,
+    "overture": true,
     "district": "Sydney and its neighbours (the box around it)",
     "box": [
       -33.937,
@@ -1560,6 +1568,7 @@
   {
     "city": "Brisbane",
     "streets": true,
+    "overture": true,
     "district": "Brisbane (whole municipality)",
     "box": [
       -27.6603,
@@ -3477,6 +3486,7 @@
   {
     "city": "Houston",
     "streets": true,
+    "overture": true,
     "district": "Houston (whole municipality)",
     "box": [
       29.547,
@@ -3513,6 +3523,7 @@
   {
     "city": "Mexico City",
     "streets": true,
+    "overture": true,
     "district": "Mexico City (Roma Norte)",
     "box": [
       19.4129,
@@ -3524,6 +3535,7 @@
   {
     "city": "Mexico City",
     "streets": true,
+    "overture": true,
     "district": "Mexico City (Condesa)",
     "box": [
       19.4052,
