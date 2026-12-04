@@ -92,6 +92,7 @@
   {
     "city": "Berlin",
     "streets": true,
+    "overture": true,
     "district": "Berlin (whole city)",
     "box": [
       52.3377,
@@ -116,6 +117,7 @@
   {
     "city": "Budapest",
     "streets": true,
+    "overture": true,
     "district": "Budapest (whole municipality)",
     "box": [
       47.3496,
@@ -128,6 +130,7 @@
   {
     "city": "Chicago",
     "streets": true,
+    "overture": true,
     "district": "Chicago (whole municipality + the old core)",
     "box": [
       41.6445,
@@ -177,6 +180,7 @@
   {
     "city": "Madrid",
     "streets": true,
+    "overture": true,
     "district": "Madrid (whole municipality)",
     "box": [
       40.3119,
@@ -261,6 +265,7 @@
   {
     "city": "Strasbourg",
     "streets": true,
+    "overture": true,
     "district": "Strasbourg (whole municipality)",
     "box": [
       48.4919,
@@ -285,6 +290,7 @@
   {
     "city": "Toulouse",
     "streets": true,
+    "overture": true,
     "district": "Toulouse (whole municipality)",
     "box": [
       43.5327,
@@ -345,6 +351,7 @@
   {
     "city": "Vienna",
     "streets": true,
+    "overture": true,
     "district": "Vienna (whole municipality + the old core)",
     "box": [
       48.1179,
@@ -357,6 +364,7 @@
   {
     "city": "Warsaw",
     "streets": true,
+    "overture": true,
     "district": "Warsaw (whole municipality)",
     "box": [
       52.0978,
@@ -381,6 +389,7 @@
   {
     "city": "Barcelona",
     "streets": true,
+    "overture": true,
     "district": "Barcelona (whole municipality)",
     "box": [
       41.317,
@@ -734,6 +743,7 @@
   {
     "city": "Los Angeles",
     "streets": true,
+    "overture": true,
     "district": "Los Angeles (whole municipality + the old core)",
     "box": [
       33.7047,
@@ -746,6 +756,7 @@
   {
     "city": "Philadelphia",
     "streets": true,
+    "overture": true,
     "district": "Philadelphia (whole municipality + the old core)",
     "box": [
       39.867,
@@ -830,6 +841,7 @@
   {
     "city": "Rome",
     "streets": true,
+    "overture": true,
     "district": "Rome (whole municipality)",
     "box": [
       41.6556,
@@ -912,6 +924,7 @@
   {
     "city": "Toronto",
     "streets": true,
+    "overture": true,
     "district": "Toronto (whole municipality + the old core)",
     "box": [
       43.58,
@@ -1212,6 +1225,7 @@
   {
     "city": "Hamburg",
     "streets": true,
+    "overture": true,
     "district": "Hamburg (whole municipality without Neuwerk)",
     "box": [
       53.3951,
@@ -1236,6 +1250,7 @@
   {
     "city": "Sydney",
     "streets": true,
+    "overture": true,
     "district": "Sydney (whole municipality)",
     "box": [
       -33.9244,
@@ -1248,6 +1263,7 @@
   {
     "city": "Sydney",
     "streets": true,
+    "overture": true,
     "district": "Sydney and its neighbours (the box around it)",
     "box": [
       -33.937,
@@ -1283,6 +1299,7 @@
   {
     "city": "Montr\u00e9al",
     "streets": true,
+    "overture": true,
     "district": "Montr\u00e9al (whole municipality + the old core)",
     "box": [
       45.4102,
@@ -1558,6 +1575,7 @@
   {
     "city": "Brisbane",
     "streets": true,
+    "overture": true,
     "district": "Brisbane (whole municipality)",
     "box": [
       -27.6603,
@@ -1641,6 +1659,7 @@
   {
     "city": "Perth",
     "streets": true,
+    "overture": true,
     "district": "Perth (whole municipality)",
     "box": [
       -31.9968,
@@ -1653,6 +1672,7 @@
   {
     "city": "Perth",
     "streets": true,
+    "overture": true,
     "district": "Perth and its neighbours (the box around it)",
     "box": [
       -31.979,
@@ -1676,6 +1696,7 @@
   {
     "city": "Bordeaux",
     "streets": true,
+    "overture": true,
     "district": "Bordeaux (whole municipality)",
     "box": [
       44.8107,
@@ -2020,6 +2041,7 @@
   {
     "city": "Lille",
     "streets": true,
+    "overture": true,
     "district": "Lille (whole commune)",
     "box": [
       50.6009,
@@ -2032,6 +2054,7 @@
   {
     "city": "Nantes",
     "streets": true,
+    "overture": true,
     "district": "Nantes (whole commune)",
     "box": [
       47.1806,
@@ -2044,6 +2067,7 @@
   {
     "city": "Nice",
     "streets": true,
+    "overture": true,
     "district": "Nice (whole commune)",
     "box": [
       43.6454,
@@ -2056,6 +2080,7 @@
   {
     "city": "Montpellier",
     "streets": true,
+    "overture": true,
     "district": "Montpellier (whole commune)",
     "box": [
       43.5668,
@@ -2140,6 +2165,7 @@
   {
     "city": "Rennes",
     "streets": true,
+    "overture": true,
     "district": "Rennes (whole commune)",
     "box": [
       48.0768,
@@ -2744,222 +2770,62 @@
   {
     "city": "Bangalore",
     "streets": true,
-    "district": "Bangalore (Indiranagar)",
+    "district": "Bangalore (whole municipality + the old core)",
     "box": [
-      12.9742,
-      77.6336,
-      12.9882,
-      77.648
-    ]
-  },
-  {
-    "city": "Bangalore",
-    "streets": true,
-    "district": "Bangalore (Koramangala)",
-    "box": [
-      12.928,
-      77.6049,
-      12.942,
-      77.6193
-    ]
-  },
-  {
-    "city": "Bangalore",
-    "streets": true,
-    "district": "Bangalore (Church Street / MG Road)",
-    "box": [
-      12.9686,
-      77.5955,
-      12.9826,
-      77.6099
-    ]
-  },
-  {
-    "city": "Bangalore",
-    "streets": true,
-    "district": "Bangalore (Jayanagar)",
-    "box": [
-      12.9196,
-      77.5763,
-      12.9336,
-      77.5907
-    ]
+      12.8334,
+      77.4598,
+      13.1427,
+      77.7841
+    ],
+    "boundary": "boundaries/bangalore.geojson"
   },
   {
     "city": "Rio de Janeiro",
     "streets": true,
-    "district": "Rio de Janeiro (Lapa)",
+    "district": "Rio de Janeiro (whole municipality + the old core)",
     "box": [
-      -22.92,
-      -43.1876,
-      -22.906,
-      -43.1724
-    ]
-  },
-  {
-    "city": "Rio de Janeiro",
-    "streets": true,
-    "district": "Rio de Janeiro (Leblon)",
-    "box": [
-      -22.9919,
-      -43.2311,
-      -22.9779,
-      -43.2159
-    ]
-  },
-  {
-    "city": "Rio de Janeiro",
-    "streets": true,
-    "district": "Rio de Janeiro (Humait\u00e1 / Botafogo)",
-    "box": [
-      -22.962,
-      -43.2044,
-      -22.948,
-      -43.1892
-    ]
-  },
-  {
-    "city": "Rio de Janeiro",
-    "streets": true,
-    "district": "Rio de Janeiro (Ipanema)",
-    "box": [
-      -22.9922,
-      -43.2054,
-      -22.9782,
-      -43.1902
-    ]
+      -23.0827,
+      -43.7963,
+      -22.746,
+      -43.099
+    ],
+    "boundary": "boundaries/rio-de-janeiro.geojson"
   },
   {
     "city": "Jakarta",
     "streets": true,
-    "district": "Jakarta (Kemang)",
+    "district": "Jakarta (whole city without the Thousand Islands + the old core)",
     "box": [
-      -6.2747,
-      106.8088,
-      -6.2607,
-      106.8228
-    ]
-  },
-  {
-    "city": "Jakarta",
-    "streets": true,
-    "district": "Jakarta (Senopati)",
-    "box": [
-      -6.2364,
-      106.7965,
-      -6.2224,
-      106.8105
-    ]
-  },
-  {
-    "city": "Jakarta",
-    "streets": true,
-    "district": "Jakarta (Menteng)",
-    "box": [
-      -6.2064,
-      106.8256,
-      -6.1924,
-      106.8396
-    ]
-  },
-  {
-    "city": "Jakarta",
-    "streets": true,
-    "district": "Jakarta (Kota Tua)",
-    "box": [
-      -6.1417,
-      106.8062,
-      -6.1277,
-      106.8202
-    ]
+      -6.3745,
+      106.6855,
+      -6.074,
+      106.974
+    ],
+    "boundary": "boundaries/jakarta.geojson"
   },
   {
     "city": "Lima",
     "streets": true,
-    "district": "Lima (Miraflores)",
+    "district": "Lima (whole city without its rural districts + the old core)",
     "box": [
-      -12.1288,
-      -77.0376,
-      -12.1148,
-      -77.0232
-    ]
-  },
-  {
-    "city": "Lima",
-    "streets": true,
-    "district": "Lima (Barranco)",
-    "box": [
-      -12.1562,
-      -77.0298,
-      -12.1422,
-      -77.0154
-    ]
-  },
-  {
-    "city": "Lima",
-    "streets": true,
-    "district": "Lima (San Isidro)",
-    "box": [
-      -12.1082,
-      -77.042,
-      -12.0942,
-      -77.0276
-    ]
-  },
-  {
-    "city": "Lima",
-    "streets": true,
-    "district": "Lima (Centro)",
-    "box": [
-      -12.0587,
-      -77.0418,
-      -12.0447,
-      -77.0274
-    ]
+      -12.3126,
+      -77.1883,
+      -11.68,
+      -76.6466
+    ],
+    "boundary": "boundaries/lima.geojson"
   },
   {
     "city": "Bangkok",
     "streets": true,
-    "district": "Bangkok (Thong Lo)",
+    "district": "Bangkok (whole city + the old core)",
     "box": [
-      13.7172,
-      100.5713,
-      13.7312,
-      100.5857
-    ]
-  },
-  {
-    "city": "Bangkok",
-    "streets": true,
-    "district": "Bangkok (Khao San Road)",
-    "box": [
-      13.7519,
-      100.4901,
-      13.7659,
-      100.5045
-    ]
-  },
-  {
-    "city": "Bangkok",
-    "streets": true,
-    "district": "Bangkok (Silom)",
-    "box": [
-      13.7216,
-      100.5271,
-      13.7356,
-      100.5415
-    ]
-  },
-  {
-    "city": "Bangkok",
-    "streets": true,
-    "district": "Bangkok (Ari)",
-    "box": [
-      13.7727,
-      100.5374,
-      13.7867,
-      100.5518
-    ]
+      13.4933,
+      100.3278,
+      13.9552,
+      100.9386
+    ],
+    "boundary": "boundaries/bangkok.geojson"
   },
   {
     "city": "Tehran",
@@ -3485,6 +3351,7 @@
   {
     "city": "Phoenix",
     "streets": true,
+    "overture": true,
     "district": "Phoenix (whole municipality)",
     "box": [
       33.2904,
@@ -3629,6 +3496,7 @@
   {
     "city": "Houston",
     "streets": true,
+    "overture": true,
     "district": "Houston (whole municipality)",
     "box": [
       29.547,
@@ -3665,6 +3533,7 @@
   {
     "city": "Mexico City",
     "streets": true,
+    "overture": true,
     "district": "Mexico City (Roma Norte)",
     "box": [
       19.4129,
@@ -3676,6 +3545,7 @@
   {
     "city": "Mexico City",
     "streets": true,
+    "overture": true,
     "district": "Mexico City (Condesa)",
     "box": [
       19.4052,
@@ -3699,6 +3569,7 @@
   {
     "city": "Bucharest",
     "streets": true,
+    "overture": true,
     "district": "Bucharest (whole municipality + the old core)",
     "box": [
       44.3342,
@@ -3723,24 +3594,14 @@
   {
     "city": "Luanda",
     "streets": true,
-    "district": "Luanda (Baixa de Luanda)",
+    "district": "Luanda (whole former municipality + the old core)",
     "box": [
-      -8.8166,
-      13.2219,
-      -8.8026,
-      13.2361
-    ]
-  },
-  {
-    "city": "Luanda",
-    "streets": true,
-    "district": "Luanda (Ilha do Cabo)",
-    "box": [
-      -8.7855,
-      13.2366,
-      -8.7715,
-      13.2508
-    ]
+      -8.9068,
+      13.1734,
+      -8.7564,
+      13.3112
+    ],
+    "boundary": "boundaries/luanda.geojson"
   },
   {
     "city": "Riyadh",
@@ -5145,24 +5006,14 @@
   {
     "city": "Mumbai",
     "streets": true,
-    "district": "Mumbai (Bandra West)",
+    "district": "Mumbai (whole municipality + the old core)",
     "box": [
-      19.048,
-      72.8256,
-      19.062,
-      72.8404
-    ]
-  },
-  {
-    "city": "Mumbai",
-    "streets": true,
-    "district": "Mumbai (Colaba Causeway)",
-    "box": [
-      18.908,
-      72.8189,
-      18.922,
-      72.8337
-    ]
+      18.8921,
+      72.776,
+      19.2695,
+      72.9816
+    ],
+    "boundary": "boundaries/mumbai.geojson"
   },
   {
     "city": "Karachi",
@@ -5207,23 +5058,13 @@
   {
     "city": "Kolkata",
     "streets": true,
-    "district": "Kolkata (Park Street)",
+    "district": "Kolkata (whole municipality + the old core)",
     "box": [
-      22.5482,
-      88.3425,
-      22.5622,
-      88.3577
-    ]
-  },
-  {
-    "city": "Kolkata",
-    "streets": true,
-    "district": "Kolkata (Gariahat / Ballygunge)",
-    "box": [
-      22.5128,
-      88.3578,
-      22.5268,
-      88.373
-    ]
+      22.4335,
+      88.2421,
+      22.6326,
+      88.459
+    ],
+    "boundary": "boundaries/kolkata.geojson"
   }
 ]
