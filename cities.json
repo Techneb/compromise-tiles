@@ -3068,24 +3068,14 @@
   {
     "city": "Atlanta",
     "streets": true,
-    "district": "Atlanta (Midtown)",
+    "district": "Atlanta (whole municipality + the old core)",
     "box": [
-      33.7746,
-      -84.3919,
-      33.7886,
-      -84.3751
-    ]
-  },
-  {
-    "city": "Atlanta",
-    "streets": true,
-    "district": "Atlanta (Little Five Points)",
-    "box": [
-      33.7576,
-      -84.3578,
-      33.7716,
-      -84.341
-    ]
+      33.6479,
+      -84.5509,
+      33.8869,
+      -84.2895
+    ],
+    "boundary": "boundaries/atlanta.geojson"
   },
   {
     "city": "Hamilton",
@@ -5129,24 +5119,14 @@
   {
     "city": "Kinshasa",
     "streets": true,
-    "district": "Kinshasa (Gombe)",
+    "district": "Kinshasa (whole city without Maluku + the old core)",
     "box": [
-      -4.3127,
-      15.295,
-      -4.2987,
-      15.309
-    ]
-  },
-  {
-    "city": "Kinshasa",
-    "streets": true,
-    "district": "Kinshasa (Lemba)",
-    "box": [
-      -4.397,
-      15.3083,
-      -4.383,
-      15.3223
-    ]
+      -4.6489,
+      15.1298,
+      -4.112,
+      15.7155
+    ],
+    "boundary": "boundaries/kinshasa.geojson"
   },
   {
     "city": "Cairo",

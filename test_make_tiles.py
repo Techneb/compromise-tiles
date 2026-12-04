@@ -472,6 +472,18 @@ assert at(52.5365, 13.2040) == "Berlin" and at(52.5445, 13.5655) == "Berlin"
 for lat, lon in ((40.5110, -74.2470), (40.8610, -73.8900), (40.7440, -73.7140)):
     assert at(lat, lon) == "New York" and permit_city(spot(lat, lon), None)["city"] == "New York"
 assert at(41.0080, 28.9780) == "OSM" and permit_city(spot(41.0080, 28.9780), None) is None
+# 2026-12-04: Atlanta (Midtown, Little Five Points) and Kinshasa (Gombe, Lemba) one entry each, the whole city: the box
+# holds the boundary, every cell of the old district boxes stays in, and Buckhead and Masina, outside them, are in too.
+from make_tiles import contains
+old = {"Atlanta": [(33.7746, -84.3919, 33.7886, -84.3751), (33.7576, -84.3578, 33.7716, -84.341)],
+       "Kinshasa": [(-4.3127, 15.295, -4.2987, 15.309), (-4.397, 15.3083, -4.383, 15.3223)]}
+for city, (lat, lon) in (("Atlanta", (33.8480, -84.3730)), ("Kinshasa", (-4.3830, 15.3900))):
+    [e] = [x for x in json.load(open("cities.json")) if x["city"] == city]
+    with open(e["boundary"]) as f: shape = json.load(f)
+    s, w, n, e_ = bounds(shape)
+    assert e["box"][0] <= s and e["box"][1] <= w and n <= e["box"][2] and e_ <= e["box"][3], city
+    assert all(contains(shape, c.lat, c.lon) for b in old[city] for c in cells_in(*b)), city
+    assert contains(shape, lat, lon) and "whole" in e["district"] and e["streets"] is True, city
 # A permit feed is held to its boundary too (2026-10-03): a Vaughan cell (the one at 43.857, -79.515, credited
 # "Toronto" before) sits in Toronto's box but not in the City of Toronto; York University and the Islands are in
 # it. Marylebone (Westminster's own feed since 2026-11-07) and Highbury and Angel (Islington) sit in Camden's box but not in the borough;
