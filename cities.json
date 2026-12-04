@@ -261,6 +261,7 @@
   {
     "city": "Strasbourg",
     "streets": true,
+    "overture": true,
     "district": "Strasbourg (whole municipality)",
     "box": [
       48.4919,
@@ -285,6 +286,7 @@
   {
     "city": "Toulouse",
     "streets": true,
+    "overture": true,
     "district": "Toulouse (whole municipality)",
     "box": [
       43.5327,
@@ -1676,6 +1678,7 @@
   {
     "city": "Bordeaux",
     "streets": true,
+    "overture": true,
     "district": "Bordeaux (whole municipality)",
     "box": [
       44.8107,
@@ -2020,6 +2023,7 @@
   {
     "city": "Lille",
     "streets": true,
+    "overture": true,
     "district": "Lille (whole commune)",
     "box": [
       50.6009,
@@ -2032,6 +2036,7 @@
   {
     "city": "Nantes",
     "streets": true,
+    "overture": true,
     "district": "Nantes (whole commune)",
     "box": [
       47.1806,
@@ -2044,6 +2049,7 @@
   {
     "city": "Nice",
     "streets": true,
+    "overture": true,
     "district": "Nice (whole commune)",
     "box": [
       43.6454,
@@ -2056,6 +2062,7 @@
   {
     "city": "Montpellier",
     "streets": true,
+    "overture": true,
     "district": "Montpellier (whole commune)",
     "box": [
       43.5668,
@@ -2140,6 +2147,7 @@
   {
     "city": "Rennes",
     "streets": true,
+    "overture": true,
     "district": "Rennes (whole commune)",
     "box": [
       48.0768,

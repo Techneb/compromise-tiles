@@ -2120,7 +2120,7 @@ try:
 finally:
     patch(**saved)
 import json as _json
-assert {e["city"] for e in _json.load(open("cities.json")) if e.get("overture") is True} == {"Paris", "London", "Lyon", "Marseille", "New York"}
+assert {"Paris", "London", "Lyon", "Marseille", "New York"} <= {e["city"] for e in _json.load(open("cities.json")) if e.get("overture") is True}   # more by batch
 print("ok (Overture: the entry's flag)")
 # Be'er Sheva's buildings-br7 (data.gov.il): a point and a floor count per building, no outline. Each OSM footprint takes
 # the floors of a point inside it, × 3 m; one holding none, or a point with 0 floors, has none (OSM's own rule stays).
