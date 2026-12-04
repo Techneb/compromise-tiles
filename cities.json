@@ -3687,46 +3687,38 @@
   {
     "city": "Porto",
     "streets": true,
-    "district": "Porto (Ribeira)",
+    "district": "Porto (whole municipality + the old core)",
     "box": [
-      41.1374,
-      -8.6219,
-      41.1514,
-      -8.6033
-    ]
+      41.136,
+      -8.6913,
+      41.1859,
+      -8.552
+    ],
+    "boundary": "boundaries/porto.geojson"
   },
   {
     "city": "Bucharest",
     "streets": true,
-    "district": "Bucharest (Old Town (Lipscani))",
+    "district": "Bucharest (whole municipality + the old core)",
     "box": [
-      44.4236,
-      26.0906,
-      44.4376,
-      26.1102
-    ]
-  },
-  {
-    "city": "Bucharest",
-    "streets": true,
-    "district": "Bucharest (Pia\u021ba Roman\u0103)",
-    "box": [
-      44.44,
-      26.0868,
-      44.454,
-      26.1064
-    ]
+      44.3342,
+      25.9666,
+      44.5415,
+      26.2256
+    ],
+    "boundary": "boundaries/bucharest.geojson"
   },
   {
     "city": "Manchester",
     "streets": true,
-    "district": "Manchester (Northern Quarter)",
+    "district": "Manchester (whole city + the old core)",
     "box": [
-      53.4752,
-      -2.2511,
-      53.4892,
-      -2.2275
-    ]
+      53.3401,
+      -2.32,
+      53.5446,
+      -2.1468
+    ],
+    "boundary": "boundaries/manchester.geojson"
   },
   {
     "city": "Luanda",
