@@ -484,6 +484,28 @@ for city, (lat, lon) in (("Atlanta", (33.8480, -84.3730)), ("Kinshasa", (-4.3830
     assert e["box"][0] <= s and e["box"][1] <= w and n <= e["box"][2] and e_ <= e["box"][3], city
     assert all(contains(shape, c.lat, c.lon) for b in old[city] for c in cells_in(*b)), city
     assert contains(shape, lat, lon) and "whole" in e["district"] and e["streets"] is True, city
+# 2026-12-04, second batch: Mumbai, Bangalore, Jakarta, Lima, Rio de Janeiro, Bangkok, Kolkata and Luanda the same way; a point
+# outside the old boxes is in (Andheri, Malleshwaram, Kelapa Gading, Los Olivos, Madureira, Bang Kapi, Behala, Maianga);
+# Lima's dropped beach district (Punta Hermosa) and Bangkok's sea are out.
+old = {
+    "Mumbai": [(19.048, 72.8256, 19.062, 72.8404), (18.908, 72.8189, 18.922, 72.8337)],
+    "Bangalore": [(12.9742, 77.6336, 12.9882, 77.648), (12.928, 77.6049, 12.942, 77.6193), (12.9686, 77.5955, 12.9826, 77.6099), (12.9196, 77.5763, 12.9336, 77.5907)],
+    "Jakarta": [(-6.2747, 106.8088, -6.2607, 106.8228), (-6.2364, 106.7965, -6.2224, 106.8105), (-6.2064, 106.8256, -6.1924, 106.8396), (-6.1417, 106.8062, -6.1277, 106.8202)],
+    "Lima": [(-12.1288, -77.0376, -12.1148, -77.0232), (-12.1562, -77.0298, -12.1422, -77.0154), (-12.1082, -77.042, -12.0942, -77.0276), (-12.0587, -77.0418, -12.0447, -77.0274)],
+    "Rio de Janeiro": [(-22.92, -43.1876, -22.906, -43.1724), (-22.9919, -43.2311, -22.9779, -43.2159), (-22.962, -43.2044, -22.948, -43.1892), (-22.9922, -43.2054, -22.9782, -43.1902)],
+    "Bangkok": [(13.7172, 100.5713, 13.7312, 100.5857), (13.7519, 100.4901, 13.7659, 100.5045), (13.7216, 100.5271, 13.7356, 100.5415), (13.7727, 100.5374, 13.7867, 100.5518)],
+    "Kolkata": [(22.5482, 88.3425, 22.5622, 88.3577), (22.5128, 88.3578, 22.5268, 88.373)],
+    "Luanda": [(-8.8166, 13.2219, -8.8026, 13.2361), (-8.7855, 13.2366, -8.7715, 13.2508)],
+}
+for city, (lat, lon) in (("Mumbai", (19.119, 72.847)), ("Bangalore", (13.003, 77.571)), ("Jakarta", (-6.158, 106.905)), ("Lima", (-11.99, -77.07)), ("Rio de Janeiro", (-22.873, -43.338)), ("Bangkok", (13.765, 100.647)), ("Kolkata", (22.5, 88.31)), ("Luanda", (-8.835, 13.24))):
+    [e] = [x for x in json.load(open("cities.json")) if x["city"] == city]
+    with open(e["boundary"]) as f: shape = json.load(f)
+    s, w, n, e_ = bounds(shape)
+    assert e["box"][0] <= s and e["box"][1] <= w and n <= e["box"][2] and e_ <= e["box"][3], city
+    assert all(contains(shape, c.lat, c.lon) for b in old[city] for c in cells_in(*b)), city
+    assert contains(shape, lat, lon) and "whole" in e["district"] and e["streets"] is True, city
+with open("boundaries/lima.geojson") as f: assert not contains(json.load(f), -12.33, -76.82)
+with open("boundaries/bangkok.geojson") as f: assert not contains(json.load(f), 13.45, 100.43)
 # A permit feed is held to its boundary too (2026-10-03): a Vaughan cell (the one at 43.857, -79.515, credited
 # "Toronto" before) sits in Toronto's box but not in the City of Toronto; York University and the Islands are in
 # it. Marylebone (Westminster's own feed since 2026-11-07) and Highbury and Angel (Islington) sit in Camden's box but not in the borough;
