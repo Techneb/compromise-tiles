@@ -117,6 +117,7 @@
   {
     "city": "Budapest",
     "streets": true,
+    "overture": true,
     "district": "Budapest (whole municipality)",
     "box": [
       47.3496,
@@ -350,6 +351,7 @@
   {
     "city": "Vienna",
     "streets": true,
+    "overture": true,
     "district": "Vienna (whole municipality + the old core)",
     "box": [
       48.1179,
@@ -362,6 +364,7 @@
   {
     "city": "Warsaw",
     "streets": true,
+    "overture": true,
     "district": "Warsaw (whole municipality)",
     "box": [
       52.0978,
@@ -386,6 +389,7 @@
   {
     "city": "Barcelona",
     "streets": true,
+    "overture": true,
     "district": "Barcelona (whole municipality)",
     "box": [
       41.317,
@@ -752,6 +756,7 @@
   {
     "city": "Philadelphia",
     "streets": true,
+    "overture": true,
     "district": "Philadelphia (whole municipality + the old core)",
     "box": [
       39.867,
@@ -1220,6 +1225,7 @@
   {
     "city": "Hamburg",
     "streets": true,
+    "overture": true,
     "district": "Hamburg (whole municipality without Neuwerk)",
     "box": [
       53.3951,
@@ -1293,6 +1299,7 @@
   {
     "city": "Montr\u00e9al",
     "streets": true,
+    "overture": true,
     "district": "Montr\u00e9al (whole municipality + the old core)",
     "box": [
       45.4102,
@@ -1652,6 +1659,7 @@
   {
     "city": "Perth",
     "streets": true,
+    "overture": true,
     "district": "Perth (whole municipality)",
     "box": [
       -31.9968,
@@ -1664,6 +1672,7 @@
   {
     "city": "Perth",
     "streets": true,
+    "overture": true,
     "district": "Perth and its neighbours (the box around it)",
     "box": [
       -31.979,
@@ -3342,6 +3351,7 @@
   {
     "city": "Phoenix",
     "streets": true,
+    "overture": true,
     "district": "Phoenix (whole municipality)",
     "box": [
       33.2904,
@@ -3558,6 +3568,7 @@
   {
     "city": "Bucharest",
     "streets": true,
+    "overture": true,
     "district": "Bucharest (Old Town (Lipscani))",
     "box": [
       44.4236,
@@ -3569,6 +3580,7 @@
   {
     "city": "Bucharest",
     "streets": true,
+    "overture": true,
     "district": "Bucharest (Pia\u021ba Roman\u0103)",
     "box": [
       44.44,
