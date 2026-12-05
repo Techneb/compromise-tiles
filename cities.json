@@ -435,6 +435,7 @@
   {
     "city": "M\u00e1laga",
     "streets": true,
+    "overture": true,
     "district": "M\u00e1laga (whole municipality + the old core)",
     "box": [
       36.6356,
@@ -956,6 +957,7 @@
   {
     "city": "Riga",
     "streets": true,
+    "overture": true,
     "district": "Riga (whole municipality)",
     "box": [
       56.8573,
@@ -1459,6 +1461,7 @@
   {
     "city": "Dublin",
     "streets": true,
+    "overture": true,
     "district": "Dublin (whole municipality)",
     "box": [
       53.2987,
@@ -1471,6 +1474,7 @@
   {
     "city": "Stuttgart",
     "streets": true,
+    "overture": true,
     "district": "Stuttgart (whole municipality + the old core)",
     "box": [
       48.692,
@@ -1803,6 +1807,7 @@
   {
     "city": "Palermo",
     "streets": true,
+    "overture": true,
     "district": "Palermo (whole municipality + the old core)",
     "box": [
       38.0499,
@@ -1862,6 +1867,7 @@
   {
     "city": "D\u00fcsseldorf",
     "streets": true,
+    "overture": true,
     "district": "D\u00fcsseldorf (whole municipality + the old core)",
     "box": [
       51.1243,
@@ -3121,6 +3127,7 @@
   {
     "city": "Essen",
     "streets": true,
+    "overture": true,
     "district": "Essen (whole municipality)",
     "box": [
       51.3475,
@@ -3133,6 +3140,7 @@
   {
     "city": "Dortmund",
     "streets": true,
+    "overture": true,
     "district": "Dortmund (whole municipality)",
     "box": [
       51.4157,
@@ -3400,6 +3408,7 @@
   {
     "city": "Louisville",
     "streets": true,
+    "overture": true,
     "district": "Louisville (whole municipality)",
     "box": [
       37.9971,
@@ -3437,6 +3446,7 @@
   {
     "city": "Memphis",
     "streets": true,
+    "overture": true,
     "district": "Memphis (whole municipality)",
     "box": [
       34.9941,
