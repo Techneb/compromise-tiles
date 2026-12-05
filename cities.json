@@ -283,6 +283,7 @@
   {
     "city": "The Hague",
     "streets": true,
+    "overture": true,
     "district": "The Hague (whole municipality)",
     "box": [
       52.0148,
@@ -590,6 +591,7 @@
   {
     "city": "Vilnius",
     "streets": true,
+    "overture": true,
     "district": "Vilnius (whole municipality)",
     "box": [
       54.5689,
@@ -1624,6 +1626,7 @@
   {
     "city": "Sheffield",
     "streets": true,
+    "overture": true,
     "district": "Sheffield (whole municipality)",
     "box": [
       53.3045,
@@ -1784,6 +1787,7 @@
   {
     "city": "Pozna\u0144",
     "streets": true,
+    "overture": true,
     "district": "Pozna\u0144 (whole municipality)",
     "box": [
       52.2919,
@@ -1796,6 +1800,7 @@
   {
     "city": "Pozna\u0144",
     "streets": true,
+    "overture": true,
     "district": "Pozna\u0144 and its neighbours (the box around it)",
     "box": [
       52.375,
@@ -2000,6 +2005,7 @@
   {
     "city": "Genoa",
     "streets": true,
+    "overture": true,
     "district": "Genoa (whole municipality + the old core)",
     "box": [
       44.379,
@@ -3104,6 +3110,7 @@
   {
     "city": "Tucson",
     "streets": true,
+    "overture": true,
     "district": "Tucson (whole municipality)",
     "box": [
       31.9904,
@@ -3261,6 +3268,7 @@
   {
     "city": "Dresden",
     "streets": true,
+    "overture": true,
     "district": "Dresden (whole municipality)",
     "box": [
       50.9749,
@@ -3285,6 +3293,7 @@
   {
     "city": "Bremen",
     "streets": true,
+    "overture": true,
     "district": "Bremen (whole municipality)",
     "box": [
       53.0111,
@@ -3556,6 +3565,7 @@
   {
     "city": "Baltimore",
     "streets": true,
+    "overture": true,
     "district": "Baltimore (whole municipality)",
     "box": [
       39.1972,
@@ -3654,6 +3664,7 @@
   {
     "city": "Manchester",
     "streets": true,
+    "overture": true,
     "district": "Manchester (whole city + the old core)",
     "box": [
       53.3401,
