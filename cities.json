@@ -255,6 +255,7 @@
   {
     "city": "Seville",
     "streets": true,
+    "overture": true,
     "district": "Seville (whole municipality)",
     "box": [
       37.3002,
@@ -418,6 +419,7 @@
   {
     "city": "Zaragoza",
     "streets": true,
+    "overture": true,
     "district": "Zaragoza (whole municipality)",
     "box": [
       41.4516,
@@ -596,6 +598,7 @@
   {
     "city": "Oslo",
     "streets": true,
+    "overture": true,
     "district": "Oslo (whole municipality + the old core)",
     "box": [
       59.8093,
@@ -1386,6 +1389,7 @@
   {
     "city": "Seattle",
     "streets": true,
+    "overture": true,
     "district": "Seattle (whole municipality + the old core)",
     "box": [
       47.4956,
@@ -1398,6 +1402,7 @@
   {
     "city": "Frankfurt",
     "streets": true,
+    "overture": true,
     "district": "Frankfurt (whole municipality + the old core)",
     "box": [
       50.0153,
@@ -1410,6 +1415,7 @@
   {
     "city": "Helsinki",
     "streets": true,
+    "overture": true,
     "district": "Helsinki (whole municipality + the old core)",
     "box": [
       60.0949,
@@ -1422,6 +1428,7 @@
   {
     "city": "Boston",
     "streets": true,
+    "overture": true,
     "district": "Boston (whole municipality + the old core)",
     "box": [
       42.2279,
@@ -1508,6 +1515,7 @@
   {
     "city": "Washington DC",
     "streets": true,
+    "overture": true,
     "district": "Washington DC (whole municipality)",
     "box": [
       38.7916,
@@ -1520,6 +1528,7 @@
   {
     "city": "Washington DC",
     "streets": true,
+    "overture": true,
     "district": "Washington DC and its neighbours (the box around it)",
     "box": [
       38.857,
@@ -2550,6 +2559,7 @@
   {
     "city": "Denver",
     "streets": true,
+    "overture": true,
     "district": "Denver (whole municipality)",
     "box": [
       39.6143,
@@ -3355,6 +3365,7 @@
   {
     "city": "Nashville",
     "streets": true,
+    "overture": true,
     "district": "Nashville (whole municipality)",
     "box": [
       35.9677,
