@@ -385,7 +385,8 @@ def main():
     for url, members in groups.items():
         t = time.monotonic()
         try:
-            pbf = geofabrik(url, args.extracts)[0]
+            boxes = [b for e in members for b in (extent(e)[0], city_box(e))]   # a store crop not holding them all: the whole file
+            pbf = geofabrik(url, args.extracts, rect=(min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)))[0]
             points, marks = venues(pbf), landmarks(pbf)
         except SourceError as x:
             failed += [f"{e['city']}: {x}" for e in members]

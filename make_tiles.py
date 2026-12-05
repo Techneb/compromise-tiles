@@ -63,7 +63,7 @@ buildings layer does (its tiles not written) for the published sources tiles tha
 
 OpenStreetMap comes from a Geofabrik extract (the smallest region holding
 each area, found in Geofabrik's index), cut and read with osmium-tool —
-never from Overpass. City permit and height feeds, IGN and the commune
+never from Overpass; the store keeps each extract cropped to its cities (crop()). City permit and height feeds, IGN and the commune
 contours are downloaded in bulk at build time; the phone reads only tiles.
 Every request is retried (10, 30, then 90 s), spaced per host (1 s) and
 sent with a User-Agent naming the project. The run is resumable: a cell
@@ -85,7 +85,7 @@ from builder.net import log, SourceError
 from builder.shapes import compact_buildings, estimated, unique
 from builder.streets import MAIN_UNIT, number_rows, street_tiles
 from builder.transit import transit_tiles
-from builder.osmium import buckets, geofabrik, geofabrik_pbf
+from builder.osmium import buckets, crop, CROP_PAD, geofabrik, geofabrik_pbf
 from builder.overture import overture_facts, overture_places
 from builder.extract import OSM, osm_addresses, osm_main_streets, osm_places, osm_streets, osm_terraces, osm_venues
 from builder.buildings_table import building_source, CITY_BUILDINGS, COMBINE, FETCH_BUILDINGS, next_source
@@ -318,6 +318,11 @@ def do_sources(cells, out, failures):
     need = [c for c in cells if isinstance(published.get(c.key), dict) and published[c.key] and "buildings" not in published[c.key]]
     if need: do_buildings(need, out, failures, published, tiles=False)
 
+def extract_areas(url, entries):
+    """The boxes of the cities.json entries whose extract is `url` (run() asks geofabrik_pbf at the box's centre): what
+    the store's crop of it holds (crop())."""
+    return [r for e in entries if geofabrik_pbf(((r := area(e, 0.5))[0] + r[2]) / 2, (r[1] + r[3]) / 2) == url]
+
 def run(label, rect, out, block, layers, extracts, departements=None, boundary=None, city=None, city_entries=(), overture=False):
     started = time.monotonic()
     cells, coarse, wide = cells_in(*rect), cells_in(*rect, scale=COARSE), cells_in(*rect, scale=MAIN)
@@ -333,7 +338,7 @@ def run(label, rect, out, block, layers, extracts, departements=None, boundary=N
     try:  # the box every OSM question can reach: venue cells whole, buildings and terraces past the edge
         pbf = geofabrik_pbf(lat, lon)
         reach = union(coarse), padded(rect, 600)
-        extract._osm = OSM(geofabrik(pbf, extracts)[0], (min(r[0] for r in reach), min(r[1] for r in reach),
+        extract._osm = OSM(geofabrik(pbf, extracts, rect=padded(rect, CROP_PAD))[0], (min(r[0] for r in reach), min(r[1] for r in reach),
                                              max(r[2] for r in reach), max(r[3] for r in reach)))
     except SourceError as e:
         log(f"{label}: OpenStreetMap unavailable ({e})")

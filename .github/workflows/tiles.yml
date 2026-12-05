@@ -182,8 +182,9 @@ jobs:
         city: ${{ fromJson(needs.plan.outputs.cities_a) }}
     steps: &build-steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # osmium-tool pinned: the store's crops (crop()) were checked against whole files with its strategy and header.
       # Capped and retried: on 2026-10-26 apt-get update hung on a stalled mirror until the job's 350-minute timeout (Phoenix).
-      - run: for i in 1 2 3; do timeout 300 sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=60 -o Acquire::https::Timeout=60 update -q && timeout 600 sudo apt-get install -yq osmium-tool && break; [ $i = 3 ] && exit 1; sleep 30; done
+      - run: for i in 1 2 3; do timeout 300 sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=60 -o Acquire::https::Timeout=60 update -q && timeout 600 sudo apt-get install -yq osmium-tool=1.16.0-1build1 && break; [ $i = 3 ] && exit 1; sleep 30; done
       # boundaries/ alone needs packages (shapely ≥ 2.1 for coverage_simplify); in the user's site, the system's Python left as it is.
       - if: ${{ contains(format(',{0},', needs.plan.outputs.layers), ',boundaries,') }}
         run: python3 -m pip install --user --break-system-packages -q -r requirements.txt
@@ -228,7 +229,14 @@ jobs:
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-        run: aws s3 cp "${{ steps.extract.outputs.path }}" "s3://${{ secrets.R2_BUCKET }}/${{ steps.extract.outputs.key }}" --endpoint-url "$ENDPOINT" --only-show-errors
+          URL: ${{ steps.extract.outputs.url }}
+          FILE: ${{ steps.extract.outputs.path }}
+          GEOFABRIK_INDEX: index-v1.json
+        # Cropped to the cities it holds (crop(), 2026-12-05): a job whose city the crop lacks fetches the whole file.
+        run: |
+          python3 -c 'import json, os, make_tiles as m; m.crop(os.environ["FILE"], m.extract_areas(os.environ["URL"], json.load(open("cities.json"))), "crop.pbf")'
+          aws s3 cp crop.pbf "s3://${{ secrets.R2_BUCKET }}/${{ steps.extract.outputs.key }}" --endpoint-url "$ENDPOINT" --only-show-errors
+          rm crop.pbf
       # --store: a sources/ tile keeps the published tile's field this run does not build (a terraces run
       # keeps "buildings", a buildings run "permits"), read from the store's public host (no credentials).
       # Capped below the job's limit so a long build (Spain's cadastre answers slowly) still

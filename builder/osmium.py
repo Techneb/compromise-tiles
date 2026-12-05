@@ -1,6 +1,6 @@
 """Geofabrik's extracts and osmium-tool: which region holds an area, and its features."""
 import datetime, email.utils, json, math, os, re, subprocess, time, urllib.error, urllib.parse, urllib.request
-from builder.cells import bounds, contains
+from builder.cells import bounds, contains, padded
 from builder.net import download, kept, log, SourceError, TIMEOUT, UA
 from builder.shapes import outer_rings
 
@@ -62,15 +62,23 @@ def previous_extract(url):
     day = datetime.datetime.strptime(dated[1], "%y%m%d") - datetime.timedelta(days=1)
     return location[:dated.start(1)] + day.strftime("%y%m%d") + ".osm.pbf"
 
-def geofabrik(url, folder, max_days=6):
+def geofabrik(url, folder, max_days=6, rect=None):
     """A Geofabrik file (the index or an extract) in `folder`, and where it came from: "disk", "store", "geofabrik" or
     "mirror" (the last two copied up by tiles.yml). The store's copy from today first (Geofabrik asked once a day per file,
     not once per job), then Geofabrik (download()'s backoff), then, Geofabrik failing, the day before's file, the mirror's,
-    and a store copy up to STALE_COPY_DAYS old."""
+    and a store copy up to STALE_COPY_DAYS old. The store's copies are crops (crop()): with `rect`, the area the caller
+    reads, a crop that does not hold it is dropped for the whole file, the store's copies skipped."""
+    file, source = fetched(url, folder, max_days)
+    if holds(file, rect): return file, source
+    log(f"  {url.rsplit('/', 1)[1]}: the copy is cropped short of this area, the whole file instead")
+    os.remove(file)
+    return fetched(url, folder, max_days, store=False)
+
+def fetched(url, folder, max_days, store=True):
     file = os.path.join(folder, url.rsplit("/", 1)[1])
     if kept(file, max_days): return file, "disk"
     copy = STORE_COPY + store_key(url)
-    age = copy_age(copy)
+    age = copy_age(copy) if store else None
     if age is not None and age < 1: return download(copy, folder, max_days), "store"
     try: return download(url, folder, max_days), "geofabrik"
     except SourceError as refused:
@@ -87,10 +95,54 @@ def geofabrik(url, folder, max_days=6):
                 log(f"  {url.rsplit('/', 1)[1]}: Geofabrik refused, openstreetmap.fr's copy")
                 return file, "mirror"
             except SourceError: pass
-        age = copy_age(copy)   # asked again: a sibling job may have copied it up during the backoff (Leeds after Bradford, 2026-11-18)
+        age = copy_age(copy) if store else None   # asked again: a sibling job may have copied it up during the backoff (Leeds after Bradford, 2026-11-18)
         if age is None or age > STALE_COPY_DAYS: raise SourceError(f"{refused}; the store has no copy from the last {STALE_COPY_DAYS} days") from refused
         log(f"  {url.rsplit('/', 1)[1]}: Geofabrik refused, the store's copy from {age:.1f} days ago")
         return download(copy, folder, max_days), "store"
+
+# The store keeps each extract cropped to its cities (owner, 2026-12-05: 50.5 GB of whole regions for 3.7 GB of tiles):
+# every cities.json entry the extract holds (geofabrik_pbf of its box's centre), its box padded by CROP_PAD, boxes that
+# meet merged into theirs. The pad holds what a build reads past its box: the venue cells and the 600 m reach, streets
+# and buildings padded 500 m. The smart strategy keeps whole every boundary, multipolygon and route relation with a
+# member inside, so areas() and transit() read them as from the whole file (a line's far stops included).
+# ponytail: a small commune reaching more than CROP_PAD past its box is not counted (venues_in raises, every cell keeps
+# its buildings); widen CROP_PAD if a log says so.
+CROP_PAD = 10_000   # metres
+CROP_MARK = "compromise-crop "   # the crop's header generator: the mark, then its boxes as JSON
+
+def crop_boxes(rects):
+    """[s, w, n, e] boxes holding each rect padded by CROP_PAD, boxes that meet merged until none do."""
+    boxes = [list(padded(r, CROP_PAD)) for r in rects]
+    merged = True
+    while merged:
+        merged = False
+        for i, a in enumerate(boxes):
+            j = next((j for j in range(i + 1, len(boxes)) if a[0] <= boxes[j][2] and boxes[j][0] <= a[2] and a[1] <= boxes[j][3] and boxes[j][1] <= a[3]), None)
+            if j is not None:
+                b = boxes.pop(j)
+                boxes[i] = [min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3])]
+                merged = True; break
+    return boxes
+
+def crop(pbf, rects, out):
+    """The extract `pbf` cut to crop_boxes(rects), written to `out` with the boxes in its header."""
+    boxes = crop_boxes(rects)
+    shape = out + ".geojson"
+    with open(shape, "w") as f:
+        json.dump({"type": "MultiPolygon", "coordinates": [[[[w, s], [e, s], [e, n], [w, n], [w, s]]] for s, w, n, e in boxes]}, f)
+    try: osmium("extract", "-p", shape, "-s", "smart", "-S", "types=multipolygon,boundary,route,route_master", pbf,
+                "--generator", CROP_MARK + json.dumps(boxes), "-o", out, "--overwrite")
+    finally: os.remove(shape)
+
+def crop_of(pbf):
+    """A crop's boxes, from its header; None for a whole file."""
+    generator = osmium("fileinfo", "-g", "header.option.generator", pbf).strip()
+    return json.loads(generator[len(CROP_MARK):]) if generator.startswith(CROP_MARK) else None
+
+def holds(pbf, rect):
+    """The file holds the rect: a whole file, or a crop with a box around it (no rect asked: True)."""
+    boxes = rect and crop_of(pbf)
+    return not boxes or any(b[0] <= rect[0] and b[1] <= rect[1] and rect[2] <= b[2] and rect[3] <= b[3] for b in boxes)
 
 def geofabrik_pbf(lat, lon):
     global _regions
