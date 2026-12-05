@@ -5,7 +5,7 @@ from builder.net import SourceError
 from builder.shapes import building, osm_height, osm_tagged, outer_rings, vertex
 from builder.streets import associated_streets, house_numbers, interpolation, MAIN_STREETS, MAIN_TOLERANCE, NUMBER_PAD, simplified, street_kind, STREET_KINDS, STREET_PAD, STREET_TOLERANCE
 from builder.transit import transit_lines, TRANSIT_MODES
-from builder.osmium import buckets, features, mean_point, osmium
+from builder.osmium import buckets, features, holds, mean_point, osmium
 from builder.places import distinct_places, english, PLACE_KINDS, place_levels
 from builder.venues import AMENITIES, chains_only, hotels, in_hotels, MATCH_ONLY, read_venues
 
@@ -38,6 +38,7 @@ class OSM:
     def venues_in(self, rect):
         """The extract's venues in a rect, read again from the whole extract: past the area's box (small_place_keys)."""
         s, w, n, e = rect
+        if not holds(self.pbf, rect): raise SourceError("a commune reaches past the extract's crop")
         box, kept = self.pbf + ".far.pbf", self.pbf + ".far-venues.pbf"
         try:
             osmium("extract", "-b", f"{w},{s},{e},{n}", self.pbf, "-o", box, "--overwrite")

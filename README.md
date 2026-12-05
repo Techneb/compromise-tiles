@@ -33,7 +33,7 @@ The street, place and transit layers exist only for the areas marked `"streets":
 
 ## How the tiles are built
 
-A GitHub Actions workflow rebuilds the tiles every Monday and uploads new and changed ones. OpenStreetMap comes from Geofabrik extracts, and city and national feeds are downloaded in bulk. Before the build, a check asks each feed for a sample cell and opens an issue if a feed has died, shrunk sharply or changed its licence.
+A GitHub Actions workflow rebuilds the tiles every Monday and uploads new and changed ones. OpenStreetMap comes from Geofabrik extracts, each downloaded once a day and kept cut to the areas it serves, and city and national feeds are downloaded in bulk. Before the build, a check asks each feed for a sample cell and opens an issue if a feed has died, shrunk sharply or changed its licence.
 
 ## Tests
 

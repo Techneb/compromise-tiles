@@ -2058,6 +2058,47 @@ REFUSED = PREVIOUS + "?refused"
 assert fetched_previous(REFUSED, age=3) == ("java-latest.osm.pbf", COPY, "store", [URL, REFUSED, MIRROR, COPY])
 print("ok (geofabrik: the day before's file when today's is not served)")
 
+# The store's crops: each city's box padded by CROP_PAD, boxes that meet merged; a crop that does not hold the area a
+# reader asks for is dropped for the whole file, the store's copies skipped (2026-12-05).
+from builder.cells import padded
+near, near_too, far = (45.70, 3.00, 45.80, 3.10), (45.85, 3.15, 45.90, 3.20), (43.20, 5.30, 43.40, 5.50)
+boxes = osmium.crop_boxes([near, near_too, far])
+assert len(boxes) == 2, boxes        # the two 20 km apart meet once padded by 10 km; Marseille's stays apart
+for r in (near, near_too, far): assert any(b[0] <= p[0] and b[1] <= p[1] and p[2] <= b[2] and p[3] <= b[3]
+                                           for b in boxes for p in [padded(r, osmium.CROP_PAD)]), r
+import make_tiles
+real_pbf = make_tiles.geofabrik_pbf
+make_tiles.geofabrik_pbf = lambda lat, lon: "france" if lon < 4 else "paca"
+try: assert make_tiles.extract_areas("paca", [{"city": "C", "box": list(near)}, {"city": "M", "box": list(far)}]) == [far]
+finally: make_tiles.geofabrik_pbf = real_pbf
+real_crop_of = osmium.crop_of
+osmium.crop_of = lambda pbf: boxes if open(pbf).read() == COPY else None   # the store's copy is the crop
+try:
+    with tempfile.TemporaryDirectory() as folder:
+        whole = os.path.join(folder, "whole"); open(whole, "w").write(URL)
+        assert osmium.holds(whole, (0, 0, 1, 1)) and osmium.holds(whole, None)       # a whole file holds every area
+        open(whole, "w").write(COPY)
+        assert osmium.holds(whole, padded(near, osmium.CROP_PAD)) and not osmium.holds(whole, (50, 2, 50.1, 2.1))
+    def fetched_for(rect, refused=False):
+        asked, real = [], (osmium.download, osmium.copy_age, osmium.previous_extract)
+        def download(url, folder, max_days=6):
+            asked.append(url)
+            if refused and url != COPY: raise SourceError(f"{url}: Connection refused")
+            with open(os.path.join(folder, url.rsplit("/", 1)[1]), "w") as f: f.write(url)
+            return os.path.join(folder, url.rsplit("/", 1)[1])
+        osmium.download, osmium.copy_age, osmium.previous_extract = download, lambda url: 0.2, lambda url: None
+        try:
+            with tempfile.TemporaryDirectory() as folder:
+                file, source = osmium.geofabrik(URL, folder, rect=rect)
+                return open(file).read(), source, asked
+        finally: osmium.download, osmium.copy_age, osmium.previous_extract = real
+    assert fetched_for(padded(far, osmium.CROP_PAD)) == (COPY, "store", [COPY])            # the crop holds the city
+    assert fetched_for((50, 2, 50.1, 2.1)) == (URL, "geofabrik", [COPY, URL])             # it does not: the whole file
+    try: fetched_for((50, 2, 50.1, 2.1), refused=True); raise AssertionError("a crop short of the area was built from")
+    except SourceError as e: assert "Connection refused" in str(e), e                      # never the crop again
+finally: osmium.crop_of = real_crop_of
+print("ok (the store's crops: the area rule and the guard)")
+
 # Geofabrik refusing a runner's connections (2026-11-21, 8 cities with no copy in the store yet): after the day before's,
 # openstreetmap.fr's copy of the same region, at Geofabrik's path without the region's own folder and with "_" for "-".
 assert osmium.mirror(URL) == MIRROR
@@ -2122,7 +2163,7 @@ class FakeArea:
     box, venues = (48.85, 2.34, 48.86, 2.35), []
 asked = []
 saved = {k: getattr(make_tiles, k) for k in ("geofabrik_pbf", "geofabrik", "OSM", "overture_places", "overture_facts", "osm_venues")}
-patch(geofabrik_pbf=lambda lat, lon: "https://download.example/europe/x-latest.osm.pbf", geofabrik=lambda url, folder: ("x.pbf", "disk"),
+patch(geofabrik_pbf=lambda lat, lon: "https://download.example/europe/x-latest.osm.pbf", geofabrik=lambda url, folder, rect=None: ("x.pbf", "disk"),
       OSM=lambda pbf, box: FakeArea(), overture_places=lambda box: asked.append(box) or [], overture_facts=lambda osm, places: {},
       osm_venues=lambda cell: [])
 try:
