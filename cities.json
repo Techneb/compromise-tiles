@@ -675,6 +675,7 @@
   {
     "city": "Calgary",
     "streets": true,
+    "overture": true,
     "district": "Calgary (whole municipality)",
     "box": [
       50.8425,
@@ -819,6 +820,7 @@
   {
     "city": "Milan",
     "streets": true,
+    "overture": true,
     "district": "Milan (whole municipality + the old core)",
     "box": [
       45.3867,
@@ -903,6 +905,7 @@
   {
     "city": "Adelaide",
     "streets": true,
+    "overture": true,
     "district": "Adelaide (whole municipality)",
     "box": [
       -34.942,
@@ -915,6 +918,7 @@
   {
     "city": "Adelaide",
     "streets": true,
+    "overture": true,
     "district": "Adelaide and its neighbours (the box around it)",
     "box": [
       -34.953,
@@ -1326,6 +1330,7 @@
   {
     "city": "Prague",
     "streets": true,
+    "overture": true,
     "district": "Prague (whole municipality + the old core)",
     "box": [
       49.9418,
@@ -1362,6 +1367,7 @@
   {
     "city": "Munich",
     "streets": true,
+    "overture": true,
     "district": "Munich (whole municipality + the old core)",
     "box": [
       48.0616,
@@ -1422,6 +1428,7 @@
   {
     "city": "Cologne",
     "streets": true,
+    "overture": true,
     "district": "Cologne (whole municipality + the old core)",
     "box": [
       50.8304,
@@ -1470,6 +1477,7 @@
   {
     "city": "Birmingham",
     "streets": true,
+    "overture": true,
     "district": "Birmingham (whole municipality)",
     "box": [
       52.381,
@@ -1649,6 +1657,7 @@
   {
     "city": "Ottawa",
     "streets": true,
+    "overture": true,
     "district": "Ottawa (whole built-up area + the old core)",
     "box": [
       45.1159,
@@ -2519,6 +2528,7 @@
   {
     "city": "Edmonton",
     "streets": true,
+    "overture": true,
     "district": "Edmonton (whole municipality)",
     "box": [
       53.3372,
@@ -2640,6 +2650,7 @@
   {
     "city": "San Diego",
     "streets": true,
+    "overture": true,
     "district": "San Diego (whole municipality)",
     "box": [
       32.5347,
