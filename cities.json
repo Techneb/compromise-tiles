@@ -106,6 +106,7 @@
   {
     "city": "Bologna",
     "streets": true,
+    "overture": true,
     "district": "Bologna (whole municipality)",
     "box": [
       44.4211,
@@ -462,6 +463,7 @@
   {
     "city": "Las Palmas",
     "streets": true,
+    "overture": true,
     "district": "Las Palmas (whole municipality)",
     "box": [
       28.0244,
@@ -499,6 +501,7 @@
   {
     "city": "Alicante",
     "streets": true,
+    "overture": true,
     "district": "Alicante (whole municipality without Tabarca + the old core)",
     "box": [
       38.2742,
@@ -2053,6 +2056,7 @@
   {
     "city": "Bratislava",
     "streets": true,
+    "overture": true,
     "district": "Bratislava (whole municipality + the old core)",
     "box": [
       48.0066,
@@ -2065,6 +2069,7 @@
   {
     "city": "Oakland",
     "streets": true,
+    "overture": true,
     "district": "Oakland (whole municipality + the old core)",
     "box": [
       37.6992,
@@ -2739,6 +2744,7 @@
   {
     "city": "Minneapolis",
     "streets": true,
+    "overture": true,
     "district": "Minneapolis (whole municipality)",
     "box": [
       44.8906,
@@ -3101,6 +3107,7 @@
   {
     "city": "Wellington",
     "streets": true,
+    "overture": true,
     "district": "Wellington (whole municipality)",
     "box": [
       -41.3624,
@@ -3200,6 +3207,7 @@
   {
     "city": "Bochum",
     "streets": true,
+    "overture": true,
     "district": "Bochum (whole municipality)",
     "box": [
       51.4105,
@@ -3261,6 +3269,7 @@
   {
     "city": "Brno",
     "streets": true,
+    "overture": true,
     "district": "Brno (whole municipality)",
     "box": [
       49.1098,
@@ -3548,6 +3557,7 @@
   {
     "city": "Tallinn",
     "streets": true,
+    "overture": true,
     "district": "Tallinn (whole municipality)",
     "box": [
       59.3518,
