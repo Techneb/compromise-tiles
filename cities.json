@@ -1514,6 +1514,7 @@
   {
     "city": "Leeds",
     "streets": true,
+    "overture": true,
     "district": "Leeds (whole municipality)",
     "box": [
       53.6989,
@@ -1564,6 +1565,7 @@
   {
     "city": "Edinburgh",
     "streets": true,
+    "overture": true,
     "district": "Edinburgh (whole council area + the old core)",
     "box": [
       55.8187,
@@ -1601,6 +1603,7 @@
   {
     "city": "Antwerp",
     "streets": true,
+    "overture": true,
     "district": "Antwerp (whole municipality + the old core)",
     "box": [
       51.1432,
@@ -1675,6 +1678,7 @@
   {
     "city": "Liverpool",
     "streets": true,
+    "overture": true,
     "district": "Liverpool (whole municipality)",
     "box": [
       53.3117,
@@ -1993,6 +1997,7 @@
   {
     "city": "Nuremberg",
     "streets": true,
+    "overture": true,
     "district": "Nuremberg (whole municipality + the old core)",
     "box": [
       49.3314,
@@ -3003,6 +3008,7 @@
   {
     "city": "Atlanta",
     "streets": true,
+    "overture": true,
     "district": "Atlanta (whole municipality + the old core)",
     "box": [
       33.6479,
@@ -3051,6 +3057,7 @@
   {
     "city": "Qu\u00e9bec",
     "streets": true,
+    "overture": true,
     "district": "Qu\u00e9bec (whole municipality)",
     "box": [
       46.7277,
@@ -3172,6 +3179,7 @@
   {
     "city": "Duisburg",
     "streets": true,
+    "overture": true,
     "district": "Duisburg (whole municipality)",
     "box": [
       51.3333,
@@ -3220,6 +3228,7 @@
   {
     "city": "Hannover",
     "streets": true,
+    "overture": true,
     "district": "Hannover (whole municipality)",
     "box": [
       52.3048,
@@ -3256,6 +3265,7 @@
   {
     "city": "Leipzig",
     "streets": true,
+    "overture": true,
     "district": "Leipzig (whole municipality)",
     "box": [
       51.2381,
