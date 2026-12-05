@@ -515,6 +515,7 @@
   {
     "city": "C\u00f3rdoba",
     "streets": true,
+    "overture": true,
     "district": "C\u00f3rdoba (whole municipality)",
     "box": [
       37.6658,
@@ -527,6 +528,7 @@
   {
     "city": "C\u00f3rdoba",
     "streets": true,
+    "overture": true,
     "district": "C\u00f3rdoba and its neighbours (the box around it)",
     "box": [
       37.853,
@@ -538,6 +540,7 @@
   {
     "city": "Valladolid",
     "streets": true,
+    "overture": true,
     "district": "Valladolid (whole municipality + the old core)",
     "box": [
       41.5231,
@@ -2735,6 +2738,7 @@
   {
     "city": "Newcastle upon Tyne",
     "streets": true,
+    "overture": true,
     "district": "Newcastle upon Tyne (whole municipality)",
     "box": [
       54.959,
@@ -3123,6 +3127,7 @@
   {
     "city": "Catania",
     "streets": true,
+    "overture": true,
     "district": "Catania (whole municipality)",
     "box": [
       37.3583,
@@ -3261,6 +3266,7 @@
   {
     "city": "Augsburg",
     "streets": true,
+    "overture": true,
     "district": "Augsburg (whole municipality)",
     "box": [
       48.2581,
@@ -3312,6 +3318,7 @@
   {
     "city": "Mannheim",
     "streets": true,
+    "overture": true,
     "district": "Mannheim (whole municipality)",
     "box": [
       49.4103,
@@ -3350,6 +3357,7 @@
   {
     "city": "Pittsburgh",
     "streets": true,
+    "overture": true,
     "district": "Pittsburgh (whole municipality)",
     "box": [
       40.3615,
@@ -3414,6 +3422,7 @@
   {
     "city": "Cincinnati",
     "streets": true,
+    "overture": true,
     "district": "Cincinnati (whole municipality)",
     "box": [
       39.052,
@@ -3551,6 +3560,7 @@
   {
     "city": "Graz",
     "streets": true,
+    "overture": true,
     "district": "Graz (whole municipality)",
     "box": [
       47.0118,
@@ -3758,6 +3768,7 @@
   {
     "city": "Nottingham",
     "streets": true,
+    "overture": true,
     "district": "Nottingham (City Centre (Old Market Square))",
     "box": [
       52.9452,
