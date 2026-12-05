@@ -81,6 +81,7 @@
   {
     "city": "Basel",
     "streets": true,
+    "overture": true,
     "district": "Basel (whole municipality)",
     "box": [
       47.5193,
@@ -158,6 +159,7 @@
   {
     "city": "Geneva",
     "streets": true,
+    "overture": true,
     "district": "Geneva (whole municipality)",
     "box": [
       46.1778,
@@ -196,6 +198,7 @@
   {
     "city": "Melbourne",
     "streets": true,
+    "overture": true,
     "district": "Melbourne (whole municipality)",
     "box": [
       -37.8507,
@@ -208,6 +211,7 @@
   {
     "city": "Melbourne",
     "streets": true,
+    "overture": true,
     "district": "Melbourne and its neighbours (the box around it)",
     "box": [
       -37.875,
@@ -553,6 +557,7 @@
   {
     "city": "Vigo",
     "streets": true,
+    "overture": true,
     "district": "Vigo (whole municipality)",
     "box": [
       42.1324,
@@ -565,6 +570,7 @@
   {
     "city": "Gij\u00f3n",
     "streets": true,
+    "overture": true,
     "district": "Gij\u00f3n (whole municipality + the old core)",
     "box": [
       43.4415,
@@ -590,6 +596,7 @@
   {
     "city": "San Sebasti\u00e1n",
     "streets": true,
+    "overture": true,
     "district": "San Sebasti\u00e1n (whole municipality)",
     "box": [
       43.2178,
@@ -985,6 +992,7 @@
   {
     "city": "Eindhoven",
     "streets": true,
+    "overture": true,
     "district": "Eindhoven (whole municipality + the old core)",
     "box": [
       51.4,
@@ -1324,6 +1332,7 @@
   {
     "city": "Brussels",
     "streets": true,
+    "overture": true,
     "district": "Brussels (whole municipality)",
     "box": [
       50.7963,
@@ -1744,6 +1753,7 @@
   {
     "city": "Ghent",
     "streets": true,
+    "overture": true,
     "district": "Ghent (whole municipality + the old core)",
     "box": [
       50.9795,
@@ -3687,6 +3697,7 @@
   {
     "city": "Porto",
     "streets": true,
+    "overture": true,
     "district": "Porto (whole municipality + the old core)",
     "box": [
       41.136,
