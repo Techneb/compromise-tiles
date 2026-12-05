@@ -449,6 +449,7 @@
   {
     "city": "Palma",
     "streets": true,
+    "overture": true,
     "district": "Palma (whole municipality without Cabrera + the old core)",
     "box": [
       39.5038,
@@ -473,6 +474,7 @@
   {
     "city": "Murcia",
     "streets": true,
+    "overture": true,
     "district": "Murcia (whole municipality)",
     "box": [
       37.7159,
@@ -485,6 +487,7 @@
   {
     "city": "Murcia",
     "streets": true,
+    "overture": true,
     "district": "Murcia and its neighbours (the box around it)",
     "box": [
       37.971,
@@ -726,6 +729,7 @@
   {
     "city": "Zurich",
     "streets": true,
+    "overture": true,
     "district": "Zurich (whole municipality)",
     "box": [
       47.3202,
@@ -738,6 +742,7 @@
   {
     "city": "Zurich",
     "streets": true,
+    "overture": true,
     "district": "Zurich and its neighbours (the box around it)",
     "box": [
       47.329,
@@ -1654,6 +1659,7 @@
   {
     "city": "Bristol",
     "streets": true,
+    "overture": true,
     "district": "Bristol (going-out core + 2 km)",
     "box": [
       51.419,
@@ -1779,6 +1785,7 @@
   {
     "city": "Miami",
     "streets": true,
+    "overture": true,
     "district": "Miami (whole municipality)",
     "box": [
       25.709,
@@ -3082,6 +3089,7 @@
   {
     "city": "Halifax",
     "streets": true,
+    "overture": true,
     "district": "Halifax (the Regional Centre: the peninsula and Dartmouth)",
     "box": [
       44.62,
@@ -3379,6 +3387,7 @@
   {
     "city": "Long Beach",
     "streets": true,
+    "overture": true,
     "district": "Long Beach (whole municipality)",
     "box": [
       33.6905,
@@ -3453,6 +3462,7 @@
   {
     "city": "Omaha",
     "streets": true,
+    "overture": true,
     "district": "Omaha (whole municipality)",
     "box": [
       41.1905,
@@ -3550,6 +3560,7 @@
   {
     "city": "Gda\u0144sk",
     "streets": true,
+    "overture": true,
     "district": "Gda\u0144sk (whole municipality)",
     "box": [
       54.2749,
@@ -4465,6 +4476,7 @@
   {
     "city": "Colorado Springs",
     "streets": true,
+    "overture": true,
     "district": "Colorado Springs (Downtown)",
     "box": [
       38.8263,
@@ -4476,6 +4488,7 @@
   {
     "city": "Colorado Springs",
     "streets": true,
+    "overture": true,
     "district": "Colorado Springs (Old Colorado City)",
     "box": [
       38.8411,
