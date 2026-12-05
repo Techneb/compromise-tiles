@@ -347,6 +347,7 @@
   {
     "city": "Utrecht",
     "streets": true,
+    "overture": true,
     "district": "Utrecht (whole municipality)",
     "box": [
       52.0263,
@@ -573,6 +574,7 @@
   {
     "city": "Bilbao",
     "streets": true,
+    "overture": true,
     "district": "Bilbao (whole municipality)",
     "box": [
       43.2137,
@@ -1650,6 +1652,7 @@
   {
     "city": "Florence",
     "streets": true,
+    "overture": true,
     "district": "Florence (whole municipality)",
     "box": [
       43.7258,
@@ -3232,6 +3235,7 @@
   {
     "city": "Bonn",
     "streets": true,
+    "overture": true,
     "district": "Bonn (whole municipality)",
     "box": [
       50.6326,
@@ -3371,6 +3375,7 @@
   {
     "city": "Anaheim",
     "streets": true,
+    "overture": true,
     "district": "Anaheim (whole municipality)",
     "box": [
       33.7889,
@@ -3434,6 +3439,7 @@
   {
     "city": "Honolulu",
     "streets": true,
+    "overture": true,
     "district": "Honolulu (the urban core, Kalihi to Kahala)",
     "box": [
       21.26,
@@ -3622,6 +3628,7 @@
   {
     "city": "Orlando",
     "streets": true,
+    "overture": true,
     "district": "Orlando (whole municipality)",
     "box": [
       28.348,
@@ -3795,6 +3802,7 @@
   {
     "city": "Malm\u00f6",
     "streets": true,
+    "overture": true,
     "district": "Malm\u00f6 (Gamla staden)",
     "box": [
       55.5993,
@@ -3806,6 +3814,7 @@
   {
     "city": "Malm\u00f6",
     "streets": true,
+    "overture": true,
     "district": "Malm\u00f6 (M\u00f6llev\u00e5ngen)",
     "box": [
       55.5844,
@@ -3881,6 +3890,7 @@
   {
     "city": "New Orleans",
     "streets": true,
+    "overture": true,
     "district": "New Orleans (French Quarter)",
     "box": [
       29.9507,
@@ -3892,6 +3902,7 @@
   {
     "city": "New Orleans",
     "streets": true,
+    "overture": true,
     "district": "New Orleans (Frenchmen Street)",
     "box": [
       29.9889,
@@ -4244,6 +4255,7 @@
   {
     "city": "Belfast",
     "streets": true,
+    "overture": true,
     "district": "Belfast (Cathedral Quarter)",
     "box": [
       54.5926,
@@ -4255,6 +4267,7 @@
   {
     "city": "Belfast",
     "streets": true,
+    "overture": true,
     "district": "Belfast (Botanic)",
     "box": [
       54.575,
