@@ -274,4 +274,21 @@ PERMIT_CITIES = [
         "name", [], (29.547, 30.1104), (-95.9098, -95.012), shape="geojson", match="venues", boundary=boundary("houston")),
     row("Hong Kong", "", "portal.csdi.gov.hk/server/rest/services", "common/fehd_rcd_1630036390312_58893/FeatureServer/0",
         "NSEARCH03_EN", [], (22.20, 22.52), (113.93, 114.28), shape="arcgis", filter="NSEARCH04_EN LIKE '%#A%'"),
+    # The terrace-permit survey of 2026-12-06 (three B cities). Málaga: the Ayuntamiento's "Ocupación en vía pública de
+    # mesas y sillas - Planos" (datosabiertos.malaga.eu; the record says CC BY-SA 4.0 by its id and CC BY 4.0 by its
+    # title: credited under CC BY-SA 4.0), a static GeoJSON of 1,665 named points (nombre_lugar), fetched whole once per
+    # run. Held to the municipality (malaga.geojson), as the tiled area is.
+    row("Málaga", "", "datosabiertos.malaga.eu", "recursos/comercio/establecimientos/da_ovpMesasPlanos-4326.geojson",
+        "nombre_lugar", [], (36.65, 36.76), (-4.58, -4.34), shape="geojson", boundary=boundary("malaga")),
+    # Philadelphia: L&I's business licences (OpenDataPhilly through Carto's SQL API, "City of Philadelphia License"),
+    # active Sidewalk Cafe and Streetery licences (300 and 36 on 2026-12-06), named by business_name. Only those four
+    # columns are asked: the table also holds owners' and contacts' names, which never reach a tile. Nine licences
+    # have an empty point (2026-12-06): left out in the query (permit_items reads a point's two coordinates).
+    row("Philadelphia", "", "phl.carto.com", "api/v2/sql?format=geojson&q=SELECT%20the_geom%2Cbusiness_name%2Clicensetype%2Cexpirationdate%20FROM%20business_licenses%20WHERE%20licensetype%20IN%20%28%27Sidewalk%20Cafe%27%2C%27Streetery%20License%27%29%20AND%20licensestatus%3D%27Active%27%20AND%20NOT%20ST_IsEmpty%28the_geom%29",
+        "business_name", [], (39.86, 40.14), (-75.29, -74.95), shape="geojson", boundary=boundary("philadelphia")),
+    # Calgary: the City's business licences (Socrata vdjc-pybd, "See Terms of Use", attributed to The City of Calgary),
+    # those whose licencetypes include OUTDOOR PATIO and have not expired (935 on 2026-12-06), named by tradename.
+    row("Calgary", "", "data.calgary.ca", "vdjc-pybd", "tradename", [], (50.84, 51.22), (-114.32, -113.85),
+        shape="socrata", point="point", filter="upper(licencetypes) like '%OUTDOOR PATIO%' AND exp_dt >= '{today}'",
+        boundary=boundary("calgary")),
 ]
