@@ -989,5 +989,65 @@
   "key": "25519,-57037",
   "picked": "2026-12-06",
   "skip": "wired 2026-12-06, before its terraces run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Manchester": {
+  "key": "26739,-1122",
+  "picked": "2026-12-06",
+  "combine": true,
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Bradford": {
+  "key": "26897,-876",
+  "picked": "2026-12-06",
+  "combine": true,
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Newcastle upon Tyne": {
+  "key": "27486,-806",
+  "picked": "2026-12-06",
+  "combine": true,
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Nottingham": {
+  "key": "26476,-575",
+  "picked": "2026-12-06",
+  "combine": true,
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Leicester": {
+  "key": "26317,-565",
+  "picked": "2026-12-06",
+  "combine": true,
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Kingston upon Hull": {
+  "key": "26871,-166",
+  "picked": "2026-12-06",
+  "combine": true,
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Reading": {
+  "key": "25728,-484",
+  "picked": "2026-12-06",
+  "combine": true,
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Preston": {
+  "key": "26879,-1349",
+  "picked": "2026-12-06",
+  "combine": true,
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Coventry": {
+  "key": "26204,-755",
+  "picked": "2026-12-06",
+  "combine": true,
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Glasgow": {
+  "key": "27921,-2104",
+  "picked": "2026-12-06",
+  "combine": true,
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
  }
 }
