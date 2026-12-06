@@ -213,3 +213,13 @@ assert next(b for b in mt.CITY_BUILDINGS if b["city"] == "Edinburgh")["fetch"] i
 east, north = mt.bng(55.9533, -3.1883)
 assert abs(east - 325897.32) < 0.3 and abs(north - 674001.74) < 0.3
 print("ok")
+# The heights survey of 2026-12-06: 17 US cities on USA Structures (Houston's rule, combined, no guess), Aurora's row
+# before Denver's (whose box, held to no boundary, reaches Aurora's district), and four cities' own layers.
+for city, lat, lon in (("Aurora", 39.7080, -104.8250), ("Dallas", 32.7810, -96.7980), ("Miami", 25.7743, -80.1937),
+                       ("Ottawa", 45.4215, -75.6972), ("Bilbao", 43.2630, -2.9350), ("Rio de Janeiro", -22.9068, -43.1729),
+                       ("Petah Tikva", 32.0870, 34.8870)):
+    assert mt.building_source(cells_in(lat, lon, lat, lon)[0]) == city, (city, mt.building_source(cells_in(lat, lon, lat, lon)[0]))
+assert mt.building_source(cells_in(39.7392, -104.9903, 39.7392, -104.9903)[0]) == "Denver"
+for city in ("San Antonio", "Atlanta", "New Orleans", "Aurora", "Colorado Springs"):
+    row = next(b for b in mt.CITY_BUILDINGS if b["city"] == city)
+    assert row["fetch"] is mt.usa_structures and row["combine"] == "metres" and city in mt.COMBINE

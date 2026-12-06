@@ -1049,5 +1049,127 @@
   "picked": "2026-12-06",
   "combine": true,
   "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/San Antonio": {
+  "key": "14712,-49244",
+  "picked": "2026-12-06",
+  "combine": true,
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Dallas": {
+  "key": "16390,-48399",
+  "picked": "2026-12-06",
+  "combine": true,
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Jacksonville": {
+  "key": "15158,-40842",
+  "picked": "2026-12-06",
+  "combine": true,
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Fort Worth": {
+  "key": "16377,-48665",
+  "picked": "2026-12-06",
+  "combine": true,
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Charlotte": {
+  "key": "17613,-40421",
+  "picked": "2026-12-06",
+  "combine": true,
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Indianapolis": {
+  "key": "19884,-43079",
+  "picked": "2026-12-06",
+  "combine": true,
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Oklahoma City": {
+  "key": "17732,-48755",
+  "picked": "2026-12-06",
+  "combine": true,
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Atlanta": {
+  "key": "16877,-42195",
+  "picked": "2026-12-06",
+  "combine": true,
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Raleigh": {
+  "key": "17888,-39320",
+  "picked": "2026-12-06",
+  "combine": true,
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Kansas City": {
+  "key": "19549,-47289",
+  "picked": "2026-12-06",
+  "combine": true,
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Miami": {
+  "key": "12880,-40110",
+  "picked": "2026-12-06",
+  "combine": true,
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Tampa": {
+  "key": "13972,-41229",
+  "picked": "2026-12-06",
+  "combine": true,
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Tulsa": {
+  "key": "18077,-47996",
+  "picked": "2026-12-06",
+  "combine": true,
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Cleveland": {
+  "key": "20749,-40847",
+  "picked": "2026-12-06",
+  "combine": true,
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/New Orleans": {
+  "key": "14979,-45032",
+  "picked": "2026-12-06",
+  "combine": true,
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Aurora": {
+  "key": "19854,-52412",
+  "picked": "2026-12-06",
+  "combine": true,
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Colorado Springs": {
+  "key": "19416,-52410",
+  "picked": "2026-12-06",
+  "combine": true,
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Ottawa": {
+  "key": "22699,-37867",
+  "picked": "2026-12-06",
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Bilbao": {
+  "key": "21630,-1465",
+  "picked": "2026-12-06",
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Rio de Janeiro": {
+  "key": "-11453,-21586",
+  "picked": "2026-12-06",
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Petah Tikva": {
+  "key": "16045,17442",
+  "picked": "2026-12-06",
+  "skip": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it"
  }
 }
