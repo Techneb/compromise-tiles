@@ -417,6 +417,21 @@ CITY_BUILDINGS = [
     building_row("Leeds", (53.6989, 53.9459), (-1.8005, -1.2903), boundary=boundary("leeds"), combine="metres", fetch=lidar),
     building_row("Liverpool", (53.3268, 53.475), (-3.0088, -2.818), boundary=boundary("liverpool-ons"), combine="metres", fetch=lidar),
     building_row("Sheffield", (53.3045, 53.5032), (-1.8015, -1.3245), boundary=boundary("sheffield"), combine="metres", fetch=lidar),
+    # 2026-12-06: the same lidar fetch for nine more English cities graded C (cities.csv), each held to its Local
+    # Authority District, ONS (December 2025) BFC, simplified to 2 m as the five above (Birmingham's rebuilt the same way
+    # matches its file to 0.04 % of the area). "-ons" where cities.json already holds an OpenStreetMap outline of that
+    # name. The boxes are the districts'; most of these cities are tiled only at their centre today.
+    building_row("Manchester", (53.3401, 53.5446), (-2.32, -2.1468), boundary=boundary("manchester-ons"), combine="metres", fetch=lidar),
+    building_row("Bradford", (53.7243, 53.9632), (-2.0613, -1.6403), boundary=boundary("bradford"), combine="metres", fetch=lidar),
+    building_row("Newcastle upon Tyne", (54.9599, 55.0794), (-1.7757, -1.5308), boundary=boundary("newcastle-upon-tyne-ons"),
+                 combine="metres", fetch=lidar),
+    building_row("Nottingham", (52.8889, 53.0188), (-1.247, -1.0861), boundary=boundary("nottingham"), combine="metres", fetch=lidar),
+    building_row("Leicester", (52.5806, 52.6915), (-1.216, -1.0462), boundary=boundary("leicester"), combine="metres", fetch=lidar),
+    building_row("Kingston upon Hull", (53.7195, 53.8133), (-0.4226, -0.2414), boundary=boundary("kingston-upon-hull"),
+                 combine="metres", fetch=lidar),
+    building_row("Reading", (51.4097, 51.4931), (-1.053, -0.9285), boundary=boundary("reading"), combine="metres", fetch=lidar),
+    building_row("Preston", (53.7482, 53.8962), (-2.826, -2.5954), boundary=boundary("preston"), combine="metres", fetch=lidar),
+    building_row("Coventry", (52.3638, 52.4648), (-1.6145, -1.4239), boundary=boundary("coventry"), combine="metres", fetch=lidar),
     # Wired 2026-11-24 (the heights survey of that day). Mississauga: the City's LoD2 3D Massing Model (30 tiles; City of
     # Mississauga Terms of Use, any lawful purpose, the Terms' URL passed on), its Existing solids as LoD1 prisms
     # (massing_prisms): Absolute World's towers read 179.3 and 162.1 m (published 176 and 158). NRCan's GTA file has
@@ -433,6 +448,9 @@ CITY_BUILDINGS = [
     # Edinburgh: the Scottish Remote Sensing Portal's LiDAR for Scotland Phase V (2020–21, Open Government Licence v3),
     # DSM minus DTM at 0.5 m; the Scott Monument's spire reads 48.2 m (61 m built, its top pixel 57.5 m). ~1 min a km².
     building_row("Edinburgh", (55.8187, 56.0017), (-3.4496, -3.0776), boundary=boundary("edinburgh"), combine="metres", fetch=scotland),
+    # Glasgow (2026-12-06): Edinburgh's fetch, as Phase V's 50 cm grids cover the city (NS56NE, NS66SW answered), held to
+    # Glasgow City, ONS Local Authority Districts (December 2025) BFC simplified to 2 m ("-ons": cities.json holds OSM's).
+    building_row("Glasgow", (55.7812, 55.9297), (-4.3924, -4.0717), boundary=boundary("glasgow-ons"), combine="metres", fetch=scotland),
     # Wired 2026-10-05 (the heights survey of 2026-10-04). Toronto: Vaughan's GTA GeoPackage again (heightmax on all
     # 928,813 footprints; one download serves both rows), the box the City's boundary's and held to it (toronto.geojson,
     # the permit row's): York University is in, Mississauga, Markham and Pickering stay OSM. After Vaughan, whose box
