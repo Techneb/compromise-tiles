@@ -8,7 +8,7 @@ from builder.apis import arcgis, in_bbox, intersects, opendatasoft, socrata, wfs
 from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, estonia_lod1_buildings, gipuzkoa, hamburg, lod1_archive, plateau
 from builder.buildings_vector import mississauga, PALERMO_CTC
 from builder.buildings_measured import beer_sheva, lidar, naples, scotland, seattle, virginia_beach, washington_dc, yarra
-from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_QUEBEC, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
+from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_QUEBEC, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
 
 def building_row(name, lat, lon, fetch, osm_on_error=False, boundary=None, combine=None):
     return dict(city=name, lat=lat, lon=lon, fetch=fetch, osm_on_error=osm_on_error, boundary=boundary, combine=combine)
@@ -23,6 +23,8 @@ santa_clara = lambda r: footprints(arcgis(
 # 2026-11-25 (Augsburg stopped by the 290-minute cap), download2 at ~7 MB/s.
 BAVARIA_LOD2 = "https://download2.bayernwolke.de/a/lod2/citygml/{e}_{n}.gml"
 USA_STRUCTURES = "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/USA_Structures_View/FeatureServer/0"
+# A combine row's fetch on USA Structures (Houston's, Orlando's and the 2026-12-06 cities'): HEIGHT in metres, no guess.
+usa_structures = lambda r: footprints(arcgis(USA_STRUCTURES, r, ["HEIGHT"]), lambda p: number(p.get("HEIGHT")), guess=False)
 
 CITY_BUILDINGS = [
     building_row("Melbourne", (-37.8507, -37.7755), (144.897, 144.9913), boundary=boundary("melbourne"), fetch=lambda r: footprints(opendatasoft(
@@ -41,6 +43,8 @@ CITY_BUILDINGS = [
     building_row("Geneva", (46.17, 46.24), (6.10, 6.19), lambda r: footprints(arcgis(
         "https://vector.sitg.ge.ch/arcgis/rest/services/CAD_BATIMENT_HORSOL/FeatureServer/0", r, ["HAUTEUR"]),
         lambda p: p.get("HAUTEUR"))),
+    # Aurora (2026-12-06, USA Structures, Houston's rule, below): before Denver's row, whose box reaches its district.
+    building_row("Aurora", (39.7018, 39.7158), (-104.8336, -104.8154), combine="metres", fetch=usa_structures),
     # BLDG_HEIGH is feet.
     building_row("Denver", (39.6143, 39.9143), (-105.1099, -104.5997), lambda r: footprints(arcgis(
         "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_PROP_BUILDINGOUTLINES_A/FeatureServer/111",
@@ -73,6 +77,11 @@ CITY_BUILDINGS = [
     building_row("Netanya", (32.2549, 32.3606), (34.8247, 34.8961), boundary=boundary("netanya"), fetch=lambda r: footprints(arcgis(
         "https://services5.arcgis.com/ySpO9UsTrqoVbhLe/arcgis/rest/services/%D7%A7%D7%95%D7%A0%D7%98%D7%95%D7%A8_%D7%9E%D7%91%D7%A0%D7%99%D7%9D/FeatureServer/709",
         r, ["NUM_FLOORS"], oid="OBJECTID_12"), lambda p: from_floors(number(p.get("NUM_FLOORS"))))),
+    # Petah Tikva (2026-12-06): the municipality's "מבנים לפי קומות" (no licence stated: credited to the municipality),
+    # BldgHgt in metres, else NUM_FLOORS × 3 m (1,998 and 1,871 of a 2,000 sample).
+    building_row("Petah Tikva", (32.0541, 32.1272), (34.8457, 34.9291), boundary=boundary("petah-tikva"), fetch=lambda r: footprints(arcgis(
+        "https://services9.arcgis.com/tfeLX7LFVABzD11G/arcgis/rest/services/%D7%A0%D7%AA%D7%95%D7%A0%D7%99%D7%9D_%D7%A4%D7%99%D7%96%D7%99%D7%99%D7%9D/FeatureServer/3",
+        r, ["BldgHgt", "NUM_FLOORS"]), lambda p: number(p.get("BldgHgt")) or from_floors(number(p.get("NUM_FLOORS"))))),
     # Metres, else floors × 3 m. Answers only from Israel (HTTP 571 elsewhere): from the cloud every
     # Tel Aviv cell fails and no tile is written — never an OSM tile in its place.
     building_row("Tel Aviv", (32.02, 32.16), (34.73, 34.86), lambda r: footprints(arcgis(
@@ -103,6 +112,12 @@ CITY_BUILDINGS = [
     # Not Catastro: the Basque cadastres are their own. Gipuzkoa's covers the whole province, so the
     # box is the municipality's (cities.json) and needs no boundary.
     building_row("San Sebastián", (43.2178, 43.3382), (-2.0868, -1.8879), gipuzkoa),
+    # Bilbao (2026-12-06): Bizkaia's own cadastre (Spain's Catastro leaves the Basque Country out; Gipuzkoa's row is its
+    # province's), INSPIRE Buildings on the Diputación Foral's ArcGIS (CC BY 4.0, the datos.gob.es record):
+    # numberOfFloorsAboveGround × 3 m (864 of 868 central buildings; hag_value1 is empty). Held to the municipality.
+    building_row("Bilbao", (43.2137, 43.2901), (-2.986, -2.8803), boundary=boundary("bilbao"), fetch=lambda r: footprints(arcgis(
+        "https://geo.bizkaia.eus/arcgisserverinspire/rest/services/Catastro/Buildings/MapServer/2", r,
+        ["numberOfFloorsAboveGround"]), lambda p: from_floors(number(p.get("numberOfFloorsAboveGround"))))),
     # CoJ Building Footprints (no licence stated): ELEVATION is metres above ground (Carlton Centre
     # 204.1, Michelangelo Towers 145.7; the city sits at ~1,750 m). Captured for the CBDs, business
     # zones and station areas only; the box is the layer's extent.
@@ -212,6 +227,27 @@ CITY_BUILDINGS = [
         USA_STRUCTURES, r, ["HEIGHT"]), lambda p: number(p.get("HEIGHT")), guess=False)),
     building_row("Orlando", (28.348, 28.6143), (-81.5076, -81.1241), boundary=boundary("orlando"), combine="metres", fetch=lambda r: footprints(arcgis(
         USA_STRUCTURES, r, ["HEIGHT"]), lambda p: number(p.get("HEIGHT")), guess=False)),
+    # The heights survey of 2026-12-06: Houston's rule for 17 more US cities graded C, where USA Structures gave a HEIGHT
+    # to 74–96 % of a downtown box's footprints (Aurora 990 of 1,062, Cleveland 87 of 118). Its towers read low (Charlotte's
+    # tallest 109 m for ~265 m), so a mapper's height tag stays first. Atlanta and Miami are tiled whole and held to their
+    # boundaries; the others' boxes are the union of their tiled districts' (cities.json), none near another tiled city
+    # but Aurora, whose row stands before Denver's (Denver's box, held to no boundary, reaches Aurora's district).
+    building_row("San Antonio", (29.4179, 29.4319), (-98.4981, -98.4821), combine="metres", fetch=usa_structures),
+    building_row("Dallas", (32.7735, 32.7965), (-96.8099, -96.7768), combine="metres", fetch=usa_structures),
+    building_row("Jacksonville", (30.299, 30.3243), (-81.6931, -81.6459), combine="metres", fetch=usa_structures),
+    building_row("Fort Worth", (32.751, 32.796), (-97.355, -97.3217), combine="metres", fetch=usa_structures),
+    building_row("Charlotte", (35.2029, 35.2344), (-80.8693, -80.8366), combine="metres", fetch=usa_structures),
+    building_row("Indianapolis", (39.7615, 39.8737), (-86.1694, -86.1326), combine="metres", fetch=usa_structures),
+    building_row("Oklahoma City", (35.4572, 35.4713), (-97.5201, -97.5029), combine="metres", fetch=usa_structures),
+    building_row("Atlanta", (33.6479, 33.8869), (-84.5509, -84.2895), boundary=boundary("atlanta"), combine="metres", fetch=usa_structures),
+    building_row("Raleigh", (35.7699, 35.7839), (-78.6488, -78.6316), combine="metres", fetch=usa_structures),
+    building_row("Kansas City", (39.0463, 39.1026), (-94.6009, -94.5746), combine="metres", fetch=usa_structures),
+    building_row("Miami", (25.709, 25.8558), (-80.3198, -80.1391), boundary=boundary("miami"), combine="metres", fetch=usa_structures),
+    building_row("Tampa", (27.9377, 27.9677), (-82.4667, -82.4321), combine="metres", fetch=usa_structures),
+    building_row("Tulsa", (36.132, 36.1631), (-96.0017, -95.9573), combine="metres", fetch=usa_structures),
+    building_row("Cleveland", (41.4774, 41.5041), (-81.7124, -81.6803), combine="metres", fetch=usa_structures),
+    building_row("New Orleans", (29.9507, 30.0029), (-90.0714, -90.0523), combine="metres", fetch=usa_structures),
+    building_row("Colorado Springs", (38.8263, 38.8551), (-104.8732, -104.8132), combine="metres", fetch=usa_structures),
     building_row("San Salvador", (13.6945, 13.7012), (-89.2055, -89.1864), fetch=lambda r: footprints(arcgis(
         "https://services8.arcgis.com/AamuaBHBnpGFgvGV/arcgis/rest/services/Altura_de_las_edificaciones/FeatureServer/9", r,
         ["Altura_metros"]), lambda p: number(p.get("Altura_metros")))),
@@ -446,12 +482,21 @@ CITY_BUILDINGS = [
     # the villes liées included, which the file covers like the arrondissements), so Laval and Longueuil stay OSM.
     building_row("Montréal", (45.3933, 45.7044), (-73.9762, -73.4732), boundary=boundary("montreal"),
                  fetch=geopackage(NRCAN_MONTREAL, "heightmax")),
+    # Ottawa (2026-12-06): NRCan's Ottawa–Gatineau 2020 file (the municipal lidar of April–May 2020, Open Government
+    # Licence – Canada), heightmax on all 304,860 footprints. Held to the City (ottawa.geojson): Gatineau stays OSM.
+    building_row("Ottawa", (45.1159, 45.5247), (-76.184, -75.337), boundary=boundary("ottawa"),
+                 fetch=geopackage(NRCAN_OTTAWA, "heightmax")),
     # Bogotá: IDECA's Construcción (UAECD, CC BY 4.0; 2.4 M footprints, refreshed monthly, 2,000 a page): CONNPISOS
     # floors × 3 m, 0 floors (9 of 261 at Zona T) the flagged guess; CONALTURA is not a height. The box is the layer's
     # extent, the Distrito Capital.
     building_row("Bogotá", (3.8214, 4.8324), (-74.3934, -73.9939), lambda r: footprints(arcgis(
         "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/catastro/construccion/MapServer/0", r, ["CONNPISOS"]),
         lambda p: from_floors(number(p.get("CONNPISOS"))))),
+    # Rio de Janeiro (2026-12-06): the Prefeitura's (IPP) Edificações 2013, the 1:2,000 restitution (CC BY 4.0), ALTURA in
+    # metres (Centro's 1 km: 3,254 footprints, median 13.8 m, max 149 m). Towers built since 2013 are missing.
+    building_row("Rio de Janeiro", (-23.0827, -22.746), (-43.7963, -43.099), boundary=boundary("rio-de-janeiro"), fetch=lambda r: footprints(arcgis(
+        "https://services5.arcgis.com/mgrvZxGU0bSJbVld/arcgis/rest/services/Quadras_Lotes_Edificacoes/FeatureServer/0", r,
+        ["ALTURA"], oid="FID"), lambda p: number(p.get("ALTURA")))),
     # Wired 2026-10-05 (the heights survey of 2026-10-04). MLIT's Project PLATEAU 3D都市モデル, the 2025 editions (PLATEAU site
     # policy: PDL 1.0, CC BY-compatible, commercial use allowed; the credit names the model and says it was processed):
     # bldg:measuredHeight, metres (lidar 2021 in Tokyo, 2017 in Osaka), on the LoD2 ground surface, else the LoD0 footprint or

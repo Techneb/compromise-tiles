@@ -227,6 +227,8 @@ none, this says so rather than guessing.
   the publisher).
 - Netanya: Netanya Municipality, buildings layer (licence not stated by
   the publisher).
+- Petah Tikva: Petah Tikva Municipality, buildings by floors (licence not
+  stated by the publisher).
 - Hamburg: Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und
   Vermessung (LGV), 3D-Gebäudemodell LoD2-DE, Datenlizenz Deutschland –
   Namensnennung – 2.0.
@@ -240,6 +242,8 @@ none, this says so rather than guessing.
   reproduced, removed and reused freely on a nonexclusive basis, in whole
   or in part, by any person in any format and for any subsequent
   legitimate use"; "Authorship must be indicated in any case.").
+- Bilbao: Diputación Foral de Bizkaia, cadastre, INSPIRE Buildings of
+  Bizkaia, CC BY 4.0.
 - São Paulo: Prefeitura de São Paulo, GeoSampa Edificações (licence not
   stated by the publisher).
 - Calgary: City of Calgary, 3D Buildings. Contains information licensed
@@ -258,11 +262,13 @@ none, this says so rather than guessing.
   on OpenStreetMap's footprints.
 - Oakland: City of Oakland, BuildingFootprints (licence not stated by the
   publisher); heights on OpenStreetMap's footprints.
-- Vaughan, Toronto, Montréal, Markham, Hamilton, London (Ontario), Winnipeg, Québec, Halifax: Natural Resources Canada, Automatically
+- Vaughan, Toronto, Montréal, Markham, Hamilton, London (Ontario), Winnipeg, Québec, Halifax, Ottawa: Natural Resources Canada, Automatically
   Extracted Buildings. Contains information licensed under the Open
   Government Licence – Canada.
 - Bogotá: Unidad Administrativa Especial de Catastro Distrital – UAECD
   (IDECA), Construcción, CC BY 4.0.
+- Rio de Janeiro: Instituto Pereira Passos, Prefeitura da Cidade do Rio de
+  Janeiro, Edificações (2013), CC BY 4.0.
 - Edmonton: City of Edmonton, Rooflines (as of 2019). Contains information
   licensed under the Open Government Licence – City of Edmonton.
 - London, Birmingham, Bristol, Leeds, Liverpool, Sheffield: Environment
@@ -325,7 +331,10 @@ none, this says so rather than guessing.
 - Vienna: City of Vienna, Flächen-Mehrzweckkarte Baukörpermodell (data.wien.gv.at, CC BY 4.0).
 - Hong Kong: Lands Department, Building, through the Common Spatial Data Infrastructure
   portal (CSDI Portal Terms and Conditions: free reuse with the source identified).
-- Houston, Orlando: Oak Ridge National Laboratory (ORNL) and FEMA Geospatial Response
+- Houston, Orlando, San Antonio, Dallas, Jacksonville, Fort Worth, Charlotte,
+  Indianapolis, Oklahoma City, Atlanta, Raleigh, Kansas City, Miami, Tampa,
+  Tulsa, Cleveland, New Orleans, Aurora, Colorado Springs: Oak Ridge National
+  Laboratory (ORNL) and FEMA Geospatial Response
   Office, USA Structures (CC BY 4.0), combined with OpenStreetMap's footprints.
 - San Salvador: Ministerio de Turismo (MITUR), Altura de las edificaciones, made by
   Asociación Temporal Suma Cotrans City Plan ("Propiedad absoluta del Ministerio de
