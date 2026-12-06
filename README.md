@@ -271,7 +271,9 @@ none, this says so rather than guessing.
   Janeiro, Edificações (2013), CC BY 4.0.
 - Edmonton: City of Edmonton, Rooflines (as of 2019). Contains information
   licensed under the Open Government Licence – City of Edmonton.
-- London, Birmingham, Bristol, Leeds, Liverpool, Sheffield: Environment
+- London, Birmingham, Bristol, Leeds, Liverpool, Sheffield, Manchester,
+  Bradford, Newcastle upon Tyne, Nottingham, Leicester, Kingston upon Hull,
+  Reading, Preston, Coventry: Environment
   Agency, LIDAR Composite DSM and DTM, 1 m. © Environment Agency copyright
   and/or database right 2022. All rights reserved. Open Government Licence;
   heights on OpenStreetMap's footprints.
@@ -279,7 +281,7 @@ none, this says so rather than guessing.
   Normalized Digital Surface Model (CC0 1.0); heights on OpenStreetMap's footprints.
 - Naples: Città Metropolitana di Napoli, SIT, LiDAR 2009 DSM and DTM (licence not
   stated by the publisher); heights on OpenStreetMap's footprints.
-- Edinburgh: Scottish Government, Scottish Remote Sensing Portal, LiDAR for Scotland
+- Edinburgh, Glasgow: Scottish Government, Scottish Remote Sensing Portal, LiDAR for Scotland
   Phase V DSM and DTM. Contains public sector information licensed under the Open
   Government Licence v3.0; heights on OpenStreetMap's footprints.
 - Tokyo, Osaka: 3D City Model (Project PLATEAU), Tokyo 23 wards and Osaka
@@ -382,7 +384,11 @@ none, this says so rather than guessing.
   Crown copyright and database right 2024.
 - Birmingham, Bristol, Leeds, Liverpool (`liverpool-ons.geojson`, the lidar
   row's; `liverpool.geojson`, the tiled area's, stays OpenStreetMap's, ODbL),
-  Sheffield: Office for National Statistics, Local Authority Districts
+  Sheffield, and for their lidar rows Manchester (`manchester-ons.geojson`),
+  Bradford, Newcastle upon Tyne (`newcastle-upon-tyne-ons.geojson`),
+  Nottingham, Leicester, Kingston upon Hull, Reading, Preston, Coventry and
+  Glasgow (`glasgow-ons.geojson`); the tiled areas' outlines of the same
+  names stay OpenStreetMap's, ODbL: Office for National Statistics, Local Authority Districts
   (December 2025) Boundaries UK BFC, Open Government Licence v3.0. Contains
   OS data © Crown copyright and database right 2025.
 

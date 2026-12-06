@@ -129,7 +129,19 @@ for city, lat, lon in (("Birmingham", 52.4797, -1.9027), ("Bristol", 51.4545, -2
     row = next(b for b in mt.CITY_BUILDINGS if b["city"] == city)
     assert row["fetch"] is mt.lidar and row["combine"] == "metres" and city in mt.COMBINE
 assert at(51.419, -2.655) == "OSM" and at(53.311, -3.019) == "OSM" and at(53.335, -1.445) == "OSM"
-assert at(52.4130, -1.7780) == "OSM" and at(53.7940, -1.7520) == "OSM"
+assert at(52.4130, -1.7780) == "OSM" and at(53.7940, -1.7520) == "Bradford"
+# Nine more English cities and Glasgow (2026-12-06), the same rule: the centre in, each with its own fetch; Salford
+# Quays, Gateshead's MetroCentre, West Bridgford, Hessle and Paisley, inside a new row's box, stay OSM.
+for city, lat, lon, fetch in (("Manchester", 53.4794, -2.2453, mt.lidar), ("Bradford", 53.7940, -1.7520, mt.lidar),
+                              ("Newcastle upon Tyne", 54.9738, -1.6131, mt.lidar), ("Nottingham", 52.9536, -1.1505, mt.lidar),
+                              ("Leicester", 52.6345, -1.1316, mt.lidar), ("Kingston upon Hull", 53.7433, -0.3326, mt.lidar),
+                              ("Reading", 51.4560, -0.9696, mt.lidar), ("Preston", 53.7590, -2.6990, mt.lidar),
+                              ("Coventry", 52.4081, -1.5106, mt.lidar), ("Glasgow", 55.8609, -4.2514, mt.scotland)):
+    assert at(lat, lon) == city, (city, at(lat, lon))
+    row = next(b for b in mt.CITY_BUILDINGS if b["city"] == city)
+    assert row["fetch"] is fetch and row["combine"] == "metres" and city in mt.COMBINE
+for lat, lon in ((53.4710, -2.2960), (54.9580, -1.6650), (52.9300, -1.1270), (53.7230, -0.4380), (55.8456, -4.4239)):
+    assert at(lat, lon) == "OSM", (lat, lon, at(lat, lon))
 # Each city's centre within 0.4 m of OSTN15 (PROJ's grid, 2026-10-04): the Helmert's own offset there reaches 2 m north.
 for lat, lon, e, n in ((52.4797, -1.9027, 406704.95, 286866.63), (51.4545, -2.5879, 359247.32, 172999.69), (53.7997, -1.5492, 429790.07, 433803.12),
                        (53.4084, -2.9916, 334179.37, 390632.47), (53.3811, -1.4701, 435346.13, 387267.63)):
