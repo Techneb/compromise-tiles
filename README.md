@@ -173,6 +173,13 @@ none, this says so rather than guessing.
   publisher).
 - Pittsburgh: City of Pittsburgh, Department of Mobility and Infrastructure,
   Outdoor Dining (licence not stated by the publisher).
+- Málaga: Ayuntamiento de Málaga, Ocupación en vía pública de mesas y sillas
+  (datosabiertos.malaga.eu), CC BY-SA 4.0 (the record also names CC BY 4.0;
+  credited under the stricter).
+- Philadelphia: City of Philadelphia, Department of Licenses and Inspections,
+  Business Licenses (OpenDataPhilly), City of Philadelphia License.
+- Calgary: The City of Calgary, Calgary Business Licenses (data.calgary.ca),
+  under the City's Terms of Use.
 - Long Beach: City of Long Beach, Parklets (licence not stated by the publisher;
   the City's Open Data terms of use).
 - Detroit: City of Detroit, Right of Way Encroachments (licence not stated by the

@@ -975,6 +975,21 @@
   "picked": "2026-11-25",
   "combine": true
  },
+ "permits/Málaga": {
+  "key": "18360,-2210",
+  "picked": "2026-12-06",
+  "skip": "wired 2026-12-06, before its terraces run: delete this entry and run check_data.py pick after it"
+ },
+ "permits/Philadelphia": {
+  "key": "19978,-37596",
+  "picked": "2026-12-06",
+  "skip": "wired 2026-12-06, before its terraces run: delete this entry and run check_data.py pick after it"
+ },
+ "permits/Calgary": {
+  "key": "25519,-57037",
+  "picked": "2026-12-06",
+  "skip": "wired 2026-12-06, before its terraces run: delete this entry and run check_data.py pick after it"
+ },
  "buildings/Manchester": {
   "key": "26739,-1122",
   "picked": "2026-12-06",
