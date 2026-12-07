@@ -245,7 +245,7 @@ assert at(37.8053, -122.2724) == "Oakland"   # its cells are credited "Oakland+O
 import os, tempfile, make_tiles
 from make_tiles import note_sources, read, path, do_buildings
 with tempfile.TemporaryDirectory() as out:
-    cell = cells_in(51.219, 4.402, 51.2192, 4.4022)[0]  # Antwerp: no city feed, not France
+    cell = cells_in(44.4268, 26.1025, 44.427, 26.1027)[0]  # Bucharest: no city feed, not France (Antwerp until it had one)
     note_sources(out, cell, permits=None)
     assert read(path(out, "sources", cell)) == [{"permits": None}]
     make_tiles.FETCH_BUILDINGS["OSM"] = lambda r: [{"height": 9, "outline": [{"latitude": cell.lat, "longitude": cell.lon}] * 3}]
@@ -1372,7 +1372,7 @@ dump = lambda x: gzip.compress(json.dumps(x, separators=(",", ":")).encode(), 9,
 assert len(dump(rows)) < len(dump(items)) / 2, (len(dump(rows)), len(dump(items)))
 # buildings-v2/ beside buildings/, from the same items.
 with tempfile.TemporaryDirectory() as out:
-    cell = Cell(25609, 2202)   # Antwerp: OSM
+    cell = Cell(22213, 13051)   # Bucharest: OSM
     make_tiles.FETCH_BUILDINGS["OSM"] = lambda r: [building([pt(cell.lat, cell.lon), pt(cell.lat, cell.lon + 1e-4), pt(cell.lat + 1e-4, cell.lon)], 9)]
     do_buildings([cell], out, [])
     assert read(path(out, "buildings-v2", cell)) == compact_buildings(read(path(out, "buildings", cell)), cell.key) and read(path(out, "buildings-v2", cell))

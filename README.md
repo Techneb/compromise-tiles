@@ -301,6 +301,12 @@ none, this says so rather than guessing.
   DTM, 1 m (DataMapWales, LiDAR Data download). Contains public sector
   information licensed under the Open Government Licence v3.0; heights on
   OpenStreetMap's footprints.
+- Antwerp, Ghent: Digitaal Vlaanderen, Digitaal Hoogtemodel Vlaanderen II, DSM
+  and DTM, 1 m (Modellicentie voor gratis hergebruik; Bron: Digitaal Vlaanderen);
+  heights on OpenStreetMap's footprints.
+- Prague: © ČÚZK, Digitální model povrchu České republiky 1. generace (DMP 1G) and
+  Digitální model reliefu České republiky 5. generace (DMR 5G) (CC BY 4.0); heights
+  on OpenStreetMap's footprints.
 - Florence: Comune di Firenze, DSM Lidar 2023 and DTM Lidar 2023, CC BY 4.0;
   heights on OpenStreetMap's footprints.
 - Tokyo, Osaka: 3D City Model (Project PLATEAU), Tokyo 23 wards and Osaka

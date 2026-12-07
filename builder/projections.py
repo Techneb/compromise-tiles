@@ -1,5 +1,5 @@
 """Map projections to and from WGS84, gathered from the feeds that need them."""
-import math, re
+import functools, math, re
 from builder.net import SourceError
 
 GK25 = (25, 1.0, 25_500_000)  # ETRS-GK25 (EPSG:3879): Helsinki region's plane grid
@@ -63,6 +63,22 @@ def lambert72_to_wgs84(easting, northing):
 
 def wgs84_to_lambert72(lat, lon):
     return LAMBERT_72[0](*helmert(lat, lon, WGS84_ELLIPSOID, INTERNATIONAL_1924, tuple(-v for v in BD72_TO_WGS84)))
+
+# S-JTSK / Krovak East North (EPSG:5514), the Czech grid, through EPSG's S-JTSK → WGS84 (5) (transformation 5239,
+# Czechia, ~1 m), the one PROJ picks there, pinned so a PROJ with other grids installed answers the same.
+KROVAK = ("+proj=pipeline +step +proj=unitconvert +xy_in=deg +xy_out=rad +step +proj=push +v_3 +step +proj=cart +ellps=WGS84"
+          " +step +inv +proj=helmert +x=572.213 +y=85.334 +z=461.94 +rx=-4.9732 +ry=-1.529 +rz=-5.2484 +s=3.5378"
+          " +convention=coordinate_frame +step +inv +proj=cart +ellps=bessel +step +proj=pop +v_3 +step +proj=krovak"
+          " +lat_0=49.5 +lon_0=24.8333333333333 +alpha=30.2881397527778 +k=0.9999 +x_0=0 +y_0=0 +ellps=bessel")
+
+@functools.cache
+def _krovak():
+    import pyproj
+    return pyproj.Transformer.from_pipeline(KROVAK)
+
+def wgs84_to_krovak(lat, lon):
+    """WGS84 → S-JTSK / Krovak East North (east, north), both negative over Czechia."""
+    return _krovak().transform(lon, lat)
 
 def wkt_projection(prj):
     """A .prj's coordinates: None for longitude/latitude, else its Transverse Mercator as tm_constants() gives it. The

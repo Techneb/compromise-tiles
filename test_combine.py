@@ -4,7 +4,7 @@ fixtures/<city>.json: OpenStreetMap's buildings (osm_buildings(rect, tagged=True
 features, fetched 2026-10-02 in three small boxes each: Bratislava's Old Town Hall, the Manderla block,
 Nivy Tower; Oakland's City Hall, the Laconia Apartments, the Ordway Building. fixtures/london.json: OSM's buildings
 in one 64 m lidar chunk of a Walthamstow terrace, beside the WCS's answers for it and for 30 St Mary Axe."""
-import json, math, os, tempfile, zipfile
+import gzip, json, math, os, tempfile, zipfile
 import make_tiles as mt
 from builder import patch
 from make_tiles import cells_in, path, read
@@ -234,6 +234,46 @@ for city, lat, lon in (("Cardiff", 51.4816, -3.1791), ("Swansea", 51.6195, -3.94
     row = next(b for b in mt.CITY_BUILDINGS if b["city"] == city)
     assert row["fetch"] is mt.wales and row["combine"] == "metres" and city in mt.COMBINE
 assert at(51.4380, -3.1750) == "OSM" and at(51.6560, -3.8150) == "OSM"   # Penarth (Vale of Glamorgan), Neath Port Talbot
+# Antwerp and Ghent (2026-12-07): Flanders' DHMV II, DSM minus DTM, each fixture the WCS's whole multipart answer
+# (GML, then the GeoTIFF) for a 64 m chunk, gzipped: the Boerentoren, 97 m, reads 96.8 m at the 90th percentile of a
+# 12 m square on its tower; Ghent's Belfry, 91 m to the dragon, 70.7 m over a 10 m square under its spire.
+def fixture_bytes(name):
+    with gzip.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", name)) as f: return f.read()
+flanders_city = {(152448, 212032): "antwerp", (104832, 193856): "ghent"}
+def flanders_tiff(kind, e0, n0, e1, n1):
+    asked.append(("flanders", kind, e0, n0, e1, n1))
+    return mt.flanders_geotiff(fixture_bytes(f"flanders-{flanders_city[(e0, n0)]}-{mt.FLANDERS_LAYERS[kind]}.bin.gz"))
+patch(FLANDERS_CHUNK=64, flanders_tiff=flanders_tiff)
+asked.clear()
+assert round(mt.flanders_height(square_m(51.21865, 4.40400, 6)), 1) == 96.8
+assert round(mt.flanders_height(square_m(51.05361, 3.72477, 5)), 1) == 70.7
+assert sorted(asked) == sorted(("flanders", k, e, n, e + 64, n + 64) for e, n in flanders_city for k in ("ground", "surface"))
+assert mt.flanders_height(square_m(51.21865, 4.40400, 5)) and len(asked) == 4   # the chunk held
+try: mt.multipart_part(b"II*\x00", "image/tiff"); raise AssertionError("a bare TIFF read as multipart")
+except mt.SourceError: pass
+assert mt.multipart_part(b"--b\r\nContent-Type: text/xml\r\n\r\n<x/>\r\n--b\r\nContent-Type: image/tiff\r\n\r\nII*\r\n--b--",
+                         "image/tiff").startswith(b"II*")
+# Prague (2026-12-07): ČÚZK's DMP 1G less its DMR 5G (exportImage on Krovak East North, a 64 m chunk each, gzipped):
+# City Tower, 109 m to its roof, reads 113.1 m over a 16 m square on its top (masts and plant).
+def cuzk_tiff(kind, e0, n0, e1, n1):
+    asked.append(("cuzk", kind, e0, n0, e1, n1))
+    return mt.geotiff(fixture_bytes(f"prague-cuzk-{mt.CUZK_LAYERS[kind]}.tif.gz"))
+patch(CUZK_CHUNK=64, cuzk_tiff=cuzk_tiff)
+asked.clear()
+assert round(mt.czechia_height(square_m(50.05059, 14.43606, 8)), 1) == 113.1
+assert sorted(asked) == [("cuzk", k, -742336, -1047232, -742272, -1047168) for k in ("ground", "surface")]
+# Krovak East North through EPSG's transformation 5239, against PROJ's default there (pyproj 3.8, 2026-12-07).
+east, north = mt.wgs84_to_krovak(50.08, 14.42)
+assert abs(east + 743011.72) < 0.05 and abs(north + 1043823.18) < 0.05, (east, north)
+# Each row held to its city's boundary: the centre in; Mortsel, Merelbeke and Černošice, inside the boxes, out (to OSM,
+# Merelbeke through IGN, whose box in_france reaches it and which answers nothing there).
+for city, lat, lon, fetch in (("Antwerp", 51.2194, 4.4025, mt.flanders), ("Ghent", 51.0543, 3.7174, mt.flanders),
+                              ("Prague", 50.0875, 14.4213, mt.czechia)):
+    assert at(lat, lon) == city, (city, at(lat, lon))
+    row = next(b for b in mt.CITY_BUILDINGS if b["city"] == city)
+    assert row["fetch"] is fetch and row["combine"] == "metres" and city in mt.COMBINE
+for lat, lon, source in ((51.1700, 4.4570, "OSM"), (51.0000, 3.7470, "IGN"), (49.9600, 14.3200, "OSM")):
+    assert at(lat, lon) == source, (lat, lon, at(lat, lon))
 # Florence (2026-12-07): the Comune's Lidar 2023, DSM minus DTM at 0.5 m from 500 m Esri ASCII tiles (cut to 32 m here,
 # around Palazzo Vecchio's tower, 94 m built, its top pixel 93.9 m: the fixtures' corners in half metres); a tile the zips lack, no height.
 # The tiles are Deflate64 members of two 1 GB zips, read by range: a real small one (the DTM's 32_684500_4851500,

@@ -296,6 +296,16 @@ def geotiff(raw):
             out[(y0 + r) * width + x0:(y0 + r) * width + x0 + w] = values[r * tw:r * tw + w]
     return west, north, width, height, out
 
+def multipart_part(raw, content_type):
+    """The body of a multipart answer's first part of `content_type` (a WCS 2.0 GetCoverage's GeoTIFF beside its GML),
+    the boundary read from the answer's first line."""
+    boundary = raw[:raw.find(b"\n")].strip()
+    if not boundary.startswith(b"--"): raise SourceError("not a multipart answer")
+    for part in (b"\n" + raw).split(b"\n" + boundary)[1:]:
+        blank = re.search(rb"\r?\n\r?\n", part)   # the part's headers end at its first blank line
+        if blank and re.search(rb"(?im)^content-type:\s*" + re.escape(content_type.encode()) + rb"\s*$", part[:blank.start()]):
+            return part[blank.end():]
+    raise SourceError(f"no {content_type} part in the multipart answer")
 def ascii_corner(header):
     """An Esri ASCII grid's south-west corner: xllcorner and yllcorner, or the first cell's centre less half a cell."""
     if "xllcorner" in header and "yllcorner" in header: return header["xllcorner"], header["yllcorner"]
