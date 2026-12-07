@@ -28,6 +28,15 @@ USA_STRUCTURES = "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/serv
 # A combine row's fetch on USA Structures (Houston's, Orlando's and the 2026-12-06 cities'): HEIGHT in metres, no guess.
 usa_structures = lambda r: footprints(arcgis(USA_STRUCTURES, r, ["HEIGHT"]), lambda p: number(p.get("HEIGHT")), guess=False)
 
+def point_cloud(name, *args):
+    """A fetch from buildings_points (lidar point clouds), imported when a cell first asks: numpy, laspy and lazrs are in
+    requirements.txt, which a run without such a row does not need. `source` names it, for the tests."""
+    def fetch(rect):
+        from builder import buildings_points
+        reader = getattr(buildings_points, name)
+        return (reader(*args) if args else reader)(rect)
+    fetch.source = (name, *args)
+    return fetch
 def estimated_row(name, lat, lon, boundary=None):
     """A city with no official heights, on Overture's (owner, 2026-12-07: a grade below B, "estimated heights"): the
     heights Overture's buildings take from a source other than OSM, landed on OSM's footprints. "floors": a mapper's
@@ -257,6 +266,26 @@ CITY_BUILDINGS = [
     building_row("Cleveland", (41.4774, 41.5041), (-81.7124, -81.6803), combine="metres", fetch=usa_structures),
     building_row("New Orleans", (29.9507, 30.0029), (-90.0714, -90.0523), combine="metres", fetch=usa_structures),
     building_row("Colorado Springs", (38.8263, 38.8551), (-104.8732, -104.8132), combine="metres", fetch=usa_structures),
+    # Point clouds (2026-12-07): where USA Structures has no height (Albuquerque, 0 of 1,401) or too few (Mesa, the Twin
+    # Cities, Lexington, Sacramento, Fresno, Milwaukee, San Juan), USGS 3DEP's lidar on OSM's footprints, each city on
+    # the newest project covering its tiled area (buildings_points.usgs_3dep); the box is the city's tiled districts'
+    # (cities.json), Minneapolis whole and held to its boundary. Combined, so a mapper's height tag stays first.
+    building_row("Albuquerque", (35.0727, 35.1041), (-106.6775, -106.5954), combine="metres", fetch=point_cloud("usgs_3dep", "NM_MRCOG_B1_2018", 35.09)),
+    building_row("Mesa", (33.3828, 33.4224), (-111.8694, -111.8235), combine="metres", fetch=point_cloud("usgs_3dep", "AZ_MaricopaPinal_1_2020", 33.4)),
+    building_row("Minneapolis", (44.8906, 45.0513), (-93.3292, -93.1938), boundary=boundary("minneapolis"), combine="metres",
+                 fetch=point_cloud("usgs_3dep", "MN_CentralMissRiver_4_B22", 44.97)),
+    building_row("Saint Paul", (44.9399, 44.9562), (-93.1188, -93.076), combine="metres", fetch=point_cloud("usgs_3dep", "MN_CentralMissRiver_5_B22", 44.95)),
+    building_row("Lexington", (38.0225, 38.0559), (-84.5094, -84.4816), combine="metres", fetch=point_cloud("usgs_3dep", "KY_Eastern_B1_2019", 38.04)),
+    building_row("Sacramento", (38.5652, 38.588), (-121.5057, -121.461), combine="metres",
+                 fetch=point_cloud("usgs_3dep", "USGS_LPC_CA_NoCAL_Wildfires_B5a_2018", 38.58)),
+    building_row("Fresno", (36.7251, 36.7642), (-119.8072, -119.7818), combine="metres", fetch=point_cloud("usgs_3dep", "CA_SanJoaquin_3_2021", 36.74)),
+    building_row("Milwaukee", (43.0306, 43.0606), (-87.9128, -87.893), combine="metres",
+                 fetch=point_cloud("usgs_3dep", "USGS_LPC_WI_SEWRPC_2017_LAS_2019", 43.05)),
+    # San Juan: the 2018 survey, after Hurricane María, covers 99.7 % of the two districts (the rest OSM's alone).
+    building_row("San Juan", (18.4494, 18.4755), (-66.1285, -66.0637), combine="metres", fetch=point_cloud("usgs_3dep", "USGS_LPC_PR_PRVI_E_2018", 18.46)),
+    # Dublin: NYU's 2015 survey of the centre (buildings_points.dublin), the box its tiles' (the rest of the city OSM's
+    # alone), held to the city's boundary.
+    building_row("Dublin", (53.3298, 53.3622), (-6.2897, -6.2282), boundary=boundary("dublin"), combine="metres", fetch=point_cloud("dublin")),
     building_row("San Salvador", (13.6945, 13.7012), (-89.2055, -89.1864), fetch=lambda r: footprints(arcgis(
         "https://services8.arcgis.com/AamuaBHBnpGFgvGV/arcgis/rest/services/Altura_de_las_edificaciones/FeatureServer/9", r,
         ["Altura_metros"]), lambda p: number(p.get("Altura_metros")))),
@@ -599,12 +628,9 @@ CITY_BUILDINGS = [
     # buildings in a 1 km box at the centre take a height from a source other than OSM (Overture 2026-11-18.0): Mesa 98 %
     # (Microsoft's ML estimates and USGS lidar), Fresno 85 %, Logan City 82 %, Lexington 66 %, Albuquerque 65 %, Brisbane
     # 59 %, Canberra 42 % (Microsoft's). Each box is the city's tiled areas' (cities.json), Brisbane's held to its
-    # boundary; Logan City's before Brisbane's box, which holds it.
-    estimated_row("Mesa", (33.3828, 33.4224), (-111.8694, -111.8235)),
-    estimated_row("Fresno", (36.7251, 36.7642), (-119.8072, -119.7818)),
+    # boundary; Logan City's before Brisbane's box, which holds it. Mesa, Fresno, Lexington and Albuquerque left this list the same day for
+    # USGS 3DEP's measured point clouds (point_cloud rows above), which a city's measured heights outrank.
     estimated_row("Logan City", (-27.6501, -27.6097), (153.1056, 153.1409)),
-    estimated_row("Lexington", (38.0225, 38.0559), (-84.5094, -84.4816)),
-    estimated_row("Albuquerque", (35.0727, 35.1041), (-106.6775, -106.5954)),
     estimated_row("Brisbane", (-27.6603, -27.022), (152.6796, 153.4683), boundary=boundary("brisbane")),
     estimated_row("Canberra", (-35.2884, -35.2744), (149.1261, 149.1433)),
 ]

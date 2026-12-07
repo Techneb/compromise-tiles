@@ -188,8 +188,9 @@ jobs:
       # osmium-tool pinned: the store's crops (crop()) were checked against whole files with its strategy and header.
       # Capped and retried: on 2026-10-26 apt-get update hung on a stalled mirror until the job's 350-minute timeout (Phoenix).
       - run: for i in 1 2 3; do timeout 300 sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=60 -o Acquire::https::Timeout=60 update -q && timeout 600 sudo apt-get install -yq osmium-tool=1.16.0-1build1 && break; [ $i = 3 ] && exit 1; sleep 30; done
-      # boundaries/ alone needs packages (shapely ≥ 2.1 for coverage_simplify); in the user's site, the system's Python left as it is.
-      - if: ${{ contains(format(',{0},', needs.plan.outputs.layers), ',boundaries,') }}
+      # boundaries/ needs packages (shapely ≥ 2.1 for coverage_simplify), and so do buildings/ (built by a terraces-v2 run too) for
+      # the lidar point-cloud rows (numpy, laspy, lazrs; 2026-12-07); in the user's site, the system's Python left as it is.
+      - if: ${{ contains(format(',{0},', needs.plan.outputs.layers), ',boundaries,') || contains(format(',{0},', needs.plan.outputs.layers), ',buildings,') || contains(format(',{0},', needs.plan.outputs.layers), ',terraces-v2,') }}
         run: python3 -m pip install --user --break-system-packages -q -r requirements.txt
       # Overture Places on the venues/ of the cities whose entry says "overture": true (owner, 2026-11-18: Paris, London),
       # read with DuckDB over its public bucket.

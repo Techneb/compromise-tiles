@@ -302,14 +302,20 @@ none, this says so rather than guessing.
   DTM, 1 m (DataMapWales, LiDAR Data download). Contains public sector
   information licensed under the Open Government Licence v3.0; heights on
   OpenStreetMap's footprints.
-- Mesa, Fresno, Lexington, Albuquerque, Brisbane, Logan City, Canberra (estimated heights):
+- Albuquerque, Mesa, Minneapolis, Saint Paul, Lexington, Sacramento, Fresno,
+  Milwaukee, San Juan: U.S. Geological Survey, 3D Elevation Program, lidar point
+  clouds (public domain); heights on OpenStreetMap's footprints.
+- Dublin: Laefer, D. F., Abuwarda, S., Vo, A.-V., Truong-Hong, L., Gharibi, H.,
+  Aerial Laser and Photogrammetry Survey of Dublin City, 2015, New York
+  University (CC BY 4.0); heights on OpenStreetMap's footprints.
+- Brisbane, Logan City, Canberra (estimated heights):
   Overture Maps Foundation, overturemaps.org, Overture Maps buildings (ODbL, the buildings
   theme's licence as Overture states it); heights on OpenStreetMap's footprints, only those
   OpenStreetMap does not give. The heights come from Global ML Building Footprints, "Licensed
   by Microsoft under the Open Database License" (machine-learned estimates; Microsoft's own
-  repository now states CDLA Permissive 2.0, credited here under the stricter ODbL), and in
-  Mesa also from the USGS 3D Elevation Program (lidar; no licence stated by Overture, credited
-  as if attribution were required).
+  repository now states CDLA Permissive 2.0, credited here under the stricter ODbL), and,
+  where Overture carries it, the USGS 3D Elevation Program (lidar; no licence stated by Overture,
+  credited as if attribution were required).
 - Graz: Bundesamt für Eich- und Vermessungswesen (BEV), ALS-DOM and ALS-DGM
   Höhenraster 1 m (Stichtag 15.09.2025), CC BY 4.0; heights on OpenStreetMap's
   footprints.
