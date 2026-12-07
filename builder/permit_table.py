@@ -291,10 +291,10 @@ PERMIT_CITIES = [
     row("Calgary", "", "data.calgary.ca", "vdjc-pybd", "tradename", [], (50.84, 51.22), (-114.32, -113.85),
         shape="socrata", point="point", filter="upper(licencetypes) like '%OUTDOOR PATIO%' AND exp_dt >= '{today}'",
         boundary=boundary("calgary")),
-    # Winnipeg: the City's "Seasonal Patios" (Socrata cd49-nk9h, Canada Open Government Licence), the free temporary
+    # Winnipeg: the City's "Seasonal Patios" (Socrata cd49-nk9h, Open Government Licence – Winnipeg), the free temporary
     # summer and winter patio registrations. Since 2025 almost none carry a point, so the seasons ending in 2025 or
-    # later are geocoded once on a Mac with Apple's geocoder (permits/geocode_winnipeg.swift): 93 named patios on
-    # 2026-12-07. Seasonal, so kept only where a venue of today stands under the name, as Houston's.
+    # later are placed once on the City's own address points (cam2-ii3u; permits/geocode_winnipeg.py): 92 named
+    # patios on 2026-12-07. Seasonal, so kept only where a venue of today stands under the name, as Houston's.
     row("Winnipeg", "", "raw.githubusercontent.com", "Techneb/compromise-tiles/master/permits/winnipeg.geojson",
         "name", [], (49.71, 50.02), (-97.35, -96.95), shape="geojson", match="venues", boundary=boundary("winnipeg")),
 ]
