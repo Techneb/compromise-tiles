@@ -75,27 +75,12 @@ def transit_lines(relations, objects):
         ref = TRANSIT_REF_SUFFIX.sub("", ref) or ref
         if tags.get("type") != "route" or mode not in TRANSIT_MODES or not ref or tags.get("service") in TRANSIT_SERVICE_OUT: continue
         if (tags.get("tourism") or up.get("tourism")) == "yes": continue   # a tourist route (Versailles' road train)
-        if TRANSIT_TOURIST.search(tags.get("network") or up.get("network") or "") or TRANSIT_TOURIST.search(tags.get("operator") or up.get("operator") or ""): continue
         network, operator = (tags.get("network") or up.get("network") or ""), (tags.get("operator") or up.get("operator") or "")
-        # A ref listing train numbers ("20;22;24"), or a train's number ("870603", Madrid's "RE 18009"), is a timetable's,
-        # not a line's.
-        if ";" in ref or (mode == "train" and re.search(r"\d{4}", ref) and network not in TRANSIT_SERIES): continue
-        if network.startswith(TRANSIT_NETWORK_OUT) or operator.startswith(TRANSIT_NETWORK_OUT) or ref.startswith(TRANSIT_BRAND_OUT): continue
-        if mode == "bus" and (network.startswith(TRANSIT_BUS_OUT) or operator.startswith(TRANSIT_BUS_OUT)): continue
-        if mode in ("bus", "trolleybus", "tram") and TRANSIT_NIGHT_REF.fullmatch(ref): continue
-        if (out := TRANSIT_REF_OUT.get(network, {}).get(mode)) and out.fullmatch(ref): continue
+        if left_out(mode, ref, network, operator): continue
         members = [(m.get("type"), m.get("ref"), m.get("role") or "") for m in r.iter("member")]
         chosen = [m for m in members if m[2] in STOP_ROLES and m[0] == "node"] or [m for m in members if m[2].startswith("platform")]
-        stops = []
-        for kind, ref_id, _ in chosen:
-            at = nodes.get(ref_id) if kind == "node" else ways.get(ref_id) if kind == "way" else None
-            if not at: continue
-            if stops and metres(stops[-1][0], stops[-1][1], at[0], at[1]) <= TRANSIT_TWIN:
-                if not stops[-1][2] and at[2]: stops[-1] = (stops[-1][0], stops[-1][1], at[2])
-                continue
-            stops.append(at)
-        if len(stops) < 2: continue
-        if mode in ("bus", "trolleybus") and max(metres(stops[0][0], stops[0][1], s[0], s[1]) for s in stops) > TRANSIT_BUS_REACH * 1000: continue
+        at = [nodes.get(i) if kind == "node" else ways.get(i) if kind == "way" else None for kind, i, _ in chosen]
+        if not (stops := stopping(mode, [a for a in at if a])): continue
         runs = chained([tracks.get(i, []) for kind, i, role in members if kind == "way" and not role.startswith(("stop", "platform"))])
         shape = [simplified([nodes[i][:2] for i in run], TRANSIT_TOLERANCE) for run in runs]
         line = {"mode": mode, "ref": ref, "stops": [s[2] for s in stops], "points": [(s[0], s[1]) for s in stops], "shape": shape}
@@ -105,6 +90,38 @@ def transit_lines(relations, objects):
             value = (tags.get(key) or up.get(key) or "").strip()
             if value: line[key] = value
         found.append(line)
+    return distinct(found)
+
+def left_out(mode, ref, network, operator):
+    """A line that is not a city's everyday transit, by its mode, ref, network and operator: a tourist line
+    (TRANSIT_TOURIST), a timetable's ref, a long-distance train or a coach (TRANSIT_NETWORK_OUT, TRANSIT_BRAND_OUT,
+    TRANSIT_SERIES), a TRANSIT_BUS_OUT bus, a night line (TRANSIT_NIGHT_REF, TRANSIT_REF_OUT). OpenStreetMap's routes
+    and GTFS feeds' alike."""
+    if TRANSIT_TOURIST.search(network) or TRANSIT_TOURIST.search(operator): return True
+    # A ref listing train numbers ("20;22;24"), or a train's number ("870603", Madrid's "RE 18009"), is a timetable's,
+    # not a line's.
+    if ";" in ref or (mode == "train" and re.search(r"\d{4}", ref) and network not in TRANSIT_SERIES): return True
+    if network.startswith(TRANSIT_NETWORK_OUT) or operator.startswith(TRANSIT_NETWORK_OUT) or ref.startswith(TRANSIT_BRAND_OUT): return True
+    if mode == "bus" and (network.startswith(TRANSIT_BUS_OUT) or operator.startswith(TRANSIT_BUS_OUT)): return True
+    if mode in ("bus", "trolleybus", "tram") and TRANSIT_NIGHT_REF.fullmatch(ref): return True
+    return bool((out := TRANSIT_REF_OUT.get(network, {}).get(mode)) and out.fullmatch(ref))
+
+def stopping(mode, points):
+    """A line's stops [(lat, lon, name)] in order, a stop within TRANSIT_TWIN of the one before merged into it (its
+    name kept, else the twin's); [] for under two stops or a bus reaching past TRANSIT_BUS_REACH (a coach)."""
+    stops = []
+    for at in points:
+        if stops and metres(stops[-1][0], stops[-1][1], at[0], at[1]) <= TRANSIT_TWIN:
+            if not stops[-1][2] and at[2]: stops[-1] = (stops[-1][0], stops[-1][1], at[2])
+            continue
+        stops.append(at)
+    if len(stops) < 2: return []
+    if mode in ("bus", "trolleybus") and max(metres(stops[0][0], stops[0][1], s[0], s[1]) for s in stops) > TRANSIT_BUS_REACH * 1000: return []
+    return stops
+
+def distinct(found):
+    """The lines, longest first, without one whose stop names are all on a longer kept line of the same mode and ref:
+    the other direction, a short working."""
     kept = []
     for line in sorted(found, key=lambda l: -len(l["stops"])):
         names = set(line["stops"])

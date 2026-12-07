@@ -141,7 +141,7 @@ SUMS = ("tiled", "passing", "places", "seats", "terracesKnown", "goingOut", "bui
 def summary(feed, entries):
     """{updated, cities: {city: record}}: per city of cities.json or of an area, its areas' totals (SUMS, km2), their names
     and the box holding them, the newest
-    lastBuilt, whether the build reads a permit feed or a city heights feed for it, whether an entry has the street
+    lastBuilt, whether the build reads a permit feed or a city heights feed (or Overture's estimated heights) for it, whether an entry has the street
     layers or a municipal boundary, and its transit lines (absent when none was built). Since 2026-10-15 also: goingOutCovered
     (the going-out cells holding enough terraces and buildings both), permitFeed (its permit feed's host, null for none),
     layers {layer: {tiles, oldest, newest}} (the cells' layers summed over its areas, the counted ones from the feed's
@@ -150,10 +150,13 @@ def summary(feed, entries):
     hosts = {}
     for r in PERMIT_CITIES: hosts.setdefault(r.get("part_of", r["city"]), {})[r["host"]] = None
     hosts = {city: ", ".join(h) for city, h in hosts.items()}
-    permits, heights = set(hosts), {r["city"] for r in CITY_BUILDINGS}
+    # A row crediting a shared source (Overture's, 2026-12-07) is estimated heights, not the city's: its own flag.
+    permits, heights = set(hosts), {r["city"] for r in CITY_BUILDINGS if not r["credit"]}
+    estimated = {r["city"] for r in CITY_BUILDINGS if r["credit"]}
     out = {}
     new = lambda city: out.setdefault(city, {"areas": [], "box": None, **{k: 0 for k in SUMS}, "km2": 0.0, "built": "",
-                                             "permits": city in permits, "cityHeights": city in heights, "streets": False, "outline": False,
+                                             "permits": city in permits, "cityHeights": city in heights,
+                                             "estimatedHeights": city in estimated, "streets": False, "outline": False,
                                              "goingOutCovered": 0, "permitFeed": hosts.get(city), "layers": {}})
     for e in entries:
         c = new(e["city"])

@@ -1,6 +1,7 @@
 """Binary and archive readers: GeoTIFF, Esri ASCII grids, WKB and GeoPackage, Shapefile, 3DS meshes, XLSX, Atom feeds."""
 import array, io, math, os, re, shutil, sqlite3, struct, sys, time, xml.etree.ElementTree as ET, zlib
 from builder.cells import M
+from builder.lerc import lerc2
 from builder.net import download, get, log, RANGE_CHUNK, Ranged, SourceError
 from builder.projections import from_tm, to_tm, wkt_projection
 from builder.shapes import building, number, vertex
@@ -19,6 +20,7 @@ def _atom_entries(url):
         lats, lons = v[0::2], v[1::2]
         out.append((title.group(1).strip(), href.group(1).strip(), (min(lats), min(lons), max(lats), max(lons)), crs.group(1) if crs else "25830"))
     return out
+LERC = 34887    # TIFF's compression code for LERC
 _geopackages = {}  # zip URL → (its GeoPackage opened read-only, table, geometry column), unpacked once a run
 
 def wkb_polygons(raw, at=0):
@@ -222,10 +224,12 @@ def tiff_tags(raw):
     return order, one_band_float32(tags)
 
 def one_band_float32(tags):
-    """The tags, checked as a one-band float32 image without predictor, compressed in a way tiff_block reads."""
-    if tags.get(258, (32,))[0] != 32 or tags.get(339, (1,))[0] != 3 or tags.get(317, (1,))[0] != 1 or tags.get(277, (1,))[0] != 1:
-        raise SourceError("not a one-band float32 GeoTIFF without predictor")
-    if tags.get(259, (1,))[0] not in (1, 5, 8, 32946): raise SourceError(f"TIFF compression {tags[259][0]}")
+    """The tags, checked as a one-band float32 image with no predictor or the floating-point one (3), compressed in a
+    way tiff_block reads: none, LZW, DEFLATE or LERC (without its own deflate or zstd)."""
+    if tags.get(258, (32,))[0] != 32 or tags.get(339, (1,))[0] != 3 or tags.get(317, (1,))[0] not in (1, 3) or tags.get(277, (1,))[0] != 1:
+        raise SourceError("not a one-band float32 GeoTIFF without predictor or with the floating-point one")
+    if tags.get(259, (1,))[0] not in (1, 5, 8, 32946, LERC): raise SourceError(f"TIFF compression {tags[259][0]}")
+    if tags.get(259, (1,))[0] == LERC and tags.get(50674, (4, 0))[1:2] not in ((0,), ()): raise SourceError("LERC with deflate or zstd")
     return tags
 
 def bigtiff_tags(raw):
@@ -248,13 +252,24 @@ def bigtiff_tags(raw):
     return order, one_band_float32(tags), far
 
 def tiff_block(block, order, tags):
-    """One strip's or tile's float32 values, decompressed."""
+    """One strip's or tile's float32 values, decompressed (LERC: -9999 where its mask says none)."""
     compression = tags.get(259, (1,))[0]
+    if compression == LERC: return lerc2(block)
     if compression == 5: block = lzw(block)
     elif compression != 1: block = zlib.decompress(block)
+    if tags.get(317, (1,))[0] == 3: return float_predicted(block, tags[322][0] if 322 in tags else tags[256][0])
     values = array.array("f", block[:len(block) // 4 * 4])
     if order != ("<" if sys.byteorder == "little" else ">"): values.byteswap()
     return values
+
+def float_predicted(block, width):
+    """TIFF's floating-point predictor (3) undone: each row's bytes summed along the row (mod 256), then read as four
+    planes, the most significant byte's first, whatever the file's byte order (Adobe's TIFF Technical Note 3)."""
+    import numpy
+    rows = len(block) // (4 * width)
+    planes = numpy.cumsum(numpy.frombuffer(block, numpy.uint8, rows * 4 * width).reshape(rows, 4 * width), axis=1, dtype=numpy.uint8)
+    values = planes.reshape(rows, 4, width).transpose(0, 2, 1).copy().view(">f4").astype("=f4")
+    return array.array("f", values.tobytes())
 
 def lzw(raw):
     """TIFF's LZW: codes of 9 to 12 bits, most significant bit first, each width one code early; 256 clears, 257 ends."""
@@ -296,16 +311,43 @@ def geotiff(raw):
             out[(y0 + r) * width + x0:(y0 + r) * width + x0 + w] = values[r * tw:r * tw + w]
     return west, north, width, height, out
 
+def multipart_part(raw, content_type):
+    """The body of a multipart answer's first part of `content_type` (a WCS 2.0 GetCoverage's GeoTIFF beside its GML),
+    the boundary read from the answer's first line."""
+    boundary = raw[:raw.find(b"\n")].strip()
+    if not boundary.startswith(b"--"): raise SourceError("not a multipart answer")
+    for part in (b"\n" + raw).split(b"\n" + boundary)[1:]:
+        blank = re.search(rb"\r?\n\r?\n", part)   # the part's headers end at its first blank line
+        if blank and re.search(rb"(?im)^content-type:\s*" + re.escape(content_type.encode()) + rb"\s*$", part[:blank.start()]):
+            return part[blank.end():]
+    raise SourceError(f"no {content_type} part in the multipart answer")
+def ascii_corner(header):
+    """An Esri ASCII grid's south-west corner: xllcorner and yllcorner, or the first cell's centre less half a cell."""
+    if "xllcorner" in header and "yllcorner" in header: return header["xllcorner"], header["yllcorner"]
+    if "xllcenter" in header and "yllcenter" in header:
+        return header["xllcenter"] - header["cellsize"] / 2, header["yllcenter"] - header["cellsize"] / 2
+    raise SourceError("ASCII grid with no corner")
+
 def esri_ascii(raw):
-    """An Esri ASCII grid (ncols, nrows, xllcorner, yllcorner, cellsize, nodata_value, then the rows from the north) as
-    geotiff() answers: (west, north, width, height, array('f')), no-data -inf."""
+    """An Esri ASCII grid (ncols, nrows, the corner or the first cell's centre, cellsize, nodata_value, then the rows
+    from the north) as geotiff() answers: (west, north, width, height, array('f')), no-data -inf. Positions are the
+    grid's units: a 0.5 m grid's width counts half metres, its corner metres."""
     words = raw.split()
     header = {words[k].decode().lower(): float(words[k + 1]) for k in range(0, 12, 2)}
-    if "xllcorner" not in header or "yllcorner" not in header: raise SourceError("ASCII grid not on cell corners")
+    west, south = ascii_corner(header)
     width, height, nodata = int(header["ncols"]), int(header["nrows"]), header.get("nodata_value")
     values = array.array("f", (float("-inf") if v == nodata else v for v in map(float, words[12:12 + width * height])))
     if len(values) != width * height: raise SourceError("ASCII grid cut short")
-    return header["xllcorner"], header["yllcorner"] + height * header["cellsize"], width, height, values
+    return west, south + height * header["cellsize"], width, height, values
+
+def funzipped(local):
+    """One zip member from its local header and data (as a range of the zip holds them), inflated by Info-ZIP's funzip,
+    which reads Deflate64 (method 9, Python's zipfile cannot) and checks the CRC. funzip ships in Ubuntu's unzip package."""
+    import subprocess
+    try: done = subprocess.run(["funzip"], input=local, capture_output=True, timeout=120)
+    except (OSError, subprocess.TimeoutExpired) as e: raise SourceError(f"funzip: {e}") from e
+    if done.returncode: raise SourceError(f"funzip: {done.stderr.decode(errors='replace').strip()[:200]}")
+    return done.stdout
 
 def mesh_faces(raw, a=0, b=None):
     """Every triangle of a 3DS file, as three (x, y, z) vertices: the main, editor, object and mesh chunks walked,

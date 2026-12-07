@@ -4,9 +4,10 @@ fixtures/<city>.json: OpenStreetMap's buildings (osm_buildings(rect, tagged=True
 features, fetched 2026-10-02 in three small boxes each: Bratislava's Old Town Hall, the Manderla block,
 Nivy Tower; Oakland's City Hall, the Laconia Apartments, the Ordway Building. fixtures/london.json: OSM's buildings
 in one 64 m lidar chunk of a Walthamstow terrace, beside the WCS's answers for it and for 30 St Mary Axe."""
-import json, math, os, tempfile
+import gzip, json, math, os, struct, tempfile, zipfile
 import make_tiles as mt
 from builder import patch
+from builder.lerc import lerc2, unstuff
 from make_tiles import cells_in, path, read
 
 def fixture(city):
@@ -234,6 +235,148 @@ for city, lat, lon in (("Cardiff", 51.4816, -3.1791), ("Swansea", 51.6195, -3.94
     row = next(b for b in mt.CITY_BUILDINGS if b["city"] == city)
     assert row["fetch"] is mt.wales and row["combine"] == "metres" and city in mt.COMBINE
 assert at(51.4380, -3.1750) == "OSM" and at(51.6560, -3.8150) == "OSM"   # Penarth (Vale of Glamorgan), Neath Port Talbot
+# The ranged COG reader's fixtures (2026-12-07): the ranges a small chunk asked of the real files, by (start, end), the
+# one tile re-encoded with only the chunk's window kept (the rest -9999, so a few KB).
+def ranges_fixture(name):
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", name), "rb") as f: blob = f.read()
+    size = int.from_bytes(blob[:4], "little")
+    return {(s, e): blob[4 + size + at:4 + size + at + n] for s, e, at, n in json.loads(blob[4:4 + size])}
+# Graz (2026-12-07): the BEV's ALS-DOM minus ALS-DGM at 1 m, read by HTTP range from the 50 km BigTIFF COGs (LAEA, LZW
+# with the floating-point predictor): the Science Tower, 60 m built, reads 54.1 m at the 90th percentile of an 18 m square.
+graz_ranges = {kind: ranges_fixture(f"graz-science-tower-{kind}.bin") for kind in ("dsm", "dtm")}
+def austria_range(url, start, end):
+    assert "N2650000E4700000" in url, url
+    asked.append((url, start, end))
+    return graz_ranges["dsm" if "/DSM/" in url else "dtm"][(start, end)]
+patch(AUSTRIA_CHUNK=64, AUSTRIA_HEAD=4095, austria_range=austria_range)
+asked.clear()
+assert mt.austria_height(square_m(47.07988, 15.41110, 9)) == 54.1
+assert len(asked) == 8 and mt.austria_height(square_m(47.07988, 15.41110, 8)) and len(asked) == 8   # chunk, rows and tags held
+assert at(47.0707, 15.4395) == "Graz" and at(47.0300, 15.5000) == "OSM"   # Raaba-Grambach, inside the box
+row = next(b for b in mt.CITY_BUILDINGS if b["city"] == "Graz")
+assert row["fetch"] is mt.austria and row["combine"] == "metres" and "Graz" in mt.COMBINE
+# EPSG:3035 within a millimetre of PROJ's (pyproj 3.7, 2026-12-07); the half-pixel shift puts a file's corner on its square.
+east, north = mt.laea_europe(47.0707, 15.4395)
+assert abs(east - 4734079.9147) < 1e-3 and abs(north - 2677069.6863) < 1e-3
+assert mt.austria_grid_point(47.0707, 15.4395) == (east + 0.5, north - 0.5)
+# The floating-point predictor: 1.0 and 2.0 as byte planes (3F 40 | 80 00 | 00 00 | 00 00), differenced along the row.
+assert list(mt.float_predicted(bytes([0x3F, 0x01, 0x40, 0x80, 0, 0, 0, 0]), 2)) == [1.0, 2.0]
+# Auckland (2026-12-07): LINZ's 2024 DSM minus DEM at 1 m, read by HTTP range from a 1:10k tile's COG (NZTM, LERC):
+# the Sky Tower, 328 m to its tip (324.4 m its top pixel), reads 298.0 m at the 90th percentile of a 12 m square.
+akl_ranges = {kind: ranges_fixture(f"auckland-sky-tower-{kind}.bin") for kind in ("dsm", "dem")}
+def auckland_range(url, start, end):
+    assert url.endswith("/BA32_10000_0401.tiff") and "part-1" in url, url
+    asked.append((url, start, end))
+    return akl_ranges["dsm" if "/dsm_1m/" in url else "dem"][(start, end)]
+patch(AUCKLAND_CHUNK=80, AUCKLAND_HEAD=4095, auckland_range=auckland_range,
+      auckland_items=lambda part, kind: {"BA32_10000_0401"} if part == "part-1" else {"BA32_10000_0402"})
+asked.clear()
+assert mt.auckland_height(square_m(-36.84846, 174.76219, 6)) == 298.04
+assert len(asked) == 4 and mt.auckland_height(square_m(-36.84846, 174.76219, 5)) and len(asked) == 4
+assert at(-36.8485, 174.7633) == "Auckland" and at(-37.0000, 174.9500) == "OSM"   # farmland south-east of Manukau, inside the box
+row = next(b for b in mt.CITY_BUILDINGS if b["city"] == "Auckland")
+assert row["fetch"] is mt.auckland and row["combine"] == "metres" and "Auckland" in mt.COMBINE
+# A 1:10k tile's name and north-west corner from NZTM (the collections' own: the CBD's, and one of Part 2's), within a
+# millimetre of PROJ's NZTM.
+assert mt.nz_tile(*mt.nztm(-36.84846, 174.76219)) == ("BA32_10000_0401", (1756000, 5924400))
+assert mt.nz_tile(1806000, 5985000) == ("AY34_10000_0501", (1804000, 5989200))
+east, north = mt.nztm(-36.8485, 174.7622)
+assert abs(east - 1757111.1728) < 1e-3 and abs(north - 5920484.6191) < 1e-3
+# LERC2 (version 3) by hand: one row of three pixels, the middle one masked (run-length: one byte, 1010 0000), one block
+# bit-stuffed from an offset of 1.0 in steps of 0.001 (0 and 2000, 11 bits each, count in one byte).
+blob = (b"Lerc2 " + struct.pack("<iI6i3d", 3, 0, 1, 3, 2, 8, 0, 6, 0.0005, 1.0, 3.0) + struct.pack("<ihBh", 5, 1, 0xA0, -32768)
+        + bytes([0, 1]) + struct.pack("<f", 1.0) + bytes([0x80 | 11, 2]) + (2000 << 11).to_bytes(3, "little"))
+assert list(lerc2(blob)) == [1.0, -9999.0, 3.0]
+assert unstuff(bytes([0x80 | 0x20 | 4, 3, 3]) + (5 | 9 << 4).to_bytes(1, "little") + (1 | 0 << 2 | 2 << 4).to_bytes(1, "little"), 0) == ([5, 0, 9], 5)
+# Antwerp and Ghent (2026-12-07): Flanders' DHMV II, DSM minus DTM, each fixture the WCS's whole multipart answer
+# (GML, then the GeoTIFF) for a 64 m chunk, gzipped: the Boerentoren, 97 m, reads 96.8 m at the 90th percentile of a
+# 12 m square on its tower; Ghent's Belfry, 91 m to the dragon, 70.7 m over a 10 m square under its spire.
+def fixture_bytes(name):
+    with gzip.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", name)) as f: return f.read()
+flanders_city = {(152448, 212032): "antwerp", (104832, 193856): "ghent"}
+def flanders_tiff(kind, e0, n0, e1, n1):
+    asked.append(("flanders", kind, e0, n0, e1, n1))
+    return mt.flanders_geotiff(fixture_bytes(f"flanders-{flanders_city[(e0, n0)]}-{mt.FLANDERS_LAYERS[kind]}.bin.gz"))
+patch(FLANDERS_CHUNK=64, flanders_tiff=flanders_tiff)
+asked.clear()
+assert round(mt.flanders_height(square_m(51.21865, 4.40400, 6)), 1) == 96.8
+assert round(mt.flanders_height(square_m(51.05361, 3.72477, 5)), 1) == 70.7
+assert sorted(asked) == sorted(("flanders", k, e, n, e + 64, n + 64) for e, n in flanders_city for k in ("ground", "surface"))
+assert mt.flanders_height(square_m(51.21865, 4.40400, 5)) and len(asked) == 4   # the chunk held
+try: mt.multipart_part(b"II*\x00", "image/tiff"); raise AssertionError("a bare TIFF read as multipart")
+except mt.SourceError: pass
+assert mt.multipart_part(b"--b\r\nContent-Type: text/xml\r\n\r\n<x/>\r\n--b\r\nContent-Type: image/tiff\r\n\r\nII*\r\n--b--",
+                         "image/tiff").startswith(b"II*")
+# Prague (2026-12-07): ČÚZK's DMP 1G less its DMR 5G (exportImage on Krovak East North, a 64 m chunk each, gzipped):
+# City Tower, 109 m to its roof, reads 113.1 m over a 16 m square on its top (masts and plant).
+def cuzk_tiff(kind, e0, n0, e1, n1):
+    asked.append(("cuzk", kind, e0, n0, e1, n1))
+    return mt.geotiff(fixture_bytes(f"prague-cuzk-{mt.CUZK_LAYERS[kind]}.tif.gz"))
+patch(CUZK_CHUNK=64, cuzk_tiff=cuzk_tiff)
+asked.clear()
+assert round(mt.czechia_height(square_m(50.05059, 14.43606, 8)), 1) == 113.1
+assert sorted(asked) == [("cuzk", k, -742336, -1047232, -742272, -1047168) for k in ("ground", "surface")]
+# Krovak East North through EPSG's transformation 5239, against PROJ's default there (pyproj 3.8, 2026-12-07).
+east, north = mt.wgs84_to_krovak(50.08, 14.42)
+assert abs(east + 743011.72) < 0.05 and abs(north + 1043823.18) < 0.05, (east, north)
+# Each row held to its city's boundary: the centre in; Mortsel, Merelbeke and Černošice, inside the boxes, out (to OSM,
+# Merelbeke through IGN, whose box in_france reaches it and which answers nothing there).
+for city, lat, lon, fetch in (("Antwerp", 51.2194, 4.4025, mt.flanders), ("Ghent", 51.0543, 3.7174, mt.flanders),
+                              ("Prague", 50.0875, 14.4213, mt.czechia)):
+    assert at(lat, lon) == city, (city, at(lat, lon))
+    row = next(b for b in mt.CITY_BUILDINGS if b["city"] == city)
+    assert row["fetch"] is fetch and row["combine"] == "metres" and city in mt.COMBINE
+for lat, lon, source in ((51.1700, 4.4570, "OSM"), (51.0000, 3.7470, "IGN"), (49.9600, 14.3200, "OSM")):
+    assert at(lat, lon) == source, (lat, lon, at(lat, lon))
+# Florence (2026-12-07): the Comune's Lidar 2023, DSM minus DTM at 0.5 m from 500 m Esri ASCII tiles (cut to 32 m here,
+# around Palazzo Vecchio's tower, 94 m built, its top pixel 93.9 m: the fixtures' corners in half metres); a tile the zips lack, no height.
+# The tiles are Deflate64 members of two 1 GB zips, read by range: a real small one (the DTM's 32_684500_4851500,
+# its local header and data) inflates through funzip to a grid cut short at the city's edge, its corner the first
+# cell's centre less half a cell.
+FIXTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures")
+def florence_tile(kind, e0, n0):
+    if (e0, n0) != (1363136, 9697408): return None
+    with open(os.path.join(FIXTURES, f"florence-{e0}-{n0}-{kind}.asc"), "rb") as f:
+        west, north, *grid = mt.esri_ascii(f.read())
+    return (2 * west, 2 * north, *grid)
+patch(FLORENCE_TILE=64, florence_tile=florence_tile)
+assert abs(mt.florence_height(square_m(43.76930, 11.25599, 1.5)) - 89.15) < 0.01   # its belfry, 3 m square
+assert mt.florence_height(square_m(43.7800, 11.2500, 5)) is None
+with open(os.path.join(FIXTURES, "florence-684500-4851500-dtm.bin"), "rb") as f: member = f.read()
+patch(florence_range=lambda url, start, end: member[start - 822522530:end - 822522530 + 1])
+info = zipfile.ZipInfo("32_684500_4851500.ASC")
+info.header_offset, info.compress_size = 822522530, 1358
+west, north, width, height, values = mt.esri_ascii(mt.funzipped(mt.member_bytes("https://f/MDT.zip", info)))
+assert (west, north, width, height) == (684500.0, 4851521.5, 23, 43) and abs(values[0] - 96.16) < 1e-4 and values[1] == float("-inf")
+assert mt.placed("Florence lidar", (2 * west, 2 * north, width, height, values), 1369000, 9703000, 1000)[4][957_000] == values[0]
+assert mt.half_metre_tiles([info, zipfile.ZipInfo("readme.txt")]) == {(1369000, 9703000): info}
+try: mt.funzipped(member[:500]); raise AssertionError("a member cut short inflated")
+except mt.SourceError: pass
+assert at(43.7693, 11.2560) == "Florence" and at(43.8320, 11.1990) == "OSM"   # Sesto Fiorentino, inside the box
+row = next(b for b in mt.CITY_BUILDINGS if b["city"] == "Florence")
+assert row["fetch"] is mt.florence and row["combine"] == "metres" and "Florence" in mt.COMBINE
+# Frankfurt (2026-12-07): HVBG's LoD2, one zip a Stadtteil listed by the download centre's JSON API (pages of 20, each
+# URI under the listing's day); the fixture is Bezirk 1's file cut to the Commerzbank Tower (its two parts, 224.5 and
+# 261.8 m), its envelope the whole Bezirk's. A box off the envelope opens no file.
+pages = {1: {"downloads": [{"downloadLink": {"uri": "/downloadcenter/20261208/LoD2/Frankfurt Bezirk 1-LoD2.zip"}}],
+             "paging": {"total": 21, "pageSize": 20}},
+         2: {"downloads": [{"downloadLink": {"uri": "/downloadcenter/20261208/LoD2/Main-LoD2.zip"}}], "paging": {"total": 21, "pageSize": 20}}}
+asked.clear()
+def hessen_get(url, parse=None, **k):
+    asked.append(url)
+    return {"searchresult": pages[int(url.rsplit("=", 1)[1])]}
+patch(get=hessen_get)
+assert mt.hessen_listing("3D-Daten/LoD2/Kreisfreie Stadt Frankfurt") == [
+    "https://gds.hessen.de/downloadcenter/20261208/LoD2/Frankfurt%20Bezirk%201-LoD2.zip", "https://gds.hessen.de/downloadcenter/20261208/LoD2/Main-LoD2.zip"]
+assert asked[0].endswith("path=3D-Daten%2FLoD2%2FKreisfreie+Stadt+Frankfurt&page=1") and len(asked) == 2
+patch(hessen_listing=lambda folder: ["https://h/Frankfurt%20Bezirk%201-LoD2.zip"],
+      download=lambda url, folder, max_days=6, headers=None: os.path.join(FIXTURES, "frankfurt-bezirk-1-lod2.zip"))
+fetch = mt.hessen_lod2("Frankfurt")
+assert sorted(b["height"] for b in fetch((50.1105, 8.6735, 50.1115, 8.6745))) == [224.5, 261.8]
+assert fetch((50.1700, 8.6700, 50.1710, 8.6710)) == [] and len(mt._hessen) == 1
+assert mt.citygml_extent(b'<gml:lowerCorner srsDimension="3">1 2 3</gml:lowerCorner><gml:upperCorner>4 5 6</gml:upperCorner>') == (1, 2, 4, 5)
+assert at(50.1103, 8.6743) == "Frankfurt" and at(50.1000, 8.7700) != "Frankfurt"   # Offenbach, inside the box
+assert next(b for b in mt.CITY_BUILDINGS if b["city"] == "Frankfurt")["combine"] is None
 print("ok")
 # The heights survey of 2026-12-06: 17 US cities on USA Structures (Houston's rule, combined, no guess), Aurora's row
 # before Denver's (whose box, held to no boundary, reaches Aurora's district), and four cities' own layers.
@@ -302,4 +445,44 @@ for city, lat, lon, source in (("Albuquerque", 35.0858, -106.6505, ("usgs_3dep",
     row = next(b for b in mt.CITY_BUILDINGS if b["city"] == city)
     assert row["fetch"].source == source and row["combine"] == "metres" and city in mt.COMBINE
 assert at(44.9800, -93.2000) == "OSM" and at(53.3400, -6.2950) == "OSM"   # Saint Paul's Midway, in Minneapolis's box; Kilmainham, west of the survey
+# Overture's estimated heights (2026-12-07, owner: "do all"), for the cities with no official heights: only a height a
+# credited source other than OSM gave (Microsoft's ML estimates, USGS lidar), else such a source's floors × 3 m; OSM's
+# own tags are the extract's. fixtures/overture-mesa.json: Overture 2026-11-18.0's buildings in a 600 m box of downtown Mesa, as
+# overture_buildings() returns them; OSM's side here is Overture's copy of OSM's footprints, with OSM's tags.
+from builder.overture import estimated_height
+osm, ml, lidar_, esri = "OpenStreetMap", "Microsoft ML Buildings", "USGS Lidar", "Esri Community Maps"
+assert estimated_height(12.0, None, [("", osm)]) is None                                          # OSM's height: the extract's
+assert estimated_height(9.5, None, [("", osm), ("/properties/height", ml)]) == 9.5
+assert estimated_height(None, 4, [("", osm)]) is None                                             # OSM's levels: the extract's
+assert estimated_height(None, 4, [("", ml)]) == 12.0 and estimated_height(None, 4, [("", ml)]).count == 4
+assert estimated_height(8.0, None, [("", esri)]) is None                                          # not credited yet: nothing
+assert estimated_height(30.0, None, [("", osm), ("/properties/height", lidar_)]) == 30.0
+assert estimated_height(0.0, None, [("", ml)]) is None and estimated_height(None, None, [("", ml)]) is None
+mesa = fixture("overture-mesa")
+rows = [(g, h, f, [tuple(s) for s in src]) for g, h, f, src in mesa["rows"]]
+def osm_side(g, h, f, src):
+    """The OSM footprint behind an Overture building, tagged as the extract reads it."""
+    ring = [mt.vertex(y, x) for x, y in json.loads(g)["coordinates"][0]]
+    tags = dict({"height": str(h)} if h is not None and dict(src).get("/properties/height") is None else {},
+                **({"building:levels": str(f)} if f else {}))
+    return dict(mt.building(ring, mt.osm_height(tags)), **({"tagged": mt.osm_tagged(tags)} if mt.osm_tagged(tags) else {}))
+mesa_osm = [osm_side(*r) for r in rows if dict(r[3])[""] == osm]
+patch(overture_buildings=lambda rect: rows, osm_buildings=lambda rect, tagged=False: mesa_osm)
+got = mt.FETCH_BUILDINGS["Canberra"](mesa["rect"])   # Mesa's own row is 3DEP's point clouds since #250; any estimated row reads the same
+assert len(got) == len(mesa_osm) == 78                     # OSM's footprints; Microsoft's own eight are not added
+assert sum(1 for b in got if b.get("city")) == 70          # 42 Microsoft and 28 lidar heights: every one OSM's tags lack
+assert sum(1 for b in got if b.get("guessed")) == 1        # the one with no height anywhere keeps the guess
+tower = by_place(got, 33.41565, -111.83085)                # 8 levels in OSM, 12.0 m estimated: the mapper's levels stay
+assert tower["height"] == 24.0 and "city" not in tower, tower
+lidar_block = by_place(got, 33.41490, -111.83325)          # 1 level in OSM, lidar's metres beside it: the levels stay too
+assert lidar_block["height"] == 3.0 and "city" not in lidar_block, lidar_block
+assert all(not b.get("guessed") for b in got if b.get("city"))
+at = lambda lat, lon: mt.building_source(cells_in(lat, lon, lat, lon)[0])
+for city, lat, lon in (("Canberra", -35.2810, 149.1300), ("Logan City", -27.6300, 153.1200)):   # Mesa and Albuquerque: 3DEP since #250
+    assert at(lat, lon) == city, (city, at(lat, lon))
+    row = next(b for b in mt.CITY_BUILDINGS if b["city"] == city)
+    assert row["fetch"] is mt.overture_heights and row["credit"] == "Overture" and city in mt.COMBINE
+    assert mt.combined_name(city) == "Overture+OSM"
+assert mt.combined_name("London") == "London+OSM"           # every other row names its city, as before
+assert at(33.4300, -111.8320) == "OSM" and at(-27.6150, 152.7600) == "OSM"   # north of Mesa; Ipswich, in Brisbane's box past its boundary
 print("ok")

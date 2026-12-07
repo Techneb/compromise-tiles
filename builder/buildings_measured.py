@@ -1,11 +1,12 @@
-"""Building heights measured from elevation: lidar and other heights grids (London, Washington DC, Naples), USGS ground,
-Seattle, Virginia Beach, Yarra's meshes."""
-import array, functools, json, math, os, struct
+"""Building heights measured from elevation: lidar and other heights grids (London, Washington DC, Naples, Florence,
+Flanders, Prague; COGs read by range for Wales, Austria and Auckland), USGS ground, Seattle, Virginia Beach, Yarra's
+meshes."""
+import array, functools, json, math, os, struct, zipfile
 from builder.cells import contains, padded
-from builder.net import download, get, get_range, SourceError, with_intermediate
-from builder.projections import bng, lcc, wgs84_to_tm, wgs84_to_utm
+from builder.net import download, get, get_range, Ranged, SourceError, with_intermediate
+from builder.projections import bng, laea_europe, lcc, nztm, wgs84_to_krovak, wgs84_to_lambert72, wgs84_to_tm, wgs84_to_utm
 from builder.shapes import building, from_floors, number, outer_rings
-from builder.formats import bigtiff_tags, esri_ascii, geotiff, mesh_faces, tiff_block, tiff_tags
+from builder.formats import bigtiff_tags, esri_ascii, funzipped, geotiff, mesh_faces, multipart_part, tiff_block, tiff_tags
 from builder.extract import osm_buildings
 from builder.apis import arcgis
 
@@ -160,6 +161,58 @@ def dc_height(outline): return raster_height(outline, MARYLAND[0], DC_CHUNK, dc_
 
 washington_dc = on_osm(dc_height)
 
+def surface_less_ground_chunk(name, layer, cache, size, nodata):
+    """A chunk(e0, n0) for raster_height from a source that answers any window of its surface and its ground models on
+    the grid as asked: layer(kind, e0, n0, e1, n1) for kind "surface" and "ground", geotiff()'s answer each."""
+    def chunk(e0, n0):
+        def read():
+            surface, ground = (layer(k, e0, n0, e0 + size, n0 + size) for k in ("surface", "ground"))
+            on_grid(name, (surface, ground), e0, n0, size)
+            return surface_less_ground(surface, ground, nodata)
+        return kept(cache, (e0, n0), read, LIDAR_KEPT)
+    return chunk
+
+# Flanders (2026-12-07; Antwerp, Ghent): Digitaal Vlaanderen's Digitaal Hoogtemodel Vlaanderen II (DHMV II, lidar
+# 2013–2015), a DSM and a DTM at 1 m ("Modellicentie voor gratis hergebruik", "Bron: Digitaal Vlaanderen"), read
+# through its WCS as England's: a window a chunk on Lambert 72 (EPSG:31370), float32, uncompressed (it ignores
+# DEFLATE), -9999 off Flanders. The answer is multipart/related: the coverage's GML, then the GeoTIFF.
+FLANDERS_WCS = ("https://geo.api.vlaanderen.be/DHMV/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageId=DHMVII_{}_1m"
+                "&format=image/tiff&subset=x({},{})&subset=y({},{})")
+FLANDERS_LAYERS = {"surface": "DSM", "ground": "DTM"}
+FLANDERS_CHUNK = 2000   # metres a side: 16 MB a layer, ~4 s
+_flanders = {}
+
+def flanders_geotiff(raw): return geotiff(multipart_part(raw, "image/tiff"))
+
+def flanders_tiff(kind, e0, n0, e1, n1):
+    return get(FLANDERS_WCS.format(FLANDERS_LAYERS[kind], e0, e1, n0, n1), parse=flanders_geotiff)
+
+def flanders_height(outline):
+    chunk = surface_less_ground_chunk("DHMV II", lambda *a: flanders_tiff(*a), _flanders, FLANDERS_CHUNK, -9999)
+    return raster_height(outline, wgs84_to_lambert72, FLANDERS_CHUNK, chunk)
+
+flanders = on_osm(flanders_height)
+
+# Czechia (2026-12-07; Prague): ČÚZK's DMP 1G (digital surface model, 1st generation, from 2009–2013 aerial imagery)
+# less its DMR 5G (terrain), each an ImageServer on S-JTSK / Krovak East North (EPSG:5514; the services' wkid
+# 102067), 2 m natively, read at 1 m through exportImage (nearest neighbour) on our own grid. Rights: "žádné podmínky
+# neplatí" in the ATOM feeds, CC BY 4.0 linked on their index, "© ČÚZK": credited under CC BY 4.0. A thin tower
+# reads low (the Žižkov TV tower's 216 m reads 129 m at most), and towers newer than the survey are missing.
+CUZK_EXPORT = ("https://ags.cuzk.gov.cz/arcgis2/rest/services/{}/ImageServer/exportImage?bbox={},{},{},{}&bboxSR=5514"
+               "&imageSR=5514&size={},{}&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=None&f=image")
+CUZK_LAYERS = {"surface": "dmp1g", "ground": "dmr5g"}
+CUZK_CHUNK = 1000       # metres a side: 4 MB a layer, 3–6 s (a 2 km square took 25–50 s, 2026-12-07)
+_cuzk = {}
+
+def cuzk_tiff(kind, e0, n0, e1, n1):
+    return get(CUZK_EXPORT.format(CUZK_LAYERS[kind], e0, n0, e1, n1, e1 - e0, n1 - n0), parse=geotiff)
+
+def czechia_height(outline):
+    chunk = surface_less_ground_chunk("ČÚZK DMP 1G", lambda *a: cuzk_tiff(*a), _cuzk, CUZK_CHUNK, -9999)
+    return raster_height(outline, wgs84_to_krovak, CUZK_CHUNK, chunk)
+
+czechia = on_osm(czechia_height)
+
 # The Scottish Remote Sensing Portal's LiDAR for Scotland Phase V (2020–21, Open Government Licence v3): a DSM and a
 # DTM, 0.5 m, in 5 km GeoTIFFs on British National Grid (an OS 10 km square and its quarter, NT27SE), LZW in 256 px
 # tiles, on a public S3 bucket with no WCS: each chunk is read by HTTP range, one request a row of tiles. The grid
@@ -213,60 +266,79 @@ def scotland_height(outline):
 
 scotland = on_osm(scotland_height)
 
-# Wales (2026-12-07): the Welsh Government's and Natural Resources Wales' LiDAR on DataMapWales ("LiDAR Data
-# download", Open Government Licence v3; no survey years stated): a DSM and a DTM at 1 m over all Wales, each one
-# BigTIFF COG of ~50 GB (British National Grid, 256 px DEFLATE tiles, -9999 where none) on a public blob store, no
-# WCS. The head's tags give the grid; the tile index (5 MB of offsets and 3 MB of sizes a file) is read by range a
-# tile row at a time, then the tiles a chunk needs, a row's run of them in one request.
-WALES = "https://dmwproductionblob.blob.core.windows.net/cogs/lidar/wales_{}_32bit_cog.tif"
-WALES_HEAD = 65_535   # the bytes a file's tags lie in
-WALES_CHUNK = 1000    # metres a chunk's side (4 MB a layer)
-WALES_GAP = 64        # bytes between two tiles one request still spans (GDAL's leader and trailer)
-_wales, _wales_file, _wales_rows = {}, {}, {}
+# A Cloud Optimised GeoTIFF read by HTTP range (2026-12-07, from Wales's reader, now shared with Austria's and
+# Auckland's): the head's tags give the grid; the tile index is read a tile row at a time, by range where it lies past
+# the head (a country's runs to megabytes), then the tiles a window needs, a row's run of them in one request.
+COG_HEAD = 65_535     # the bytes a file's tags lie in
+COG_GAP = 64          # bytes between two tiles one request still spans (GDAL's leader and trailer)
+_cog_heads, _cog_rows = {}, {}
 
-def wales_range(url, start, end): return get_range(url, start, end)[0]
-
-def wales_file(url):
-    """A file's byte order, tags and far arrays (bigtiff_tags), read once a run."""
-    if url not in _wales_file:
-        order, tags, far = bigtiff_tags(wales_range(url, 0, WALES_HEAD))
-        if tags.get(33550, (0, 0))[:2] != (1.0, 1.0) or tags.get(322) != tags.get(323) or not {324, 325} <= set(far):
+def cog_head(url, read, head=COG_HEAD):
+    """A COG's byte order, tags and far arrays (bigtiff_tags; a classic TIFF's arrays all in its head), read once a run
+    by `read(url, start, end)`; checked as a 1 m grid in square tiles."""
+    if url not in _cog_heads:
+        raw = read(url, 0, head)
+        order, tags, far = bigtiff_tags(raw) if raw[2:3] == b"+" or raw[3:4] == b"+" else (*tiff_tags(raw), {})
+        if tags.get(33550, (0, 0))[:2] != (1.0, 1.0) or tags.get(322) != tags.get(323) or not {324, 325} <= set(tags) | set(far):
             raise SourceError(f"{url}: not a 1 m grid in square tiles")
-        _wales_file[url] = order, tags, far
-    return _wales_file[url]
+        _cog_heads[url] = order, tags, far
+    return _cog_heads[url]
 
-def wales_row(url, ty):
+def cog_row(url, ty, read, head=COG_HEAD):
     """One tile row's (offsets, sizes); a tile the survey left empty has size 0."""
-    if (url, ty) not in _wales_rows:
-        order, tags, far = wales_file(url)
+    if (url, ty) not in _cog_rows:
+        order, tags, far = cog_head(url, read, head)
         across = -(-tags[256][0] // tags[322][0])
         row = []
         for tag in (324, 325):
+            if tag in tags: row.append(tags[tag][ty * across:(ty + 1) * across]); continue
             at, _, code, size = far[tag]
-            row.append(struct.unpack(order + code * across, wales_range(url, at + ty * across * size, at + (ty + 1) * across * size - 1)))
-        _wales_rows[(url, ty)] = row
-    return _wales_rows[(url, ty)]
+            row.append(struct.unpack(order + code * across, read(url, at + ty * across * size, at + (ty + 1) * across * size - 1)))
+        _cog_rows[(url, ty)] = row
+    return _cog_rows[(url, ty)]
 
-def wales_grid(kind, e0, n0):
-    """One chunk of the DSM or the DTM (south-west corner e0, n0 in metres), as geotiff() answers, -9999 off the file."""
-    url = WALES.format(kind)
-    order, tags, _ = wales_file(url)
-    tw, width, height, c = tags[322][0], tags[256][0], tags[257][0], WALES_CHUNK
-    x0, y0 = round(e0 - tags[33922][3]), round(tags[33922][4] - n0 - c)   # the chunk's top-left pixel in the file
-    out = array.array("f", [-9999.0]) * (c * c)
+def cog_window(url, x0, y0, c, read, head=COG_HEAD, nodata=-9999.0):
+    """The c × c pixels whose top-left one is column x0, row y0 of the file, row by row from the north; `nodata` off it."""
+    order, tags, _ = cog_head(url, read, head)
+    tw, width, height = tags[322][0], tags[256][0], tags[257][0]
+    out = array.array("f", [nodata]) * (c * c)
     for ty in range(max(0, y0 // tw), min(-(-height // tw), (y0 + c - 1) // tw + 1)):
-        offsets, sizes = wales_row(url, ty)
+        offsets, sizes = cog_row(url, ty, read, head)
         tiles = [tx for tx in range(max(0, x0 // tw), min(len(offsets), (x0 + c - 1) // tw + 1)) if sizes[tx]]
         while tiles:
             run = [tiles.pop(0)]
-            while tiles and 0 <= offsets[tiles[0]] - offsets[run[-1]] - sizes[run[-1]] <= WALES_GAP: run.append(tiles.pop(0))
-            span = wales_range(url, offsets[run[0]], offsets[run[-1]] + sizes[run[-1]] - 1)
+            while tiles and 0 <= offsets[tiles[0]] - offsets[run[-1]] - sizes[run[-1]] <= COG_GAP: run.append(tiles.pop(0))
+            span = read(url, offsets[run[0]], offsets[run[-1]] + sizes[run[-1]] - 1)
             for tx in run:
                 values = tiff_block(span[offsets[tx] - offsets[run[0]]:][:sizes[tx]], order, tags)
                 a, b = max(x0, tx * tw), min(x0 + c, tx * tw + tw, width)
                 for r in range(max(y0, ty * tw), min(y0 + c, ty * tw + tw, height)):
                     out[(r - y0) * c + a - x0:(r - y0) * c + b - x0] = values[(r - ty * tw) * tw + a - tx * tw:(r - ty * tw) * tw + b - tx * tw]
-    return e0, n0 + c, c, c, out
+    return out
+
+def cog_corner(url, read, head=COG_HEAD):
+    """The file's north-west corner (west, north), in its own metres."""
+    tags = cog_head(url, read, head)[1]
+    return tags[33922][3], tags[33922][4]
+
+def ranged(url, start, end): return get_range(url, start, end)[0]
+
+# Wales (2026-12-07): the Welsh Government's and Natural Resources Wales' LiDAR on DataMapWales ("LiDAR Data
+# download", Open Government Licence v3; no survey years stated): a DSM and a DTM at 1 m over all Wales, each one
+# BigTIFF COG of ~50 GB (British National Grid, 256 px DEFLATE tiles, -9999 where none) on a public blob store, no
+# WCS: read as a COG by range (its tile index is 5 MB of offsets and 3 MB of sizes a file).
+WALES = "https://dmwproductionblob.blob.core.windows.net/cogs/lidar/wales_{}_32bit_cog.tif"
+WALES_HEAD = COG_HEAD
+WALES_CHUNK = 1000    # metres a chunk's side (4 MB a layer)
+_wales = {}
+
+def wales_range(url, start, end): return ranged(url, start, end)
+
+def wales_grid(kind, e0, n0):
+    """One chunk of the DSM or the DTM (south-west corner e0, n0 in metres), as geotiff() answers, -9999 off the file."""
+    url, c = WALES.format(kind), WALES_CHUNK
+    west, north = cog_corner(url, wales_range, WALES_HEAD)
+    return e0, n0 + c, c, c, cog_window(url, round(e0 - west), round(north - n0 - c), c, wales_range, WALES_HEAD)
 
 def wales_chunk(e0, n0):
     def read():
@@ -276,6 +348,95 @@ def wales_chunk(e0, n0):
 def wales_height(outline): return raster_height(outline, bng, WALES_CHUNK, wales_chunk)
 
 wales = on_osm(wales_height)
+
+# Austria (2026-12-07, Graz): the BEV's ALS-DOM and ALS-DGM Höhenraster 1 m (Stichtag 15.09.2025, CC BY 4.0), the
+# yearly mosaic of the federal and state airborne laser scans, as BigTIFF COGs of 50 km squares on ETRS89-LAEA
+# (EPSG:3035; 512 px LZW tiles with the floating-point predictor, -9999 where none, ~10 GB a file), each named by its
+# south-west corner. The pixels' centres lie on the metre, so the grid here is LAEA shifted half a pixel (east + 0.5,
+# north − 0.5): a file's north-west corner on the square's, its pixels on the chunks' metres.
+AUSTRIA = "https://data.bev.gv.at/download/ALS/{0}/20250915/ALS_{0}_CRS3035RES50000mN{2}E{1}.tif"
+AUSTRIA_FILE = 50_000   # metres a file's side (it holds one pixel more, its neighbours' edge)
+AUSTRIA_HEAD = COG_HEAD
+AUSTRIA_CHUNK = 1000
+_austria = {}
+
+def austria_range(url, start, end): return ranged(url, start, end)
+
+def austria_grid(kind, e0, n0):
+    """One chunk of the DSM or the DTM (south-west corner e0, n0 on the shifted grid), as geotiff() answers."""
+    fe, fn, c = e0 // AUSTRIA_FILE * AUSTRIA_FILE, n0 // AUSTRIA_FILE * AUSTRIA_FILE, AUSTRIA_CHUNK
+    url = AUSTRIA.format(kind, fe, fn)
+    west, north = cog_corner(url, austria_range, AUSTRIA_HEAD)
+    if (west + 0.5, north - 0.5) != (fe, fn + AUSTRIA_FILE): raise SourceError(f"{url}: not on its 50 km square")
+    return e0, n0 + c, c, c, cog_window(url, e0 - fe, fn + AUSTRIA_FILE - n0 - c, c, austria_range, AUSTRIA_HEAD)
+
+def austria_chunk(e0, n0):
+    def read():
+        return surface_less_ground(austria_grid("DSM", e0, n0), austria_grid("DTM", e0, n0), nodata=-9999)
+    return kept(_austria, (e0, n0), read, LIDAR_KEPT)
+
+def austria_grid_point(lat, lon):
+    east, north = laea_europe(lat, lon)
+    return east + 0.5, north - 0.5
+
+def austria_height(outline): return raster_height(outline, austria_grid_point, AUSTRIA_CHUNK, austria_chunk)
+
+austria = on_osm(austria_height)
+
+# Auckland (2026-12-07): Toitū Te Whenua LINZ's Auckland Part 1 and Part 2 LiDAR 1m DSM and DEM (2024, CC BY 4.0;
+# licensors Regional Software Holdings Limited and Auckland Council) on the nz-elevation open bucket: COGs of LINZ's
+# 1:10k tiles (4.8 × 7.2 km, named by their Topo50 sheet, "BA32_10000_0401"), NZTM2000, 512 px LERC tiles (1 mm
+# error), -9999 where none. A tile is found by its name; each part's STAC collection lists its own, and the 19 tiles
+# both list are read from both, Part 1's pixels first. Chunks of 800 m laid from 400 m north fall in one tile each.
+NZ_ELEVATION = "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/auckland/auckland-{}_2024/{}_1m/2193/"
+AUCKLAND_PARTS = ("part-1", "part-2")
+AUCKLAND_HEAD = COG_HEAD
+AUCKLAND_CHUNK = 800
+AUCKLAND_ORIGIN = (0, 400)
+NZ_SHEET_ORIGIN = (988_000, 6_234_000)   # Topo50's west and north edges; its rows lettered from "AS"
+NZ_TILE = (4800, 7200)                   # a 1:10k tile, a fifth of a sheet each way
+NZ_LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ"  # no I, no O
+_auckland, _auckland_items = {}, {}
+
+def nz_tile(east, north):
+    """The 1:10k tile holding an NZTM point: its name and its north-west corner."""
+    column, row = int((east - NZ_SHEET_ORIGIN[0]) // NZ_TILE[0]), int((NZ_SHEET_ORIGIN[1] - north) // NZ_TILE[1])
+    letters = row // 5 + NZ_LETTERS.index("S")
+    name = f"{NZ_LETTERS[letters // 24]}{NZ_LETTERS[letters % 24]}{column // 5:02d}_10000_{row % 5 + 1:02d}{column % 5 + 1:02d}"
+    return name, (NZ_SHEET_ORIGIN[0] + column * NZ_TILE[0], NZ_SHEET_ORIGIN[1] - row * NZ_TILE[1])
+
+def auckland_items(part, kind):
+    """The tile names a part's collection lists for the DSM or the DEM, read once a run."""
+    if (part, kind) not in _auckland_items:
+        links = get(NZ_ELEVATION.format(part, kind) + "collection.json", parse=json.loads)["links"]
+        _auckland_items[(part, kind)] = {l["href"].rsplit("/", 1)[-1].removesuffix(".json") for l in links if l["rel"] == "item"}
+    return _auckland_items[(part, kind)]
+
+def auckland_range(url, start, end): return ranged(url, start, end)
+
+def auckland_grid(kind, e0, n0):
+    """One chunk of the DSM or the DEM (south-west corner e0, n0 in NZTM metres), as geotiff() answers, -9999 where
+    no part has it."""
+    c = AUCKLAND_CHUNK
+    name, (west, north) = nz_tile(e0 + c / 2, n0 + c / 2)
+    out = array.array("f", [-9999.0]) * (c * c)
+    for part in AUCKLAND_PARTS:
+        if name not in auckland_items(part, kind): continue
+        url = f"{NZ_ELEVATION.format(part, kind)}{name}.tiff"
+        if cog_corner(url, auckland_range, AUCKLAND_HEAD) != (west, north): raise SourceError(f"{url}: not on its tile")
+        window = cog_window(url, e0 - west, north - n0 - c, c, auckland_range, AUCKLAND_HEAD)
+        for p, v in enumerate(window):
+            if out[p] <= -9999 < v: out[p] = v
+    return e0, n0 + c, c, c, out
+
+def auckland_chunk(e0, n0):
+    def read():
+        return surface_less_ground(auckland_grid("dsm", e0, n0), auckland_grid("dem", e0, n0), nodata=-9999)
+    return kept(_auckland, (e0, n0), read, LIDAR_KEPT)
+
+def auckland_height(outline): return raster_height(outline, nztm, AUCKLAND_CHUNK, auckland_chunk, AUCKLAND_ORIGIN)
+
+auckland = on_osm(auckland_height)
 
 # The Città Metropolitana di Napoli's 2009 LiDAR (its SIT; no licence stated): a DSM and a DTM, 1 m Esri ASCII grids
 # in WGS84 / UTM 33N, 500 m tiles laid from 327 E, 244 N over Naples (the province's other two grids lie off the
@@ -316,6 +477,57 @@ def naples_height(outline):
     return raster_height(outline, lambda lat, lon: wgs84_to_utm(lat, lon, 33), NAPLES_TILE, naples_chunk, NAPLES_ORIGIN)
 
 naples = on_osm(naples_height)
+
+# Florence (2026-12-07): the Comune di Firenze's DSM and DTM Lidar 2023 (surveyed 27 June 2023; CC BY 4.0, dati.toscana.it),
+# 0.5 m Esri ASCII grids in ETRS89 / UTM 32N (the files' names and the Duomo's dome say so; the records' "ROMA40/OVEST"
+# is the 2017 edition's), 500 m tiles named 32_<east>_<north> by their south-west corner, one zip a layer (485 tiles,
+# 1.0 and 0.9 GB) whose members are Deflate64. The zip's directory is read by HTTP range, a tile's member fetched by
+# range and inflated by funzip. The grids count half metres, as Scotland's: a tile is 1000 pixels a side.
+FLORENCE = "https://datigis.comune.fi.it/grid/{}_LIDAR_2023_ASCII.zip"
+FLORENCE_LAYERS = {"dsm": "MDS", "dtm": "MDT"}
+FLORENCE_TILE = 1000   # half metres a tile's side
+FLORENCE_KEPT = 64     # chunks held (2 MB each)
+_florence, _florence_index = {}, {}
+
+def florence_range(url, start, end): return get_range(url, start, end)[0]
+
+def half_metre_tiles(infos):
+    """A zip's members named 32_<east>_<north>.ASC, by their south-west corner in half metres."""
+    out = {}
+    for info in infos:
+        parts = info.filename.rsplit("/", 1)[-1].upper().removesuffix(".ASC").split("_")
+        if len(parts) == 3 and parts[0] == "32" and all(p.isdigit() for p in parts[1:]):
+            out[(2 * int(parts[1]), 2 * int(parts[2]))] = info
+    return out
+
+def member_bytes(url, info):
+    """A member's local header and data, as funzip reads them: its header's 30 bytes first, for the name's and the
+    extra field's lengths."""
+    head = florence_range(url, info.header_offset, info.header_offset + 29)
+    if head[:4] != b"PK\x03\x04": raise SourceError(f"{url}: no member at {info.header_offset}")
+    names, extra = struct.unpack("<HH", head[26:30])
+    return florence_range(url, info.header_offset, info.header_offset + 30 + names + extra + info.compress_size - 1)
+
+def florence_tile(kind, e0, n0):
+    """One tile of the DSM or the DTM as esri_ascii answers, its corner in half metres; None where the survey has none."""
+    url = FLORENCE.format(FLORENCE_LAYERS[kind])
+    if kind not in _florence_index: _florence_index[kind] = half_metre_tiles(zipfile.ZipFile(Ranged(url, {})).infolist())
+    info = _florence_index[kind].get((e0, n0))
+    if not info: return None
+    west, north, width, height, values = esri_ascii(funzipped(member_bytes(url, info)))
+    return 2 * west, 2 * north, width, height, values
+
+def florence_chunk(e0, n0):
+    def read():
+        surface, ground = florence_tile("dsm", e0, n0), florence_tile("dtm", e0, n0)
+        if not surface or not ground: return array.array("h", [VOID]) * (FLORENCE_TILE * FLORENCE_TILE)
+        return surface_less_ground(*(placed("Florence lidar", g, e0, n0, FLORENCE_TILE) for g in (surface, ground)))
+    return kept(_florence, (e0, n0), read, FLORENCE_KEPT)
+
+def florence_height(outline):
+    return raster_height(outline, lambda lat, lon: tuple(2 * v for v in wgs84_to_utm(lat, lon, 32)), FLORENCE_TILE, florence_chunk)
+
+florence = on_osm(florence_height)
 
 # Seattle's Building Outlines 2015 (roof outlines, BP99_APEX the roof apex's elevation in feet above NAVD88) and the
 # USGS 3DEP bare-earth elevation (public domain, NAVD88 metres), exported for a block as an uncompressed float32 GeoTIFF.
