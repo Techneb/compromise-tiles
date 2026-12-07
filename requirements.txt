@@ -1,3 +1,6 @@
 shapely>=2.1
 pyproj>=3.6
 pyshp>=2.3
+numpy>=1.26
+laspy>=2.5
+lazrs>=0.6

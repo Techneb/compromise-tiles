@@ -57,17 +57,18 @@ def keyed_host(c):
     secret = os.environ.get(c["key"], "").strip()
     return c["host"].replace("{key}", urllib.parse.quote(secret, safe="")) if secret else None
 
-def get(url, data=None, parse=None, waits=WAITS, context=None, headers=None):
+def get(url, data=None, parse=None, waits=WAITS, context=None, headers=None, gap=GAP):
     """One request, retried after each of `waits`: spaced per host, gzip asked
     for (smaller transfers are the ones the proxy lets through), the body
     parsed inside the retry so a truncated answer is asked again rather than
-    trusted. A host that fails DEAD_AFTER requests in a row is skipped."""
+    trusted. A host that fails DEAD_AFTER requests in a row is skipped. gap=0 for a store that wants no spacing
+    (S3's point-cloud nodes, asked a hundred a chunk)."""
     host = urllib.parse.urlsplit(url).hostname
     if _dead.get(host, 0) >= DEAD_AFTER:
         raise SourceError(f"{host}: skipped, failed {DEAD_AFTER} requests in a row")
     error = "?"
     for attempt in range(len(waits) + 1):
-        wait = _last.get(host, 0) + GAP - time.monotonic()
+        wait = _last.get(host, 0) + gap - time.monotonic()
         if wait > 0: time.sleep(wait)
         try:
             request = urllib.request.Request(url, data=data, headers={"User-Agent": UA, "Accept-Encoding": "gzip", **(headers or {})})

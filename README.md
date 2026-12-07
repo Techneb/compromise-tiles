@@ -295,6 +295,12 @@ none, this says so rather than guessing.
   DTM, 1 m (DataMapWales, LiDAR Data download). Contains public sector
   information licensed under the Open Government Licence v3.0; heights on
   OpenStreetMap's footprints.
+- Albuquerque, Mesa, Minneapolis, Saint Paul, Lexington, Sacramento, Fresno,
+  Milwaukee, San Juan: U.S. Geological Survey, 3D Elevation Program, lidar point
+  clouds (public domain); heights on OpenStreetMap's footprints.
+- Dublin: Laefer, D. F., Abuwarda, S., Vo, A.-V., Truong-Hong, L., Gharibi, H.,
+  Aerial Laser and Photogrammetry Survey of Dublin City, 2015, New York
+  University (CC BY 4.0); heights on OpenStreetMap's footprints.
 - Tokyo, Osaka: 3D City Model (Project PLATEAU), Tokyo 23 wards and Osaka
   City, 2025 editions, Ministry of Land, Infrastructure, Transport and
   Tourism (MLIT), processed into footprints and heights. Public Data

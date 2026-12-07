@@ -245,3 +245,61 @@ assert mt.building_source(cells_in(39.7392, -104.9903, 39.7392, -104.9903)[0]) =
 for city in ("San Antonio", "Atlanta", "New Orleans", "Aurora", "Colorado Springs"):
     row = next(b for b in mt.CITY_BUILDINGS if b["city"] == city)
     assert row["fetch"] is mt.usa_structures and row["combine"] == "metres" and city in mt.COMBINE
+# Point clouds (2026-12-07; numpy, laspy and lazrs from requirements.txt). Each fixture is real points cut from the
+# source around a tower: each 1 m pixel's highest first return, and a share of the returns that may be ground.
+from builder import buildings_points as bp
+def fixture_laz(name):
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", name)
+# USGS 3DEP: Minneapolis's 2022 survey to depth 10 around the IDS Center (Web Mercator, as its EPT nodes; every third
+# ground return): the tower,
+# 241 m to its roof, whose top the survey classes high noise (kept), reads 240.8 m at the 90th percentile of a 30 m square.
+asked.clear()
+patch(ept_info=lambda project: {"bounds": [-10489935, 5586056, -62690, -10363617, 5712374, 63628], "span": 128},
+      hierarchy_page=lambda project, key: {"0-0-0-0": 13138},
+      ept_node=lambda project, key: asked.append(key) or bp.las_points(bp.laspy.read(fixture_laz("minneapolis-ids.laz"))))
+height = lambda outline: bp.raster_height(outline, bp.scaled_mercator(44.97), bp.EPT_CHUNK,
+                                          lambda e0, n0: bp.ept_chunk("MN_CentralMissRiver_4_B22", 44.97, e0, n0))
+assert height(square_m(44.97597, -93.27230, 15)) == 240.81
+assert height(square_m(44.97597, -93.27230, 10)) and asked == ["0-0-0-0"]   # the chunk held
+# The hierarchy walk: a node meeting the box is kept down to the depth asked, a page asked only above it.
+pages = {"0-0-0-0": {"0-0-0-0": 5, "1-0-0-0": 3, "1-1-1-0": 4, "2-0-0-0": -1}, "2-0-0-0": {"2-0-0-0": 2, "3-0-0-0": 1}}
+walk = lambda box, depth, asked=[]: sorted(bp.ept_nodes([0, 0, 0, 8, 8, 8], box, lambda key: asked.append(key) or dict(pages[key]), depth))
+assert walk((0, 0, 1, 1), 3) == ["0-0-0-0", "1-0-0-0", "2-0-0-0", "3-0-0-0"]
+assert walk((5, 5, 6, 6), 3) == ["0-0-0-0", "1-1-1-0"]
+assert walk((0, 0, 1, 1), 2, asked := []) == ["0-0-0-0", "1-0-0-0", "2-0-0-0"] and "2-0-0-0" not in asked
+assert bp.deepest({"bounds": [0, 0, 0, 128_000, 128_000, 0], "span": 128}, 1.0) == 11   # 1,000 m / 2^11 = 0.49 m
+# The ground under a building is the ground around it; a roof wider than the reach reads as ground.
+nan = float("nan")
+assert bp.filled(bp.np.array([[1.0, nan, 3.0]])).tolist() == [[1.0, 2.0, 3.0]]
+assert bp.low_near(bp.np.array([[5.0, 9.0, 9.0, 9.0, 2.0]]), 1, 0).tolist() == [[5.0, 5.0, 9.0, 2.0, 2.0]]
+assert bp.low_near(bp.np.array([[nan, 4.0, -40.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0]]), 4, 50)[0, 2] == 4.0   # a reflection
+grid = bp.np.full(3, -bp.np.inf, bp.np.float32)
+bp.keep_max(grid, bp.np.array([0, 0, 2]), bp.np.array([4.0, 7.0, 1.0], bp.np.float32))
+assert grid.tolist() == [7.0, -bp.np.inf, 1.0]
+# Dublin: NYU's 2015 survey (Irish Grid; its classes are not ASPRS's, so the ground is the low end of the surface
+# within 60 m; every 200th return in the fixture, so none dropped here):
+# Liberty Hall, 59.4 m with its rooftop structures, reads 60.3 m at the 90th percentile of a 16 m square; no tile, none.
+patch(NYU_EVERY=1, nyu_url=lambda e0, n0: (e0, n0) == (316000, 234500) and "https://x/T_316000_234500.zip",
+      nyu_laz=lambda url, folder: fixture_laz("dublin-liberty-hall.laz"))
+assert bp.dublin_height(square_m(53.34846, -6.25533, 8)) == 60.3
+assert bp.dublin_height(square_m(53.3200, -6.2500, 8)) is None
+east, north = bp.irish_grid(53.34845, -6.25534)   # PROJ, EPSG:29902: 316234.505, 234529.190
+assert abs(east - 316234.505) < 0.01 and abs(north - 234529.190) < 0.01
+assert bp.nyu_tiles({"entries": [{"key": "nyu_2451_38607_manifest_T_316000_234500.zip", "links": {"content": "https://x/c"}},
+                                 {"key": "nyu_2451_38684_DublinLiDAR_Documentation.zip", "links": {"content": "https://x/d"}}]}) \
+       == {(316000, 234500): "https://x/c"}
+for city, lat, lon, source in (("Albuquerque", 35.0858, -106.6505, ("usgs_3dep", "NM_MRCOG_B1_2018", 35.09)),
+                               ("Minneapolis", 44.9759, -93.2723, ("usgs_3dep", "MN_CentralMissRiver_4_B22", 44.97)),
+                               ("Saint Paul", 44.9475, -93.0890, ("usgs_3dep", "MN_CentralMissRiver_5_B22", 44.95)),
+                               ("Mesa", 33.4152, -111.8315, ("usgs_3dep", "AZ_MaricopaPinal_1_2020", 33.4)),
+                               ("Lexington", 38.0475, -84.4975, ("usgs_3dep", "KY_Eastern_B1_2019", 38.04)),
+                               ("Sacramento", 38.5790, -121.4925, ("usgs_3dep", "USGS_LPC_CA_NoCAL_Wildfires_B5a_2018", 38.58)),
+                               ("Fresno", 36.7375, -119.7880, ("usgs_3dep", "CA_SanJoaquin_3_2021", 36.74)),
+                               ("Milwaukee", 43.0390, -87.9020, ("usgs_3dep", "USGS_LPC_WI_SEWRPC_2017_LAS_2019", 43.05)),
+                               ("San Juan", 18.4570, -66.0710, ("usgs_3dep", "USGS_LPC_PR_PRVI_E_2018", 18.46)),
+                               ("Dublin", 53.3486, -6.2547, ("dublin",))):
+    assert at(lat, lon) == city, (city, at(lat, lon))
+    row = next(b for b in mt.CITY_BUILDINGS if b["city"] == city)
+    assert row["fetch"].source == source and row["combine"] == "metres" and city in mt.COMBINE
+assert at(44.9800, -93.2000) == "OSM" and at(53.3400, -6.2950) == "OSM"   # Saint Paul's Midway, in Minneapolis's box; Kilmainham, west of the survey
+print("ok")
