@@ -2099,6 +2099,14 @@ try:
 finally: osmium.crop_of = real_crop_of
 print("ok (the store's crops: the area rule and the guard)")
 
+# crop()'s shape is a GeoJSON Feature: the runners' osmium 1.16 refuses a bare geometry (2026-12-06, every crop failed).
+shapes, real_osmium = [], osmium.osmium
+osmium.osmium = lambda *args: shapes.append(json.load(open(args[args.index("-p") + 1])))
+try: osmium.crop("in.pbf", [near], os.path.join(tempfile.mkdtemp(), "crop.pbf"))
+finally: osmium.osmium = real_osmium
+assert shapes[0]["type"] == "Feature" and shapes[0]["geometry"]["type"] == "MultiPolygon", shapes
+print("ok (crop's shape is a Feature)")
+
 # Geofabrik refusing a runner's connections (2026-11-21, 8 cities with no copy in the store yet): after the day before's,
 # openstreetmap.fr's copy of the same region, at Geofabrik's path without the region's own folder and with "_" for "-".
 assert osmium.mirror(URL) == MIRROR
