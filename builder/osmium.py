@@ -129,7 +129,8 @@ def crop(pbf, rects, out):
     boxes = crop_boxes(rects)
     shape = out + ".geojson"
     with open(shape, "w") as f:
-        json.dump({"type": "MultiPolygon", "coordinates": [[[[w, s], [e, s], [e, n], [w, n], [w, s]]] for s, w, n, e in boxes]}, f)
+        # A Feature: the runners' osmium (1.16, Ubuntu 24.04) refuses a bare geometry, which 1.19 accepts (2026-12-07).
+        json.dump({"type": "Feature", "properties": {}, "geometry": {"type": "MultiPolygon", "coordinates": [[[[w, s], [e, s], [e, n], [w, n], [w, s]]] for s, w, n, e in boxes]}}, f)
     try: osmium("extract", "-p", shape, "-s", "smart", "-S", "types=multipolygon,boundary,route,route_master", pbf,
                 "--generator", CROP_MARK + json.dumps(boxes), "-o", out, "--overwrite")
     finally: os.remove(shape)
