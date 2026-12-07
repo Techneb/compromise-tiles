@@ -5,9 +5,9 @@ from builder.shapes import combined, difference, footprints, from_floors, number
 from builder.formats import geopackage, shapefile
 from builder.extract import osm_buildings
 from builder.apis import arcgis, in_bbox, intersects, opendatasoft, socrata, wfs
-from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, estonia_lod1_buildings, gipuzkoa, hamburg, lod1_archive, plateau
+from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, estonia_lod1_buildings, gipuzkoa, hamburg, hessen_lod2, lod1_archive, plateau
 from builder.buildings_vector import mississauga, PALERMO_CTC
-from builder.buildings_measured import beer_sheva, czechia, flanders, lidar, naples, scotland, seattle, virginia_beach, wales, washington_dc, yarra
+from builder.buildings_measured import beer_sheva, czechia, flanders, florence, lidar, naples, scotland, seattle, virginia_beach, wales, washington_dc, yarra
 from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_QUEBEC, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
 
 def building_row(name, lat, lon, fetch, osm_on_error=False, boundary=None, combine=None):
@@ -331,6 +331,12 @@ CITY_BUILDINGS = [
     # Prague (2026-12-07): ČÚZK's DMP 1G less its DMR 5G on OSM's footprints (buildings_measured.czechia), held to the
     # city's boundary (IPR Praha's městské části, merged). City Tower reads 116 m at its top pixel.
     building_row("Prague", (49.9418, 50.1775), (14.2244, 14.7068), boundary=boundary("prague"), combine="metres", fetch=czechia),
+    # Frankfurt (2026-12-07): HVBG's 3D-Gebäudemodelle LoD2 (HVBG's terms: any use, no condition; credited as dl-de/by-2-0
+    # asks, the stricter reading), its 59 Stadtteil files read through the download centre's listing; held to the city, the union
+    # of Stadt Frankfurt am Main's 46 Stadtteile (dl-de/by-2-0; "frankfurt.geojson", the tiled area's, is OSM's), the box
+    # that outline's. The Commerzbank Tower reads 261.8 m, the Messeturm 256.2 m.
+    building_row("Frankfurt", (50.0153, 50.2272), (8.4727, 8.8005), boundary=boundary("frankfurt-stadt"), fetch=hessen_lod2(
+        "3D-Daten/3D-Gebäudemodelle/3D-Gebäudemodelle LoD2/Kreisfreie Stadt Frankfurt")),
     # Brno's Výška budov (data.brno.cz, CC BY): vyska_komp, metres (228 of 236 at náměstí Svobody).
     building_row("Brno", (49.1098, 49.2944), (16.4279, 16.7279), boundary=boundary("brno"), fetch=lambda r: footprints(arcgis(
         "https://services6.arcgis.com/fUWVlHWZNxUvTUh8/arcgis/rest/services/V%C3%BD%C5%A1ka_budov/FeatureServer/0", r,
@@ -489,6 +495,12 @@ CITY_BUILDINGS = [
     building_row("Washington DC", (38.7916, 38.996), (-77.1198, -76.9093), boundary=boundary("washington-dc"), combine="metres",
                  fetch=washington_dc),
     building_row("Naples", (40.7912, 40.9162), (14.1321, 14.3538), boundary=boundary("naples"), combine="metres", fetch=naples),
+    # Florence (2026-12-07): the Comune di Firenze's DSM and DTM Lidar 2023 (CC BY 4.0), 0.5 m, DSM minus DTM on OSM's
+    # footprints, each tile read by range from the two 1 GB zips; held to the Comune, the union of its 74 aree elementari
+    # 2021 (CC BY 4.0; "florence.geojson", the tiled area's, is OSM's), the box that outline's. Palazzo Vecchio's tower
+    # reads 93.9 m at its top pixel (94 m built), the Duomo's dome 114.0 m.
+    building_row("Florence", (43.7258, 43.8353), (11.1505, 11.3392), boundary=boundary("florence-comune"), combine="metres",
+                 fetch=florence),
     # Edinburgh: the Scottish Remote Sensing Portal's LiDAR for Scotland Phase V (2020–21, Open Government Licence v3),
     # DSM minus DTM at 0.5 m; the Scott Monument's spire reads 48.2 m (61 m built, its top pixel 57.5 m). ~1 min a km².
     building_row("Edinburgh", (55.8187, 56.0017), (-3.4496, -3.0776), boundary=boundary("edinburgh"), combine="metres", fetch=scotland),
