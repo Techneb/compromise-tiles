@@ -1,11 +1,11 @@
 """Building heights measured from elevation: lidar and other heights grids (London, Washington DC, Naples), USGS ground,
 Seattle, Virginia Beach, Yarra's meshes."""
-import array, functools, json, math, os
+import array, functools, json, math, os, struct
 from builder.cells import contains, padded
 from builder.net import download, get, get_range, SourceError, with_intermediate
 from builder.projections import bng, lcc, wgs84_to_tm, wgs84_to_utm
 from builder.shapes import building, from_floors, number, outer_rings
-from builder.formats import esri_ascii, geotiff, mesh_faces, tiff_block, tiff_tags
+from builder.formats import bigtiff_tags, esri_ascii, geotiff, mesh_faces, tiff_block, tiff_tags
 from builder.extract import osm_buildings
 from builder.apis import arcgis
 
@@ -212,6 +212,70 @@ def scotland_height(outline):
     return raster_height(outline, lambda lat, lon: tuple(2 * v for v in bng(lat, lon)), SRSP_CHUNK, srsp_chunk)
 
 scotland = on_osm(scotland_height)
+
+# Wales (2026-12-07): the Welsh Government's and Natural Resources Wales' LiDAR on DataMapWales ("LiDAR Data
+# download", Open Government Licence v3; no survey years stated): a DSM and a DTM at 1 m over all Wales, each one
+# BigTIFF COG of ~50 GB (British National Grid, 256 px DEFLATE tiles, -9999 where none) on a public blob store, no
+# WCS. The head's tags give the grid; the tile index (5 MB of offsets and 3 MB of sizes a file) is read by range a
+# tile row at a time, then the tiles a chunk needs, a row's run of them in one request.
+WALES = "https://dmwproductionblob.blob.core.windows.net/cogs/lidar/wales_{}_32bit_cog.tif"
+WALES_HEAD = 65_535   # the bytes a file's tags lie in
+WALES_CHUNK = 1000    # metres a chunk's side (4 MB a layer)
+WALES_GAP = 64        # bytes between two tiles one request still spans (GDAL's leader and trailer)
+_wales, _wales_file, _wales_rows = {}, {}, {}
+
+def wales_range(url, start, end): return get_range(url, start, end)[0]
+
+def wales_file(url):
+    """A file's byte order, tags and far arrays (bigtiff_tags), read once a run."""
+    if url not in _wales_file:
+        order, tags, far = bigtiff_tags(wales_range(url, 0, WALES_HEAD))
+        if tags.get(33550, (0, 0))[:2] != (1.0, 1.0) or tags.get(322) != tags.get(323) or not {324, 325} <= set(far):
+            raise SourceError(f"{url}: not a 1 m grid in square tiles")
+        _wales_file[url] = order, tags, far
+    return _wales_file[url]
+
+def wales_row(url, ty):
+    """One tile row's (offsets, sizes); a tile the survey left empty has size 0."""
+    if (url, ty) not in _wales_rows:
+        order, tags, far = wales_file(url)
+        across = -(-tags[256][0] // tags[322][0])
+        row = []
+        for tag in (324, 325):
+            at, _, code, size = far[tag]
+            row.append(struct.unpack(order + code * across, wales_range(url, at + ty * across * size, at + (ty + 1) * across * size - 1)))
+        _wales_rows[(url, ty)] = row
+    return _wales_rows[(url, ty)]
+
+def wales_grid(kind, e0, n0):
+    """One chunk of the DSM or the DTM (south-west corner e0, n0 in metres), as geotiff() answers, -9999 off the file."""
+    url = WALES.format(kind)
+    order, tags, _ = wales_file(url)
+    tw, width, height, c = tags[322][0], tags[256][0], tags[257][0], WALES_CHUNK
+    x0, y0 = round(e0 - tags[33922][3]), round(tags[33922][4] - n0 - c)   # the chunk's top-left pixel in the file
+    out = array.array("f", [-9999.0]) * (c * c)
+    for ty in range(max(0, y0 // tw), min(-(-height // tw), (y0 + c - 1) // tw + 1)):
+        offsets, sizes = wales_row(url, ty)
+        tiles = [tx for tx in range(max(0, x0 // tw), min(len(offsets), (x0 + c - 1) // tw + 1)) if sizes[tx]]
+        while tiles:
+            run = [tiles.pop(0)]
+            while tiles and 0 <= offsets[tiles[0]] - offsets[run[-1]] - sizes[run[-1]] <= WALES_GAP: run.append(tiles.pop(0))
+            span = wales_range(url, offsets[run[0]], offsets[run[-1]] + sizes[run[-1]] - 1)
+            for tx in run:
+                values = tiff_block(span[offsets[tx] - offsets[run[0]]:][:sizes[tx]], order, tags)
+                a, b = max(x0, tx * tw), min(x0 + c, tx * tw + tw, width)
+                for r in range(max(y0, ty * tw), min(y0 + c, ty * tw + tw, height)):
+                    out[(r - y0) * c + a - x0:(r - y0) * c + b - x0] = values[(r - ty * tw) * tw + a - tx * tw:(r - ty * tw) * tw + b - tx * tw]
+    return e0, n0 + c, c, c, out
+
+def wales_chunk(e0, n0):
+    def read():
+        return surface_less_ground(wales_grid("dsm", e0, n0), wales_grid("dtm", e0, n0), nodata=-9999)
+    return kept(_wales, (e0, n0), read, LIDAR_KEPT)
+
+def wales_height(outline): return raster_height(outline, bng, WALES_CHUNK, wales_chunk)
+
+wales = on_osm(wales_height)
 
 # The Città Metropolitana di Napoli's 2009 LiDAR (its SIT; no licence stated): a DSM and a DTM, 1 m Esri ASCII grids
 # in WGS84 / UTM 33N, 500 m tiles laid from 327 E, 244 N over Naples (the province's other two grids lie off the

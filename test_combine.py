@@ -212,6 +212,28 @@ assert next(b for b in mt.CITY_BUILDINGS if b["city"] == "Edinburgh")["fetch"] i
 # Edinburgh's centre within 0.3 m of OSTN15 (PROJ's grid, 2026-11-24).
 east, north = mt.bng(55.9533, -3.1883)
 assert abs(east - 325897.32) < 0.3 and abs(north - 674001.74) < 0.3
+# Cardiff and Swansea (2026-12-07): Wales's 1 m LiDAR, DSM minus DTM, read by HTTP range from two all-Wales BigTIFF
+# COGs (each fixture the four ranges a 64 m chunk asked of the real file: its head, a tile row's offsets and sizes,
+# the one tile): Swansea's Meridian Tower, 107 m to its tip, reads 88.4 m at the 90th percentile of a 12 m square.
+def wales_range(url, start, end):
+    kind = "dsm" if "_dsm_" in url else "dtm"
+    asked.append((kind, start, end))
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", f"wales-meridian-{kind}.bin"), "rb") as f:
+        blob = f.read()
+    size = int.from_bytes(blob[:4], "little")
+    at = next(o for s, e, o in json.loads(blob[4:4 + size]) if (s, e) == (start, end))
+    return blob[4 + size + at:][:end - start + 1]
+patch(WALES_CHUNK=64, WALES_HEAD=4095, wales_range=wales_range)
+asked.clear()
+assert mt.wales_height(square_m(51.6140, -3.9428, 6)) == 88.42
+assert len(asked) == 8 and mt.wales_height(square_m(51.6140, -3.9428, 5)) and len(asked) == 8   # chunk, rows and tags held
+try: mt.bigtiff_tags(b"II*\x00" + bytes(12)); raise AssertionError("a classic TIFF read as BigTIFF")
+except mt.SourceError: pass
+for city, lat, lon in (("Cardiff", 51.4816, -3.1791), ("Swansea", 51.6195, -3.9420)):
+    assert at(lat, lon) == city, (city, at(lat, lon))
+    row = next(b for b in mt.CITY_BUILDINGS if b["city"] == city)
+    assert row["fetch"] is mt.wales and row["combine"] == "metres" and city in mt.COMBINE
+assert at(51.4380, -3.1750) == "OSM" and at(51.6560, -3.8150) == "OSM"   # Penarth (Vale of Glamorgan), Neath Port Talbot
 print("ok")
 # The heights survey of 2026-12-06: 17 US cities on USA Structures (Houston's rule, combined, no guess), Aurora's row
 # before Denver's (whose box, held to no boundary, reaches Aurora's district), and four cities' own layers.

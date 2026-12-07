@@ -1146,5 +1146,17 @@
  "buildings/Rio de Janeiro": {
   "key": "-11494,-21624",
   "picked": "2026-12-06"
+ },
+ "buildings/Cardiff": {
+  "key": "25740,-1589",
+  "picked": "2026-12-07",
+  "combine": true,
+  "skip": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Swansea": {
+  "key": "25809,-1971",
+  "picked": "2026-12-07",
+  "combine": true,
+  "skip": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it"
  }
 }

@@ -219,10 +219,33 @@ def tiff_tags(raw):
         data = value if n * size <= 4 else raw[struct.unpack(order + "I", value)[0]:][:n * size]
         if len(data) < n * size: raise SourceError(f"TIFF tag {tag} lies past the bytes read")
         tags[tag] = struct.unpack(order + code * n, data[:n * size])
+    return order, one_band_float32(tags)
+
+def one_band_float32(tags):
+    """The tags, checked as a one-band float32 image without predictor, compressed in a way tiff_block reads."""
     if tags.get(258, (32,))[0] != 32 or tags.get(339, (1,))[0] != 3 or tags.get(317, (1,))[0] != 1 or tags.get(277, (1,))[0] != 1:
         raise SourceError("not a one-band float32 GeoTIFF without predictor")
     if tags.get(259, (1,))[0] not in (1, 5, 8, 32946): raise SourceError(f"TIFF compression {tags[259][0]}")
-    return order, tags
+    return tags
+
+def bigtiff_tags(raw):
+    """A BigTIFF's byte order, its first image's tags (as tiff_tags gives them) and, for each array whose values lie
+    past `raw` (the file's head: a country's tile offsets run to megabytes), where it lies: tag → (file offset, count,
+    struct code, size), to be read by range a slice at a time."""
+    order = {b"II": "<", b"MM": ">"}.get(raw[:2])
+    if not order or struct.unpack_from(order + "HHH", raw, 2) != (43, 8, 0): raise SourceError("not a BigTIFF")
+    at, = struct.unpack_from(order + "Q", raw, 8)
+    count, = struct.unpack_from(order + "Q", raw, at)
+    tags, far = {}, {}
+    for k in range(count):
+        tag, kind, n, value = struct.unpack_from(order + "HHQ8s", raw, at + 8 + 20 * k)
+        code, size = {1: ("B", 1), 3: ("H", 2), 4: ("I", 4), 12: ("d", 8), 16: ("Q", 8)}.get(kind, (None, 0))
+        if code is None: continue
+        if n * size <= 8: tags[tag] = struct.unpack(order + code * n, value[:n * size]); continue
+        offset, = struct.unpack(order + "Q", value)
+        if offset + n * size <= len(raw): tags[tag] = struct.unpack(order + code * n, raw[offset:offset + n * size])
+        else: far[tag] = (offset, n, code, size)
+    return order, one_band_float32(tags), far
 
 def tiff_block(block, order, tags):
     """One strip's or tile's float32 values, decompressed."""

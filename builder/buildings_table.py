@@ -7,7 +7,7 @@ from builder.extract import osm_buildings
 from builder.apis import arcgis, in_bbox, intersects, opendatasoft, socrata, wfs
 from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, estonia_lod1_buildings, gipuzkoa, hamburg, lod1_archive, plateau
 from builder.buildings_vector import mississauga, PALERMO_CTC
-from builder.buildings_measured import beer_sheva, lidar, naples, scotland, seattle, virginia_beach, washington_dc, yarra
+from builder.buildings_measured import beer_sheva, lidar, naples, scotland, seattle, virginia_beach, wales, washington_dc, yarra
 from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_QUEBEC, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
 
 def building_row(name, lat, lon, fetch, osm_on_error=False, boundary=None, combine=None):
@@ -487,6 +487,11 @@ CITY_BUILDINGS = [
     # Glasgow (2026-12-06): Edinburgh's fetch, as Phase V's 50 cm grids cover the city (NS56NE, NS66SW answered), held to
     # Glasgow City, ONS Local Authority Districts (December 2025) BFC simplified to 2 m ("-ons": cities.json holds OSM's).
     building_row("Glasgow", (55.7812, 55.9297), (-4.3924, -4.0717), boundary=boundary("glasgow-ons"), combine="metres", fetch=scotland),
+    # Cardiff and Swansea (2026-12-07): the Welsh Government's and NRW's 1 m LiDAR on DataMapWales (OGL v3), DSM minus
+    # DTM on OSM's footprints like England's, read by range from the two all-Wales COGs; each held to its council, ONS
+    # Local Authority Districts (December 2025) BFC simplified to 2 m, the box that outline's.
+    building_row("Cardiff", (51.375, 51.5605), (-3.3438, -3.0689), boundary=boundary("cardiff-ons"), combine="metres", fetch=wales),
+    building_row("Swansea", (51.5358, 51.7742), (-4.3336, -3.8427), boundary=boundary("swansea-ons"), combine="metres", fetch=wales),
     # Wired 2026-10-05 (the heights survey of 2026-10-04). Toronto: Vaughan's GTA GeoPackage again (heightmax on all
     # 928,813 footprints; one download serves both rows), the box the City's boundary's and held to it (toronto.geojson,
     # the permit row's): York University is in, Mississauga, Markham and Pickering stay OSM. After Vaughan, whose box
