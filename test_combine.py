@@ -4,7 +4,7 @@ fixtures/<city>.json: OpenStreetMap's buildings (osm_buildings(rect, tagged=True
 features, fetched 2026-10-02 in three small boxes each: Bratislava's Old Town Hall, the Manderla block,
 Nivy Tower; Oakland's City Hall, the Laconia Apartments, the Ordway Building. fixtures/london.json: OSM's buildings
 in one 64 m lidar chunk of a Walthamstow terrace, beside the WCS's answers for it and for 30 St Mary Axe."""
-import json, math, os, tempfile
+import json, math, os, tempfile, zipfile
 import make_tiles as mt
 from builder import patch
 from make_tiles import cells_in, path, read
@@ -234,6 +234,55 @@ for city, lat, lon in (("Cardiff", 51.4816, -3.1791), ("Swansea", 51.6195, -3.94
     row = next(b for b in mt.CITY_BUILDINGS if b["city"] == city)
     assert row["fetch"] is mt.wales and row["combine"] == "metres" and city in mt.COMBINE
 assert at(51.4380, -3.1750) == "OSM" and at(51.6560, -3.8150) == "OSM"   # Penarth (Vale of Glamorgan), Neath Port Talbot
+# Florence (2026-12-07): the Comune's Lidar 2023, DSM minus DTM at 0.5 m from 500 m Esri ASCII tiles (cut to 32 m here,
+# around Palazzo Vecchio's tower, 94 m built, its top pixel 93.9 m: the fixtures' corners in half metres); a tile the zips lack, no height.
+# The tiles are Deflate64 members of two 1 GB zips, read by range: a real small one (the DTM's 32_684500_4851500,
+# its local header and data) inflates through funzip to a grid cut short at the city's edge, its corner the first
+# cell's centre less half a cell.
+FIXTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures")
+def florence_tile(kind, e0, n0):
+    if (e0, n0) != (1363136, 9697408): return None
+    with open(os.path.join(FIXTURES, f"florence-{e0}-{n0}-{kind}.asc"), "rb") as f:
+        west, north, *grid = mt.esri_ascii(f.read())
+    return (2 * west, 2 * north, *grid)
+patch(FLORENCE_TILE=64, florence_tile=florence_tile)
+assert abs(mt.florence_height(square_m(43.76930, 11.25599, 1.5)) - 89.15) < 0.01   # its belfry, 3 m square
+assert mt.florence_height(square_m(43.7800, 11.2500, 5)) is None
+with open(os.path.join(FIXTURES, "florence-684500-4851500-dtm.bin"), "rb") as f: member = f.read()
+patch(florence_range=lambda url, start, end: member[start - 822522530:end - 822522530 + 1])
+info = zipfile.ZipInfo("32_684500_4851500.ASC")
+info.header_offset, info.compress_size = 822522530, 1358
+west, north, width, height, values = mt.esri_ascii(mt.funzipped(mt.member_bytes("https://f/MDT.zip", info)))
+assert (west, north, width, height) == (684500.0, 4851521.5, 23, 43) and abs(values[0] - 96.16) < 1e-4 and values[1] == float("-inf")
+assert mt.placed("Florence lidar", (2 * west, 2 * north, width, height, values), 1369000, 9703000, 1000)[4][957_000] == values[0]
+assert mt.half_metre_tiles([info, zipfile.ZipInfo("readme.txt")]) == {(1369000, 9703000): info}
+try: mt.funzipped(member[:500]); raise AssertionError("a member cut short inflated")
+except mt.SourceError: pass
+assert at(43.7693, 11.2560) == "Florence" and at(43.8320, 11.1990) == "OSM"   # Sesto Fiorentino, inside the box
+row = next(b for b in mt.CITY_BUILDINGS if b["city"] == "Florence")
+assert row["fetch"] is mt.florence and row["combine"] == "metres" and "Florence" in mt.COMBINE
+# Frankfurt (2026-12-07): HVBG's LoD2, one zip a Stadtteil listed by the download centre's JSON API (pages of 20, each
+# URI under the listing's day); the fixture is Bezirk 1's file cut to the Commerzbank Tower (its two parts, 224.5 and
+# 261.8 m), its envelope the whole Bezirk's. A box off the envelope opens no file.
+pages = {1: {"downloads": [{"downloadLink": {"uri": "/downloadcenter/20261208/LoD2/Frankfurt Bezirk 1-LoD2.zip"}}],
+             "paging": {"total": 21, "pageSize": 20}},
+         2: {"downloads": [{"downloadLink": {"uri": "/downloadcenter/20261208/LoD2/Main-LoD2.zip"}}], "paging": {"total": 21, "pageSize": 20}}}
+asked.clear()
+def hessen_get(url, parse=None, **k):
+    asked.append(url)
+    return {"searchresult": pages[int(url.rsplit("=", 1)[1])]}
+patch(get=hessen_get)
+assert mt.hessen_listing("3D-Daten/LoD2/Kreisfreie Stadt Frankfurt") == [
+    "https://gds.hessen.de/downloadcenter/20261208/LoD2/Frankfurt%20Bezirk%201-LoD2.zip", "https://gds.hessen.de/downloadcenter/20261208/LoD2/Main-LoD2.zip"]
+assert asked[0].endswith("path=3D-Daten%2FLoD2%2FKreisfreie+Stadt+Frankfurt&page=1") and len(asked) == 2
+patch(hessen_listing=lambda folder: ["https://h/Frankfurt%20Bezirk%201-LoD2.zip"],
+      download=lambda url, folder, max_days=6, headers=None: os.path.join(FIXTURES, "frankfurt-bezirk-1-lod2.zip"))
+fetch = mt.hessen_lod2("Frankfurt")
+assert sorted(b["height"] for b in fetch((50.1105, 8.6735, 50.1115, 8.6745))) == [224.5, 261.8]
+assert fetch((50.1700, 8.6700, 50.1710, 8.6710)) == [] and len(mt._hessen) == 1
+assert mt.citygml_extent(b'<gml:lowerCorner srsDimension="3">1 2 3</gml:lowerCorner><gml:upperCorner>4 5 6</gml:upperCorner>') == (1, 2, 4, 5)
+assert at(50.1103, 8.6743) == "Frankfurt" and at(50.1000, 8.7700) != "Frankfurt"   # Offenbach, inside the box
+assert next(b for b in mt.CITY_BUILDINGS if b["city"] == "Frankfurt")["combine"] is None
 print("ok")
 # The heights survey of 2026-12-06: 17 US cities on USA Structures (Houston's rule, combined, no guess), Aurora's row
 # before Denver's (whose box, held to no boundary, reaches Aurora's district), and four cities' own layers.

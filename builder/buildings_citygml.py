@@ -1,6 +1,7 @@
-"""Building feeds in CityGML and its relatives (Hamburg, Gipuzkoa, Espoo, Estonia, PLATEAU)."""
-import gzip, io, math, os, urllib.error, urllib.parse, urllib.request, xml.etree.ElementTree as ET, zipfile
+"""Building feeds in CityGML and its relatives (Hamburg, Gipuzkoa, Espoo, Estonia, PLATEAU, Hesse)."""
+import gzip, io, json, math, os, re, urllib.error, urllib.parse, urllib.request, xml.etree.ElementTree as ET, zipfile
 from builder.net import download, get, get_json, SourceError
+from builder.buildings_measured import kept
 from builder.projections import cs92_to_wgs84, GK25, lcc3301_to_wgs84, tm_to_wgs84, utm_to_wgs84, wgs84_to_tm, wgs84_to_utm
 from builder.shapes import building, from_floors, number, triangles_outline, vertex
 
@@ -153,6 +154,66 @@ def citygml_archive(url, name, km):
                     member = next((m for m in z.namelist() if m.endswith(name.format(e=x, n=y))), None)
                     _citygml[key] = citygml_buildings(z.read(member)) if member else []
                 out += [b for b in _citygml[key] if any(s <= p["latitude"] <= n and w <= p["longitude"] <= e for p in b["outline"])]
+        return out
+    return fetch
+
+# HVBG's 3D-Gebäudemodelle LoD2 (Hesse, 2026-12-07): CityGML 1.0 in ETRS89 / UTM 32N, measuredHeight in metres, one zip
+# a Stadtteil (Frankfurt: 59, 514 MB in all), listed by the download centre's keyless JSON API, 20 a page. A file's URI
+# holds the listing's day (/downloadcenter/<yyyymmdd>/…), so it is read from the listing, never written down. Each file
+# is downloaded once a run (kept a month, by name), its extent read from the GML's envelope, and parsed the first time
+# a box meets that extent (HESSEN_KEPT held).
+HESSEN_LISTING = "https://gds.hessen.de/INTERSHOP/rest/WFS/HLBG-Geodaten-Site/-/downloadcenter?path={}&page={}"
+HESSEN_FILES = "https://gds.hessen.de"
+HESSEN_KEPT = 12
+_hessen_index = {}   # folder → [(zip file, GML member, (west, south, east, north) in UTM metres)]
+_hessen = {}         # (zip file, GML member) → its buildings
+
+def hessen_listing(folder):
+    """The download URLs of one folder of the download centre, every page of it."""
+    urls, page = [], 1
+    while True:
+        found = get(HESSEN_LISTING.format(urllib.parse.quote_plus(folder), page), parse=json.loads,
+                    headers={"Accept": "application/json"})["searchresult"]
+        urls += [HESSEN_FILES + urllib.parse.quote(d["downloadLink"]["uri"]) for d in found.get("downloads") or []]
+        if page * found["paging"]["pageSize"] >= found["paging"]["total"]: return urls
+        page += 1
+
+def citygml_extent(head):
+    """(west, south, east, north) of a CityGML file's first gml:Envelope, from its first bytes."""
+    corners = [re.search(rb"<gml:%sCorner[^>]*>([^<]+)<" % c, head) for c in (b"lower", b"upper")]
+    if not all(corners): raise SourceError("CityGML with no envelope in its head")
+    (west, south), (east, north) = (tuple(float(v) for v in c.group(1).split()[:2]) for c in corners)
+    return west, south, east, north
+
+def hessen_files(folder):
+    """Each file of the folder, downloaded (kept a month), with its GML member and that member's extent."""
+    if folder not in _hessen_index:
+        index = []
+        for url in hessen_listing(folder):
+            file = download(url, os.path.join("extracts", "citygml", "hessen"), max_days=30)
+            with zipfile.ZipFile(file) as z:
+                member = next(m for m in z.namelist() if m.lower().endswith(".gml"))
+                with z.open(member) as f: index.append((file, member, citygml_extent(f.read(4096))))
+        _hessen_index[folder] = index
+    return _hessen_index[folder]
+
+def hessen_buildings(file, member):
+    """One Stadtteil's buildings, parsed once and held (the HESSEN_KEPT most recent)."""
+    def read():
+        with zipfile.ZipFile(file) as z: return citygml_buildings(z.read(member))
+    return kept(_hessen, (file, member), read, HESSEN_KEPT)
+
+def hessen_lod2(folder):
+    """A fetch over one folder of HVBG's LoD2 files (a Kreisfreie Stadt's Stadtteile): the buildings of each file whose
+    extent meets the box, those with a vertex in it."""
+    def fetch(rect):
+        s, w, n, e = rect
+        xs, ys = zip(*(wgs84_to_utm(la, lo, 32) for la in (s, n) for lo in (w, e)))
+        out = []
+        for file, member, (west, south, east, north) in hessen_files(folder):
+            if west > max(xs) or east < min(xs) or south > max(ys) or north < min(ys): continue
+            out += [b for b in hessen_buildings(file, member)
+                    if any(s <= p["latitude"] <= n and w <= p["longitude"] <= e for p in b["outline"])]
         return out
     return fetch
 
