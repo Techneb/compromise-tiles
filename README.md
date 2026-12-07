@@ -27,7 +27,7 @@ Tiles are served from `https://tiles.alephb.uk/tiles/<layer>/<key>.json`, gzippe
 - `venues/`: name, point, kind and outdoor seating of bars, cafés and restaurants, with optional OpenStreetMap details (and Overture Places' in some cities).
 - `streets/`, `streets-main/` and `numbers/`: street lines, main roads only, and house-number ranges.
 - `places/` and `boundaries/`: neighbourhood names, points and outlines.
-- `transit/`: metro, tram, rail, bus and cable car lines with their stops.
+- `transit/`: metro, tram, rail, bus and cable car lines with their stops (OpenStreetMap's routes, or a city's own GTFS feed where OpenStreetMap maps none).
 
 The street, place and transit layers exist only for the areas marked `"streets": true` in `cities.json`. A cell with nothing in a layer has no file there. [FORMAT.md](FORMAT.md) describes the rows of each layer, and [BUILDINGS.md](BUILDINGS.md) the building footprints.
 
@@ -63,6 +63,9 @@ none, this says so rather than guessing.
   published under the ODbL (share-alike).
 - name-suggestion-index (chain names and cuisines of venues/): © name-suggestion-index contributors,
   BSD 3-Clause. Its notice is kept in `nsi_brands.json`.
+
+**Transit lines (`transit/`) from a city's GTFS feed**
+- Memphis: Memphis Area Transit Authority (MATA), GTFS feed (licence not stated by the publisher).
 
 **Venues in the cities with Overture Places**
 - Overture Maps Foundation, Overture Places (kinds of bar, chains and closures of the venues): CDLA-Permissive 2.0.
@@ -193,6 +196,9 @@ none, this says so rather than guessing.
 - Houston: City of Houston, Houston Health Department, Food Establishments with
   HDHHS Approved Dog Patios (Open Data Commons Attribution License); placed once
   with the US Census Bureau's geocoder (public domain).
+- Winnipeg: City of Winnipeg, Seasonal Patios (data.winnipeg.ca), Canada Open
+  Government Licence; placed once with Apple's geocoder where the record has no
+  point.
 
 **Municipal boundaries (`boundaries/`, a permit feed held to its own city)**
 - Toronto: City of Toronto, Regional Municipal Boundary. Contains
