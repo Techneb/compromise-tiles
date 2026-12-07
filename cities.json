@@ -2833,43 +2833,14 @@
   },
   {
     "city": "Lahore",
-    "district": "Lahore (Gulberg, MM Alam Road)",
+    "district": "Lahore (whole district)",
     "box": [
-      31.5004,
-      74.3417,
-      31.5144,
-      74.3581
-    ]
-  },
-  {
-    "city": "Lahore",
-    "district": "Lahore (Gulberg Main Market)",
-    "box": [
-      31.5172,
-      74.3379,
-      31.5312,
-      74.3543
-    ]
-  },
-  {
-    "city": "Lahore",
-    "district": "Lahore (Walled City)",
-    "box": [
-      31.5802,
-      74.3034,
-      31.5942,
-      74.3198
-    ]
-  },
-  {
-    "city": "Lahore",
-    "district": "Lahore (Mall Road)",
-    "box": [
-      31.5485,
-      74.3242,
-      31.5625,
-      74.3406
-    ]
+      31.2559,
+      74.0034,
+      31.7167,
+      74.6412
+    ],
+    "boundary": "boundaries/lahore.geojson"
   },
   {
     "city": "Bangalore",
@@ -2995,23 +2966,14 @@
   },
   {
     "city": "Naucalpan de Ju\u00e1rez",
-    "district": "Naucalpan de Ju\u00e1rez (Ciudad Sat\u00e9lite)",
+    "district": "Naucalpan de Ju\u00e1rez (whole municipality + the old core)",
     "box": [
-      19.5026,
-      -99.2416,
-      19.5166,
-      -99.2268
-    ]
-  },
-  {
-    "city": "Naucalpan de Ju\u00e1rez",
-    "district": "Naucalpan de Ju\u00e1rez (Toreo)",
-    "box": [
-      19.4474,
-      -99.2245,
-      19.4614,
-      -99.2097
-    ]
+      19.412,
+      -99.4141,
+      19.5368,
+      -99.2068
+    ],
+    "boundary": "boundaries/naucalpan.geojson"
   },
   {
     "city": "Bradford",
@@ -3813,13 +3775,14 @@
   {
     "city": "Kharkiv",
     "streets": true,
-    "district": "Kharkiv (Centre (Sumska))",
+    "district": "Kharkiv (whole municipality)",
     "box": [
-      49.9953,
-      36.2209,
-      50.0093,
-      36.2427
-    ]
+      49.8783,
+      36.1055,
+      50.1047,
+      36.4555
+    ],
+    "boundary": "boundaries/kharkiv.geojson"
   },
   {
     "city": "Malm\u00f6",
@@ -3848,24 +3811,26 @@
   {
     "city": "Lviv",
     "streets": true,
-    "district": "Lviv (Old Town (Rynok))",
+    "district": "Lviv (whole municipality)",
     "box": [
-      49.8349,
-      24.0205,
-      49.8489,
-      24.0423
-    ]
+      49.7679,
+      23.8572,
+      49.993,
+      24.1949
+    ],
+    "boundary": "boundaries/lviv.geojson"
   },
   {
     "city": "Puebla",
     "streets": true,
-    "district": "Puebla (Centro Hist\u00f3rico)",
+    "district": "Puebla (whole municipality)",
     "box": [
-      19.0362,
-      -98.2057,
-      19.0502,
-      -98.1909
-    ]
+      18.8367,
+      -98.2942,
+      19.231,
+      -98.0202
+    ],
+    "boundary": "boundaries/puebla.geojson"
   },
   {
     "city": "Cardiff",
@@ -4057,24 +4022,14 @@
   {
     "city": "Odesa",
     "streets": true,
-    "district": "Odesa (Centre (Derybasivska))",
+    "district": "Odesa (whole municipality + the old core)",
     "box": [
-      46.48,
-      30.7313,
-      46.494,
-      30.7517
-    ]
-  },
-  {
-    "city": "Odesa",
-    "streets": true,
-    "district": "Odesa (Arcadia)",
-    "box": [
-      46.425,
-      30.7498,
-      46.439,
-      30.7702
-    ]
+      46.3431,
+      30.6118,
+      46.6042,
+      30.8149
+    ],
+    "boundary": "boundaries/odesa.geojson"
   },
   {
     "city": "Canberra",
@@ -4156,24 +4111,14 @@
   {
     "city": "Guatemala City",
     "streets": true,
-    "district": "Guatemala City (Zona 1 (Sexta Avenida))",
+    "district": "Guatemala City (whole municipality)",
     "box": [
-      14.6353,
-      -90.5202,
-      14.6493,
-      -90.5058
-    ]
-  },
-  {
-    "city": "Guatemala City",
-    "streets": true,
-    "district": "Guatemala City (Zona 10 (Zona Viva))",
-    "box": [
-      14.591,
-      -90.5202,
-      14.605,
-      -90.5058
-    ]
+      14.5371,
+      -90.5791,
+      14.7132,
+      -90.3803
+    ],
+    "boundary": "boundaries/guatemala-city.geojson"
   },
   {
     "city": "Managua",
@@ -4222,24 +4167,14 @@
   {
     "city": "Santo Domingo",
     "streets": true,
-    "district": "Santo Domingo (Zona Colonial)",
+    "district": "Santo Domingo (whole Distrito Nacional + the old core)",
     "box": [
-      18.4682,
-      -69.8908,
-      18.4822,
-      -69.876
-    ]
-  },
-  {
-    "city": "Santo Domingo",
-    "streets": true,
-    "district": "Santo Domingo (Piantini)",
-    "box": [
-      18.465,
-      -69.9469,
-      18.479,
-      -69.9321
-    ]
+      18.4227,
+      -69.9993,
+      18.5476,
+      -69.8746
+    ],
+    "boundary": "boundaries/santo-domingo.geojson"
   },
   {
     "city": "Leicester",
@@ -4345,13 +4280,14 @@
   {
     "city": "Villa Nueva",
     "streets": true,
-    "district": "Villa Nueva (Centro de Villa Nueva)",
+    "district": "Villa Nueva (whole municipality)",
     "box": [
-      14.5244,
-      -90.6036,
-      14.5384,
-      -90.5892
-    ]
+      14.4809,
+      -90.6686,
+      14.5851,
+      -90.5497
+    ],
+    "boundary": "boundaries/villa-nueva.geojson"
   },
   {
     "city": "Tijuana",
@@ -4367,35 +4303,26 @@
   {
     "city": "Vinnytsia",
     "streets": true,
-    "district": "Vinnytsia (Centre (Soborna))",
+    "district": "Vinnytsia (whole municipality)",
     "box": [
-      49.227,
-      28.4581,
-      49.241,
-      28.4795
-    ]
+      49.1775,
+      28.3679,
+      49.316,
+      28.7523
+    ],
+    "boundary": "boundaries/vinnytsia.geojson"
   },
   {
     "city": "Veracruz",
     "streets": true,
-    "district": "Veracruz (Centro Hist\u00f3rico)",
+    "district": "Veracruz (whole municipality + the old core)",
     "box": [
-      19.1932,
-      -96.1455,
-      19.2072,
-      -96.1307
-    ]
-  },
-  {
-    "city": "Veracruz",
-    "streets": true,
-    "district": "Veracruz (Boca del R\u00edo)",
-    "box": [
-      19.1039,
-      -96.1288,
-      19.1179,
+      19.102,
+      -96.3397,
+      19.2653,
       -96.114
-    ]
+    ],
+    "boundary": "boundaries/veracruz.geojson"
   },
   {
     "city": "Bari",
@@ -4455,24 +4382,14 @@
   {
     "city": "Monterrey",
     "streets": true,
-    "district": "Monterrey (Barrio Antiguo)",
+    "district": "Monterrey (whole municipality + the old core)",
     "box": [
-      25.6607,
-      -100.3177,
-      25.6747,
-      -100.3021
-    ]
-  },
-  {
-    "city": "Monterrey",
-    "streets": true,
-    "district": "Monterrey (San Pedro Garza Garc\u00eda)",
-    "box": [
-      25.6573,
-      -100.4101,
-      25.6713,
-      -100.3945
-    ]
+      25.4821,
+      -100.4434,
+      25.7974,
+      -100.1674
+    ],
+    "boundary": "boundaries/monterrey.geojson"
   },
   {
     "city": "Tampa",
@@ -4545,24 +4462,14 @@
   {
     "city": "Dnipro",
     "streets": true,
-    "district": "Dnipro (Centre (Yavornytskoho))",
+    "district": "Dnipro (whole municipality)",
     "box": [
-      48.4567,
-      35.0425,
-      48.4707,
-      35.0637
-    ]
-  },
-  {
-    "city": "Dnipro",
-    "streets": true,
-    "district": "Dnipro (Embankment)",
-    "box": [
-      48.452,
-      35.0534,
-      48.466,
-      35.0746
-    ]
+      48.3523,
+      34.7497,
+      48.5766,
+      35.2421
+    ],
+    "boundary": "boundaries/dnipro.geojson"
   },
   {
     "city": "Constan\u021ba",
@@ -4655,24 +4562,14 @@
   {
     "city": "Toluca",
     "streets": true,
-    "district": "Toluca (Centro Hist\u00f3rico)",
+    "district": "Toluca (whole municipality + the old core)",
     "box": [
-      19.2858,
-      -99.6625,
-      19.2998,
-      -99.6477
-    ]
-  },
-  {
-    "city": "Toluca",
-    "streets": true,
-    "district": "Toluca (Metepec)",
-    "box": [
-      19.2322,
-      -99.5968,
-      19.2462,
-      -99.582
-    ]
+      19.0764,
+      -99.7824,
+      19.4923,
+      -99.5286
+    ],
+    "boundary": "boundaries/toluca.geojson"
   },
   {
     "city": "M\u00e9rida",
@@ -4808,13 +4705,14 @@
   },
   {
     "city": "Ciudad Nezahualcoyotl",
-    "district": "Ciudad Nezahualcoyotl (Avenida Carmelo P\u00e9rez)",
+    "district": "Ciudad Nezahualcoyotl (whole municipality)",
     "box": [
-      19.3937,
-      -99.0044,
-      19.4077,
-      -98.9896
-    ]
+      19.3662,
+      -99.068,
+      19.4988,
+      -98.9658
+    ],
+    "boundary": "boundaries/nezahualcoyotl.geojson"
   },
   {
     "city": "Tulsa",
@@ -4928,13 +4826,14 @@
   {
     "city": "Xalapa de Enr\u00edquez",
     "streets": true,
-    "district": "Xalapa de Enr\u00edquez (Centro)",
+    "district": "Xalapa de Enr\u00edquez (whole municipality)",
     "box": [
-      19.5211,
-      -96.9306,
-      19.5351,
-      -96.9158
-    ]
+      19.4845,
+      -96.9709,
+      19.5995,
+      -96.799
+    ],
+    "boundary": "boundaries/xalapa.geojson"
   },
   {
     "city": "Oklahoma City",
@@ -4994,13 +4893,14 @@
   {
     "city": "Kryvyi Rih",
     "streets": true,
-    "district": "Kryvyi Rih (Centre)",
+    "district": "Kryvyi Rih (whole municipality)",
     "box": [
-      47.903,
-      33.3796,
-      47.917,
-      33.4004
-    ]
+      47.6504,
+      33.1407,
+      48.1955,
+      33.5989
+    ],
+    "boundary": "boundaries/kryvyi-rih.geojson"
   },
   {
     "city": "Logan City",
@@ -5027,13 +4927,14 @@
   {
     "city": "Zaporizhzhia",
     "streets": true,
-    "district": "Zaporizhzhia (Centre (Sobornyi))",
+    "district": "Zaporizhzhia (whole municipality)",
     "box": [
-      47.843,
-      35.1071,
-      47.857,
-      35.1279
-    ]
+      47.7525,
+      34.9869,
+      47.9544,
+      35.3691
+    ],
+    "boundary": "boundaries/zaporizhzhia.geojson"
   },
   {
     "city": "Santiago de Cuba",
@@ -5047,13 +4948,14 @@
   },
   {
     "city": "Tonal\u00e1",
-    "district": "Tonal\u00e1 (Avenida R\u00edo Nilo)",
+    "district": "Tonal\u00e1 (whole municipality + the old core)",
     "box": [
-      20.6349,
-      -103.2851,
-      20.6489,
-      -103.2701
-    ]
+      20.534,
+      -103.2868,
+      20.7056,
+      -103.137
+    ],
+    "boundary": "boundaries/tonala.geojson"
   },
   {
     "city": "Holgu\u00edn",
@@ -5188,23 +5090,14 @@
   },
   {
     "city": "Lagos",
-    "district": "Lagos (Victoria Island)",
+    "district": "Lagos (whole city: the 16 metropolitan LGAs)",
     "box": [
-      6.4314,
-      3.4313,
-      6.4454,
-      3.4453
-    ]
-  },
-  {
-    "city": "Lagos",
-    "district": "Lagos (Ikeja)",
-    "box": [
-      6.5944,
-      3.3451,
-      6.6084,
-      3.3591
-    ]
+      6.3901,
+      3.047,
+      6.6984,
+      3.6731
+    ],
+    "boundary": "boundaries/lagos.geojson"
   },
   {
     "city": "Kolkata",

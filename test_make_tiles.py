@@ -520,6 +520,39 @@ for city, (lat, lon) in (("Bucharest", (44.41, 26.17)), ("Manchester", (53.445, 
     assert e["box"][0] <= s and e["box"][1] <= w and n <= e["box"][2] and e_ <= e["box"][3], city
     assert all(contains(shape, c.lat, c.lon) for b in old[city] for c in cells_in(*b)), city
     assert contains(shape, lat, lon) and "whole" in e["district"] and e["streets"] is True, city
+# 2026-12-07, whole-city batch 1: twenty cores become one entry each, the official municipality (OCHA COD-AB: Kartographia,
+# INEGI, CONRED, ONE, OSGOF, PBS) united with every cell of the old district boxes; a point outside the old boxes is in.
+old = {
+    "Kharkiv": [(49.9953, 36.2209, 50.0093, 36.2427)],
+    "Odesa": [(46.48, 30.7313, 46.494, 30.7517), (46.425, 30.7498, 46.439, 30.7702)],
+    "Dnipro": [(48.4567, 35.0425, 48.4707, 35.0637), (48.452, 35.0534, 48.466, 35.0746)],
+    "Zaporizhzhia": [(47.843, 35.1071, 47.857, 35.1279)],
+    "Lviv": [(49.8349, 24.0205, 49.8489, 24.0423)],
+    "Kryvyi Rih": [(47.903, 33.3796, 47.917, 33.4004)],
+    "Vinnytsia": [(49.227, 28.4581, 49.241, 28.4795)],
+    "Ciudad Nezahualcoyotl": [(19.3937, -99.0044, 19.4077, -98.9896)],
+    "Puebla": [(19.0362, -98.2057, 19.0502, -98.1909)],
+    "Monterrey": [(25.6607, -100.3177, 25.6747, -100.3021), (25.6573, -100.4101, 25.6713, -100.3945)],
+    "Naucalpan de Juárez": [(19.5026, -99.2416, 19.5166, -99.2268), (19.4474, -99.2245, 19.4614, -99.2097)],
+    "Tonalá": [(20.6349, -103.2851, 20.6489, -103.2701)],
+    "Toluca": [(19.2858, -99.6625, 19.2998, -99.6477), (19.2322, -99.5968, 19.2462, -99.582)],
+    "Xalapa de Enríquez": [(19.5211, -96.9306, 19.5351, -96.9158)],
+    "Veracruz": [(19.1932, -96.1455, 19.2072, -96.1307), (19.1039, -96.1288, 19.1179, -96.114)],
+    "Guatemala City": [(14.6353, -90.5202, 14.6493, -90.5058), (14.591, -90.5202, 14.605, -90.5058)],
+    "Villa Nueva": [(14.5244, -90.6036, 14.5384, -90.5892)],
+    "Santo Domingo": [(18.4682, -69.8908, 18.4822, -69.876), (18.465, -69.9469, 18.479, -69.9321)],
+    "Lagos": [(6.4314, 3.4313, 6.4454, 3.4453), (6.5944, 3.3451, 6.6084, 3.3591)],
+    "Lahore": [(31.5004, 74.3417, 31.5144, 74.3581), (31.5172, 74.3379, 31.5312, 74.3543), (31.5802, 74.3034, 31.5942, 74.3198), (31.5485, 74.3242, 31.5625, 74.3406)],
+}
+inside = {"Kharkiv": (50.03, 36.33), "Odesa": (46.4, 30.72), "Dnipro": (48.42, 35.05), "Zaporizhzhia": (47.8, 35.17), "Lviv": (49.8, 24.05), "Kryvyi Rih": (48.0, 33.47), "Vinnytsia": (49.21, 28.42), "Ciudad Nezahualcoyotl": (19.41, -99.02), "Puebla": (19.03, -98.23), "Monterrey": (25.73, -100.36), "Naucalpan de Juárez": (19.49, -99.27), "Tonalá": (20.62, -103.24), "Toluca": (19.32, -99.62), "Xalapa de Enríquez": (19.51, -96.87), "Veracruz": (19.17, -96.18), "Guatemala City": (14.66, -90.47), "Villa Nueva": (14.51, -90.6), "Santo Domingo": (18.48, -69.96), "Lagos": (6.55, 3.27), "Lahore": (31.48, 74.32)}
+for city, (lat, lon) in inside.items():
+    [e] = [x for x in json.load(open("cities.json")) if x["city"] == city]
+    with open(e["boundary"]) as f: shape = json.load(f)
+    s, w, n, e_ = bounds(shape)
+    assert e["box"][0] <= s and e["box"][1] <= w and n <= e["box"][2] and e_ <= e["box"][3], city
+    assert all(contains(shape, c.lat, c.lon) for b in old[city] for c in cells_in(*b)), city
+    assert contains(shape, lat, lon) and "whole" in e["district"], city
+assert not contains(json.load(open("boundaries/lagos.geojson")), 6.62, 3.51)   # Ikorodu, outside the 16 metropolitan LGAs
 # A permit feed is held to its boundary too (2026-10-03): a Vaughan cell (the one at 43.857, -79.515, credited
 # "Toronto" before) sits in Toronto's box but not in the City of Toronto; York University and the Islands are in
 # it. Marylebone (Westminster's own feed since 2026-11-07) and Highbury and Angel (Islington) sit in Camden's box but not in the borough;
