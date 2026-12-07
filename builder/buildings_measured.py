@@ -273,37 +273,41 @@ COG_HEAD = 65_535     # the bytes a file's tags lie in
 COG_GAP = 64          # bytes between two tiles one request still spans (GDAL's leader and trailer)
 _cog_heads, _cog_rows = {}, {}
 
-def cog_head(url, read, head=COG_HEAD):
+def cog_head(url, read, head=COG_HEAD, grid=(1.0, 1)):
     """A COG's byte order, tags and far arrays (bigtiff_tags; a classic TIFF's arrays all in its head), read once a run
-    by `read(url, start, end)`; checked as a 1 m grid in square tiles."""
+    by `read(url, start, end)`; checked as a grid of `grid` = (pixel size, bands) in square tiles: a 1 m grid of one
+    band, unless the reader says otherwise (Google's Open Buildings: half metres, three bands stored apart)."""
     if url not in _cog_heads:
         raw = read(url, 0, head)
-        order, tags, far = bigtiff_tags(raw) if raw[2:3] == b"+" or raw[3:4] == b"+" else (*tiff_tags(raw), {})
-        if tags.get(33550, (0, 0))[:2] != (1.0, 1.0) or tags.get(322) != tags.get(323) or not {324, 325} <= set(tags) | set(far):
-            raise SourceError(f"{url}: not a 1 m grid in square tiles")
+        pixel, bands = grid
+        order, tags, far = bigtiff_tags(raw, bands) if raw[2:3] == b"+" or raw[3:4] == b"+" else (*tiff_tags(raw, bands), {})
+        if tags.get(33550, (0, 0))[:2] != (pixel, pixel) or tags.get(322) != tags.get(323) or not {324, 325} <= set(tags) | set(far):
+            raise SourceError(f"{url}: not a {pixel} m grid in square tiles")
         _cog_heads[url] = order, tags, far
     return _cog_heads[url]
 
-def cog_row(url, ty, read, head=COG_HEAD):
-    """One tile row's (offsets, sizes); a tile the survey left empty has size 0."""
-    if (url, ty) not in _cog_rows:
-        order, tags, far = cog_head(url, read, head)
-        across = -(-tags[256][0] // tags[322][0])
+def cog_row(url, ty, read, head=COG_HEAD, grid=(1.0, 1), band=0):
+    """One tile row's (offsets, sizes) in one band; a tile the survey left empty has size 0. A planar file's tile index
+    holds each band's tiles after the band before's."""
+    if (url, band, ty) not in _cog_rows:
+        order, tags, far = cog_head(url, read, head, grid)
+        across, down = (-(-tags[k][0] // tags[322][0]) for k in (256, 257))
+        first = (band * down + ty) * across
         row = []
         for tag in (324, 325):
-            if tag in tags: row.append(tags[tag][ty * across:(ty + 1) * across]); continue
+            if tag in tags: row.append(tags[tag][first:first + across]); continue
             at, _, code, size = far[tag]
-            row.append(struct.unpack(order + code * across, read(url, at + ty * across * size, at + (ty + 1) * across * size - 1)))
-        _cog_rows[(url, ty)] = row
-    return _cog_rows[(url, ty)]
+            row.append(struct.unpack(order + code * across, read(url, at + first * size, at + (first + across) * size - 1)))
+        _cog_rows[(url, band, ty)] = row
+    return _cog_rows[(url, band, ty)]
 
-def cog_window(url, x0, y0, c, read, head=COG_HEAD, nodata=-9999.0):
+def cog_window(url, x0, y0, c, read, head=COG_HEAD, nodata=-9999.0, grid=(1.0, 1), band=0):
     """The c × c pixels whose top-left one is column x0, row y0 of the file, row by row from the north; `nodata` off it."""
-    order, tags, _ = cog_head(url, read, head)
+    order, tags, _ = cog_head(url, read, head, grid)
     tw, width, height = tags[322][0], tags[256][0], tags[257][0]
     out = array.array("f", [nodata]) * (c * c)
     for ty in range(max(0, y0 // tw), min(-(-height // tw), (y0 + c - 1) // tw + 1)):
-        offsets, sizes = cog_row(url, ty, read, head)
+        offsets, sizes = cog_row(url, ty, read, head, grid, band)
         tiles = [tx for tx in range(max(0, x0 // tw), min(len(offsets), (x0 + c - 1) // tw + 1)) if sizes[tx]]
         while tiles:
             run = [tiles.pop(0)]
@@ -316,9 +320,9 @@ def cog_window(url, x0, y0, c, read, head=COG_HEAD, nodata=-9999.0):
                     out[(r - y0) * c + a - x0:(r - y0) * c + b - x0] = values[(r - ty * tw) * tw + a - tx * tw:(r - ty * tw) * tw + b - tx * tw]
     return out
 
-def cog_corner(url, read, head=COG_HEAD):
+def cog_corner(url, read, head=COG_HEAD, grid=(1.0, 1)):
     """The file's north-west corner (west, north), in its own metres."""
-    tags = cog_head(url, read, head)[1]
+    tags = cog_head(url, read, head, grid)[1]
     return tags[33922][3], tags[33922][4]
 
 def ranged(url, start, end): return get_range(url, start, end)[0]

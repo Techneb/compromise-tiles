@@ -316,6 +316,17 @@ none, this says so rather than guessing.
   repository now states CDLA Permissive 2.0, credited here under the stricter ODbL), and,
   where Overture carries it, the USGS 3D Elevation Program (lidar; no licence stated by Overture,
   credited as if attribution were required).
+- Kinshasa, Cairo, Kolkata, Mumbai, Bangalore, Delhi, Jakarta, Lima, Manila, Bangkok,
+  Singapore, Kuala Lumpur, Ho Chi Minh City, Mexico City, San Luis Potosí, Puebla, Zapopan,
+  Toluca, Mérida, Cancún, Xalapa de Enríquez, Mazatlán, Tijuana, Panama City, Guatemala City,
+  Managua, Tegucigalpa, Santo Domingo (estimated heights): Google, Open Buildings 2.5D
+  Temporal Dataset (2023 rasters), offered under "the Creative Commons Attribution (CC
+  BY-4.0) license" or "the Open Data Commons Open Database License (ODbL) v1.0 license", the
+  user's choice; used here under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+  "We have leveraged Copernicus Sentinel data (2016-2023) processed by the European Space
+  Agency." W. Sirko et al., High-Resolution Building and Road Detection from Sentinel-2,
+  arXiv:2310.11622 (2023). Machine-learned estimates; heights on OpenStreetMap's footprints,
+  only those OpenStreetMap does not give.
 - Graz: Bundesamt für Eich- und Vermessungswesen (BEV), ALS-DOM and ALS-DGM
   Höhenraster 1 m (Stichtag 15.09.2025), CC BY 4.0; heights on OpenStreetMap's
   footprints.

@@ -206,9 +206,9 @@ def shapefile(url, layer, folder, names, height, headers=None):
         return out
     return fetch
 
-def tiff_tags(raw):
+def tiff_tags(raw, bands=1):
     """A classic TIFF's byte order and its first image's tags (the numbers ones, their values in `raw`, which may be
-    the file's head only), checked as a one-band float32 image without predictor."""
+    the file's head only), checked as a float32 image of `bands` bands without predictor (one_band_float32)."""
     order = {b"II": "<", b"MM": ">"}.get(raw[:2])
     if not order or struct.unpack_from(order + "H", raw, 2)[0] != 42: raise SourceError("not a classic TIFF")
     at, = struct.unpack_from(order + "I", raw, 4)
@@ -221,18 +221,20 @@ def tiff_tags(raw):
         data = value if n * size <= 4 else raw[struct.unpack(order + "I", value)[0]:][:n * size]
         if len(data) < n * size: raise SourceError(f"TIFF tag {tag} lies past the bytes read")
         tags[tag] = struct.unpack(order + code * n, data[:n * size])
-    return order, one_band_float32(tags)
+    return order, one_band_float32(tags, bands)
 
-def one_band_float32(tags):
+def one_band_float32(tags, bands=1):
     """The tags, checked as a one-band float32 image with no predictor or the floating-point one (3), compressed in a
-    way tiff_block reads: none, LZW, DEFLATE or LERC (without its own deflate or zstd)."""
-    if tags.get(258, (32,))[0] != 32 or tags.get(339, (1,))[0] != 3 or tags.get(317, (1,))[0] not in (1, 3) or tags.get(277, (1,))[0] != 1:
-        raise SourceError("not a one-band float32 GeoTIFF without predictor or with the floating-point one")
+    way tiff_block reads: none, LZW, DEFLATE or LERC (without its own deflate or zstd). `bands` over 1: that many
+    bands stored apart (planar configuration 2), each tile one band's, which tiff_block reads as a one-band tile."""
+    if tags.get(258, (32,))[0] != 32 or tags.get(339, (1,))[0] != 3 or tags.get(317, (1,))[0] not in (1, 3) or tags.get(277, (1,))[0] != bands \
+            or (bands > 1 and tags.get(284, (1,))[0] != 2):
+        raise SourceError(f"not a {bands}-band float32 GeoTIFF (planar) without predictor or with the floating-point one")
     if tags.get(259, (1,))[0] not in (1, 5, 8, 32946, LERC): raise SourceError(f"TIFF compression {tags[259][0]}")
     if tags.get(259, (1,))[0] == LERC and tags.get(50674, (4, 0))[1:2] not in ((0,), ()): raise SourceError("LERC with deflate or zstd")
     return tags
 
-def bigtiff_tags(raw):
+def bigtiff_tags(raw, bands=1):
     """A BigTIFF's byte order, its first image's tags (as tiff_tags gives them) and, for each array whose values lie
     past `raw` (the file's head: a country's tile offsets run to megabytes), where it lies: tag → (file offset, count,
     struct code, size), to be read by range a slice at a time."""
@@ -249,7 +251,7 @@ def bigtiff_tags(raw):
         offset, = struct.unpack(order + "Q", value)
         if offset + n * size <= len(raw): tags[tag] = struct.unpack(order + code * n, raw[offset:offset + n * size])
         else: far[tag] = (offset, n, code, size)
-    return order, one_band_float32(tags), far
+    return order, one_band_float32(tags, bands), far
 
 def tiff_block(block, order, tags):
     """One strip's or tile's float32 values, decompressed (LERC: -9999 where its mask says none)."""
