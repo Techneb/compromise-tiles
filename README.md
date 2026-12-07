@@ -291,6 +291,10 @@ none, this says so rather than guessing.
 - Edinburgh, Glasgow: Scottish Government, Scottish Remote Sensing Portal, LiDAR for Scotland
   Phase V DSM and DTM. Contains public sector information licensed under the Open
   Government Licence v3.0; heights on OpenStreetMap's footprints.
+- Cardiff, Swansea: Welsh Government and Natural Resources Wales, LiDAR DSM and
+  DTM, 1 m (DataMapWales, LiDAR Data download). Contains public sector
+  information licensed under the Open Government Licence v3.0; heights on
+  OpenStreetMap's footprints.
 - Tokyo, Osaka: 3D City Model (Project PLATEAU), Tokyo 23 wards and Osaka
   City, 2025 editions, Ministry of Land, Infrastructure, Transport and
   Tourism (MLIT), processed into footprints and heights. Public Data
@@ -393,8 +397,9 @@ none, this says so rather than guessing.
   row's; `liverpool.geojson`, the tiled area's, stays OpenStreetMap's, ODbL),
   Sheffield, and for their lidar rows Manchester (`manchester-ons.geojson`),
   Bradford, Newcastle upon Tyne (`newcastle-upon-tyne-ons.geojson`),
-  Nottingham, Leicester, Kingston upon Hull, Reading, Preston, Coventry and
-  Glasgow (`glasgow-ons.geojson`); the tiled areas' outlines of the same
+  Nottingham, Leicester, Kingston upon Hull, Reading, Preston, Coventry,
+  Glasgow (`glasgow-ons.geojson`), Cardiff (`cardiff-ons.geojson`) and Swansea
+  (`swansea-ons.geojson`); the tiled areas' outlines of the same
   names stay OpenStreetMap's, ODbL: Office for National Statistics, Local Authority Districts
   (December 2025) Boundaries UK BFC, Open Government Licence v3.0. Contains
   OS data © Crown copyright and database right 2025.
