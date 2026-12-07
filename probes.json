@@ -1200,5 +1200,51 @@
   "picked": "2026-12-07",
   "combine": true,
   "skip": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Graz": {
+  "key": "23535,7719",
+  "picked": "2026-12-07",
+  "combine": true,
+  "skip": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Auckland": {
+  "key": "-18424,87381",
+  "picked": "2026-12-07",
+  "combine": true,
+  "skip": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Antwerp": {
+  "key": "25609,2201",
+  "picked": "2026-12-07",
+  "combine": true,
+  "skip": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Ghent": {
+  "key": "25527,1858",
+  "picked": "2026-12-07",
+  "combine": true,
+  "skip": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Prague": {
+  "key": "25043,7210",
+  "picked": "2026-12-07",
+  "combine": true,
+  "skip": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Frankfurt": {
+  "key": "25055,4341",
+  "picked": "2026-12-07",
+  "skip": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Florence": {
+  "key": "21884,5627",
+  "picked": "2026-12-07",
+  "combine": true,
+  "skip": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "permits/Winnipeg": {
+  "key": "24950,-48570",
+  "picked": "2026-12-07",
+  "skip": "wired 2026-12-07, before its permits run: delete this entry and run check_data.py pick after it"
  }
 }

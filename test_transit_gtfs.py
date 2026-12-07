@@ -1,0 +1,97 @@
+"""python3 test_transit_gtfs.py — transit/ from a city's GTFS feed (GTFS_FEEDS) instead of OpenStreetMap; no network.
+
+fixtures/memphis-gtfs.zip: MATA's GTFS feed (gtfs.mata.cadavl.com, fetched 2026-12-07) cut to two routes, the Main
+Street trolley (100) and the Airport bus (28): one weekday trip per stop pattern, their stops and shapes, no times."""
+import csv, io, os, tempfile, zipfile
+import make_tiles
+from builder import gtfs
+from builder.gtfs import gtfs_lines, GTFS_FEEDS
+from make_tiles import transit_tiles, cells_in, index, MAIN, read, path
+
+FIXTURE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "memphis-gtfs.zip")
+with open(FIXTURE, "rb") as f: raw = f.read()
+
+# Memphis: each route's two directions, as their stops differ (the trolley's at Jefferson one way, Court the other); a
+# stop within 60 m of the one before is one. Lines are in transit_lines()'s shape, longest first; the agency is the
+# network; route_color the colour.
+lines = gtfs_lines(raw)
+assert [(l["mode"], l["ref"], len(l["stops"]), l.get("colour"), l.get("network")) for l in lines] == [
+    ("bus", "28", 34, "#0080FF", "MATA"), ("bus", "28", 33, "#0080FF", "MATA"), ("bus", "100", 13, "#008000", "Trolly"),
+    ("bus", "100", 13, "#008000", "Trolly")], \
+    [(l["mode"], l["ref"], len(l["stops"]), l.get("colour"), l.get("network")) for l in lines]
+trolley = lines[2]
+assert trolley["stops"][0] == "WILLIAM HUDSON TRANSIT CENTER" and trolley["stops"][-1] == "CENTRAL STATION", trolley["stops"]
+assert "HOLMES ROAD at TCHULAHOMA ROAD" in lines[1]["stops"], lines[1]["stops"]     # the feed's double space is one
+assert all(len(l["points"]) == len(l["stops"]) for l in lines)
+lat, lon = trolley["points"][0]
+assert 35.13 < lat < 35.16 and -90.06 < lon < -90.04, trolley["points"][0]                # downtown Memphis
+# The shape: shapes.txt's points in sequence, one run, simplified at 10 m.
+assert len(trolley["shape"]) == 1 and 2 < len(trolley["shape"][0]) < 200, trolley["shape"]
+assert abs(trolley["shape"][0][0][0] - lat) < 0.01 and "operator" not in trolley
+
+# Into tiles as OpenStreetMap's lines go: each line whole in every ~4 km cell a stop of it falls in.
+tiles = transit_tiles(cells_in(35.0, -90.2, 35.3, -89.7, scale=MAIN), lines)
+here = f"{index(35.14, MAIN)},{index(-90.05, MAIN)}"
+assert "100" in [r["ref"] for r in tiles[here]], (here, sorted(tiles))
+row = next(r for r in tiles[here] if r["ref"] == "100")
+assert set(row) == {"mode", "ref", "colour", "network", "stops", "points", "shape"} and len(row["points"]) == 26, row
+print("ok (gtfs Memphis)")
+
+# The OpenStreetMap path's filters, on a made-up feed: a night bus (N5), a coach (route_type 200 and by reach), an
+# intercity train (Amtrak), a funicular (no transit/ mode) and a route with neither name are left out; a stop within
+# 60 m of the one before is one; a subway with only a long name is named by it; an extended type is its mode.
+def feed(routes, patterns, stops):
+    """A GTFS zip: routes [(id, short, long, type, agency)], patterns {route id: [stop id, …]}, stops {id: (name, lat, lon)}."""
+    def text(rows):
+        b = io.StringIO(); csv.writer(b, lineterminator="\n").writerows(rows); return b.getvalue()
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w") as z:
+        z.writestr("agency.txt", text([["agency_id", "agency_name"], ["a", "City Transit"], ["b", "Amtrak"]]))
+        z.writestr("routes.txt", text([["route_id", "agency_id", "route_short_name", "route_long_name", "route_type", "route_color"]]
+                                      + [[r[0], r[4], r[1], r[2], r[3], ""] for r in routes]))
+        z.writestr("trips.txt", "﻿" + text([["route_id", "service_id", "trip_id"]] + [[r, "x", "t" + r] for r in patterns]))
+        z.writestr("stop_times.txt", text([["trip_id", "stop_id", "stop_sequence"]]
+                                          + [["t" + r, s, n] for r, ss in patterns.items() for n, s in reversed(list(enumerate(ss)))]))
+        z.writestr("stops.txt", text([["stop_id", "stop_name", "stop_lat", "stop_lon"]] + [[k, *v] for k, v in stops.items()]))
+    return out.getvalue()
+stops = {"s1": ("Alpha", 35.10, -90.00), "s2": ("Alpha bay", 35.1003, -90.00), "s3": ("Gamma", 35.15, -90.00),
+         "far": ("Nashville", 36.16, -86.78)}
+made = feed([("1", "N5", "", 3, "a"), ("2", "X", "", 200, "a"), ("3", "", "Lakeshore", 2, "b"), ("4", "F", "", 7, "a"),
+             ("5", "", "", 3, "a"), ("6", "", "Red Line", 1, "a"), ("7", "42", "", 3, "a"), ("8", "9", "", 704, "a"),
+             ("9", "C", "", 3, "a")],
+            {"1": ["s1", "s3"], "2": ["s1", "s3"], "3": ["s1", "s3"], "4": ["s1", "s3"], "5": ["s1", "s3"],
+             "6": ["s1", "s2", "s3"], "7": ["s1", "s3"], "8": ["s1", "s3"], "9": ["s1", "far"]},
+            stops)
+kept = gtfs_lines(made)
+assert [(l["mode"], l["ref"], l["stops"], l["shape"]) for l in kept] == [
+    ("subway", "Red Line", ["Alpha", "Gamma"], []), ("bus", "42", ["Alpha", "Gamma"], []), ("bus", "9", ["Alpha", "Gamma"], [])], kept
+print("ok (gtfs filters)")
+
+# do_transit: a city in GTFS_FEEDS gets its feed's lines, fetched once with the zip parsed inside the retry; any other
+# city (or none) gets OpenStreetMap's, exactly as before. A feed that fails fails the cells, as OSM's does.
+assert GTFS_FEEDS["Memphis"] == "https://gtfs.mata.cadavl.com/MATA/GTFS/GTFS_MATA.zip"
+class FakeOSM:
+    def transit(self): return [dict(mode="tram", ref="T1", stops=["A", "B"], points=[(48.85, 2.30), (48.86, 2.30)], shape=[])]
+asked = []
+def fake_get(url, data=None, parse=None, **k):
+    asked.append(url); return parse(raw)
+real_get, make_tiles.extract._osm = gtfs.get, FakeOSM()
+gtfs.get = fake_get
+try:
+    with tempfile.TemporaryDirectory() as out:
+        failures = []
+        make_tiles.do_transit(cells_in(48.84, 2.29, 48.87, 2.31, scale=MAIN), out, failures, "Paris")
+        assert asked == [] and failures == [] and [r["ref"] for r in read(path(out, "transit", cells_in(48.85, 2.30, 48.85, 2.30, scale=MAIN)[0]))] == ["T1"]
+        make_tiles.do_transit(cells_in(48.84, 2.29, 48.87, 2.31, scale=MAIN), out, failures)
+        assert asked == [] and failures == []
+        memphis = cells_in(35.13, -90.07, 35.16, -90.03, scale=MAIN)
+        make_tiles.do_transit(memphis, out, failures, "Memphis")
+        assert asked == [GTFS_FEEDS["Memphis"]] and failures == [], (asked, failures)
+        assert "100" in [r["ref"] for r in read(path(out, "transit", next(c for c in memphis if c.key == here)))]
+        def dead(url, data=None, parse=None, **k): raise make_tiles.SourceError("gtfs.mata.cadavl.com: HTTP 503")
+        gtfs.get = dead
+        make_tiles.do_transit(memphis, out, failures, "Memphis")
+        assert len(failures) == len(memphis) and failures[0][1:] == ("transit", "gtfs.mata.cadavl.com: HTTP 503"), failures
+finally:
+    gtfs.get = real_get
+print("ok (gtfs or OpenStreetMap)")

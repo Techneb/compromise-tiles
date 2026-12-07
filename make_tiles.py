@@ -46,7 +46,8 @@ the same footprints as
 0.5 m steps (BUILDINGS.md).
 transit/ (2026-10-13), on places/'s cells and only where streets/ is: [{"mode" (subway, tram, train, light_rail, bus, trolleybus, aerialway),
 "ref", "colour"? ("#RRGGBB"), "network"?, "operator"?, "stops": [name, …], "points": [y0, x0, dy1, dx1, …], "shape": [[y0, x0, …], …]}],
-OpenStreetMap's route relations (the route_master's ref, colour, network and operator where the route has none), each line
+OpenStreetMap's route relations (the route_master's ref, colour, network and operator where the route has none), or the city's
+GTFS feed where GTFS_FEEDS names one (builder/gtfs.py, Memphis since 2026-12-07), each line
 whole in every cell one of its stops falls in; points one per stop, in 1e-5° steps, the first from the key's corner
 (key / 25), each next from the one before; shape the track's runs coded the same way, each from the corner,
 simplified at 10 m. Long-distance trains, coaches, night and tourist lines are left out; one direction kept where the other stops at the
@@ -85,6 +86,7 @@ from builder.net import log, SourceError
 from builder.shapes import compact_buildings, estimated, unique
 from builder.streets import MAIN_UNIT, number_rows, street_tiles
 from builder.transit import transit_tiles
+from builder.gtfs import feed_lines
 from builder.osmium import buckets, crop, CROP_PAD, geofabrik, geofabrik_pbf
 from builder.overture import overture_facts, overture_places
 from builder.extract import OSM, osm_addresses, osm_main_streets, osm_places, osm_streets, osm_terraces, osm_venues
@@ -96,8 +98,8 @@ from builder.boundaries import do_boundaries
 
 # The scripts and tests that import names from make_tiles still find them here while they move to builder/
 # (rebound state excepted: builder.store.STORE, builder.store.LISTED, builder.extract._osm).
-import builder.cells, builder.net, builder.projections, builder.shapes, builder.formats, builder.names, builder.streets, builder.transit, builder.osmium, builder.places, builder.venues, builder.overture, builder.extract, builder.apis, builder.buildings_citygml, builder.buildings_measured, builder.buildings_vector, builder.buildings_table, builder.store, builder.permit_table, builder.permits, builder.communes, builder.area_sources, builder.boundaries
-for _m in [builder.cells, builder.net, builder.projections, builder.shapes, builder.formats, builder.names, builder.streets, builder.transit, builder.osmium, builder.places, builder.venues, builder.overture, builder.extract, builder.apis, builder.buildings_citygml, builder.buildings_measured, builder.buildings_vector, builder.buildings_table, builder.store, builder.permit_table, builder.permits, builder.communes, builder.area_sources, builder.boundaries]:
+import builder.cells, builder.net, builder.projections, builder.shapes, builder.formats, builder.names, builder.streets, builder.transit, builder.gtfs, builder.osmium, builder.places, builder.venues, builder.overture, builder.extract, builder.apis, builder.buildings_citygml, builder.buildings_measured, builder.buildings_vector, builder.buildings_table, builder.store, builder.permit_table, builder.permits, builder.communes, builder.area_sources, builder.boundaries
+for _m in [builder.cells, builder.net, builder.projections, builder.shapes, builder.formats, builder.names, builder.streets, builder.transit, builder.gtfs, builder.osmium, builder.places, builder.venues, builder.overture, builder.extract, builder.apis, builder.buildings_citygml, builder.buildings_measured, builder.buildings_vector, builder.buildings_table, builder.store, builder.permit_table, builder.permits, builder.communes, builder.area_sources, builder.boundaries]:
     globals().update((k, v) for k, v in vars(_m).items() if not k.startswith("__") and k not in builder.REBOUND)
 
 TERRACE_RADIUS = 400          # metres around the cell's centre: the radius the density gate is calibrated on
@@ -297,9 +299,12 @@ def do_places(cells, out, failures):
         for c in cells: write(path(out, "places", c), osm_places(c))
     except SourceError as e: failures += [(c.key, "places", str(e)) for c in cells]
 
-def do_transit(cells, out, failures):
-    """The transit/ tiles of the area's ~4 km cells; a cell no line stops in has no file (an earlier run's is removed)."""
-    try: tiles = transit_tiles(cells, extract._osm.transit())
+def do_transit(cells, out, failures, city=None):
+    """The transit/ tiles of the area's ~4 km cells, from the city's GTFS feed where GTFS_FEEDS has one, else from
+    OpenStreetMap; a cell no line stops in has no file (an earlier run's is removed)."""
+    try:
+        lines = feed_lines(city)
+        tiles = transit_tiles(cells, extract._osm.transit() if lines is None else lines)
     except SourceError as e:
         failures += [(c.key, "transit", str(e)) for c in cells]; return
     for c in cells:
@@ -360,7 +365,7 @@ def run(label, rect, out, block, layers, extracts, departements=None, boundary=N
             if not done(out, "venues", c): write(path(out, "venues", c), osm_venues(c))
     if "streets-main" in layers: do_main_streets([c for c in wide if not done(out, "streets-main", c)], out, failures)
     if "places" in layers: do_places([c for c in wide if not done(out, "places", c)], out, failures)
-    if "transit" in layers: do_transit(wide, out, failures)
+    if "transit" in layers: do_transit(wide, out, failures, city)
     for group in build_order(cells, block, layers):
         communes, need_terraces, need_buildings, need_sources, need_streets = {}, [], [], [], []
         for c in group:

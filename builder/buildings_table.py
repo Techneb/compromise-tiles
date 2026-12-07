@@ -5,10 +5,10 @@ from builder.shapes import combined, difference, footprints, from_floors, number
 from builder.formats import geopackage, shapefile
 from builder.extract import osm_buildings
 from builder.apis import arcgis, in_bbox, intersects, opendatasoft, socrata, wfs
-from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, estonia_lod1_buildings, gipuzkoa, hamburg, lod1_archive, plateau
+from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, estonia_lod1_buildings, gipuzkoa, hamburg, hessen_lod2, lod1_archive, plateau
 from builder.buildings_vector import mississauga, PALERMO_CTC
 from builder.overture import overture_heights
-from builder.buildings_measured import beer_sheva, lidar, naples, scotland, seattle, virginia_beach, wales, washington_dc, yarra
+from builder.buildings_measured import auckland, austria, beer_sheva, czechia, flanders, florence, lidar, naples, scotland, seattle, virginia_beach, wales, washington_dc, yarra
 from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_QUEBEC, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
 
 def building_row(name, lat, lon, fetch, osm_on_error=False, boundary=None, combine=None, credit=None):
@@ -270,6 +270,11 @@ CITY_BUILDINGS = [
     building_row("Hong Kong", (22.1534, 22.562), (113.835, 114.4419), boundary=boundary("hong-kong"), fetch=lambda r: footprints(arcgis(
         "https://portal.csdi.gov.hk/server/rest/services/common/landsd_rcd_1637211194312_35158/FeatureServer/0", r,
         ["TopHeight", "BaseHeight"]), lambda p: difference(p, "TopHeight", "BaseHeight"))),
+    # Antwerp and Ghent (2026-12-07): Flanders' DHMV II lidar, DSM minus DTM on OSM's footprints (London's rule), each
+    # held to its city's boundary (the cities' own districts, merged). The Boerentoren reads 96.9 m at its top pixel,
+    # Ghent's Belfry 93.7 m.
+    building_row("Antwerp", (51.1432, 51.3777), (4.2175, 4.5091), boundary=boundary("antwerp"), combine="metres", fetch=flanders),
+    building_row("Ghent", (50.9795, 51.1889), (3.5797, 3.8494), boundary=boundary("ghent"), combine="metres", fetch=flanders),
     # Brussels: UrbIS-Buildings3D's LoD2 solids (CC0), the city's own footprints; the Town Hall's tower reads 93 m.
     # Seattle: Building Outlines 2015's roof apex less the 3DEP ground (licence not stated: credited to the City),
     # combined with OSM's footprints: the outlines are 2015's, OSM's are newer.
@@ -332,6 +337,15 @@ CITY_BUILDINGS = [
         "https://www.opengeodata.nrw.de/produkte/geobasis/3dg/lod2_gml/lod2_gml/LoD2_32_{e}_{n}_1_NW.gml", 1)),
     building_row("Munich", (48.0616, 48.2481), (11.3607, 11.723), boundary=boundary("munich"), fetch=citygml_tiles(
         BAVARIA_LOD2, 2)),
+    # Prague (2026-12-07): ČÚZK's DMP 1G less its DMR 5G on OSM's footprints (buildings_measured.czechia), held to the
+    # city's boundary (IPR Praha's městské části, merged). City Tower reads 116 m at its top pixel.
+    building_row("Prague", (49.9418, 50.1775), (14.2244, 14.7068), boundary=boundary("prague"), combine="metres", fetch=czechia),
+    # Frankfurt (2026-12-07): HVBG's 3D-Gebäudemodelle LoD2 (HVBG's terms: any use, no condition; credited as dl-de/by-2-0
+    # asks, the stricter reading), its 59 Stadtteil files read through the download centre's listing; held to the city, the union
+    # of Stadt Frankfurt am Main's 46 Stadtteile (dl-de/by-2-0; "frankfurt.geojson", the tiled area's, is OSM's), the box
+    # that outline's. The Commerzbank Tower reads 261.8 m, the Messeturm 256.2 m.
+    building_row("Frankfurt", (50.0153, 50.2272), (8.4727, 8.8005), boundary=boundary("frankfurt-stadt"), fetch=hessen_lod2(
+        "3D-Daten/3D-Gebäudemodelle/3D-Gebäudemodelle LoD2/Kreisfreie Stadt Frankfurt")),
     # Brno's Výška budov (data.brno.cz, CC BY): vyska_komp, metres (228 of 236 at náměstí Svobody).
     building_row("Brno", (49.1098, 49.2944), (16.4279, 16.7279), boundary=boundary("brno"), fetch=lambda r: footprints(arcgis(
         "https://services6.arcgis.com/fUWVlHWZNxUvTUh8/arcgis/rest/services/V%C3%BD%C5%A1ka_budov/FeatureServer/0", r,
@@ -490,6 +504,12 @@ CITY_BUILDINGS = [
     building_row("Washington DC", (38.7916, 38.996), (-77.1198, -76.9093), boundary=boundary("washington-dc"), combine="metres",
                  fetch=washington_dc),
     building_row("Naples", (40.7912, 40.9162), (14.1321, 14.3538), boundary=boundary("naples"), combine="metres", fetch=naples),
+    # Florence (2026-12-07): the Comune di Firenze's DSM and DTM Lidar 2023 (CC BY 4.0), 0.5 m, DSM minus DTM on OSM's
+    # footprints, each tile read by range from the two 1 GB zips; held to the Comune, the union of its 74 aree elementari
+    # 2021 (CC BY 4.0; "florence.geojson", the tiled area's, is OSM's), the box that outline's. Palazzo Vecchio's tower
+    # reads 93.9 m at its top pixel (94 m built), the Duomo's dome 114.0 m.
+    building_row("Florence", (43.7258, 43.8353), (11.1505, 11.3392), boundary=boundary("florence-comune"), combine="metres",
+                 fetch=florence),
     # Edinburgh: the Scottish Remote Sensing Portal's LiDAR for Scotland Phase V (2020–21, Open Government Licence v3),
     # DSM minus DTM at 0.5 m; the Scott Monument's spire reads 48.2 m (61 m built, its top pixel 57.5 m). ~1 min a km².
     building_row("Edinburgh", (55.8187, 56.0017), (-3.4496, -3.0776), boundary=boundary("edinburgh"), combine="metres", fetch=scotland),
@@ -501,6 +521,15 @@ CITY_BUILDINGS = [
     # Local Authority Districts (December 2025) BFC simplified to 2 m, the box that outline's.
     building_row("Cardiff", (51.375, 51.5605), (-3.3438, -3.0689), boundary=boundary("cardiff-ons"), combine="metres", fetch=wales),
     building_row("Swansea", (51.5358, 51.7742), (-4.3336, -3.8427), boundary=boundary("swansea-ons"), combine="metres", fetch=wales),
+    # Graz (2026-12-07): the BEV's ALS-DOM minus ALS-DGM Höhenraster 1 m (Stichtag 15.09.2025, CC BY 4.0), read by
+    # range from its 50 km COG (EPSG:3035), on OSM's footprints; the Science Tower reads 54.1 m (60 m built). Held to the
+    # municipality, Statistik Austria's Gemeinden 2026-01-01 (CC BY 4.0), simplified to 5 m ("-statistik": cities.json
+    # holds OSM's).
+    building_row("Graz", (47.0119, 47.1345), (15.3497, 15.5342), boundary=boundary("graz-statistik"), combine="metres", fetch=austria),
+    # Auckland (2026-12-07): LINZ's Auckland Part 1 and Part 2 LiDAR 1m DSM minus DEM (2024, CC BY 4.0), read by range
+    # from the nz-elevation bucket's 1:10k COGs, on OSM's footprints; the Sky Tower reads 298.0 m (328 m to its tip),
+    # the PwC Tower 157.4 m (180 m). Held to the tiled city (auckland.geojson, LINZ's NZ Suburbs and Localities).
+    building_row("Auckland", (-37.2674, -36.2729), (174.4236, 175.0988), boundary=boundary("auckland"), combine="metres", fetch=auckland),
     # Wired 2026-10-05 (the heights survey of 2026-10-04). Toronto: Vaughan's GTA GeoPackage again (heightmax on all
     # 928,813 footprints; one download serves both rows), the box the City's boundary's and held to it (toronto.geojson,
     # the permit row's): York University is in, Mississauga, Markham and Pickering stay OSM. After Vaughan, whose box
