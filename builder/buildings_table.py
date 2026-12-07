@@ -7,7 +7,7 @@ from builder.extract import osm_buildings
 from builder.apis import arcgis, in_bbox, intersects, opendatasoft, socrata, wfs
 from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, estonia_lod1_buildings, gipuzkoa, hamburg, lod1_archive, plateau
 from builder.buildings_vector import mississauga, PALERMO_CTC
-from builder.buildings_measured import beer_sheva, lidar, naples, scotland, seattle, virginia_beach, wales, washington_dc, yarra
+from builder.buildings_measured import beer_sheva, czechia, flanders, lidar, naples, scotland, seattle, virginia_beach, wales, washington_dc, yarra
 from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_QUEBEC, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
 
 def building_row(name, lat, lon, fetch, osm_on_error=False, boundary=None, combine=None):
@@ -261,6 +261,11 @@ CITY_BUILDINGS = [
     building_row("Hong Kong", (22.1534, 22.562), (113.835, 114.4419), boundary=boundary("hong-kong"), fetch=lambda r: footprints(arcgis(
         "https://portal.csdi.gov.hk/server/rest/services/common/landsd_rcd_1637211194312_35158/FeatureServer/0", r,
         ["TopHeight", "BaseHeight"]), lambda p: difference(p, "TopHeight", "BaseHeight"))),
+    # Antwerp and Ghent (2026-12-07): Flanders' DHMV II lidar, DSM minus DTM on OSM's footprints (London's rule), each
+    # held to its city's boundary (the cities' own districts, merged). The Boerentoren reads 96.9 m at its top pixel,
+    # Ghent's Belfry 93.7 m.
+    building_row("Antwerp", (51.1432, 51.3777), (4.2175, 4.5091), boundary=boundary("antwerp"), combine="metres", fetch=flanders),
+    building_row("Ghent", (50.9795, 51.1889), (3.5797, 3.8494), boundary=boundary("ghent"), combine="metres", fetch=flanders),
     # Brussels: UrbIS-Buildings3D's LoD2 solids (CC0), the city's own footprints; the Town Hall's tower reads 93 m.
     # Seattle: Building Outlines 2015's roof apex less the 3DEP ground (licence not stated: credited to the City),
     # combined with OSM's footprints: the outlines are 2015's, OSM's are newer.
@@ -323,6 +328,9 @@ CITY_BUILDINGS = [
         "https://www.opengeodata.nrw.de/produkte/geobasis/3dg/lod2_gml/lod2_gml/LoD2_32_{e}_{n}_1_NW.gml", 1)),
     building_row("Munich", (48.0616, 48.2481), (11.3607, 11.723), boundary=boundary("munich"), fetch=citygml_tiles(
         BAVARIA_LOD2, 2)),
+    # Prague (2026-12-07): ČÚZK's DMP 1G less its DMR 5G on OSM's footprints (buildings_measured.czechia), held to the
+    # city's boundary (IPR Praha's městské části, merged). City Tower reads 116 m at its top pixel.
+    building_row("Prague", (49.9418, 50.1775), (14.2244, 14.7068), boundary=boundary("prague"), combine="metres", fetch=czechia),
     # Brno's Výška budov (data.brno.cz, CC BY): vyska_komp, metres (228 of 236 at náměstí Svobody).
     building_row("Brno", (49.1098, 49.2944), (16.4279, 16.7279), boundary=boundary("brno"), fetch=lambda r: footprints(arcgis(
         "https://services6.arcgis.com/fUWVlHWZNxUvTUh8/arcgis/rest/services/V%C3%BD%C5%A1ka_budov/FeatureServer/0", r,

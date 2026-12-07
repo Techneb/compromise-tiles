@@ -3,9 +3,9 @@ Seattle, Virginia Beach, Yarra's meshes."""
 import array, functools, json, math, os, struct
 from builder.cells import contains, padded
 from builder.net import download, get, get_range, SourceError, with_intermediate
-from builder.projections import bng, lcc, wgs84_to_tm, wgs84_to_utm
+from builder.projections import bng, lcc, wgs84_to_krovak, wgs84_to_lambert72, wgs84_to_tm, wgs84_to_utm
 from builder.shapes import building, from_floors, number, outer_rings
-from builder.formats import bigtiff_tags, esri_ascii, geotiff, mesh_faces, tiff_block, tiff_tags
+from builder.formats import bigtiff_tags, esri_ascii, geotiff, mesh_faces, multipart_part, tiff_block, tiff_tags
 from builder.extract import osm_buildings
 from builder.apis import arcgis
 
@@ -159,6 +159,58 @@ def dc_chunk(e0, n0):
 def dc_height(outline): return raster_height(outline, MARYLAND[0], DC_CHUNK, dc_chunk)
 
 washington_dc = on_osm(dc_height)
+
+def surface_less_ground_chunk(name, layer, cache, size, nodata):
+    """A chunk(e0, n0) for raster_height from a source that answers any window of its surface and its ground models on
+    the grid as asked: layer(kind, e0, n0, e1, n1) for kind "surface" and "ground", geotiff()'s answer each."""
+    def chunk(e0, n0):
+        def read():
+            surface, ground = (layer(k, e0, n0, e0 + size, n0 + size) for k in ("surface", "ground"))
+            on_grid(name, (surface, ground), e0, n0, size)
+            return surface_less_ground(surface, ground, nodata)
+        return kept(cache, (e0, n0), read, LIDAR_KEPT)
+    return chunk
+
+# Flanders (2026-12-07; Antwerp, Ghent): Digitaal Vlaanderen's Digitaal Hoogtemodel Vlaanderen II (DHMV II, lidar
+# 2013–2015), a DSM and a DTM at 1 m ("Modellicentie voor gratis hergebruik", "Bron: Digitaal Vlaanderen"), read
+# through its WCS as England's: a window a chunk on Lambert 72 (EPSG:31370), float32, uncompressed (it ignores
+# DEFLATE), -9999 off Flanders. The answer is multipart/related: the coverage's GML, then the GeoTIFF.
+FLANDERS_WCS = ("https://geo.api.vlaanderen.be/DHMV/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageId=DHMVII_{}_1m"
+                "&format=image/tiff&subset=x({},{})&subset=y({},{})")
+FLANDERS_LAYERS = {"surface": "DSM", "ground": "DTM"}
+FLANDERS_CHUNK = 2000   # metres a side: 16 MB a layer, ~4 s
+_flanders = {}
+
+def flanders_geotiff(raw): return geotiff(multipart_part(raw, "image/tiff"))
+
+def flanders_tiff(kind, e0, n0, e1, n1):
+    return get(FLANDERS_WCS.format(FLANDERS_LAYERS[kind], e0, e1, n0, n1), parse=flanders_geotiff)
+
+def flanders_height(outline):
+    chunk = surface_less_ground_chunk("DHMV II", lambda *a: flanders_tiff(*a), _flanders, FLANDERS_CHUNK, -9999)
+    return raster_height(outline, wgs84_to_lambert72, FLANDERS_CHUNK, chunk)
+
+flanders = on_osm(flanders_height)
+
+# Czechia (2026-12-07; Prague): ČÚZK's DMP 1G (digital surface model, 1st generation, from 2009–2013 aerial imagery)
+# less its DMR 5G (terrain), each an ImageServer on S-JTSK / Krovak East North (EPSG:5514; the services' wkid
+# 102067), 2 m natively, read at 1 m through exportImage (nearest neighbour) on our own grid. Rights: "žádné podmínky
+# neplatí" in the ATOM feeds, CC BY 4.0 linked on their index, "© ČÚZK": credited under CC BY 4.0. A thin tower
+# reads low (the Žižkov TV tower's 216 m reads 129 m at most), and towers newer than the survey are missing.
+CUZK_EXPORT = ("https://ags.cuzk.gov.cz/arcgis2/rest/services/{}/ImageServer/exportImage?bbox={},{},{},{}&bboxSR=5514"
+               "&imageSR=5514&size={},{}&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=None&f=image")
+CUZK_LAYERS = {"surface": "dmp1g", "ground": "dmr5g"}
+CUZK_CHUNK = 1000       # metres a side: 4 MB a layer, 3–6 s (a 2 km square took 25–50 s, 2026-12-07)
+_cuzk = {}
+
+def cuzk_tiff(kind, e0, n0, e1, n1):
+    return get(CUZK_EXPORT.format(CUZK_LAYERS[kind], e0, n0, e1, n1, e1 - e0, n1 - n0), parse=geotiff)
+
+def czechia_height(outline):
+    chunk = surface_less_ground_chunk("ČÚZK DMP 1G", lambda *a: cuzk_tiff(*a), _cuzk, CUZK_CHUNK, -9999)
+    return raster_height(outline, wgs84_to_krovak, CUZK_CHUNK, chunk)
+
+czechia = on_osm(czechia_height)
 
 # The Scottish Remote Sensing Portal's LiDAR for Scotland Phase V (2020–21, Open Government Licence v3): a DSM and a
 # DTM, 0.5 m, in 5 km GeoTIFFs on British National Grid (an OS 10 km square and its quarter, NT27SE), LZW in 256 px
