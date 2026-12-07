@@ -678,10 +678,10 @@ assert "gpsx" in orlando["dataset"] and "contact" not in orlando["dataset"]   # 
 houston = next(c for c in PERMIT_CITIES if c["city"] == "Houston")
 with open("permits/houston.geojson") as f: patios = permit_items(json.load(f)["features"], houston)
 assert len(patios) == 37 and all(t.get("name") for t in patios) and houston["match"] == "venues"
-# Winnipeg: the seasonal patios geocoded on a Mac, every one named and inside the City's box.
+# Winnipeg: the seasonal patios placed on the City's address points, every one named and inside the City's box.
 winnipeg = next(c for c in PERMIT_CITIES if c["city"] == "Winnipeg")
 with open("permits/winnipeg.geojson") as f: wpg = permit_items(json.load(f)["features"], winnipeg)
-assert len(wpg) == 93 and all(t.get("name") for t in wpg) and winnipeg["match"] == "venues"
+assert len(wpg) == 92 and all(t.get("name") for t in wpg) and winnipeg["match"] == "venues"
 assert feed(49.8950, -97.1400) == "Winnipeg"
 assert feed(39.2860, -76.6080) == "Baltimore" and feed(28.5420, -81.3790) == "Orlando" and feed(29.7600, -95.3630) == "Houston"
 assert feed(39.4000, -76.6000) is None   # Towson, Baltimore County: in no city's box
