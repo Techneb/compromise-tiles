@@ -66,6 +66,12 @@ none, this says so rather than guessing.
 
 **Transit lines (`transit/`) from a city's GTFS feed**
 - Memphis: Memphis Area Transit Authority (MATA), GTFS feed (licence not stated by the publisher).
+- Fresno: Fresno Area Express (FAX), City of Fresno, GTFS feed (licence not stated by the publisher).
+- Virginia Beach: Hampton Roads Transit (HRT), GTFS feed (licence not stated by the publisher; Virginia DRPT's GTFS
+  Feed Clearinghouse: provided as-is, the agencies retain full rights to the data).
+- Oklahoma City: EMBARK (Central Oklahoma Transportation and Parking Authority), GTFS feed (EMBARK Terms of Use: a
+  limited, revocable licence to use, reproduce, redistribute and display the data, provided as is). The feed also
+  carries EMBARK Norman, Campus Area Rapid Transit (CART) and Citylink Edmond.
 
 **Venues in the cities with Overture Places**
 - Overture Maps Foundation, Overture Places (kinds of bar, chains and closures of the venues): CDLA-Permissive 2.0.

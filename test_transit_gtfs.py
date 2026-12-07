@@ -1,7 +1,9 @@
 """python3 test_transit_gtfs.py — transit/ from a city's GTFS feed (GTFS_FEEDS) instead of OpenStreetMap; no network.
 
 fixtures/memphis-gtfs.zip: MATA's GTFS feed (gtfs.mata.cadavl.com, fetched 2026-12-07) cut to two routes, the Main
-Street trolley (100) and the Airport bus (28): one weekday trip per stop pattern, their stops and shapes, no times."""
+Street trolley (100) and the Airport bus (28): one weekday trip per stop pattern, their stops and shapes, no times.
+fixtures/fresno-gtfs.zip, virginia-beach-gtfs.zip, oklahoma-city-gtfs.zip: FAX's, HRT's and EMBARK's feeds (fetched
+2026-12-07) cut alike to one route each: one trip per stop pattern, their stops and shapes, no times."""
 import csv, io, os, tempfile, zipfile
 import make_tiles
 from builder import gtfs
@@ -36,6 +38,34 @@ assert "100" in [r["ref"] for r in tiles[here]], (here, sorted(tiles))
 row = next(r for r in tiles[here] if r["ref"] == "100")
 assert set(row) == {"mode", "ref", "colour", "network", "stops", "points", "shape"} and len(row["points"]) == 26, row
 print("ok (gtfs Memphis)")
+
+# Fresno, Virginia Beach and Oklahoma City, each feed cut the same way to one route over the city's tiled districts:
+# FAX's Q (01, through Downtown and the Tower District), HRT's 020 (Virginia Beach Boulevard, through Town Center to
+# the Oceanfront) and EMBARK's Downtown Loop streetcar (DL, through Bricktown).
+def fixture(name):
+    with open(os.path.join(os.path.dirname(FIXTURE), name), "rb") as f: return gtfs_lines(f.read())
+def tiled(city, line):
+    """The line has a stop in one of the city's cities.json boxes."""
+    import json
+    with open(os.path.join(os.path.dirname(FIXTURE), "..", "cities.json")) as f: boxes = [e["box"] for e in json.load(f) if e["city"] == city]
+    return any(s <= lat <= n and w <= lon <= e for lat, lon in line["points"] for s, w, n, e in boxes)
+fresno, beach, okc = fixture("fresno-gtfs.zip"), fixture("virginia-beach-gtfs.zip"), fixture("oklahoma-city-gtfs.zip")
+assert [(l["mode"], l["ref"], len(l["stops"]), l.get("colour"), l.get("network")) for l in fresno] == [
+    ("bus", "01", 27, "#007DB0", "Fresno Area Express"), ("bus", "01", 26, "#007DB0", "Fresno Area Express")], fresno
+assert fresno[0]["stops"][0] == "Clovis Station" and fresno[0]["stops"][-1] == "Woodward Station", fresno[0]["stops"]
+assert [(l["mode"], l["ref"], len(l["stops"]), l.get("colour"), l.get("network")) for l in beach] == [
+    ("bus", "020", 73, "#990000", "Hampton Roads Transit (HRT)"), ("bus", "020", 70, "#990000", "Hampton Roads Transit (HRT)")], beach
+assert beach[0]["stops"][-1] == "DNTC" and beach[1]["stops"][0] == "DNTC", (beach[0]["stops"], beach[1]["stops"])
+# The streetcar is route_type 0, a tram; a loop, it starts and ends at one stop; its three trips are one line.
+assert [(l["mode"], l["ref"], len(l["stops"]), l.get("colour"), l.get("network")) for l in okc] == [
+    ("tram", "DL", 23, "#D41367", "EMBARK")], okc
+assert okc[0]["stops"][0] == okc[0]["stops"][-1] == "Dewey Ave" and "East Bricktown" in okc[0]["stops"], okc[0]["stops"]
+for city, found in (("Fresno", fresno), ("Virginia Beach", beach), ("Oklahoma City", okc)):
+    assert all(tiled(city, l) and len(l["shape"]) == 1 and len(l["points"]) == len(l["stops"]) for l in found), city
+    assert GTFS_FEEDS[city].startswith("https://"), city
+okc_tiles = transit_tiles(cells_in(35.4572, -97.5201, 35.4712, -97.5029, scale=MAIN), okc)       # Bricktown's box
+assert okc_tiles and all([r["ref"] for r in rows] == ["DL"] for rows in okc_tiles.values()), okc_tiles
+print("ok (gtfs Fresno, Virginia Beach, Oklahoma City)")
 
 # The OpenStreetMap path's filters, on a made-up feed: a night bus (N5), a coach (route_type 200 and by reach), an
 # intercity train (Amtrak), a funicular (no transit/ mode) and a route with neither name are left out; a stop within

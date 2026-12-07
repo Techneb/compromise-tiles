@@ -1,4 +1,5 @@
-"""transit/ from a city's GTFS feed, where OpenStreetMap has no routes mapped as relations (Memphis, 2026-12-07)."""
+"""transit/ from a city's GTFS feed, where OpenStreetMap has no routes mapped as relations (Memphis, then Fresno,
+Virginia Beach and Oklahoma City, 2026-12-07)."""
 import csv, io, re, zipfile
 from builder.net import get
 from builder.streets import simplified
@@ -9,6 +10,16 @@ GTFS_FEEDS = {
     # Memphis Area Transit Authority (2026-12-07): OSM maps none of MATA's buses as route relations (run 47642360142
     # built no transit/ tile). The feed's link is on matatransit.com, How Do You Travel › Route Schedules › GTFS Feed.
     "Memphis": "https://gtfs.mata.cadavl.com/MATA/GTFS/GTFS_MATA.zip",
+    # Fresno Area Express (2026-12-07): the status feed showed no transit/ lines (OSM maps none of FAX's routes as
+    # relations). The City of Fresno serves the feed from its GIS server; the Mobility Database lists it as official.
+    "Fresno": "https://gis4u.fresno.gov/downloads/fax_gtfs.zip",
+    # Hampton Roads Transit (2026-12-07): the same, for Virginia Beach. Its link is on Virginia DRPT's GTFS Feed
+    # Clearinghouse (drpt.virginia.gov › Data › GTFS Feed Clearinghouse); the feed also holds Norfolk's and Hampton's lines.
+    "Virginia Beach": "https://gtfs.gohrt.com/gtfs/google_transit.zip",
+    # EMBARK (2026-12-07): the same, for Oklahoma City. Its link is on embarkok.com, Transit Data Resources, "download
+    # the latest data": Mecatran's server, with the public key EMBARK puts in that link (no registration). The feed also
+    # holds Norman's (EMBARK Norman, CART) and Edmond's (Citylink) buses.
+    "Oklahoma City": "https://mna.mecatran.com/utw/ws/gtfsfeed/static/okc?apiKey=6a3b186a334d1e3e064f42782f6002520e60394c",
 }
 
 # GTFS route_type to transit/'s mode: the basic types, and the extended types' everyday ones (local buses, urban
