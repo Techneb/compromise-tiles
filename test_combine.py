@@ -245,3 +245,44 @@ assert mt.building_source(cells_in(39.7392, -104.9903, 39.7392, -104.9903)[0]) =
 for city in ("San Antonio", "Atlanta", "New Orleans", "Aurora", "Colorado Springs"):
     row = next(b for b in mt.CITY_BUILDINGS if b["city"] == city)
     assert row["fetch"] is mt.usa_structures and row["combine"] == "metres" and city in mt.COMBINE
+# Overture's estimated heights (2026-12-07, owner: "do all"), for the cities with no official heights: only a height a
+# credited source other than OSM gave (Microsoft's ML estimates, USGS lidar), else such a source's floors × 3 m; OSM's
+# own tags are the extract's. fixtures/overture-mesa.json: Overture 2026-11-18.0's buildings in a 600 m box of downtown Mesa, as
+# overture_buildings() returns them; OSM's side here is Overture's copy of OSM's footprints, with OSM's tags.
+from builder.overture import estimated_height
+osm, ml, lidar_, esri = "OpenStreetMap", "Microsoft ML Buildings", "USGS Lidar", "Esri Community Maps"
+assert estimated_height(12.0, None, [("", osm)]) is None                                          # OSM's height: the extract's
+assert estimated_height(9.5, None, [("", osm), ("/properties/height", ml)]) == 9.5
+assert estimated_height(None, 4, [("", osm)]) is None                                             # OSM's levels: the extract's
+assert estimated_height(None, 4, [("", ml)]) == 12.0 and estimated_height(None, 4, [("", ml)]).count == 4
+assert estimated_height(8.0, None, [("", esri)]) is None                                          # not credited yet: nothing
+assert estimated_height(30.0, None, [("", osm), ("/properties/height", lidar_)]) == 30.0
+assert estimated_height(0.0, None, [("", ml)]) is None and estimated_height(None, None, [("", ml)]) is None
+mesa = fixture("overture-mesa")
+rows = [(g, h, f, [tuple(s) for s in src]) for g, h, f, src in mesa["rows"]]
+def osm_side(g, h, f, src):
+    """The OSM footprint behind an Overture building, tagged as the extract reads it."""
+    ring = [mt.vertex(y, x) for x, y in json.loads(g)["coordinates"][0]]
+    tags = dict({"height": str(h)} if h is not None and dict(src).get("/properties/height") is None else {},
+                **({"building:levels": str(f)} if f else {}))
+    return dict(mt.building(ring, mt.osm_height(tags)), **({"tagged": mt.osm_tagged(tags)} if mt.osm_tagged(tags) else {}))
+mesa_osm = [osm_side(*r) for r in rows if dict(r[3])[""] == osm]
+patch(overture_buildings=lambda rect: rows, osm_buildings=lambda rect, tagged=False: mesa_osm)
+got = mt.FETCH_BUILDINGS["Mesa"](mesa["rect"])
+assert len(got) == len(mesa_osm) == 78                     # OSM's footprints; Microsoft's own eight are not added
+assert sum(1 for b in got if b.get("city")) == 70          # 42 Microsoft and 28 lidar heights: every one OSM's tags lack
+assert sum(1 for b in got if b.get("guessed")) == 1        # the one with no height anywhere keeps the guess
+tower = by_place(got, 33.41565, -111.83085)                # 8 levels in OSM, 12.0 m estimated: the mapper's levels stay
+assert tower["height"] == 24.0 and "city" not in tower, tower
+lidar_block = by_place(got, 33.41490, -111.83325)          # 1 level in OSM, lidar's metres beside it: the levels stay too
+assert lidar_block["height"] == 3.0 and "city" not in lidar_block, lidar_block
+assert all(not b.get("guessed") for b in got if b.get("city"))
+at = lambda lat, lon: mt.building_source(cells_in(lat, lon, lat, lon)[0])
+for city, lat, lon in (("Mesa", 33.4150, -111.8320), ("Albuquerque", 35.0960, -106.6690)):
+    assert at(lat, lon) == city, (city, at(lat, lon))
+    row = next(b for b in mt.CITY_BUILDINGS if b["city"] == city)
+    assert row["fetch"] is mt.overture_heights and row["credit"] == "Overture" and city in mt.COMBINE
+    assert mt.combined_name(city) == "Overture+OSM"
+assert mt.combined_name("London") == "London+OSM"           # every other row names its city, as before
+assert at(33.4300, -111.8320) == "OSM" and at(-27.6150, 152.7600) == "OSM"   # north of Mesa; Ipswich, in Brisbane's box past its boundary
+print("ok")

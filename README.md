@@ -295,6 +295,14 @@ none, this says so rather than guessing.
   DTM, 1 m (DataMapWales, LiDAR Data download). Contains public sector
   information licensed under the Open Government Licence v3.0; heights on
   OpenStreetMap's footprints.
+- Mesa, Fresno, Lexington, Albuquerque, Brisbane, Logan City, Canberra (estimated heights):
+  Overture Maps Foundation, overturemaps.org, Overture Maps buildings (ODbL, the buildings
+  theme's licence as Overture states it); heights on OpenStreetMap's footprints, only those
+  OpenStreetMap does not give. The heights come from Global ML Building Footprints, "Licensed
+  by Microsoft under the Open Database License" (machine-learned estimates; Microsoft's own
+  repository now states CDLA Permissive 2.0, credited here under the stricter ODbL), and in
+  Mesa also from the USGS 3D Elevation Program (lidar; no licence stated by Overture, credited
+  as if attribution were required).
 - Tokyo, Osaka: 3D City Model (Project PLATEAU), Tokyo 23 wards and Osaka
   City, 2025 editions, Ministry of Land, Infrastructure, Transport and
   Tourism (MLIT), processed into footprints and heights. Public Data

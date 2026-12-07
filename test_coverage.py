@@ -132,6 +132,10 @@ assert (p["areas"], p["tiled"], p["passing"], p["places"], p["km2"], p["built"],
 q = got["cities"]["Périgny"]
 assert p["box"] == [48.7, 2.1, 48.9, 2.6], p
 assert q["areas"] == [] and q["box"] is None and q["outline"] and not q["streets"] and "transit" not in q and not q["cityHeights"], q
+assert not q["estimatedHeights"], q
+# A city on Overture's estimated heights (2026-12-07) has no city heights feed: its own flag says the heights are estimated.
+mesa = summary(feed, [{"city": "Mesa"}])["cities"]["Mesa"]
+assert mesa["estimatedHeights"] and not mesa["cityHeights"], mesa
 out = os.path.join(d, "slim2"); slim(dict(feed, cells=[], venueCells=[], communes={}, dates=[]), out, [{"city": "Paris"}])
 assert json.load(open(os.path.join(out, "summary.json")))["cities"]["Paris"]["goingOut"] == 8
 
