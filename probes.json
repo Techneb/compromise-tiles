@@ -1158,5 +1158,10 @@
   "picked": "2026-12-07",
   "combine": true,
   "skip": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "permits/Winnipeg": {
+  "key": "24950,-48570",
+  "picked": "2026-12-07",
+  "skip": "wired 2026-12-07, before its permits run: delete this entry and run check_data.py pick after it"
  }
 }
