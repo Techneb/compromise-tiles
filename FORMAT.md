@@ -144,9 +144,10 @@ areas flagged `"streets": true`. Each tile is an array of
   working). A ref's bracketed service pattern is dropped first ("C-2
   (CIVIS)" is "C-2"). A cell no line stops in has no file.
 - A city whose OpenStreetMap routes are missing takes its lines from its
-  transit agency's GTFS feed instead (`builder/gtfs.py`, `GTFS_FEEDS`; Memphis
-  since 2026-12-07), in the same rows: `mode` from `route_type` (3 is `bus`,
-  0 `tram`, 1 `subway`, 2 `train`; coaches, ferries and funiculars are left
+  transit agency's GTFS feed instead (`builder/gtfs.py`, `GTFS_FEEDS`; Memphis,
+  Fresno, Virginia Beach and Oklahoma City since 2026-12-07), in the same
+  rows: `mode` from `route_type` (3 is `bus`, 0 `tram`, 1 `subway`, 2 `train`;
+  coaches, ferries and funiculars are left
   out), `ref` the route's short name, else its long name, `colour` its
   `route_color`, `network` its agency's name, no `operator`; one line per
   distinct stop sequence of the route's trips, `stops` the feed's stop names

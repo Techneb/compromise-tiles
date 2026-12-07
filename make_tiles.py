@@ -47,7 +47,7 @@ the same footprints as
 transit/ (2026-10-13), on places/'s cells and only where streets/ is: [{"mode" (subway, tram, train, light_rail, bus, trolleybus, aerialway),
 "ref", "colour"? ("#RRGGBB"), "network"?, "operator"?, "stops": [name, …], "points": [y0, x0, dy1, dx1, …], "shape": [[y0, x0, …], …]}],
 OpenStreetMap's route relations (the route_master's ref, colour, network and operator where the route has none), or the city's
-GTFS feed where GTFS_FEEDS names one (builder/gtfs.py, Memphis since 2026-12-07), each line
+GTFS feed where GTFS_FEEDS names one (builder/gtfs.py, Memphis, Fresno, Virginia Beach, Oklahoma City since 2026-12-07), each line
 whole in every cell one of its stops falls in; points one per stop, in 1e-5° steps, the first from the key's corner
 (key / 25), each next from the one before; shape the track's runs coded the same way, each from the corner,
 simplified at 10 m. Long-distance trains, coaches, night and tourist lines are left out; one direction kept where the other stops at the
