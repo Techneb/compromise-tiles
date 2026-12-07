@@ -7,11 +7,13 @@ from builder.extract import osm_buildings
 from builder.apis import arcgis, in_bbox, intersects, opendatasoft, socrata, wfs
 from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, estonia_lod1_buildings, gipuzkoa, hamburg, hessen_lod2, lod1_archive, plateau
 from builder.buildings_vector import mississauga, PALERMO_CTC
+from builder.overture import overture_heights
 from builder.buildings_measured import auckland, austria, beer_sheva, czechia, flanders, florence, lidar, naples, scotland, seattle, virginia_beach, wales, washington_dc, yarra
 from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_QUEBEC, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
 
-def building_row(name, lat, lon, fetch, osm_on_error=False, boundary=None, combine=None):
-    return dict(city=name, lat=lat, lon=lon, fetch=fetch, osm_on_error=osm_on_error, boundary=boundary, combine=combine)
+def building_row(name, lat, lon, fetch, osm_on_error=False, boundary=None, combine=None, credit=None):
+    """`credit`: the name sources/ gives the row's heights, when not the city's (a shared source such as Overture's)."""
+    return dict(city=name, lat=lat, lon=lon, fetch=fetch, osm_on_error=osm_on_error, boundary=boundary, combine=combine, credit=credit)
 
 # Santa Clara County's 2020 lidar footprints (county-wide, no licence stated): Building_H is feet above
 # ground (houses 10–30, San Jose City Hall 285.6).
@@ -25,6 +27,13 @@ BAVARIA_LOD2 = "https://download2.bayernwolke.de/a/lod2/citygml/{e}_{n}.gml"
 USA_STRUCTURES = "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/USA_Structures_View/FeatureServer/0"
 # A combine row's fetch on USA Structures (Houston's, Orlando's and the 2026-12-06 cities'): HEIGHT in metres, no guess.
 usa_structures = lambda r: footprints(arcgis(USA_STRUCTURES, r, ["HEIGHT"]), lambda p: number(p.get("HEIGHT")), guess=False)
+
+def estimated_row(name, lat, lon, boundary=None):
+    """A city with no official heights, on Overture's (owner, 2026-12-07: a grade below B, "estimated heights"): the
+    heights Overture's buildings take from a source other than OSM, landed on OSM's footprints. "floors": a mapper's
+    `height` and `building:levels` stay, an estimate fills only what OSM leaves to the 15 m guess (downtown Mesa: a
+    building of 8 levels in OSM reads 12.0 m in Microsoft's estimate). The tiles credit "Overture+OSM"."""
+    return building_row(name, lat, lon, overture_heights, boundary=boundary, combine="floors", credit="Overture")
 
 CITY_BUILDINGS = [
     building_row("Melbourne", (-37.8507, -37.7755), (144.897, 144.9913), boundary=boundary("melbourne"), fetch=lambda r: footprints(opendatasoft(
@@ -586,6 +595,18 @@ CITY_BUILDINGS = [
     # stays OSM.
     building_row("Rome", (41.6556, 42.1411), (12.2344, 12.8558), boundary=boundary("rome"),
                  fetch=shapefile(LAZIO_DBGT, "UN_VOL", "rome", DBT_FIELDS, dbt_height, headers=lazio_token)),
+    # Wired 2026-12-07: Overture's estimated heights (estimated_row) for the grade-C cities where at least 40 % of the
+    # buildings in a 1 km box at the centre take a height from a source other than OSM (Overture 2026-11-18.0): Mesa 98 %
+    # (Microsoft's ML estimates and USGS lidar), Fresno 85 %, Logan City 82 %, Lexington 66 %, Albuquerque 65 %, Brisbane
+    # 59 %, Canberra 42 % (Microsoft's). Each box is the city's tiled areas' (cities.json), Brisbane's held to its
+    # boundary; Logan City's before Brisbane's box, which holds it.
+    estimated_row("Mesa", (33.3828, 33.4224), (-111.8694, -111.8235)),
+    estimated_row("Fresno", (36.7251, 36.7642), (-119.8072, -119.7818)),
+    estimated_row("Logan City", (-27.6501, -27.6097), (153.1056, 153.1409)),
+    estimated_row("Lexington", (38.0225, 38.0559), (-84.5094, -84.4816)),
+    estimated_row("Albuquerque", (35.0727, 35.1041), (-106.6775, -106.5954)),
+    estimated_row("Brisbane", (-27.6603, -27.022), (152.6796, 153.4683), boundary=boundary("brisbane")),
+    estimated_row("Canberra", (-35.2884, -35.2744), (149.1261, 149.1433)),
 ]
 
 def building_source(cell):
@@ -596,6 +617,11 @@ FETCH_BUILDINGS = dict({b["city"]: (lambda r, b=b: combined(osm_buildings(r, Tru
                         if b["combine"] else b["fetch"]
                         for b in CITY_BUILDINGS}, IGN=ign_buildings, OSM=osm_buildings)
 COMBINE = {b["city"] for b in CITY_BUILDINGS if b["combine"]}
+CREDIT = {b["city"]: b["credit"] or b["city"] for b in CITY_BUILDINGS}
+
+def combined_name(source):
+    """What sources/ names a combine row's cell its heights reached: "<city>+OSM", or "<credit>+OSM" ("Overture+OSM")."""
+    return f"{CREDIT[source]}+OSM"
 
 def next_source(source, cell):
     """A city feed or IGN answering nothing for a cell hands it on; an error does not."""

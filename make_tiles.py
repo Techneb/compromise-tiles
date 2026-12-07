@@ -7,7 +7,7 @@ terraces-v2/, streets/ and communes/ (French cells: the build and the coverage f
 read them, the upload leaves them out), and one per ~2 km cell, keyed
 "<int(lat*50)>,<int(lon*50)>", under venues/. Beside the first two,
 sources/ names what built each cell ([{"permits": city|null,
-"buildings": city|"IGN"|"OSM"|city+"+OSM", "boundaries"?: source}]) — what the app credits.
+"buildings": city|"IGN"|"OSM"|city+"+OSM"|"Overture+OSM", "boundaries"?: source}]) — what the app credits.
 streets/ is built only for the areas whose entry says "streets": true: each
 item is one OpenStreetMap street cut at the cell's edges, a flat array
 [kind, y0, x0, dy1, dx1, …] (kind 1 main road, 2 street, 3 pedestrian),
@@ -90,7 +90,7 @@ from builder.gtfs import feed_lines
 from builder.osmium import buckets, crop, CROP_PAD, geofabrik, geofabrik_pbf
 from builder.overture import overture_facts, overture_places
 from builder.extract import OSM, osm_addresses, osm_main_streets, osm_places, osm_streets, osm_terraces, osm_venues
-from builder.buildings_table import building_source, CITY_BUILDINGS, COMBINE, FETCH_BUILDINGS, next_source
+from builder.buildings_table import building_source, CITY_BUILDINGS, COMBINE, combined_name, FETCH_BUILDINGS, next_source
 from builder.store import done, in_store, LAYERS, note_sources, path, published_items, published_sources, read, STORE_THREADS, STREET_LAYERS, write
 from builder.permits import permit_city, permits
 from builder.communes import commune
@@ -249,8 +249,8 @@ def do_buildings(cells, out, failures, published=None, tiles=True):
             if not items and next_source(source, c):
                 groups.setdefault(next_source(source, c), []).append(c); continue
             name = source
-            if source in COMBINE:  # "<city>+OSM" where the city gave a height, else OSM's alone
-                name = f"{source}+OSM" if any(b.get("city") for b in items) else "OSM"
+            if source in COMBINE:  # "<city>+OSM" (or "<credit>+OSM") where the row gave a height, else OSM's alone
+                name = combined_name(source) if any(b.get("city") for b in items) else "OSM"
                 items = [{k: b[k] for k in ("outline", "height", "guessed", "floors") if k in b} for b in items]
             items = estimated(items, answer)
             if tiles: write(path(out, "buildings", c), items)

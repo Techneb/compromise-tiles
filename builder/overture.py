@@ -1,7 +1,9 @@
 """Overture Places' kinds and chains on the venues of the cities whose entry says "overture": true."""
-import collections, re, urllib.error, urllib.parse, urllib.request
+import collections, functools, json, re, urllib.error, urllib.parse, urllib.request
 from builder.cells import metres, padded
 from builder.names import MATCH_REACH, names_match, normalised_name
+from builder.net import SourceError
+from builder.shapes import footprints, from_floors
 
 # Overture Places on the venues of the areas whose cities.json entry says "overture": true (owner, 2026-11-18: "yes for Overture's data extraction. We start with
 # Paris and London"; 2026-11-24: the French cities next, then the big cities elsewhere): its kind of bar, finer than OSM's amenity, as `style`; its brand's wikidata as `chain` where OSM
@@ -16,6 +18,7 @@ OVERTURE_BUCKET = "https://overturemaps-us-west-2.s3.amazonaws.com"
 OVERTURE_CONFIDENCE = 0.6   # Overture's own confidence that an open place exists; below it the place says nothing
 OVERTURE_CHAIN = 3          # places sharing a brand in the box for it to be a chain, as chains_only's least
 
+@functools.cache   # once a run: the buildings ask it for every block
 def overture_release():
     """The newest Overture release on its public bucket ("2026-10-21.0"): releases are dropped after a few months."""
     listing = urllib.request.urlopen(OVERTURE_BUCKET + "/?list-type=2&prefix=release/&delimiter=/", timeout=60).read().decode()
@@ -78,3 +81,42 @@ def overture_facts(osm, places):
     for table in (osm.venues, osm.matches):
         for key in table: table[key] = [v for v in table[key] if id(v) not in dropped]
     return counts
+
+# Overture's buildings where a city has no official heights (owner, 2026-12-07, "do all"): the heights that come from a
+# source other than OpenStreetMap, which the extract already reads — Microsoft's ML estimates, USGS lidar — each
+# a building that a combine row lands on OSM's footprints. Estimated, not surveyed: the city's grade says so. The
+# buildings theme is ODbL; its sources are credited under the stricter reading (README, Licences and credits).
+# The sources whose heights a row takes, each credited (README): a source Overture adds later gives nothing until it is.
+OVERTURE_HEIGHTS = {"Microsoft ML Buildings", "USGS Lidar"}   # Overture's dataset names; "OpenStreetMap" is the extract's
+
+def overture_buildings(rect):
+    """Overture's buildings whose bbox corner lies in the rect: [(geometry as GeoJSON text, height, num_floors,
+    [(property, dataset), …])], each source's property "" for the footprint, "/properties/height" for its height."""
+    import duckdb   # here, not at the top: the tests and every other city need no DuckDB (2.0 or later: ST_AsGeoJSON built in)
+    s, w, n, e = rect
+    try:
+        con = duckdb.connect()
+        con.execute("INSTALL httpfs; LOAD httpfs; SET s3_region='us-west-2'; SET enable_progress_bar=false;")
+        rows = con.execute(f"""SELECT ST_AsGeoJSON(geometry), height, num_floors, [(x.property, x.dataset) for x in sources]
+            FROM read_parquet('s3://overturemaps-us-west-2/release/{overture_release()}/theme=buildings/type=building/*', hive_partitioning=0)
+            WHERE bbox.xmin BETWEEN ? AND ? AND bbox.ymin BETWEEN ? AND ? AND (height IS NOT NULL OR num_floors IS NOT NULL)""",
+                           [w, e, s, n]).fetchall()
+    except (duckdb.Error, OSError) as e:   # the bucket or its listing did not answer: the cell waits for the next run
+        raise SourceError(f"Overture buildings: {e}") from e
+    return [(geometry, height, floors, [tuple(x) for x in sources]) for geometry, height, floors, sources in rows]
+
+def given_by(sources, field):
+    """The dataset that gave a building's field ("height", "num_floors"): its own source entry, else the footprint's."""
+    named = dict(sources)
+    return named.get(f"/properties/{field}", named.get(""))
+
+def estimated_height(height, floors, sources):
+    """A building's height from Overture where one of OVERTURE_HEIGHTS gave it: its height, else its floors × 3 m."""
+    if height is not None and height > 0 and given_by(sources, "height") in OVERTURE_HEIGHTS: return height
+    if floors and given_by(sources, "num_floors") in OVERTURE_HEIGHTS: return from_floors(floors)
+    return None
+
+def overture_heights(rect):
+    """A combine row's fetch: Overture's buildings in the rect with a height OSM does not give (estimated_height)."""
+    return footprints(({"geometry": json.loads(g), "properties": {"height": estimated_height(h, f, src)}}
+                       for g, h, f, src in overture_buildings(rect)), lambda p: p["height"], guess=False)

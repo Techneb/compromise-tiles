@@ -179,8 +179,8 @@ def published(layer, key):
 
 
 def credits(layer, row, source):
-    """Whether a sources/ entry credits this row: its city, or "<city>+OSM" for a combine row."""
-    return source == row["city"] or (layer == "buildings" and row.get("combine") and source == row["city"] + "+OSM")
+    """Whether a sources/ entry credits this row: its city, or "<city>+OSM" ("<credit>+OSM") for a combine row."""
+    return source == row["city"] or (layer == "buildings" and row.get("combine") and source == mt.combined_name(row["city"]))
 
 
 # ---------------------------------------------------------------- probing
