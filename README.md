@@ -301,6 +301,8 @@ none, this says so rather than guessing.
   DTM, 1 m (DataMapWales, LiDAR Data download). Contains public sector
   information licensed under the Open Government Licence v3.0; heights on
   OpenStreetMap's footprints.
+- Florence: Comune di Firenze, DSM Lidar 2023 and DTM Lidar 2023, CC BY 4.0;
+  heights on OpenStreetMap's footprints.
 - Tokyo, Osaka: 3D City Model (Project PLATEAU), Tokyo 23 wards and Osaka
   City, 2025 editions, Ministry of Land, Infrastructure, Transport and
   Tourism (MLIT), processed into footprints and heights. Public Data
@@ -325,6 +327,10 @@ none, this says so rather than guessing.
   Namensnennung – Version 2.0).
 - Mannheim, Stuttgart: LGL Baden-Württemberg, 3D-Gebäudemodell LoD2 (Datenlizenz
   Deutschland – Namensnennung – Version 2.0).
+- Frankfurt: Hessische Verwaltung für Bodenmanagement und Geoinformation
+  (HVBG), 3D-Gebäudemodelle LoD2, bearbeitet (processed into footprints and
+  heights). HVBG's terms allow any use without restriction or condition;
+  credited as Datenlizenz Deutschland – Namensnennung – Version 2.0 asks.
 - Copenhagen: Københavns Kommune, bygninger (licence not stated by the publisher).
 - Bremen: Landesamt GeoInformation Bremen, 3D-Gebäudemodell LoD2 (CC BY 4.0).
 - Detroit: Southeast Michigan Council of Governments (SEMCOG), Buildings 2024
@@ -409,6 +415,14 @@ none, this says so rather than guessing.
   names stay OpenStreetMap's, ODbL: Office for National Statistics, Local Authority Districts
   (December 2025) Boundaries UK BFC, Open Government Licence v3.0. Contains
   OS data © Crown copyright and database right 2025.
+- Frankfurt's heights row (`frankfurt-stadt.geojson`, the union of its
+  Stadtteile; `frankfurt.geojson`, the tiled area's, stays OpenStreetMap's,
+  ODbL): quelle: Stadt Frankfurt am Main, www.frankfurt.de, Stadtteile (WFS
+  Stadtgebietsgliederung), Datenlizenz Deutschland – Namensnennung – Version 2.0.
+- Florence's heights row (`florence-comune.geojson`, the union of its aree
+  elementari; `florence.geojson`, the tiled area's, stays OpenStreetMap's,
+  ODbL): Comune di Firenze, aree elementari 2021, Creative Commons Attribuzione
+  4.0 Internazionale (CC-BY 4.0).
 
 **Communes (France: their names and codes in `coverage.json`)**
 - Etalab geo API, Licence Ouverte 2.0; IGN Admin Express through apicarto

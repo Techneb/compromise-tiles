@@ -296,16 +296,33 @@ def geotiff(raw):
             out[(y0 + r) * width + x0:(y0 + r) * width + x0 + w] = values[r * tw:r * tw + w]
     return west, north, width, height, out
 
+def ascii_corner(header):
+    """An Esri ASCII grid's south-west corner: xllcorner and yllcorner, or the first cell's centre less half a cell."""
+    if "xllcorner" in header and "yllcorner" in header: return header["xllcorner"], header["yllcorner"]
+    if "xllcenter" in header and "yllcenter" in header:
+        return header["xllcenter"] - header["cellsize"] / 2, header["yllcenter"] - header["cellsize"] / 2
+    raise SourceError("ASCII grid with no corner")
+
 def esri_ascii(raw):
-    """An Esri ASCII grid (ncols, nrows, xllcorner, yllcorner, cellsize, nodata_value, then the rows from the north) as
-    geotiff() answers: (west, north, width, height, array('f')), no-data -inf."""
+    """An Esri ASCII grid (ncols, nrows, the corner or the first cell's centre, cellsize, nodata_value, then the rows
+    from the north) as geotiff() answers: (west, north, width, height, array('f')), no-data -inf. Positions are the
+    grid's units: a 0.5 m grid's width counts half metres, its corner metres."""
     words = raw.split()
     header = {words[k].decode().lower(): float(words[k + 1]) for k in range(0, 12, 2)}
-    if "xllcorner" not in header or "yllcorner" not in header: raise SourceError("ASCII grid not on cell corners")
+    west, south = ascii_corner(header)
     width, height, nodata = int(header["ncols"]), int(header["nrows"]), header.get("nodata_value")
     values = array.array("f", (float("-inf") if v == nodata else v for v in map(float, words[12:12 + width * height])))
     if len(values) != width * height: raise SourceError("ASCII grid cut short")
-    return header["xllcorner"], header["yllcorner"] + height * header["cellsize"], width, height, values
+    return west, south + height * header["cellsize"], width, height, values
+
+def funzipped(local):
+    """One zip member from its local header and data (as a range of the zip holds them), inflated by Info-ZIP's funzip,
+    which reads Deflate64 (method 9, Python's zipfile cannot) and checks the CRC. funzip ships in Ubuntu's unzip package."""
+    import subprocess
+    try: done = subprocess.run(["funzip"], input=local, capture_output=True, timeout=120)
+    except (OSError, subprocess.TimeoutExpired) as e: raise SourceError(f"funzip: {e}") from e
+    if done.returncode: raise SourceError(f"funzip: {done.stderr.decode(errors='replace').strip()[:200]}")
+    return done.stdout
 
 def mesh_faces(raw, a=0, b=None):
     """Every triangle of a 3DS file, as three (x, y, z) vertices: the main, editor, object and mesh chunks walked,
