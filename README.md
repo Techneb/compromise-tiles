@@ -494,6 +494,24 @@ none, this says so rather than guessing.
   Data (licence not stated by the publisher).
 - Istanbul: General Command of Mapping (Türkiye), administrative
   boundaries through OCHA (COD-AB), CC BY-IGO.
+- Kharkiv, Odesa, Dnipro, Zaporizhzhia, Lviv, Kryvyi Rih, Vinnytsia (each
+  hromada): State Scientific Production Enterprise "Kartographia" (Ukraine),
+  administrative boundaries through OCHA (COD-AB), CC BY-IGO.
+- Ciudad Nezahualcóyotl, Puebla, Monterrey, Naucalpan de Juárez, Tonalá,
+  Toluca, Xalapa, Veracruz (each municipio): Instituto Nacional de Estadística
+  y Geografía (INEGI), administrative boundaries through OCHA (COD-AB),
+  CC BY-IGO.
+- Guatemala City, Villa Nueva (each municipio): Coordinadora Nacional para la
+  Reducción de Desastres (CONRED), administrative boundaries through OCHA
+  (COD-AB), CC BY-IGO.
+- Santo Domingo (the Distrito Nacional): Oficina Nacional de Estadística
+  (República Dominicana), administrative boundaries through OCHA (COD-AB),
+  CC BY-IGO.
+- Lagos (its 16 metropolitan local government areas, dissolved into one):
+  Office of the Surveyor General of the Federation (Nigeria), administrative
+  boundaries through OCHA (COD-AB), CC BY-IGO.
+- Lahore (the district): Pakistan Bureau of Statistics through the World Food
+  Programme, administrative boundaries through OCHA (COD-AB), CC BY-IGO.
 - Buenos Aires: Gobierno de la Ciudad de Buenos Aires, Perímetro,
   CC BY 2.5 AR.
 - Milan: Comune di Milano, Confini amministrativi del Comune di Milano,
