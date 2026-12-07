@@ -2,11 +2,11 @@
 """Winnipeg's seasonal patios → permits/winnipeg.geojson, a hand-refreshed snapshot.
 
 The City of Winnipeg publishes its temporary seasonal patio registrations (data.winnipeg.ca, Socrata cd49-nk9h,
-"Seasonal Patios", Open Government Licence – Winnipeg) with a name and an address; since 2025 almost none carry a
+"Seasonal Patios", Canada Open Government Licence) with a name and an address; since 2025 almost none carry a
 point. Like Houston's, the addresses are placed ONCE, here, into a static GeoJSON the tile build reads whole through
 the `geojson` shape (with match="venues": the registrations are seasonal). Kept: the seasons that end in 2025 or
 later. A row with a published point keeps it; the others are matched on street number and normalised street name
-against the City's own address points (Socrata cam2-ii3u, "Addresses", same licence), downloaded in one request;
+against the City's own address points (Socrata cam2-ii3u, "Addresses", Open Government Licence – Winnipeg), downloaded in one request;
 a row still unplaced asks OpenStreetMap's Nominatim (ODbL), one request a second; a row neither places is left out.
 Only the name is written.
 
@@ -89,7 +89,7 @@ def main():
         features.append({"type": "Feature", "properties": {"name": name},
                          "geometry": {"type": "Point", "coordinates": [round(lon, 6), round(lat, 6)]}})
     doc = {"type": "FeatureCollection", "_source": {
-        "feed": FEED, "publisher": "City of Winnipeg", "licence": "Open Government Licence – Winnipeg",
+        "feed": FEED, "publisher": "City of Winnipeg", "licence": "Canada Open Government Licence",
         "placed": "the feed's point; else the City of Winnipeg's address points (data.winnipeg.ca cam2-ii3u, "
                   "Open Government Licence – Winnipeg); else OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL)",
         "downloaded": datetime.date.today().isoformat(),

@@ -196,9 +196,10 @@ none, this says so rather than guessing.
 - Houston: City of Houston, Houston Health Department, Food Establishments with
   HDHHS Approved Dog Patios (Open Data Commons Attribution License); placed once
   with the US Census Bureau's geocoder (public domain).
-- Winnipeg: City of Winnipeg, Seasonal Patios (data.winnipeg.ca), Open
-  Government Licence – Winnipeg; placed once on the City of Winnipeg's
-  Addresses (data.winnipeg.ca), same licence, where the record has no point.
+- Winnipeg: City of Winnipeg, Seasonal Patios (data.winnipeg.ca), Canada Open
+  Government Licence; placed once on the City of Winnipeg's Addresses
+  (data.winnipeg.ca), Open Government Licence – Winnipeg, where the record has
+  no point.
 
 **Municipal boundaries (`boundaries/`, a permit feed held to its own city)**
 - Toronto: City of Toronto, Regional Municipal Boundary. Contains
