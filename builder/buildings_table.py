@@ -7,7 +7,7 @@ from builder.extract import osm_buildings
 from builder.apis import arcgis, in_bbox, intersects, opendatasoft, socrata, wfs
 from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, estonia_lod1_buildings, gipuzkoa, hamburg, hessen_lod2, lod1_archive, plateau
 from builder.buildings_vector import mississauga, PALERMO_CTC
-from builder.buildings_measured import beer_sheva, czechia, flanders, florence, lidar, naples, scotland, seattle, virginia_beach, wales, washington_dc, yarra
+from builder.buildings_measured import auckland, austria, beer_sheva, czechia, flanders, florence, lidar, naples, scotland, seattle, virginia_beach, wales, washington_dc, yarra
 from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_QUEBEC, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
 
 def building_row(name, lat, lon, fetch, osm_on_error=False, boundary=None, combine=None):
@@ -512,6 +512,15 @@ CITY_BUILDINGS = [
     # Local Authority Districts (December 2025) BFC simplified to 2 m, the box that outline's.
     building_row("Cardiff", (51.375, 51.5605), (-3.3438, -3.0689), boundary=boundary("cardiff-ons"), combine="metres", fetch=wales),
     building_row("Swansea", (51.5358, 51.7742), (-4.3336, -3.8427), boundary=boundary("swansea-ons"), combine="metres", fetch=wales),
+    # Graz (2026-12-07): the BEV's ALS-DOM minus ALS-DGM Höhenraster 1 m (Stichtag 15.09.2025, CC BY 4.0), read by
+    # range from its 50 km COG (EPSG:3035), on OSM's footprints; the Science Tower reads 54.1 m (60 m built). Held to the
+    # municipality, Statistik Austria's Gemeinden 2026-01-01 (CC BY 4.0), simplified to 5 m ("-statistik": cities.json
+    # holds OSM's).
+    building_row("Graz", (47.0119, 47.1345), (15.3497, 15.5342), boundary=boundary("graz-statistik"), combine="metres", fetch=austria),
+    # Auckland (2026-12-07): LINZ's Auckland Part 1 and Part 2 LiDAR 1m DSM minus DEM (2024, CC BY 4.0), read by range
+    # from the nz-elevation bucket's 1:10k COGs, on OSM's footprints; the Sky Tower reads 298.0 m (328 m to its tip),
+    # the PwC Tower 157.4 m (180 m). Held to the tiled city (auckland.geojson, LINZ's NZ Suburbs and Localities).
+    building_row("Auckland", (-37.2674, -36.2729), (174.4236, 175.0988), boundary=boundary("auckland"), combine="metres", fetch=auckland),
     # Wired 2026-10-05 (the heights survey of 2026-10-04). Toronto: Vaughan's GTA GeoPackage again (heightmax on all
     # 928,813 footprints; one download serves both rows), the box the City's boundary's and held to it (toronto.geojson,
     # the permit row's): York University is in, Mississauga, Markham and Pickering stay OSM. After Vaughan, whose box

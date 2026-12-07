@@ -301,6 +301,13 @@ none, this says so rather than guessing.
   DTM, 1 m (DataMapWales, LiDAR Data download). Contains public sector
   information licensed under the Open Government Licence v3.0; heights on
   OpenStreetMap's footprints.
+- Graz: Bundesamt für Eich- und Vermessungswesen (BEV), ALS-DOM and ALS-DGM
+  Höhenraster 1 m (Stichtag 15.09.2025), CC BY 4.0; heights on OpenStreetMap's
+  footprints.
+- Auckland: Toitū Te Whenua Land Information New Zealand, Auckland Part 1 and
+  Part 2 LiDAR 1m DSM and DEM (2024), licensors Regional Software Holdings
+  Limited and Auckland Council, CC BY 4.0 (nz-elevation); heights on
+  OpenStreetMap's footprints.
 - Antwerp, Ghent: Digitaal Vlaanderen, Digitaal Hoogtemodel Vlaanderen II, DSM
   and DTM, 1 m (Modellicentie voor gratis hergebruik; Bron: Digitaal Vlaanderen);
   heights on OpenStreetMap's footprints.
@@ -421,6 +428,9 @@ none, this says so rather than guessing.
   names stay OpenStreetMap's, ODbL: Office for National Statistics, Local Authority Districts
   (December 2025) Boundaries UK BFC, Open Government Licence v3.0. Contains
   OS data © Crown copyright and database right 2025.
+- Graz, for its buildings row (`graz-statistik.geojson`; the tiled area's outline
+  `graz.geojson` stays OpenStreetMap's, ODbL): Statistik Austria, Gliederung
+  Österreichs in Gemeinden 2026-01-01, CC BY 4.0.
 - Frankfurt's heights row (`frankfurt-stadt.geojson`, the union of its
   Stadtteile; `frankfurt.geojson`, the tiled area's, stays OpenStreetMap's,
   ODbL): quelle: Stadt Frankfurt am Main, www.frankfurt.de, Stadtteile (WFS

@@ -227,3 +227,24 @@ def mercator_to_wgs84(x, y):
     """Web Mercator (EPSG:3857) → (lat, lon)."""
     r = 6_378_137.0
     return math.degrees(2 * math.atan(math.exp(y / r)) - math.pi / 2), math.degrees(x / r)
+
+def nztm(lat, lon):
+    """WGS84 → NZGD2000 / New Zealand Transverse Mercator 2000 (EPSG:2193), NZGD2000 taken as WGS84 (LINZ's aerials,
+    which OSM's footprints are drawn on, are NZGD2000)."""
+    return wgs84_to_tm(lat, lon, 173, 0.9996, 1_600_000, 10_000_000)
+
+def laea_europe(lat, lon):
+    """WGS84 → ETRS89-extended / LAEA Europe (EPSG:3035, ETRS89 taken as WGS84), the ellipsoidal Lambert azimuthal
+    equal-area projection (Snyder 1987, pp. 187–188): centre 52° N 10° E, false origin 4,321,000 E 3,210,000 N."""
+    a, f, lat0, lon0 = 6_378_137.0, 1 / 298.257222101, 52.0, 10.0
+    e = math.sqrt(f * (2 - f))
+    def q(phi):
+        s = math.sin(phi)
+        return (1 - e * e) * (s / (1 - e * e * s * s) - math.log((1 - e * s) / (1 + e * s)) / (2 * e))
+    qp, p0 = q(math.pi / 2), math.radians(lat0)
+    beta, beta0, dl = math.asin(q(math.radians(lat)) / qp), math.asin(q(p0) / qp), math.radians(lon - lon0)
+    rq = a * math.sqrt(qp / 2)
+    d = a * math.cos(p0) / math.sqrt(1 - e * e * math.sin(p0) ** 2) / (rq * math.cos(beta0))
+    b = rq * math.sqrt(2 / (1 + math.sin(beta0) * math.sin(beta) + math.cos(beta0) * math.cos(beta) * math.cos(dl)))
+    return (4_321_000 + b * d * math.cos(beta) * math.sin(dl),
+            3_210_000 + b / d * (math.cos(beta0) * math.sin(beta) - math.sin(beta0) * math.cos(beta) * math.cos(dl)))
