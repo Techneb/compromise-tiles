@@ -1,11 +1,12 @@
-"""Building heights measured from elevation: lidar and other heights grids (London, Washington DC, Naples; COGs read by
-range for Wales, Austria and Auckland), USGS ground, Seattle, Virginia Beach, Yarra's meshes."""
-import array, functools, json, math, os, struct
+"""Building heights measured from elevation: lidar and other heights grids (London, Washington DC, Naples, Florence,
+Flanders, Prague; COGs read by range for Wales, Austria and Auckland), USGS ground, Seattle, Virginia Beach, Yarra's
+meshes."""
+import array, functools, json, math, os, struct, zipfile
 from builder.cells import contains, padded
-from builder.net import download, get, get_range, SourceError, with_intermediate
-from builder.projections import bng, laea_europe, lcc, nztm, wgs84_to_tm, wgs84_to_utm
+from builder.net import download, get, get_range, Ranged, SourceError, with_intermediate
+from builder.projections import bng, laea_europe, lcc, nztm, wgs84_to_krovak, wgs84_to_lambert72, wgs84_to_tm, wgs84_to_utm
 from builder.shapes import building, from_floors, number, outer_rings
-from builder.formats import bigtiff_tags, esri_ascii, geotiff, mesh_faces, tiff_block, tiff_tags
+from builder.formats import bigtiff_tags, esri_ascii, funzipped, geotiff, mesh_faces, multipart_part, tiff_block, tiff_tags
 from builder.extract import osm_buildings
 from builder.apis import arcgis
 
@@ -159,6 +160,58 @@ def dc_chunk(e0, n0):
 def dc_height(outline): return raster_height(outline, MARYLAND[0], DC_CHUNK, dc_chunk)
 
 washington_dc = on_osm(dc_height)
+
+def surface_less_ground_chunk(name, layer, cache, size, nodata):
+    """A chunk(e0, n0) for raster_height from a source that answers any window of its surface and its ground models on
+    the grid as asked: layer(kind, e0, n0, e1, n1) for kind "surface" and "ground", geotiff()'s answer each."""
+    def chunk(e0, n0):
+        def read():
+            surface, ground = (layer(k, e0, n0, e0 + size, n0 + size) for k in ("surface", "ground"))
+            on_grid(name, (surface, ground), e0, n0, size)
+            return surface_less_ground(surface, ground, nodata)
+        return kept(cache, (e0, n0), read, LIDAR_KEPT)
+    return chunk
+
+# Flanders (2026-12-07; Antwerp, Ghent): Digitaal Vlaanderen's Digitaal Hoogtemodel Vlaanderen II (DHMV II, lidar
+# 2013–2015), a DSM and a DTM at 1 m ("Modellicentie voor gratis hergebruik", "Bron: Digitaal Vlaanderen"), read
+# through its WCS as England's: a window a chunk on Lambert 72 (EPSG:31370), float32, uncompressed (it ignores
+# DEFLATE), -9999 off Flanders. The answer is multipart/related: the coverage's GML, then the GeoTIFF.
+FLANDERS_WCS = ("https://geo.api.vlaanderen.be/DHMV/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageId=DHMVII_{}_1m"
+                "&format=image/tiff&subset=x({},{})&subset=y({},{})")
+FLANDERS_LAYERS = {"surface": "DSM", "ground": "DTM"}
+FLANDERS_CHUNK = 2000   # metres a side: 16 MB a layer, ~4 s
+_flanders = {}
+
+def flanders_geotiff(raw): return geotiff(multipart_part(raw, "image/tiff"))
+
+def flanders_tiff(kind, e0, n0, e1, n1):
+    return get(FLANDERS_WCS.format(FLANDERS_LAYERS[kind], e0, e1, n0, n1), parse=flanders_geotiff)
+
+def flanders_height(outline):
+    chunk = surface_less_ground_chunk("DHMV II", lambda *a: flanders_tiff(*a), _flanders, FLANDERS_CHUNK, -9999)
+    return raster_height(outline, wgs84_to_lambert72, FLANDERS_CHUNK, chunk)
+
+flanders = on_osm(flanders_height)
+
+# Czechia (2026-12-07; Prague): ČÚZK's DMP 1G (digital surface model, 1st generation, from 2009–2013 aerial imagery)
+# less its DMR 5G (terrain), each an ImageServer on S-JTSK / Krovak East North (EPSG:5514; the services' wkid
+# 102067), 2 m natively, read at 1 m through exportImage (nearest neighbour) on our own grid. Rights: "žádné podmínky
+# neplatí" in the ATOM feeds, CC BY 4.0 linked on their index, "© ČÚZK": credited under CC BY 4.0. A thin tower
+# reads low (the Žižkov TV tower's 216 m reads 129 m at most), and towers newer than the survey are missing.
+CUZK_EXPORT = ("https://ags.cuzk.gov.cz/arcgis2/rest/services/{}/ImageServer/exportImage?bbox={},{},{},{}&bboxSR=5514"
+               "&imageSR=5514&size={},{}&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=None&f=image")
+CUZK_LAYERS = {"surface": "dmp1g", "ground": "dmr5g"}
+CUZK_CHUNK = 1000       # metres a side: 4 MB a layer, 3–6 s (a 2 km square took 25–50 s, 2026-12-07)
+_cuzk = {}
+
+def cuzk_tiff(kind, e0, n0, e1, n1):
+    return get(CUZK_EXPORT.format(CUZK_LAYERS[kind], e0, n0, e1, n1, e1 - e0, n1 - n0), parse=geotiff)
+
+def czechia_height(outline):
+    chunk = surface_less_ground_chunk("ČÚZK DMP 1G", lambda *a: cuzk_tiff(*a), _cuzk, CUZK_CHUNK, -9999)
+    return raster_height(outline, wgs84_to_krovak, CUZK_CHUNK, chunk)
+
+czechia = on_osm(czechia_height)
 
 # The Scottish Remote Sensing Portal's LiDAR for Scotland Phase V (2020–21, Open Government Licence v3): a DSM and a
 # DTM, 0.5 m, in 5 km GeoTIFFs on British National Grid (an OS 10 km square and its quarter, NT27SE), LZW in 256 px
@@ -424,6 +477,57 @@ def naples_height(outline):
     return raster_height(outline, lambda lat, lon: wgs84_to_utm(lat, lon, 33), NAPLES_TILE, naples_chunk, NAPLES_ORIGIN)
 
 naples = on_osm(naples_height)
+
+# Florence (2026-12-07): the Comune di Firenze's DSM and DTM Lidar 2023 (surveyed 27 June 2023; CC BY 4.0, dati.toscana.it),
+# 0.5 m Esri ASCII grids in ETRS89 / UTM 32N (the files' names and the Duomo's dome say so; the records' "ROMA40/OVEST"
+# is the 2017 edition's), 500 m tiles named 32_<east>_<north> by their south-west corner, one zip a layer (485 tiles,
+# 1.0 and 0.9 GB) whose members are Deflate64. The zip's directory is read by HTTP range, a tile's member fetched by
+# range and inflated by funzip. The grids count half metres, as Scotland's: a tile is 1000 pixels a side.
+FLORENCE = "https://datigis.comune.fi.it/grid/{}_LIDAR_2023_ASCII.zip"
+FLORENCE_LAYERS = {"dsm": "MDS", "dtm": "MDT"}
+FLORENCE_TILE = 1000   # half metres a tile's side
+FLORENCE_KEPT = 64     # chunks held (2 MB each)
+_florence, _florence_index = {}, {}
+
+def florence_range(url, start, end): return get_range(url, start, end)[0]
+
+def half_metre_tiles(infos):
+    """A zip's members named 32_<east>_<north>.ASC, by their south-west corner in half metres."""
+    out = {}
+    for info in infos:
+        parts = info.filename.rsplit("/", 1)[-1].upper().removesuffix(".ASC").split("_")
+        if len(parts) == 3 and parts[0] == "32" and all(p.isdigit() for p in parts[1:]):
+            out[(2 * int(parts[1]), 2 * int(parts[2]))] = info
+    return out
+
+def member_bytes(url, info):
+    """A member's local header and data, as funzip reads them: its header's 30 bytes first, for the name's and the
+    extra field's lengths."""
+    head = florence_range(url, info.header_offset, info.header_offset + 29)
+    if head[:4] != b"PK\x03\x04": raise SourceError(f"{url}: no member at {info.header_offset}")
+    names, extra = struct.unpack("<HH", head[26:30])
+    return florence_range(url, info.header_offset, info.header_offset + 30 + names + extra + info.compress_size - 1)
+
+def florence_tile(kind, e0, n0):
+    """One tile of the DSM or the DTM as esri_ascii answers, its corner in half metres; None where the survey has none."""
+    url = FLORENCE.format(FLORENCE_LAYERS[kind])
+    if kind not in _florence_index: _florence_index[kind] = half_metre_tiles(zipfile.ZipFile(Ranged(url, {})).infolist())
+    info = _florence_index[kind].get((e0, n0))
+    if not info: return None
+    west, north, width, height, values = esri_ascii(funzipped(member_bytes(url, info)))
+    return 2 * west, 2 * north, width, height, values
+
+def florence_chunk(e0, n0):
+    def read():
+        surface, ground = florence_tile("dsm", e0, n0), florence_tile("dtm", e0, n0)
+        if not surface or not ground: return array.array("h", [VOID]) * (FLORENCE_TILE * FLORENCE_TILE)
+        return surface_less_ground(*(placed("Florence lidar", g, e0, n0, FLORENCE_TILE) for g in (surface, ground)))
+    return kept(_florence, (e0, n0), read, FLORENCE_KEPT)
+
+def florence_height(outline):
+    return raster_height(outline, lambda lat, lon: tuple(2 * v for v in wgs84_to_utm(lat, lon, 32)), FLORENCE_TILE, florence_chunk)
+
+florence = on_osm(florence_height)
 
 # Seattle's Building Outlines 2015 (roof outlines, BP99_APEX the roof apex's elevation in feet above NAVD88) and the
 # USGS 3DEP bare-earth elevation (public domain, NAVD88 metres), exported for a block as an uncompressed float32 GeoTIFF.

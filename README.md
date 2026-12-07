@@ -27,7 +27,7 @@ Tiles are served from `https://tiles.alephb.uk/tiles/<layer>/<key>.json`, gzippe
 - `venues/`: name, point, kind and outdoor seating of bars, cafés and restaurants, with optional OpenStreetMap details (and Overture Places' in some cities).
 - `streets/`, `streets-main/` and `numbers/`: street lines, main roads only, and house-number ranges.
 - `places/` and `boundaries/`: neighbourhood names, points and outlines.
-- `transit/`: metro, tram, rail, bus and cable car lines with their stops.
+- `transit/`: metro, tram, rail, bus and cable car lines with their stops (OpenStreetMap's routes, or a city's own GTFS feed where OpenStreetMap maps none).
 
 The street, place and transit layers exist only for the areas marked `"streets": true` in `cities.json`. A cell with nothing in a layer has no file there. [FORMAT.md](FORMAT.md) describes the rows of each layer, and [BUILDINGS.md](BUILDINGS.md) the building footprints.
 
@@ -63,6 +63,9 @@ none, this says so rather than guessing.
   published under the ODbL (share-alike).
 - name-suggestion-index (chain names and cuisines of venues/): © name-suggestion-index contributors,
   BSD 3-Clause. Its notice is kept in `nsi_brands.json`.
+
+**Transit lines (`transit/`) from a city's GTFS feed**
+- Memphis: Memphis Area Transit Authority (MATA), GTFS feed (licence not stated by the publisher).
 
 **Venues in the cities with Overture Places**
 - Overture Maps Foundation, Overture Places (kinds of bar, chains and closures of the venues): CDLA-Permissive 2.0.
@@ -193,6 +196,9 @@ none, this says so rather than guessing.
 - Houston: City of Houston, Houston Health Department, Food Establishments with
   HDHHS Approved Dog Patios (Open Data Commons Attribution License); placed once
   with the US Census Bureau's geocoder (public domain).
+- Winnipeg: City of Winnipeg, Seasonal Patios (data.winnipeg.ca), Canada Open
+  Government Licence; placed once with Apple's geocoder where the record has no
+  point.
 
 **Municipal boundaries (`boundaries/`, a permit feed held to its own city)**
 - Toronto: City of Toronto, Regional Municipal Boundary. Contains
@@ -302,6 +308,14 @@ none, this says so rather than guessing.
   Part 2 LiDAR 1m DSM and DEM (2024), licensors Regional Software Holdings
   Limited and Auckland Council, CC BY 4.0 (nz-elevation); heights on
   OpenStreetMap's footprints.
+- Antwerp, Ghent: Digitaal Vlaanderen, Digitaal Hoogtemodel Vlaanderen II, DSM
+  and DTM, 1 m (Modellicentie voor gratis hergebruik; Bron: Digitaal Vlaanderen);
+  heights on OpenStreetMap's footprints.
+- Prague: © ČÚZK, Digitální model povrchu České republiky 1. generace (DMP 1G) and
+  Digitální model reliefu České republiky 5. generace (DMR 5G) (CC BY 4.0); heights
+  on OpenStreetMap's footprints.
+- Florence: Comune di Firenze, DSM Lidar 2023 and DTM Lidar 2023, CC BY 4.0;
+  heights on OpenStreetMap's footprints.
 - Tokyo, Osaka: 3D City Model (Project PLATEAU), Tokyo 23 wards and Osaka
   City, 2025 editions, Ministry of Land, Infrastructure, Transport and
   Tourism (MLIT), processed into footprints and heights. Public Data
@@ -326,6 +340,10 @@ none, this says so rather than guessing.
   Namensnennung – Version 2.0).
 - Mannheim, Stuttgart: LGL Baden-Württemberg, 3D-Gebäudemodell LoD2 (Datenlizenz
   Deutschland – Namensnennung – Version 2.0).
+- Frankfurt: Hessische Verwaltung für Bodenmanagement und Geoinformation
+  (HVBG), 3D-Gebäudemodelle LoD2, bearbeitet (processed into footprints and
+  heights). HVBG's terms allow any use without restriction or condition;
+  credited as Datenlizenz Deutschland – Namensnennung – Version 2.0 asks.
 - Copenhagen: Københavns Kommune, bygninger (licence not stated by the publisher).
 - Bremen: Landesamt GeoInformation Bremen, 3D-Gebäudemodell LoD2 (CC BY 4.0).
 - Detroit: Southeast Michigan Council of Governments (SEMCOG), Buildings 2024
@@ -413,6 +431,14 @@ none, this says so rather than guessing.
 - Graz, for its buildings row (`graz-statistik.geojson`; the tiled area's outline
   `graz.geojson` stays OpenStreetMap's, ODbL): Statistik Austria, Gliederung
   Österreichs in Gemeinden 2026-01-01, CC BY 4.0.
+- Frankfurt's heights row (`frankfurt-stadt.geojson`, the union of its
+  Stadtteile; `frankfurt.geojson`, the tiled area's, stays OpenStreetMap's,
+  ODbL): quelle: Stadt Frankfurt am Main, www.frankfurt.de, Stadtteile (WFS
+  Stadtgebietsgliederung), Datenlizenz Deutschland – Namensnennung – Version 2.0.
+- Florence's heights row (`florence-comune.geojson`, the union of its aree
+  elementari; `florence.geojson`, the tiled area's, stays OpenStreetMap's,
+  ODbL): Comune di Firenze, aree elementari 2021, Creative Commons Attribuzione
+  4.0 Internazionale (CC-BY 4.0).
 
 **Communes (France: their names and codes in `coverage.json`)**
 - Etalab geo API, Licence Ouverte 2.0; IGN Admin Express through apicarto
