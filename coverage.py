@@ -8,13 +8,16 @@ cells it finds, keeps every other record (per layer, so a run that builds only t
 venues keeps the building counts), then drops the records of the cells no area builds now and totals each area of cities.json over
 the cells it builds (its box, inside its boundary when it has one, the first area winning a shared
 cell: storage.py's owners, the generator's cut), never over its box. A 200 m cell is `passing`
-with enough buildings, `terracesKnown` with enough terraces too.
+with enough buildings, or where the floor is waived (floor_waived: a survey's tile and under five venues in the
+cell, the app's rule since 2026-12-08), `terracesKnown` with enough terraces too.
 
 Output (compact JSON):
   updated     ISO date of this run
   dates       build dates referenced by index below
-  cells       [latKey, lonKey, terraces, buildings, withHeight, terracesDate, buildingsDate, communes, venues, withSeating]
+  cells       [latKey, lonKey, terraces, buildings, withHeight, terracesDate, buildingsDate, communes, venues, withSeating, survey?]
               200 m cells keyed int(lat*500), int(lon*500); a date is an index into `dates`
+              survey: 1 or 0, the cell's sources/ "survey" (whether its buildings tile is a survey's word); absent
+              until a build since 2026-12-08 wrote the cell's sources/ tile
               (-1: layer never built); communes: space-separated INSEE codes, "" outside France,
               from the build's own communes/ files (never uploaded; a cell keeps its codes in the feed)
   communes    {INSEE code: name}
@@ -22,7 +25,7 @@ Output (compact JSON):
   areas       [{name, city, box: [s, w, n, e] (the entry's), tiled, passing, places, seats, terracesKnown, km2, goingOut, goingOutShare, lastBuilt,
               buildings, withHeight, layers}]
               (a départements entry gives one area per commune, never an aggregate)
-              passing: cells with enough buildings; terracesKnown: cells with enough terraces;
+              passing: cells with enough buildings, or the floor waived; terracesKnown: cells with enough terraces;
               km2: area of the passing cells; goingOut: going-out cells; goingOutShare: share of the going-out cells
               holding enough terraces and buildings both; buildings, withHeight: the cells' sums (a tile also
               holds its neighbours' footprints, for their shade: a share, withHeight / buildings, not a count);
@@ -45,6 +48,26 @@ from storage import COARSE, FINE, MAIN, areas, owners
 FLOOR = 20        # buildings a cell needs for the filter; terraces too where no venue tile gives a denominator
 TERRACE_RATIO, TERRACE_MINIMUM = 0.30, 5   # a terrace cell: terraces vs going-out venues nearby, the reader's rule
 GOING_OUT = 10    # bars, cafés and restaurants within about 400 m
+OPEN_LAND_VENUES = 5   # a survey cell with fewer venues than this is open land: no buildings floor
+
+
+def floor_waived(survey, venues):
+    """Whether a cell is exempt from the buildings floor, MeetCore's floorWaived (owner, 2026-12-08): its buildings tile
+    is a survey's word (sources/ "survey", 1) and the cell holds under OPEN_LAND_VENUES venues, so a tile under the
+    floor there is open land, not missing data. Per cell. Not exempt where the source (None: a tile from before
+    the flag) or the venue count (None: no venue tile counted the cell) is unknown."""
+    return survey == 1 and venues is not None and venues < OPEN_LAND_VENUES
+
+
+def feed_passing(feed):
+    """{(latKey, lonKey)} of a written feed's passing cells, by the rule its areas were totalled with (passes in main):
+    for the feed's other readers (counts.py), so the rule stays here."""
+    counted = {(v[0], v[1]) for v in feed.get("venueCells", [])}
+    def passes(r):
+        if r[3] >= FLOOR: return True
+        venues = r[8] if len(r) > 9 and (int(r[0] / 10), int(r[1] / 10)) in counted else None
+        return r[6] >= 0 and floor_waived(r[10] if len(r) > 10 else None, venues)
+    return {(r[0], r[1]) for r in feed.get("cells", []) if passes(r)}
 
 
 def tiles(out, layer):
@@ -231,6 +254,7 @@ def main():
     venues = {f"{r[0]},{r[1]}": [r[2], r[3], day(r[4])] for r in prev.get("venueCells", [])}
     names = dict(prev.get("communes", {}))
     transit = dict(prev.get("transit", {}))
+    survey = {f"{r[0]},{r[1]}": r[10] for r in prev.get("cells", []) if len(r) > 10}
 
     touched, touched_venues, new_names, fragments = set(), set(), {}, []
     # Fragments from parallel build jobs: their records overlay the previous feed (the last one wins).
@@ -240,7 +264,7 @@ def main():
             frag = json.load(open(os.path.join(folder, name)))
             fragments.append(frag)
             cells.update(frag.get("cells", {})); venues.update(frag.get("venues", {})); names.update(frag.get("communes", {}))
-            transit.update(frag.get("transit", {}))
+            transit.update(frag.get("transit", {})); survey.update(frag.get("survey", {}))
     # Counting keys in the bytes is enough: names never hold these quoted keys.
     for k, raw in tiles(args.out, "terraces-v2") if args.out else []:
         c = cells.setdefault(k, [0, 0, 0, None, None, ""])
@@ -250,6 +274,10 @@ def main():
         c = cells.setdefault(k, [0, 0, 0, None, None, ""])
         rows = json.loads(raw)
         c[1], c[2], c[4] = len(rows), sum(1 for r in rows if not guessed_height(r[0])), today; touched.add(k)
+    # sources/, written beside the buildings and the terraces: whether the cell's buildings tile is a survey's word.
+    for k, raw in tiles(args.out, "sources") if args.out else []:
+        entry = (json.loads(raw) or [{}])[0]
+        if k in cells and "survey" in entry: survey[k] = int(bool(entry["survey"])); touched.add(k)
     for k, raw in tiles(args.out, "communes") if args.out else []:
         if k in cells:
             found = json.loads(raw)
@@ -283,7 +311,7 @@ def main():
 
     if args.fragment:
         json.dump({"cells": {k: cells[k] for k in touched}, "venues": {k: venues[k] for k in touched_venues}, "communes": new_names,
-                   "transit": new_transit, "built": new_built},
+                   "transit": new_transit, "built": new_built, "survey": {k: survey[k] for k in touched if k in survey}},
                   open(args.fragment, "w"), ensure_ascii=False, separators=(",", ":"))
         print(f"fragment: {len(touched)} cells, {len(touched_venues)} venue cells -> {args.fragment}")
         return
@@ -322,7 +350,12 @@ def main():
     print(f"dropped {len(cells) - len(kept)} cells and {len(venues) - len(kept_venues)} venue cells no area builds")
     cells, venues = kept, kept_venues
 
-    passes = lambda c: c[1] >= FLOOR
+    def passes(ky, kx, c):
+        """Enough buildings for the filter, or a tile under the floor where the floor is waived. The cell's venues are
+        known where a venue tile counted them."""
+        if c[1] >= FLOOR: return True
+        counted = len(c) > 7 and f"{int(ky / 10)},{int(kx / 10)}" in venues
+        return c[4] is not None and floor_waived(survey.get(f"{ky},{kx}"), c[6] if counted else None)
     result, taken = [], set()
     for e, its_cells in area_cells:
         box = area_box(e)
@@ -341,7 +374,7 @@ def main():
             taken.add(cell.key)
             keys.append((*key(cell.key), c))
         def summary(keys, name, city, box):
-            ok = [(ky, kx) for ky, kx, c in keys if passes(c)]
+            ok = [(ky, kx) for ky, kx, c in keys if passes(ky, kx, c)]
             out_cells = [(ky, kx, c) for ky, kx, c in keys if going_out(ky, kx)]
             dates = [d for _, _, c in keys for d in c[3:5] if d]
             return {
@@ -351,7 +384,7 @@ def main():
                 "terracesKnown": sum(terraces_known(ky, kx, c) for ky, kx, c in keys),
                 "km2": round(sum(cell_km2(ky) for ky, _ in ok), 2),
                 "goingOut": len(out_cells),
-                "goingOutShare": round(sum(terraces_known(ky, kx, c) and passes(c) for ky, kx, c in out_cells) / len(out_cells), 3)
+                "goingOutShare": round(sum(terraces_known(ky, kx, c) and passes(ky, kx, c) for ky, kx, c in out_cells) / len(out_cells), 3)
                 if out_cells else None,
                 "lastBuilt": max(dates) if dates else None,
                 "buildings": sum(c[1] for _, _, c in keys),
@@ -380,7 +413,8 @@ def main():
     split = lambda k: list(map(int, k.split(",")))
     feed = {
         "updated": today, "dates": dl,
-        "cells": [[*split(k), c[0], c[1], c[2], idx(c[3]), idx(c[4]), c[5], *((c[6], c[7]) if len(c) > 7 else (0, 0))]
+        "cells": [[*split(k), c[0], c[1], c[2], idx(c[3]), idx(c[4]), c[5], *((c[6], c[7]) if len(c) > 7 else (0, 0)),
+                   *([survey[k]] if k in survey else [])]
                   for k, c in sorted(cells.items())],
         "communes": {k: names[k] for k in sorted({x for c in cells.values() for x in c[5].split()}) if k in names},
         "venueCells": [[*split(k), v[0], v[1], idx(v[2])] for k, v in sorted(venues.items())],

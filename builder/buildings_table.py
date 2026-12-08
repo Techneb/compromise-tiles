@@ -733,6 +733,14 @@ def combined_name(source):
     "GoogleOpenBuildings+OSM")."""
     return f"{CREDIT[source]}+OSM"
 
+# The sources whose word on a cell is a survey's: every row but the estimated-height ones (a `credit`: Overture's,
+# Google's), and IGN. OSM alone is not. The one place that says so: sources/ carries it to the app as "survey".
+SURVEY = {b["city"] for b in CITY_BUILDINGS if not b["credit"]} | {"IGN"}
+
+def from_survey(name):
+    """Whether a sources/ building name ("Berlin", "IGN", "London+OSM"; not "OSM", "Overture+OSM") is a survey's."""
+    return name.removesuffix("+OSM") in SURVEY
+
 def next_source(source, cell):
     """A city feed or IGN answering nothing for a cell hands it on; an error does not."""
     if source == "IGN": return "OSM"

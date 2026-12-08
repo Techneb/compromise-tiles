@@ -7,7 +7,8 @@ terraces-v2/, streets/ and communes/ (French cells: the build and the coverage f
 read them, the upload leaves them out), and one per ~2 km cell, keyed
 "<int(lat*50)>,<int(lon*50)>", under venues/. Beside the first two,
 sources/ names what built each cell ([{"permits": city|null,
-"buildings": city|"IGN"|"OSM"|city+"+OSM"|"Overture+OSM"|"GoogleOpenBuildings+OSM", "boundaries"?: source}]) — what the app credits.
+"buildings": city|"IGN"|"OSM"|city+"+OSM"|"Overture+OSM"|"GoogleOpenBuildings+OSM", "boundaries"?: source}]) — what the app credits,
+and "survey": whether the buildings tile is a survey's word (do_buildings), read with the buildings floor.
 streets/ is built only for the areas whose entry says "streets": true: each
 item is one OpenStreetMap street cut at the cell's edges, a flat array
 [kind, y0, x0, dy1, dx1, …] (kind 1 main road, 2 street, 3 pedestrian),
@@ -60,7 +61,8 @@ same names.
 With --store (the published tiles' base URL), a sources/ tile keeps the field a run does not build:
 a run building terraces keeps the published tile's "buildings", one building buildings keeps its
 "permits". The `sources` layer writes nothing else: it finds each cell's building source the way the
-buildings layer does (its tiles not written) for the published sources tiles that lack it.
+buildings layer does (its tiles not written) for the published sources tiles that lack it, and says
+"survey" on those that do not (do_sources).
 
 OpenStreetMap comes from a Geofabrik extract (the smallest region holding
 each area, found in Geofabrik's index), cut and read with osmium-tool —
@@ -90,7 +92,7 @@ from builder.gtfs import feed_lines, GTFS_MODES_TAKEN
 from builder.osmium import buckets, crop, CROP_PAD, geofabrik, geofabrik_pbf
 from builder.overture import overture_facts, overture_places
 from builder.extract import OSM, osm_addresses, osm_main_streets, osm_places, osm_streets, osm_terraces, osm_venues
-from builder.buildings_table import building_source, CITY_BUILDINGS, COMBINE, combined_name, FETCH_BUILDINGS, next_source
+from builder.buildings_table import building_source, CITY_BUILDINGS, COMBINE, combined_name, FETCH_BUILDINGS, from_survey, next_source, SURVEY
 from builder.store import done, in_store, LAYERS, note_sources, path, published_items, published_sources, read, STORE_THREADS, STREET_LAYERS, write
 from builder.permits import permit_city, permits
 from builder.communes import commune
@@ -229,10 +231,14 @@ BUILDINGS_BUILD = "2026-11-20"
 def built_stamp(cell): return f"{BUILDINGS_BUILD} {building_source(cell)}"
 
 def do_buildings(cells, out, failures, published=None, tiles=True):
-    """The building tiles (with tiles=False, only each cell's source in sources/), by source."""
+    """The building tiles (with tiles=False, only each cell's source in sources/), by source. sources/ also says
+    "survey" (2026-12-08): whether the tile is a survey's word, so that the app and the feed waive the buildings floor
+    on its open land: its footprints or heights are a survey row's or IGN's (from_survey), or the tile is empty and a
+    survey answered for the cell with nothing. False for OSM alone, an estimated row's heights, and a cell a survey
+    answered nothing for where OSM draws buildings."""
     published = published if published is not None else published_sources(out, cells)
     if tiles: cells = [c for c in cells if not (isinstance(e := published.get(c.key), dict) and e.get("built") == built_stamp(c))]
-    groups = {}
+    groups, surveyed_empty = {}, set()
     for c in cells: groups.setdefault(building_source(c), []).append(c)
     while groups:
         source, group = groups.popitem()
@@ -246,6 +252,7 @@ def do_buildings(cells, out, failures, published=None, tiles=True):
                     groups.setdefault("OSM", []).append(c); continue
                 failures.append((c.key, "buildings", str(answer))); continue
             items = near_buildings(c, answer)
+            if not items and source in SURVEY: surveyed_empty.add(c.key)
             if not items and next_source(source, c):
                 groups.setdefault(next_source(source, c), []).append(c); continue
             name = source
@@ -255,7 +262,8 @@ def do_buildings(cells, out, failures, published=None, tiles=True):
             items = estimated(items, answer)
             if tiles: write(path(out, "buildings", c), items)
             if tiles: write(path(out, "buildings-v2", c), compact_buildings(items, c.key))
-            note_sources(out, c, published, buildings=name, **({"built": built_stamp(c)} if tiles else {}))
+            survey = from_survey(name) or (not items and c.key in surveyed_empty)
+            note_sources(out, c, published, buildings=name, survey=survey, **({"built": built_stamp(c)} if tiles else {}))
 
 def do_terraces(cells, communes, out, failures):
     osm = gather(cells, osm_terraces, TERRACE_RADIUS, "OSM terraces")
@@ -317,13 +325,24 @@ def do_transit(cells, out, failures, city=None):
 def do_sources(cells, out, failures):
     """The `sources` layer: the published sources/ tiles that lack a building source get it, found as
     the buildings layer finds it (the city feed, IGN, then OSM), its tiles not written. A cell without
-    a published tile was never built and is left alone; one whose tile already names its source too."""
+    a published tile was never built and is left alone; one whose tile already names its source too.
+    A tile that names its source and does not say "survey" (built before 2026-12-08) gets it: from the name where
+    the name decides (a survey's, or OSM where no survey holds the cell), with nothing fetched; a tile named OSM
+    in a survey's cell is asked again as above, when the published tile is this build's (an older one is rebuilt
+    by the next buildings run, which says it)."""
     if not store.STORE:
         failures += [(c.key, "sources", "no --store to read the published tiles from") for c in cells]; return
     published = published_sources(out, cells)
     for c in cells:
         if isinstance(published.get(c.key), SourceError): failures.append((c.key, "sources", str(published[c.key])))
-    need = [c for c in cells if isinstance(published.get(c.key), dict) and published[c.key] and "buildings" not in published[c.key]]
+    tiled = [c for c in cells if isinstance(published.get(c.key), dict) and published[c.key]]
+    need = [c for c in tiled if "buildings" not in published[c.key]]
+    for c in tiled:
+        entry = published[c.key]
+        if "survey" in entry or "buildings" not in entry: continue
+        if entry["buildings"] != "OSM": note_sources(out, c, published, survey=from_survey(entry["buildings"]))
+        elif building_source(c) not in SURVEY: note_sources(out, c, published, survey=False)
+        elif entry.get("built") == built_stamp(c): need.append(c)
     if need: do_buildings(need, out, failures, published, tiles=False)
 
 def extract_areas(url, entries):
@@ -434,7 +453,7 @@ def main():
     a.add_argument("--block", type=int, default=3, help="cells per side asked of a source at once (default 3)")
     a.add_argument("--out", default="tiles")
     a.add_argument("--layers", default=",".join(LAYERS), help="which to write (default all): " + ", ".join(LAYERS)
-                   + "; or sources, the building source of the published sources/ tiles that lack it (needs --store)")
+                   + "; or sources, the building source and \"survey\" of the published sources/ tiles that lack them (needs --store)")
     a.add_argument("--store", help="the published tiles' base URL (https://tiles.alephb.uk/tiles/): sources/ tiles keep its fields")
     a.add_argument("--listing", help="the store's keys (changed.py's remote.tsv): blocks with a tile missing there are built first")
     a.add_argument("--unshaded", help="a terraces-v2 run with --listing appends here the keys of the cells no venue or terrace reaches")

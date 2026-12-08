@@ -38,10 +38,32 @@ patch(near_buildings=lambda cell, items: items)
 patch(FETCH_BUILDINGS=dict(mt.FETCH_BUILDINGS, OSM=lambda rect: [{"outline": [], "height": 9}]))
 failures = []
 mt.do_sources([a, b, c, d], out, failures)
-assert read(path(out, "sources", b)) == [{"permits": None, "buildings": "OSM"}], read(path(out, "sources", b))
-assert all(not os.path.exists(path(out, "sources", x)) for x in (a, c, d))   # whole, never built, unread
+assert read(path(out, "sources", b)) == [{"permits": None, "buildings": "OSM", "survey": False}], read(path(out, "sources", b))
+# A tile built before "survey" (2026-12-08) gets it from its name, nothing fetched: no survey holds this cell.
+assert read(path(out, "sources", a)) == [{"buildings": "OSM", "permits": None, "survey": False}], read(path(out, "sources", a))
+assert all(not os.path.exists(path(out, "sources", x)) for x in (c, d))   # never built, unread
 assert not os.path.isdir(os.path.join(out, "buildings"))
 assert [f[:2] for f in failures] == [(d.key, "sources")], failures
+
+# "survey" for the tiles built before it, in a survey's cells (Berlin's row): the name decides where it is the
+# survey's; a tile named OSM there is asked again when it is this build's, and left to its rebuild when it is older.
+p, q, r, s, t = cells_in(52.52, 13.405, 52.52, 13.413)[:5]
+assert all(mt.building_source(x) == "Berlin" for x in (p, q, r, s, t))
+store.update({p.key: {"buildings": "Berlin", "permits": None, "built": mt.built_stamp(p)},
+              q.key: {"buildings": "OSM", "built": mt.built_stamp(q)},        # the survey answered nothing then
+              r.key: {"buildings": "OSM", "built": "2026-01-01 OSM"},         # built before Berlin's row: its rebuild says
+              s.key: {"buildings": "Berlin", "survey": True},                 # says it already
+              t.key: {"buildings": "Overture+OSM"}})                          # estimated heights, by its name
+out, fetched = tempfile.mkdtemp(), []
+patch(FETCH_BUILDINGS=dict(mt.FETCH_BUILDINGS, Berlin=lambda rect: fetched.append("Berlin") or [], OSM=lambda rect: fetched.append("OSM") or []))
+failures = []
+mt.do_sources([p, q, r, s, t], out, failures)
+assert failures == []
+assert read(path(out, "sources", p)) == [{"buildings": "Berlin", "permits": None, "built": mt.built_stamp(p), "survey": True}]
+assert read(path(out, "sources", q)) == [{"buildings": "OSM", "built": mt.built_stamp(q), "survey": True}]   # open land, a survey's
+assert read(path(out, "sources", t)) == [{"buildings": "Overture+OSM", "survey": False}]
+assert not os.path.exists(path(out, "sources", r)) and not os.path.exists(path(out, "sources", s))
+assert sorted(set(fetched)) == ["Berlin", "OSM"] and not os.path.isdir(os.path.join(out, "buildings"))
 
 # No store: the sources layer fails its cells rather than writing half a tile.
 failures = []; patch(STORE=None)
