@@ -623,6 +623,32 @@ for city, (lat, lon) in inside.items():
     assert contains(shape, lat, lon) and "whole" in e["district"], city
     assert at(lat, lon) == (city if city in ["Aurora", "San Antonio", "Dallas", "Jacksonville", "Fort Worth", "Charlotte", "Indianapolis", "Oklahoma City", "Raleigh", "Kansas City", "Tampa", "Tulsa", "Cleveland", "New Orleans", "Colorado Springs"] else "OSM"), (city, at(lat, lon))
 assert not contains(json.load(open("boundaries/new-orleans.geojson")), 30.10, -90.05)   # Lake Pontchartrain
+# 2026-12-08, whole-city batch 5: ten cities whose heights rows already spanned the whole city become one entry each,
+# held to the row's own outline (ONS LAD December 2025 BFC; Virginia Beach the Census TIGER place without water of 1 km²
+# or more), Hull's and Swansea's united with the old cells the coastline leaves out; a point outside the old boxes is in
+# and reads the city's row.
+old5 = {
+    "Bradford": [(53.7855, -1.7644, 53.7995, -1.7406), (53.7895, -1.7659, 53.8035, -1.7421)],
+    "Nottingham": [(52.9452, -1.1587, 52.9592, -1.1355)],
+    "Leicester": [(52.6286, -1.147, 52.6426, -1.124)],
+    "Kingston upon Hull": [(53.7358, -0.3482, 53.7498, -0.3246)],
+    "Reading": [(51.4499, -0.9798, 51.4639, -0.9574)],
+    "Preston": [(53.753, -2.7089, 53.767, -2.6853)],
+    "Coventry": [(52.4008, -1.5182, 52.4148, -1.4952)],
+    "Cardiff": [(51.4732, -3.193, 51.4872, -3.1706), (51.458, -3.1747, 51.472, -3.1523)],
+    "Swansea": [(51.6121, -3.9509, 51.6261, -3.9283)],
+    "Virginia Beach": [(36.841, -75.9836, 36.855, -75.9662), (36.8331, -76.1428, 36.8471, -76.1254)],
+}
+inside5 = {"Bradford": (53.8437, -1.8739), "Nottingham": (52.954, -1.2127), "Leicester": (52.6361, -1.076), "Kingston upon Hull": (53.7731, -0.2982), "Reading": (51.4516, -1.0163), "Preston": (53.8224, -2.716), "Coventry": (52.4145, -1.5713), "Cardiff": (51.5125, -3.2097), "Swansea": (51.6556, -3.962), "Virginia Beach": (36.7491, -76.0396)}
+for city, (lat, lon) in inside5.items():
+    [e] = [x for x in json.load(open("cities.json")) if x["city"] == city]
+    with open(e["boundary"]) as f: shape = json.load(f)
+    s, w, n, e_ = bounds(shape)
+    assert e["box"][0] <= s and e["box"][1] <= w and n <= e["box"][2] and e_ <= e["box"][3], city
+    assert all(contains(shape, c.lat, c.lon) for b in old5[city] for c in cells_in(*b)), city
+    assert contains(shape, lat, lon) and "whole" in e["district"] and at(lat, lon) == city, (city, at(lat, lon))
+    row = next(b for b in CITY_BUILDINGS if b["city"] == city)   # the row's box holds the city's
+    assert row["lat"][0] <= e["box"][0] and row["lon"][0] <= e["box"][1] and e["box"][2] <= row["lat"][1] and e["box"][3] <= row["lon"][1], city
 # A permit feed is held to its boundary too (2026-10-03): a Vaughan cell (the one at 43.857, -79.515, credited
 # "Toronto" before) sits in Toronto's box but not in the City of Toronto; York University and the Islands are in
 # it. Marylebone (Westminster's own feed since 2026-11-07) and Highbury and Angel (Islington) sit in Camden's box but not in the borough;

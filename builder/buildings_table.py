@@ -318,9 +318,11 @@ CITY_BUILDINGS = [
     building_row("Brussels", (50.7963, 50.9139), (4.3137, 4.4371), boundary=boundary("brussels"), fetch=urbis),
     building_row("Seattle", (47.4956, 47.7342), (-122.436, -122.2359), boundary=boundary("seattle"), combine="metres", fetch=seattle),
     # Virginia Beach: the City's own outlines, HEIGHT_HIGHEST (feet above NAVD88) less the 3DEP ground (warranty
-    # disclaimer only: credited to the City). The box is the layer's extent; the city is not tiled yet (no user asked),
-    # and its row takes a boundary("virginia-beach") when it is, so Norfolk's and Chesapeake's edge cells stay off it.
-    building_row("Virginia Beach", (36.5487, 36.9315), (-76.2281, -75.8681), fetch=virginia_beach),
+    # disclaimer only: credited to the City). The box is the layer's extent and the city's (2026-12-08, the whole city
+    # tiled), held to its boundary (Census TIGER place 5182000 without water of 1 km² or more, united with the old core),
+    # so Norfolk's and Chesapeake's edge cells stay off it.
+    building_row("Virginia Beach", (36.5487, 36.9845), (-76.2281, -75.8674), boundary=boundary("virginia-beach"),
+                 fetch=virginia_beach),
     building_row("Riverside", (33.8726, 34.0195), (-117.5238, -117.2788), boundary=boundary("riverside"), fetch=lambda r: footprints(arcgis(
         "https://services.arcgis.com/Fu2oOWg1Aw7azh41/arcgis/rest/services/DowntownBuildings/FeatureServer/0", r,
         ["HeightFt"], oid="FID"), lambda p: number(p.get("HeightFt")) * 0.3048 if number(p.get("HeightFt")) else None)),
@@ -556,8 +558,8 @@ CITY_BUILDINGS = [
     # Cardiff and Swansea (2026-12-07): the Welsh Government's and NRW's 1 m LiDAR on DataMapWales (OGL v3), DSM minus
     # DTM on OSM's footprints like England's, read by range from the two all-Wales COGs; each held to its council, ONS
     # Local Authority Districts (December 2025) BFC simplified to 2 m, the box that outline's.
-    building_row("Cardiff", (51.375, 51.5605), (-3.3438, -3.0689), boundary=boundary("cardiff-ons"), combine="metres", fetch=wales),
-    building_row("Swansea", (51.5358, 51.7742), (-4.3336, -3.8427), boundary=boundary("swansea-ons"), combine="metres", fetch=wales),
+    building_row("Cardiff", (51.3749, 51.5605), (-3.3438, -3.0689), boundary=boundary("cardiff-ons"), combine="metres", fetch=wales),
+    building_row("Swansea", (51.5357, 51.7742), (-4.3336, -3.8427), boundary=boundary("swansea-ons"), combine="metres", fetch=wales),
     # Graz (2026-12-07): the BEV's ALS-DOM minus ALS-DGM Höhenraster 1 m (Stichtag 15.09.2025, CC BY 4.0), read by
     # range from its 50 km COG (EPSG:3035), on OSM's footprints; the Science Tower reads 54.1 m (60 m built). Held to the
     # municipality, Statistik Austria's Gemeinden 2026-01-01 (CC BY 4.0), simplified to 5 m ("-statistik": cities.json
