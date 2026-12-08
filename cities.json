@@ -3830,113 +3830,62 @@
     "city": "New Orleans",
     "streets": true,
     "overture": true,
-    "district": "New Orleans (French Quarter)",
+    "district": "New Orleans (whole municipality)",
     "box": [
-      29.9507,
-      -90.0714,
-      29.9647,
-      -90.0552
-    ]
-  },
-  {
-    "city": "New Orleans",
-    "streets": true,
-    "overture": true,
-    "district": "New Orleans (Frenchmen Street)",
-    "box": [
-      29.9889,
-      -90.0685,
-      30.0029,
-      -90.0523
-    ]
+      29.8666,
+      -90.1401,
+      30.1775,
+      -89.625
+    ],
+    "boundary": "boundaries/new-orleans.geojson"
   },
   {
     "city": "Milwaukee",
     "streets": true,
-    "district": "Milwaukee (Third Ward)",
+    "district": "Milwaukee (whole municipality + the old core)",
     "box": [
-      43.0306,
-      -87.9122,
-      43.0446,
-      -87.893
-    ]
-  },
-  {
-    "city": "Milwaukee",
-    "streets": true,
-    "district": "Milwaukee (Brady Street)",
-    "box": [
-      43.0466,
-      -87.9128,
-      43.0606,
-      -87.8936
-    ]
+      42.9208,
+      -88.0711,
+      43.1948,
+      -87.8638
+    ],
+    "boundary": "boundaries/milwaukee.geojson"
   },
   {
     "city": "Cleveland",
     "streets": true,
-    "district": "Cleveland (Downtown (East 4th))",
+    "district": "Cleveland (whole municipality)",
     "box": [
-      41.4901,
-      -81.6989,
-      41.5041,
-      -81.6803
-    ]
-  },
-  {
-    "city": "Cleveland",
-    "streets": true,
-    "district": "Cleveland (Ohio City)",
-    "box": [
-      41.4774,
-      -81.7124,
-      41.4914,
-      -81.6938
-    ]
+      41.3906,
+      -81.879,
+      41.5993,
+      -81.5327
+    ],
+    "boundary": "boundaries/cleveland.geojson"
   },
   {
     "city": "Charlotte",
     "streets": true,
-    "district": "Charlotte (Uptown)",
+    "district": "Charlotte (whole municipality)",
     "box": [
-      35.2204,
-      -80.8538,
-      35.2344,
-      -80.8366
-    ]
-  },
-  {
-    "city": "Charlotte",
-    "streets": true,
-    "district": "Charlotte (South End)",
-    "box": [
-      35.2029,
-      -80.8693,
-      35.2169,
-      -80.8521
-    ]
+      35.0104,
+      -81.0117,
+      35.4002,
+      -80.6347
+    ],
+    "boundary": "boundaries/charlotte.geojson"
   },
   {
     "city": "Mesa",
     "streets": true,
-    "district": "Mesa (Downtown Mesa)",
+    "district": "Mesa (whole municipality)",
     "box": [
-      33.4084,
-      -111.8403,
-      33.4224,
-      -111.8235
-    ]
-  },
-  {
-    "city": "Mesa",
-    "streets": true,
-    "district": "Mesa (Fiesta District)",
-    "box": [
-      33.3828,
-      -111.8694,
-      33.3968,
-      -111.8526
-    ]
+      33.2773,
+      -111.8946,
+      33.5124,
+      -111.5806
+    ],
+    "boundary": "boundaries/mesa.geojson"
   },
   {
     "city": "Panama City",
@@ -3963,13 +3912,14 @@
   {
     "city": "Aurora",
     "streets": true,
-    "district": "Aurora (Aurora Highlands)",
+    "district": "Aurora (whole municipality)",
     "box": [
-      39.7018,
-      -104.8336,
-      39.7158,
-      -104.8154
-    ]
+      39.5509,
+      -104.8867,
+      39.8269,
+      -104.489
+    ],
+    "boundary": "boundaries/aurora.geojson"
   },
   {
     "city": "Odesa",
@@ -4019,24 +3969,14 @@
   {
     "city": "Dallas",
     "streets": true,
-    "district": "Dallas (Deep Ellum)",
+    "district": "Dallas (whole municipality)",
     "box": [
-      32.7735,
-      -96.7934,
-      32.7875,
-      -96.7768
-    ]
-  },
-  {
-    "city": "Dallas",
-    "streets": true,
-    "district": "Dallas (Uptown (McKinney Avenue))",
-    "box": [
-      32.7825,
-      -96.8099,
-      32.7965,
-      -96.7933
-    ]
+      32.6185,
+      -96.995,
+      33.0238,
+      -96.4637
+    ],
+    "boundary": "boundaries/dallas.geojson"
   },
   {
     "city": "Pristina",
@@ -4098,24 +4038,14 @@
   {
     "city": "Saint Paul",
     "streets": true,
-    "district": "Saint Paul (Lowertown)",
+    "district": "Saint Paul (whole municipality)",
     "box": [
-      44.9422,
-      -93.0958,
-      44.9562,
-      -93.076
-    ]
-  },
-  {
-    "city": "Saint Paul",
-    "streets": true,
-    "district": "Saint Paul (Grand Avenue)",
-    "box": [
-      44.9399,
-      -93.1188,
-      44.9539,
-      -93.099
-    ]
+      44.8874,
+      -93.2078,
+      44.992,
+      -93.0044
+    ],
+    "boundary": "boundaries/saint-paul.geojson"
   },
   {
     "city": "Santo Domingo",
@@ -4143,24 +4073,14 @@
   {
     "city": "Sacramento",
     "streets": true,
-    "district": "Sacramento (Downtown (K Street))",
+    "district": "Sacramento (whole municipality)",
     "box": [
-      38.574,
-      -121.5057,
-      38.588,
-      -121.4877
-    ]
-  },
-  {
-    "city": "Sacramento",
-    "streets": true,
-    "district": "Sacramento (Midtown)",
-    "box": [
-      38.5652,
-      -121.479,
-      38.5792,
-      -121.461
-    ]
+      38.4378,
+      -121.5602,
+      38.6856,
+      -121.3627
+    ],
+    "boundary": "boundaries/sacramento.geojson"
   },
   {
     "city": "Belfast",
@@ -4200,24 +4120,14 @@
   {
     "city": "Kansas City",
     "streets": true,
-    "district": "Kansas City (Power and Light District)",
+    "district": "Kansas City (whole municipality)",
     "box": [
-      39.0886,
-      -94.5926,
-      39.1026,
-      -94.5746
-    ]
-  },
-  {
-    "city": "Kansas City",
-    "streets": true,
-    "district": "Kansas City (Westport)",
-    "box": [
-      39.0463,
-      -94.6009,
-      39.0603,
-      -94.5829
-    ]
+      38.8242,
+      -94.7656,
+      39.3563,
+      -94.3854
+    ],
+    "boundary": "boundaries/kansas-city.geojson"
   },
   {
     "city": "Villa Nueva",
@@ -4338,24 +4248,14 @@
   {
     "city": "Tampa",
     "streets": true,
-    "district": "Tampa (Ybor City)",
+    "district": "Tampa (whole municipality + the old core)",
     "box": [
-      27.9537,
-      -82.4479,
-      27.9677,
-      -82.4321
-    ]
-  },
-  {
-    "city": "Tampa",
-    "streets": true,
-    "district": "Tampa (Downtown)",
-    "box": [
-      27.9377,
-      -82.4667,
-      27.9517,
-      -82.4509
-    ]
+      27.8208,
+      -82.648,
+      28.1715,
+      -82.2538
+    ],
+    "boundary": "boundaries/tampa.geojson"
   },
   {
     "city": "Plovdiv",
@@ -4372,37 +4272,27 @@
   {
     "city": "Raleigh",
     "streets": true,
-    "district": "Raleigh (Downtown (Fayetteville Street))",
+    "district": "Raleigh (whole municipality)",
     "box": [
-      35.7699,
-      -78.6488,
-      35.7839,
-      -78.6316
-    ]
+      35.7066,
+      -78.819,
+      35.9709,
+      -78.4707
+    ],
+    "boundary": "boundaries/raleigh.geojson"
   },
   {
     "city": "Colorado Springs",
     "streets": true,
     "overture": true,
-    "district": "Colorado Springs (Downtown)",
+    "district": "Colorado Springs (whole municipality + the old core)",
     "box": [
-      38.8263,
-      -104.8312,
-      38.8403,
-      -104.8132
-    ]
-  },
-  {
-    "city": "Colorado Springs",
-    "streets": true,
-    "overture": true,
-    "district": "Colorado Springs (Old Colorado City)",
-    "box": [
-      38.8411,
-      -104.8732,
-      38.8551,
-      -104.8552
-    ]
+      38.7157,
+      -104.9232,
+      39.0359,
+      -104.581
+    ],
+    "boundary": "boundaries/colorado-springs.geojson"
   },
   {
     "city": "Dnipro",
@@ -4431,46 +4321,26 @@
   {
     "city": "Albuquerque",
     "streets": true,
-    "district": "Albuquerque (Old Town)",
+    "district": "Albuquerque (whole municipality)",
     "box": [
-      35.0901,
-      -106.6775,
-      35.1041,
-      -106.6603
-    ]
-  },
-  {
-    "city": "Albuquerque",
-    "streets": true,
-    "district": "Albuquerque (Nob Hill)",
-    "box": [
-      35.0727,
-      -106.6126,
-      35.0867,
-      -106.5954
-    ]
+      34.9469,
+      -106.8728,
+      35.218,
+      -106.4711
+    ],
+    "boundary": "boundaries/albuquerque.geojson"
   },
   {
     "city": "Fresno",
     "streets": true,
-    "district": "Fresno (Tower District)",
+    "district": "Fresno (whole municipality)",
     "box": [
-      36.7502,
-      -119.8072,
-      36.7642,
-      -119.7898
-    ]
-  },
-  {
-    "city": "Fresno",
-    "streets": true,
-    "district": "Fresno (Downtown)",
-    "box": [
-      36.7251,
-      -119.7992,
-      36.7391,
-      -119.7818
-    ]
+      36.6626,
+      -119.9344,
+      36.9112,
+      -119.6505
+    ],
+    "boundary": "boundaries/fresno.geojson"
   },
   {
     "city": "Swansea",
@@ -4531,24 +4401,14 @@
   {
     "city": "Indianapolis",
     "streets": true,
-    "district": "Indianapolis (Downtown (Mass Ave))",
+    "district": "Indianapolis (whole consolidated city)",
     "box": [
-      39.7615,
-      -86.1694,
-      39.7755,
-      -86.1512
-    ]
-  },
-  {
-    "city": "Indianapolis",
-    "streets": true,
-    "district": "Indianapolis (Broad Ripple)",
-    "box": [
-      39.8597,
-      -86.1508,
-      39.8737,
-      -86.1326
-    ]
+      39.6321,
+      -86.3282,
+      39.9274,
+      -85.9373
+    ],
+    "boundary": "boundaries/indianapolis.geojson"
   },
   {
     "city": "Newcastle",
@@ -4643,24 +4503,14 @@
   {
     "city": "Tulsa",
     "streets": true,
-    "district": "Tulsa (Blue Dome District)",
+    "district": "Tulsa (whole municipality)",
     "box": [
-      36.1491,
-      -96.0017,
-      36.1631,
-      -95.9843
-    ]
-  },
-  {
-    "city": "Tulsa",
-    "streets": true,
-    "district": "Tulsa (Cherry Street)",
-    "box": [
-      36.132,
-      -95.9747,
-      36.146,
-      -95.9573
-    ]
+      35.9683,
+      -96.0734,
+      36.3366,
+      -95.6817
+    ],
+    "boundary": "boundaries/tulsa.geojson"
   },
   {
     "city": "Canc\u00fan",
@@ -4698,57 +4548,38 @@
   {
     "city": "Jacksonville",
     "streets": true,
-    "district": "Jacksonville (Riverside (Five Points))",
+    "district": "Jacksonville (whole municipality)",
     "box": [
-      30.3103,
-      -81.6931,
-      30.3243,
-      -81.6769
-    ]
-  },
-  {
-    "city": "Jacksonville",
-    "streets": true,
-    "district": "Jacksonville (San Marco)",
-    "box": [
-      30.299,
-      -81.6621,
-      30.313,
-      -81.6459
-    ]
+      30.1037,
+      -82.0495,
+      30.5863,
+      -81.3926
+    ],
+    "boundary": "boundaries/jacksonville.geojson"
   },
   {
     "city": "Lexington",
     "streets": true,
-    "district": "Lexington (Downtown)",
+    "district": "Lexington (whole urban county)",
     "box": [
-      38.0419,
-      -84.5094,
-      38.0559,
-      -84.4916
-    ]
-  },
-  {
-    "city": "Lexington",
-    "streets": true,
-    "district": "Lexington (Chevy Chase)",
-    "box": [
-      38.0225,
-      -84.4994,
-      38.0365,
-      -84.4816
-    ]
+      37.8452,
+      -84.6602,
+      38.2114,
+      -84.2826
+    ],
+    "boundary": "boundaries/lexington.geojson"
   },
   {
     "city": "San Antonio",
     "streets": true,
-    "district": "San Antonio (River Walk)",
+    "district": "San Antonio (whole municipality)",
     "box": [
-      29.4179,
-      -98.4981,
-      29.4319,
-      -98.4821
-    ]
+      29.1838,
+      -98.8135,
+      29.7311,
+      -98.2227
+    ],
+    "boundary": "boundaries/san-antonio.geojson"
   },
   {
     "city": "Xalapa de Enr\u00edquez",
@@ -4765,35 +4596,26 @@
   {
     "city": "Oklahoma City",
     "streets": true,
-    "district": "Oklahoma City (Bricktown)",
+    "district": "Oklahoma City (whole municipality)",
     "box": [
-      35.4572,
-      -97.5201,
-      35.4712,
-      -97.5029
-    ]
+      35.2907,
+      -97.8399,
+      35.6749,
+      -97.1247
+    ],
+    "boundary": "boundaries/oklahoma-city.geojson"
   },
   {
     "city": "Fort Worth",
     "streets": true,
-    "district": "Fort Worth (Sundance Square)",
+    "district": "Fort Worth (whole municipality)",
     "box": [
-      32.751,
-      -97.3383,
-      32.765,
-      -97.3217
-    ]
-  },
-  {
-    "city": "Fort Worth",
-    "streets": true,
-    "district": "Fort Worth (Stockyards)",
-    "box": [
-      32.7819,
-      -97.355,
-      32.7959,
-      -97.3384
-    ]
+      32.5506,
+      -97.6002,
+      33.0492,
+      -97.0338
+    ],
+    "boundary": "boundaries/fort-worth.geojson"
   },
   {
     "city": "Mazatl\u00e1n",
@@ -4908,24 +4730,14 @@
   {
     "city": "San Juan",
     "streets": true,
-    "district": "San Juan (Old San Juan)",
+    "district": "San Juan (whole municipio + the old core)",
     "box": [
-      18.4615,
-      -66.1285,
-      18.4755,
-      -66.1137
-    ]
-  },
-  {
-    "city": "San Juan",
-    "streets": true,
-    "district": "San Juan (Condado)",
-    "box": [
-      18.4494,
-      -66.0785,
-      18.4634,
-      -66.0637
-    ]
+      18.2965,
+      -66.13,
+      18.476,
+      -65.9914
+    ],
+    "boundary": "boundaries/san-juan-pr.geojson"
   },
   {
     "city": "Dubai",

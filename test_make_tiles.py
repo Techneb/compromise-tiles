@@ -584,6 +584,45 @@ for city, (lat, lon) in inside.items():
 assert not contains(json.load(open("boundaries/havana.geojson")), 23.20, -82.35)   # the Straits of Florida
 [cairo] = [b for b in CITY_BUILDINGS if b["city"] == "Cairo"]
 assert in_box(cairo, 30.06, 31.33) and cairo["boundary"] == json.load(open("boundaries/cairo.geojson"))   # Nasr City, past the old core
+# 2026-12-08, whole-city batch 3: 23 US cores become one entry each, the Census TIGER place (Indianapolis the consolidated
+# city, San Juan the municipio) without lakes, bays and sea of 1 km² or more (TIGER areal hydrography; rivers kept), united
+# with every cell of the old district boxes; a point outside the old boxes is in. The USA Structures rows reach the whole
+# city; the 3DEP point-cloud rows stay on their cores until their first run's timings are known.
+old = {
+    "Aurora": [(39.7018, -104.8336, 39.7158, -104.8154)],
+    "Milwaukee": [(43.0306, -87.9122, 43.0446, -87.893), (43.0466, -87.9128, 43.0606, -87.8936)],
+    "Cleveland": [(41.4901, -81.6989, 41.5041, -81.6803), (41.4774, -81.7124, 41.4914, -81.6938)],
+    "Mesa": [(33.4084, -111.8403, 33.4224, -111.8235), (33.3828, -111.8694, 33.3968, -111.8526)],
+    "Charlotte": [(35.2204, -80.8538, 35.2344, -80.8366), (35.2029, -80.8693, 35.2169, -80.8521)],
+    "Dallas": [(32.7735, -96.7934, 32.7875, -96.7768), (32.7825, -96.8099, 32.7965, -96.7933)],
+    "Saint Paul": [(44.9422, -93.0958, 44.9562, -93.076), (44.9399, -93.1188, 44.9539, -93.099)],
+    "Sacramento": [(38.574, -121.5057, 38.588, -121.4877), (38.5652, -121.479, 38.5792, -121.461)],
+    "Kansas City": [(39.0886, -94.5926, 39.1026, -94.5746), (39.0463, -94.6009, 39.0603, -94.5829)],
+    "Tampa": [(27.9537, -82.4479, 27.9677, -82.4321), (27.9377, -82.4667, 27.9517, -82.4509)],
+    "Raleigh": [(35.7699, -78.6488, 35.7839, -78.6316)],
+    "Colorado Springs": [(38.8263, -104.8312, 38.8403, -104.8132), (38.8411, -104.8732, 38.8551, -104.8552)],
+    "Albuquerque": [(35.0901, -106.6775, 35.1041, -106.6603), (35.0727, -106.6126, 35.0867, -106.5954)],
+    "Fresno": [(36.7502, -119.8072, 36.7642, -119.7898), (36.7251, -119.7992, 36.7391, -119.7818)],
+    "Indianapolis": [(39.7615, -86.1694, 39.7755, -86.1512), (39.8597, -86.1508, 39.8737, -86.1326)],
+    "Tulsa": [(36.1491, -96.0017, 36.1631, -95.9843), (36.132, -95.9747, 36.146, -95.9573)],
+    "Lexington": [(38.0419, -84.5094, 38.0559, -84.4916), (38.0225, -84.4994, 38.0365, -84.4816)],
+    "Jacksonville": [(30.3103, -81.6931, 30.3243, -81.6769), (30.299, -81.6621, 30.313, -81.6459)],
+    "San Antonio": [(29.4179, -98.4981, 29.4319, -98.4821)],
+    "Fort Worth": [(32.751, -97.3383, 32.765, -97.3217), (32.7819, -97.355, 32.7959, -97.3384)],
+    "Oklahoma City": [(35.4572, -97.5201, 35.4712, -97.5029)],
+    "New Orleans": [(29.9507, -90.0714, 29.9647, -90.0552), (29.9889, -90.0685, 30.0029, -90.0523)],
+    "San Juan": [(18.4615, -66.1285, 18.4755, -66.1137), (18.4494, -66.0785, 18.4634, -66.0637)],
+}
+inside = {"Aurora": (39.687, -104.7214), "Milwaukee": (43.0536, -87.9601), "Cleveland": (41.4942, -81.6298), "Mesa": (33.395, -111.7579), "Charlotte": (35.2056, -80.7533), "Dallas": (32.8181, -96.8154), "Saint Paul": (44.9391, -93.1695), "Sacramento": (38.5619, -121.4114), "Kansas City": (39.094, -94.5208), "Tampa": (27.9929, -82.4679), "Raleigh": (35.8388, -78.6601), "Colorado Springs": (38.8758, -104.8066), "Albuquerque": (35.0753, -106.5254), "Fresno": (36.791, -119.7588), "Indianapolis": (39.7797, -86.042), "Tulsa": (36.1525, -95.8413), "Lexington": (38.0281, -84.3753), "Jacksonville": (30.3449, -81.7127), "San Antonio": (29.4582, -98.5577), "Fort Worth": (32.8, -97.1765), "Oklahoma City": (35.4829, -97.6305), "New Orleans": (30.02, -90.06), "San Juan": (18.3663, -66.0624)}
+for city, (lat, lon) in inside.items():
+    [e] = [x for x in json.load(open("cities.json")) if x["city"] == city]
+    with open(e["boundary"]) as f: shape = json.load(f)
+    s, w, n, e_ = bounds(shape)
+    assert e["box"][0] <= s and e["box"][1] <= w and n <= e["box"][2] and e_ <= e["box"][3], city
+    assert all(contains(shape, c.lat, c.lon) for b in old[city] for c in cells_in(*b)), city
+    assert contains(shape, lat, lon) and "whole" in e["district"], city
+    assert at(lat, lon) == (city if city in ["Aurora", "San Antonio", "Dallas", "Jacksonville", "Fort Worth", "Charlotte", "Indianapolis", "Oklahoma City", "Raleigh", "Kansas City", "Tampa", "Tulsa", "Cleveland", "New Orleans", "Colorado Springs"] else "OSM"), (city, at(lat, lon))
+assert not contains(json.load(open("boundaries/new-orleans.geojson")), 30.10, -90.05)   # Lake Pontchartrain
 # A permit feed is held to its boundary too (2026-10-03): a Vaughan cell (the one at 43.857, -79.515, credited
 # "Toronto" before) sits in Toronto's box but not in the City of Toronto; York University and the Islands are in
 # it. Marylebone (Westminster's own feed since 2026-11-07) and Highbury and Angel (Islington) sit in Camden's box but not in the borough;

@@ -558,6 +558,13 @@ none, this says so rather than guessing.
 - Varna, Constanța, Bari, Malmö, Belfast and Havana are cut to land with the
   OSM land polygons (osmdata.openstreetmap.de), © OpenStreetMap contributors,
   ODbL.
+- Aurora, Milwaukee, Cleveland, Mesa, Charlotte, Dallas, Saint Paul, Sacramento,
+  Kansas City, Tampa, Raleigh, Colorado Springs, Albuquerque, Fresno,
+  Indianapolis (the consolidated city), Tulsa, Lexington (the urban county),
+  Jacksonville, San Antonio, Fort Worth, Oklahoma City, New Orleans and San Juan
+  (the municipio): U.S. Census Bureau, TIGER/Line places and counties through
+  TIGERweb, lakes, bays and sea of 1 km² or more left out with TIGER's areal
+  hydrography (public domain).
 - Buenos Aires: Gobierno de la Ciudad de Buenos Aires, Perímetro,
   CC BY 2.5 AR.
 - Milan: Comune di Milano, Confini amministrativi del Comune di Milano,
