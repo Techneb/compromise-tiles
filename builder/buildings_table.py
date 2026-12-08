@@ -638,11 +638,12 @@ CITY_BUILDINGS = [
     # buildings in a 1 km box at the centre take a height from a source other than OSM (Overture 2026-11-18.0): Mesa 98 %
     # (Microsoft's ML estimates and USGS lidar), Fresno 85 %, Logan City 82 %, Lexington 66 %, Albuquerque 65 %, Brisbane
     # 59 %, Canberra 42 % (Microsoft's). Each box is the city's tiled areas' (cities.json), Brisbane's held to its
-    # boundary; Logan City's before Brisbane's box, which holds it. Mesa, Fresno, Lexington and Albuquerque left this list the same day for
+    # boundary; Logan City's before Brisbane's box, which holds it. Logan City and Canberra span their whole built-up
+    # area since 2026-12-08, each held to its boundary. Mesa, Fresno, Lexington and Albuquerque left this list the same day for
     # USGS 3DEP's measured point clouds (point_cloud rows above), which a city's measured heights outrank.
-    estimated_row("Logan City", (-27.6501, -27.6097), (153.1056, 153.1409)),
+    estimated_row("Logan City", (-27.8338, -27.5873), (152.9337, 153.2338), boundary=boundary("logan")),
     estimated_row("Brisbane", (-27.6603, -27.022), (152.6796, 153.4683), boundary=boundary("brisbane")),
-    estimated_row("Canberra", (-35.2884, -35.2744), (149.1261, 149.1433)),
+    estimated_row("Canberra", (-35.4755, -35.1587), (148.992, 149.1921), boundary=boundary("canberra")),
     # Wired 2026-12-07: Google's Open Buildings 2.5D Temporal (google_row) for the grade-C cities where Overture gives no
     # height from a source other than OSM and Google's raster covers the city. Each reads a height for at least 40 % of
     # OSM's footprints in a 1 km box at its centre (2023 rasters): Panama City, San Luis Potosí, Toluca, Cancún 100 %;
@@ -652,7 +653,8 @@ CITY_BUILDINGS = [
     # lie outside Google's coverage (Europe, Israel and Palestine, Ukraine, Turkey, Dubai, Seoul, Taipei, Australia).
     # Jakarta, Bangkok and Kuala Lumpur are left out (owner, 2026-12-08): Google reads their towers 19-30 m low against
     # OSM's tagged heights, worse than OSM's levels alone.
-    # Each box is the city's tiled areas' (cities.json), held to its boundary where cities.json gives one.
+    # Each box is the city's tiled areas' (cities.json), held to its boundary where cities.json gives one; the ten
+    # Mexican, Central American and Vietnamese rows whose city became its whole built-up area (2026-12-08) with it.
     google_row("Kinshasa", (-4.6489, -4.112), (15.1298, 15.7155), boundary=boundary("kinshasa")),
     google_row("Cairo", (29.754, 30.1965), (31.21, 31.7681), boundary=boundary("cairo")),   # the whole city since 2026-12-08
     google_row("Kolkata", (22.4335, 22.6326), (88.2421, 88.459), boundary=boundary("kolkata")),
@@ -662,22 +664,22 @@ CITY_BUILDINGS = [
     google_row("Manila", (14.5333, 14.6433), (120.9314, 121.0873)),
     google_row("Delhi", (28.4046, 28.8835), (76.8388, 77.3454), boundary=boundary("delhi")),
     google_row("Singapore", (1.1586, 1.4716), (103.6056, 104.0884), boundary=boundary("singapore")),
-    google_row("Mexico City", (19.4052, 19.4269), (-99.1766, -99.1526)),
-    google_row("Ho Chi Minh City", (10.7695, 10.7835), (106.6948, 106.709)),
-    google_row("San Luis Potosí", (22.1447, 22.1601), (-100.9963, -100.9689)),
+    google_row("Mexico City", (19.1662, 19.583), (-99.3496, -98.9402), boundary=boundary("mexico-city")),
+    google_row("Ho Chi Minh City", (10.3758, 11.1496), (106.367, 106.9755), boundary=boundary("ho-chi-minh-city")),
+    google_row("San Luis Potosí", (22.0245, 22.2246), (-101.058, -100.8579), boundary=boundary("san-luis-potosi")),
     google_row("Puebla", (19.0362, 19.0502), (-98.2057, -98.1909)),
-    google_row("Panama City", (8.9441, 8.987), (-79.5406, -79.5169)),
-    google_row("Zapopan", (20.7044, 20.7263), (-103.4205, -103.382)),
+    google_row("Panama City", (8.9329, 9.1996), (-79.6413, -79.2745), boundary=boundary("panama-city")),
+    google_row("Zapopan", (20.5847, 20.833), (-103.558, -103.3162), boundary=boundary("zapopan")),
     google_row("Guatemala City", (14.591, 14.6493), (-90.5202, -90.5058)),
     google_row("Managua", (12.1208, 12.1633), (-86.2788, -86.2595)),
     google_row("Santo Domingo", (18.465, 18.4822), (-69.9469, -69.876)),
-    google_row("Tijuana", (32.5226, 32.5366), (-117.0358, -117.0192)),
+    google_row("Tijuana", (32.3912, 32.5558), (-117.1242, -116.7162), boundary=boundary("tijuana")),
     google_row("Toluca", (19.2322, 19.2998), (-99.6625, -99.582)),
-    google_row("Mérida", (20.96, 20.9893), (-89.6309, -89.6106)),
-    google_row("Tegucigalpa", (14.089, 14.1128), (-87.2134, -87.1878)),
-    google_row("Cancún", (21.127, 21.1675), (-86.8347, -86.7395)),
+    google_row("Mérida", (20.8829, 21.0913), (-89.733, -89.5245), boundary=boundary("merida")),
+    google_row("Tegucigalpa", (13.9666, 14.2913), (-87.4246, -87.1162), boundary=boundary("tegucigalpa")),
+    google_row("Cancún", (20.8495, 21.2131), (-87.2163, -86.738), boundary=boundary("cancun")),
     google_row("Xalapa de Enríquez", (19.5211, 19.5351), (-96.9306, -96.9158)),
-    google_row("Mazatlán", (23.1918, 23.2504), (-106.4577, -106.4161)),
+    google_row("Mazatlán", (23.1829, 23.2913), (-106.4686, -106.1995), boundary=boundary("mazatlan")),
 ]
 
 def building_source(cell):

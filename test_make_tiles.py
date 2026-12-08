@@ -649,6 +649,46 @@ for city, (lat, lon) in inside5.items():
     assert contains(shape, lat, lon) and "whole" in e["district"] and at(lat, lon) == city, (city, at(lat, lon))
     row = next(b for b in CITY_BUILDINGS if b["city"] == city)   # the row's box holds the city's
     assert row["lat"][0] <= e["box"][0] and row["lon"][0] <= e["box"][1] and e["box"][2] <= row["lat"][1] and e["box"][3] <= row["lon"][1], city
+# 2026-12-08, whole-city batch 4: 22 cores become their whole built-up area, one entry each: the JRC's GHS-SMOD 2025
+# urban-cluster cells (classes 21 to 30) inside the municipality where an official outline is at hand, else the cluster
+# that holds the city's GHS-UCDB urban centre, parts of 2 km² or more, cut to land, united with every cell of the old
+# district boxes; a point outside the old boxes is in. The ten Google rows and the two Overture rows of these cities
+# reach the whole built-up area, held to it.
+old4 = {
+    "Ho Chi Minh City": [(10.7695, 106.6948, 10.7835, 106.709)],
+    "Karachi": [(24.8144, 67.0106, 24.8284, 67.026), (24.7861, 67.0559, 24.8001, 67.0713)],
+    "Mexico City": [(19.4129, -99.1674, 19.4269, -99.1526), (19.4052, -99.1766, 19.4192, -99.1618)],
+    "Dubai": [(25.1908, 55.2693, 25.2048, 55.2847), (25.071, 55.1258, 25.085, 55.1412)],
+    "Tijuana": [(32.5226, -117.0358, 32.5366, -117.0192)],
+    "Zapopan": [(20.7123, -103.397, 20.7263, -103.382), (20.7044, -103.4205, 20.7184, -103.4055)],
+    "Mérida": [(20.96, -89.6309, 20.974, -89.6159), (20.9753, -89.6256, 20.9893, -89.6106)],
+    "Cancún": [(21.1535, -86.8347, 21.1675, -86.8197), (21.127, -86.7545, 21.141, -86.7395)],
+    "San Luis Potosí": [(22.1447, -100.9841, 22.1587, -100.9689), (22.1461, -100.9963, 22.1601, -100.9811)],
+    "Mazatlán": [(23.1918, -106.4313, 23.2058, -106.4161), (23.2364, -106.4577, 23.2504, -106.4425)],
+    "Tegucigalpa": [(14.0988, -87.2134, 14.1128, -87.199), (14.089, -87.2022, 14.103, -87.1878)],
+    "San Pedro Sula": [(15.4983, -88.0319, 15.5123, -88.0173)],
+    "Gold Coast": [(-28.011, 153.4219, -27.997, 153.4377), (-28.0386, 153.4211, -28.0246, 153.4369)],
+    "Logan City": [(-27.6501, 153.1056, -27.6361, 153.1214), (-27.6237, 153.1251, -27.6097, 153.1409)],
+    "Canberra": [(-35.2884, 149.1261, -35.2744, 149.1433)],
+    "Panama City": [(8.9441, -79.5406, 8.9581, -79.5264), (8.973, -79.5311, 8.987, -79.5169)],
+    "Santiago de Cuba": [(20.0143, -75.837, 20.0283, -75.822)],
+    "Holguín": [(20.875, -76.2704, 20.889, -76.2554)],
+    "Tirana": [(41.3208, 19.8097, 41.3348, 19.8283)],
+    "Pristina": [(42.6515, 21.1493, 42.6655, 21.1683)],
+    "Skopje": [(41.9901, 21.4227, 42.0041, 21.4415)],
+    "Halifax": [(44.62, -63.63, 44.705, -63.53)],
+}
+inside4 = {"Ho Chi Minh City": (10.835, 106.674), "Karachi": (24.9371, 67.0796), "Mexico City": (19.3743, -99.1471), "Dubai": (25.1121, 55.203), "Tijuana": (32.4704, -116.9288), "Zapopan": (20.7086, -103.4525), "Mérida": (20.9701, -89.6702), "Cancún": (21.1438, -86.885), "San Luis Potosí": (22.1371, -100.9268), "Mazatlán": (23.2454, -106.3952), "Tegucigalpa": (14.0704, -87.1996), "San Pedro Sula": (15.5101, -87.9909), "Gold Coast": (-28.0057, 153.3562), "Logan City": (-27.6958, 153.1837), "Canberra": (-35.3796, 149.0796), "Panama City": (9.0704, -79.4663), "Santiago de Cuba": (20.0369, -75.7916), "Holguín": (20.8707, -76.2313), "Tirana": (41.3787, 19.7379), "Pristina": (42.6664, 21.1282), "Skopje": (41.9954, 21.3566), "Halifax": (44.6746, -63.4973)}
+for city, (lat, lon) in inside4.items():
+    [e] = [x for x in json.load(open("cities.json")) if x["city"] == city]
+    with open(e["boundary"]) as f: shape = json.load(f)
+    s, w, n, e_ = bounds(shape)
+    assert e["box"][0] <= s and e["box"][1] <= w and n <= e["box"][2] and e_ <= e["box"][3], city
+    assert all(contains(shape, c.lat, c.lon) for b in old4[city] for c in cells_in(*b)), city
+    assert contains(shape, lat, lon) and "whole" in e["district"], city
+    assert at(lat, lon) == (city if city in ["Mexico City", "Ho Chi Minh City", "San Luis Potosí", "Panama City", "Zapopan", "Tijuana", "Mérida", "Tegucigalpa", "Cancún", "Mazatlán", "Logan City", "Canberra"] else "OSM"), (city, at(lat, lon))
+assert not contains(json.load(open("boundaries/mexico-city.geojson")), 19.5500, -99.0000)   # Ecatepec, State of Mexico
+assert not any(contains(json.load(open("boundaries/ho-chi-minh-city.geojson")), *p) for p in ((10.9800, 106.6500), (10.3460, 107.0840)))   # Thủ Dầu Một, Vũng Tàu: the city of 2024 only (owner, 2026-12-08)
 # A permit feed is held to its boundary too (2026-10-03): a Vaughan cell (the one at 43.857, -79.515, credited
 # "Toronto" before) sits in Toronto's box but not in the City of Toronto; York University and the Islands are in
 # it. Marylebone (Westminster's own feed since 2026-11-07) and Highbury and Angel (Islington) sit in Camden's box but not in the borough;
