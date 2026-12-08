@@ -7,11 +7,11 @@ Nominatim at the house, else the postcode's centre from postcodes.io), into a st
 reads whole through the `geojson` shape. Where they come from:
 - Waltham Forest, Redbridge: a web page (premises names kept, as the page shows them);
 - Tower Hamlets: the council's "sf/control" public register (make_tiles.sf_register), both its "Pavement" and its
-  "Public footway" (tables and chairs) licences; Westminster: the council's Idox licensing register, current
-  pavement licences; Merton and Richmond upon Thames: the Regulatory Services Hub's licence register, read in
+  "Public footway" (tables and chairs) licences; Westminster and the City of London: each one's Idox licensing
+  register, current pavement licences; Merton and Richmond upon Thames: the Regulatory Services Hub's licence register, read in
   Chrome (an AWS WAF challenge stops a script) into a text file "licence|address|expiry YYYYMMDD" per line;
   Harrow: the council's NEC register, current pavement licences, read in Chrome (it turns a script away) into
-  "licence|address" lines, no dates shown. These five keep points only: no name, no address.
+  "licence|address" lines, no dates shown. These six keep points only: no name, no address.
 
     python3 permits/geocode_london.py BOROUGH [--html file] [--text file] [--cache file]
 
@@ -121,10 +121,20 @@ def harrow(text):
 
 
 IDOX = "https://idoxpa.westminster.gov.uk/online-applications/"
+CITY_IDOX = "https://www.planning2.cityoflondon.gov.uk/online-applications/"
 
 
-def idox_pages():
-    """Westminster's current pavement licences, every page of the Idox search, 100 a page, 3 s apart."""
+def search_form(page, chosen):
+    """The licensing search's form as the page gives it, every field sent (a register answers 500 to a partial form):
+    hidden inputs with their values (the CSRF token), the others empty, no button, then `chosen`."""
+    fields = [f for f in re.findall(r"<(?:input|select)\b[^>]*>", page) if not re.search(r'type="(?:submit|button|reset)"', f)]
+    form = {name: "" for f in fields for name in re.findall(r'\bname="([^"]+)"', f)}
+    form.update(re.findall(r'<input type="hidden" name="([^"]+)" value="([^"]*)"', page))
+    return {**form, **chosen}
+
+
+def idox_pages(base):
+    """An Idox licensing register's current pavement licences, every page of the search, 100 a page, 3 s apart."""
     import http.cookiejar
     opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
     def ask(url, form=None):
@@ -132,18 +142,18 @@ def idox_pages():
         req = urllib.request.Request(url, data=urllib.parse.urlencode(form).encode() if form else None, headers={"User-Agent": geo.AGENT})
         with opener.open(req, timeout=60) as r: return r.read().decode("cp1252", "replace")  # the pages are Latin-1
     def csrf(page): return re.search(r'name="_csrf" value="([^"]+)"', page).group(1)
-    page = ask(IDOX + "search.do?action=advanced&searchType=Licencing")
-    page = ask(IDOX + "advancedSearchResults.do?action=firstPage", {"_csrf": csrf(page), "searchType": "Licencing",
-               "searchCriteria.categoryType": "Pavement", "searchCriteria.caseStatus": "Current Licence"})
+    page = ask(base + "search.do?action=advanced&searchType=Licencing")
+    page = ask(base + "advancedSearchResults.do?action=firstPage", search_form(page, {
+        "searchType": "Licencing", "searchCriteria.categoryType": "Pavement", "searchCriteria.caseStatus": "Current Licence"}))
     total = int(re.search(r"Showing 1-\d+</strong> of (\d+)", page).group(1))
     pages = []
     for n in range(1, (total + 99) // 100 + 1):
-        pages.append(ask(IDOX + "pagedSearchResults.do", {"_csrf": csrf(page), "searchCriteria.page": n, "action": "page",
+        pages.append(ask(base + "pagedSearchResults.do", {"_csrf": csrf(page), "searchCriteria.page": n, "action": "page",
                          "orderBy": "DateReceived", "orderByDirection": "Descending", "searchCriteria.resultsPerPage": 100}))
     return pages
 
 
-def westminster(pages):
+def idox_addresses(pages):
     """Each result's address, its last line ("Basement And Ground Floor 30 Charing Cross Road London WC2H 0DE"):
     the floor words dropped and London set apart, so the house number and road read as in the other lists."""
     out = []
@@ -155,6 +165,17 @@ def westminster(pages):
             if re.search(r"\d", geo.POSTCODE.sub("", line)): line = re.sub(r"^[A-Za-z ,]*?(?=\d)", "", line)
             out.append(("", re.sub(r"\s+London\s+(?=[A-Z]{1,2}\d)", ", ", line)))
     return out
+
+
+def idox(base):
+    """The loader of an Idox register: its saved result pages (--html), else read from `base`."""
+    def load(args):
+        if not args.html: return idox_addresses(idox_pages(base))
+        pages = []
+        for path in args.html:
+            with open(path, encoding="cp1252", errors="replace") as f: pages.append(f.read())
+        return idox_addresses(pages)
+    return load
 
 
 BOROUGHS = {
@@ -174,8 +195,12 @@ BOROUGHS = {
              "snapshot; points only"),
     "westminster": dict(
         publisher="Westminster City Council", points_only=True,
-        load=lambda args: westminster([open(f, encoding="cp1252", errors="replace").read() for f in args.html] if args.html else idox_pages()),
+        load=idox(IDOX),
         page=IDOX + "search.do?action=advanced&searchType=Licencing",
+        kept="current pavement licences (status Current Licence) on the day of the snapshot; points only"),
+    "city-of-london": dict(
+        publisher="City of London Corporation", points_only=True, load=idox(CITY_IDOX),
+        page=CITY_IDOX + "search.do?action=advanced&searchType=Licencing",
         kept="current pavement licences (status Current Licence) on the day of the snapshot; points only"),
     "merton": dict(
         publisher="London Borough of Merton", points_only=True, load=lambda args: hub(open(args.text[0]).read()),
@@ -201,7 +226,7 @@ def address(text):
 def main():
     a = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     a.add_argument("borough", choices=sorted(BOROUGHS))
-    a.add_argument("--html", nargs="+", help="the page (Westminster: its result pages), saved; downloaded when absent")
+    a.add_argument("--html", nargs="+", help="the page (Westminster, City of London: the result pages), saved; downloaded when absent")
     a.add_argument("--text", nargs=1, help="Merton, Richmond, Harrow: the register read in Chrome (licence|address[|expiry])")
     a.add_argument("--out")
     a.add_argument("--cache", help="a JSON file of every answer, so a re-run asks nothing twice")

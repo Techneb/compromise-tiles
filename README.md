@@ -163,6 +163,9 @@ none, this says so rather than guessing.
   OpenStreetMap Nominatim, ODbL, and ONS postcode centres, OGL). Read by
   hand from the council's register, which a build cannot reach: it
   changes only when refreshed by hand.
+- City of London: © City of London Corporation, pavement licences
+  (2026-12-08 snapshot, licence not stated by the publisher; geocoded with
+  OpenStreetMap Nominatim, ODbL, and ONS postcode centres, OGL).
 - Edinburgh: © City of Edinburgh Council, tables and chairs permits
   (2026-10-05 snapshot, geocoded with OpenStreetMap Nominatim, ODbL, and
   ONS postcode centres, OGL).
@@ -212,7 +215,7 @@ none, this says so rather than guessing.
 - Toronto: City of Toronto, Regional Municipal Boundary. Contains
   information licensed under the Open Government Licence – Toronto.
 - Camden, Kensington and Chelsea, Waltham Forest, Redbridge, Southwark, Tower Hamlets, Westminster,
-  Merton, Richmond upon Thames and Harrow (London): Office for National Statistics, Local Authority
+  Merton, Richmond upon Thames, Harrow and the City of London (London): Office for National Statistics, Local Authority
   Districts (December 2025) Boundaries UK BFC. Source: Office for National
   Statistics licensed under the Open Government Licence v.3.0. Contains OS
   data © Crown copyright and database right 2025.
