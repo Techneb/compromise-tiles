@@ -9,7 +9,7 @@ from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, est
 from builder.buildings_vector import mississauga, PALERMO_CTC
 from builder.overture import overture_heights
 from builder.open_buildings import open_buildings
-from builder.buildings_measured import auckland, austria, beer_sheva, czechia, flanders, florence, lidar, naples, scotland, seattle, virginia_beach, wales, washington_dc, yarra
+from builder.buildings_measured import auckland, austria, beer_sheva, belfast, czechia, flanders, florence, lidar, naples, scotland, seattle, virginia_beach, wales, washington_dc, yarra
 from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_QUEBEC, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
 
 def building_row(name, lat, lon, fetch, osm_on_error=False, boundary=None, combine=None, credit=None):
@@ -21,6 +21,15 @@ def building_row(name, lat, lon, fetch, osm_on_error=False, boundary=None, combi
 santa_clara = lambda r: footprints(arcgis(
     "https://maps.santaclaracounty.gov/server/rest/services/opendata/SCCGISHUB/MapServer/40", r, ["Building_H"]),
     lambda p: p["Building_H"] * 0.3048 if p.get("Building_H") else None)
+
+# Queensland's Building outlines [generated] (2026-12-08; © State of Queensland, CC BY 4.0), as Santa Clara's: the
+# layer's own footprints, drawn from each lidar project's building class (Brisbane 2025, Logan 2023, Gold Coast 2022).
+# bsm_max (the highest roof point) less dtm_centre (the ground at the centroid), metres AHD. Only status 'Current': an
+# older project's outlines stay in the layer as 'Superseded' (Brisbane 2019's, beside 2025's). Q1 reads 302.4 m (322.5 m
+# to its spire, 245 m to its roof), Brisbane's tallest current outline 274.3 m.
+QLD_OUTLINES = "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Structure/BuildingsAndSettlements/MapServer/11"
+queensland = lambda r: footprints(arcgis(QLD_OUTLINES, r, ["bsm_max", "dtm_centre"], where="status='Current'", oid="objectid"),
+                                  lambda p: difference(p, "bsm_max", "dtm_centre"))
 
 # Bavaria's LoD2, 2 km tiles (Nuremberg, Augsburg, Munich): download2, as download1 served the same files at ~5 KB/s on
 # 2026-11-25 (Augsburg stopped by the 290-minute cap), download2 at ~7 MB/s.
@@ -553,6 +562,10 @@ CITY_BUILDINGS = [
     # reads 93.9 m at its top pixel (94 m built), the Duomo's dome 114.0 m.
     building_row("Florence", (43.7258, 43.8353), (11.1505, 11.3392), boundary=boundary("florence-comune"), combine="metres",
                  fetch=florence),
+    # Belfast (2026-12-08): DfI Rivers' Belfast City LIDAR 2006 (OGL v3), DSM minus DTM at 0.5 m on OSM's footprints, each
+    # 1 km tile read by range from the four zone zips, as Florence's; held to the council's boundary (the tiled area's).
+    # Windsor House reads 79.8 m over a 16 m square on its slab (80 m built). Towers since 2006 keep OSM's height.
+    building_row("Belfast", (54.5307, 54.665), (-6.0602, -5.8073), boundary=boundary("belfast"), combine="metres", fetch=belfast),
     # Edinburgh: the Scottish Remote Sensing Portal's LiDAR for Scotland Phase V (2020–21, Open Government Licence v3),
     # DSM minus DTM at 0.5 m; the Scott Monument's spire reads 48.2 m (61 m built, its top pixel 57.5 m). ~1 min a km².
     building_row("Edinburgh", (55.8187, 56.0017), (-3.4496, -3.0776), boundary=boundary("edinburgh"), combine="metres", fetch=scotland),
@@ -638,15 +651,33 @@ CITY_BUILDINGS = [
     # stays OSM.
     building_row("Rome", (41.6556, 42.1411), (12.2344, 12.8558), boundary=boundary("rome"),
                  fetch=shapefile(LAZIO_DBGT, "UN_VOL", "rome", DBT_FIELDS, dbt_height, headers=lazio_token)),
+    # Queensland (2026-12-08): the State's generated building outlines (queensland, above), measured, in place of
+    # Overture's estimates for Logan City and Brisbane; each held to its boundary (the tiled area's), Logan City's
+    # before Brisbane's box, which holds it.
+    building_row("Logan City", (-27.8338, -27.5873), (152.9337, 153.2338), queensland, boundary=boundary("logan")),
+    building_row("Brisbane", (-27.6603, -27.022), (152.6796, 153.4683), queensland, boundary=boundary("brisbane")),
+    building_row("Gold Coast", (-28.1777, -27.7254), (153.1938, 153.552), queensland, boundary=boundary("gold-coast")),
+    # Bangkok (2026-12-08): the BMA's City Planning and Urban Development Department, CPUD Basemap 2568, อาคาร
+    # (buildings; no licence stated by the publisher, credited to it): its own footprints, BL_HEIGHT metres above
+    # ground. Only BL_HEIGHT is asked: the layer's other fields name residents and addresses. Mahanakhon 313.9 m (314 m).
+    building_row("Bangkok", (13.4933, 13.9552), (100.3278, 100.9386), boundary=boundary("bangkok"), fetch=lambda r: footprints(arcgis(
+        "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/5", r,
+        ["BL_HEIGHT"]), lambda p: number(p.get("BL_HEIGHT")))),
+    # Jakarta (2026-12-08, partial): Pemprov DKI Jakarta's Master Bangunan (no licence stated by the publisher, credited
+    # to it), JMLLNT floors × 3 m on the ~11,000 of its 1.74 M buildings that have a count (Indonesia One: 58 floors,
+    # 174 m). Only those, and only JMLLNT, are asked. "floors", as Oakland's: OSM's `height` and `building:levels` stay,
+    # a count fills only what OSM leaves to the guess.
+    building_row("Jakarta", (-6.3745, -6.074), (106.6855, 106.974), boundary=boundary("jakarta"), combine="floors", fetch=lambda r: footprints(arcgis(
+        "https://tataruang.jakarta.go.id/server/rest/services/Master_Bangunan/Master_Bangunan_View/FeatureServer/0", r,
+        ["JMLLNT"], where="JMLLNT>0"), lambda p: from_floors(number(p.get("JMLLNT"))), guess=False)),
     # Wired 2026-12-07: Overture's estimated heights (estimated_row) for the grade-C cities where at least 40 % of the
     # buildings in a 1 km box at the centre take a height from a source other than OSM (Overture 2026-11-18.0): Mesa 98 %
     # (Microsoft's ML estimates and USGS lidar), Fresno 85 %, Logan City 82 %, Lexington 66 %, Albuquerque 65 %, Brisbane
     # 59 %, Canberra 42 % (Microsoft's). Each box is the city's tiled areas' (cities.json), Brisbane's held to its
     # boundary; Logan City's before Brisbane's box, which holds it. Logan City and Canberra span their whole built-up
     # area since 2026-12-08, each held to its boundary. Mesa, Fresno, Lexington and Albuquerque left this list the same day for
-    # USGS 3DEP's measured point clouds (point_cloud rows above), which a city's measured heights outrank.
-    estimated_row("Logan City", (-27.8338, -27.5873), (152.9337, 153.2338), boundary=boundary("logan")),
-    estimated_row("Brisbane", (-27.6603, -27.022), (152.6796, 153.4683), boundary=boundary("brisbane")),
+    # USGS 3DEP's measured point clouds (point_cloud rows above), which a city's measured heights outrank; Logan City and
+    # Brisbane the same day for Queensland's measured outlines (above).
     estimated_row("Canberra", (-35.4755, -35.1587), (148.992, 149.1921), boundary=boundary("canberra")),
     # Wired 2026-12-07: Google's Open Buildings 2.5D Temporal (google_row) for the grade-C cities where Overture gives no
     # height from a source other than OSM and Google's raster covers the city. Each reads a height for at least 40 % of
@@ -656,7 +687,8 @@ CITY_BUILDINGS = [
     # Bangalore 94 %; Managua 93 %; Tijuana 88 %; Delhi 87 %. The 45 grade-C cities still on OSM
     # lie outside Google's coverage (Europe, Israel and Palestine, Ukraine, Turkey, Dubai, Seoul, Taipei, Australia).
     # Jakarta, Bangkok and Kuala Lumpur are left out (owner, 2026-12-08): Google reads their towers 19-30 m low against
-    # OSM's tagged heights, worse than OSM's levels alone.
+    # OSM's tagged heights, worse than OSM's levels alone. Bangkok has the BMA's measured heights and Jakarta the DKI's
+    # floor counts since the same day (rows above, which win: the first row holding a cell takes it).
     # Each box is the city's tiled areas' (cities.json), held to its boundary where cities.json gives one; the ten
     # Mexican, Central American and Vietnamese rows whose city became its whole built-up area (2026-12-08) with it.
     google_row("Kinshasa", (-4.6489, -4.112), (15.1298, 15.7155), boundary=boundary("kinshasa")),

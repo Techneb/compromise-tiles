@@ -120,6 +120,16 @@ def to_tm(tm, lat, lon):
     north = xi + sum(a * math.sin(2 * j * xi) * math.cosh(2 * j * eta) for j, a in enumerate(tm["alpha"], 1))
     return tm["east0"] + tm["k"] * east, tm["north0"] + tm["k"] * north - tm["north_lat0"]
 
+# Irish Grid (EPSG:29903, TM75 / Irish Grid) on the Airy Modified 1849 ellipsoid, and EPSG's TM75 → WGS84 shift
+# (transformation 1954, TM75 to WGS 84 (2), ~1 m, the one PROJ picks), reversed by its negation: Belfast's 2006 lidar.
+MODIFIED_AIRY = (6_377_340.189, 1 / 299.3249646)
+IRISH_GRID = tm_constants(*MODIFIED_AIRY, -8, 1.000035, 53.5, 200_000, 250_000)
+TM75_TO_WGS84 = (482.5, -130.6, 564.6, -1.042, -0.214, -0.631, 8.15)
+
+def irish_grid(lat, lon):
+    """WGS84 → Irish Grid (east, north) metres."""
+    return to_tm(IRISH_GRID, *helmert(lat, lon, WGS84_ELLIPSOID, MODIFIED_AIRY, tuple(-v for v in TM75_TO_WGS84)))
+
 def from_tm(tm, east, north):
     """The projection's (east, north) metres to WGS84 (latitude, longitude)."""
     xi, eta = (north - tm["north0"] + tm["north_lat0"]) / tm["k"], (east - tm["east0"]) / tm["k"]

@@ -1,10 +1,10 @@
-"""Building heights measured from elevation: lidar and other heights grids (London, Washington DC, Naples, Florence,
+"""Building heights measured from elevation: lidar and other heights grids (London, Washington DC, Naples, Florence, Belfast,
 Flanders, Prague; COGs read by range for Wales, Austria and Auckland), USGS ground, Seattle, Virginia Beach, Yarra's
 meshes."""
 import array, functools, json, math, os, struct, zipfile
 from builder.cells import contains, padded
 from builder.net import download, get, get_range, Ranged, SourceError, with_intermediate
-from builder.projections import bng, laea_europe, lcc, nztm, wgs84_to_krovak, wgs84_to_lambert72, wgs84_to_tm, wgs84_to_utm
+from builder.projections import bng, irish_grid, laea_europe, lcc, nztm, wgs84_to_krovak, wgs84_to_lambert72, wgs84_to_tm, wgs84_to_utm
 from builder.shapes import building, from_floors, number, outer_rings
 from builder.formats import bigtiff_tags, esri_ascii, funzipped, geotiff, mesh_faces, multipart_part, tiff_block, tiff_tags
 from builder.extract import osm_buildings
@@ -504,13 +504,14 @@ def half_metre_tiles(infos):
             out[(2 * int(parts[1]), 2 * int(parts[2]))] = info
     return out
 
-def member_bytes(url, info):
+def member_bytes(url, info, read=None):
     """A member's local header and data, as funzip reads them: its header's 30 bytes first, for the name's and the
-    extra field's lengths."""
-    head = florence_range(url, info.header_offset, info.header_offset + 29)
+    extra field's lengths. `read(url, start, end)`: florence_range unless given (Belfast's)."""
+    read = read or florence_range
+    head = read(url, info.header_offset, info.header_offset + 29)
     if head[:4] != b"PK\x03\x04": raise SourceError(f"{url}: no member at {info.header_offset}")
     names, extra = struct.unpack("<HH", head[26:30])
-    return florence_range(url, info.header_offset, info.header_offset + 30 + names + extra + info.compress_size - 1)
+    return read(url, info.header_offset, info.header_offset + 30 + names + extra + info.compress_size - 1)
 
 def florence_tile(kind, e0, n0):
     """One tile of the DSM or the DTM as esri_ascii answers, its corner in half metres; None where the survey has none."""
@@ -532,6 +533,57 @@ def florence_height(outline):
     return raster_height(outline, lambda lat, lon: tuple(2 * v for v in wgs84_to_utm(lat, lon, 32)), FLORENCE_TILE, florence_chunk)
 
 florence = on_osm(florence_height)
+
+# Belfast (2026-12-08): DfI Rivers' Belfast City LIDAR 2006 (flown 18 March 2006, owned by Cyient Europe Ltd; OGL v3 with its
+# statement, opendatani), DSM ("_DEM") and DTM 0.5 m Esri ASCII grids in Irish Grid (EPSG:29903), 1 km tiles named by
+# their Irish Grid square (J3373: J's 100 km square, then 33 km east and 73 km north), split across four zone zips
+# (295-402 MB) whose members are plain Deflate: each zip's directory read by HTTP range, a tile's member fetched by
+# range and inflated by funzip, as Florence's. The grids count half metres: a tile is 2000 pixels a side. Towers built
+# since 2006 (Obel Tower) read nothing: OSM's own height stays.
+BELFAST = "https://opendatani.blob.core.windows.net/dfiriverslidar/BelfastCityLidar_{}_18032006.zip"
+BELFAST_ZONES = ("NorthEast", "NorthWest", "SouthEast", "SouthWest")
+BELFAST_TILE = 2000   # half metres a tile's side
+BELFAST_KEPT = 16     # chunks held (8 MB each)
+IRISH_SQUARES = "VWXYZQRSTULMNOPFGHJKABCDE"   # the 100 km squares from the south-west, rows of five (no I)
+_belfast, _belfast_index = {}, {}
+
+def belfast_range(url, start, end): return get_range(url, start, end)[0]
+
+def irish_grid_tiles(url, infos):
+    """A zone zip's DSM and DTM members (DSM_<zone>/J3373_DEM.asc, DTM_<zone>/J3373_DTM.asc) by layer and south-west
+    corner in half metres, each with its zip's URL."""
+    out = {}
+    for info in infos:
+        name = info.filename.rsplit("/", 1)[-1].upper()
+        if len(name) != 13 or name[0] not in IRISH_SQUARES or not name[1:5].isdigit() or name[5:] not in ("_DEM.ASC", "_DTM.ASC"):
+            continue
+        row, col = divmod(IRISH_SQUARES.index(name[0]), 5)
+        east, north = col * 100_000 + int(name[1:3]) * 1000, row * 100_000 + int(name[3:5]) * 1000
+        out[("dsm" if name[5:] == "_DEM.ASC" else "dtm", 2 * east, 2 * north)] = (url, info)
+    return out
+
+def belfast_tile(kind, e0, n0):
+    """One tile of the DSM or the DTM as esri_ascii answers, its corner in half metres; None where the survey has none."""
+    if not _belfast_index:
+        for zone in BELFAST_ZONES:
+            url = BELFAST.format(zone)
+            _belfast_index.update(irish_grid_tiles(url, zipfile.ZipFile(Ranged(url, {})).infolist()))
+    found = _belfast_index.get((kind, e0, n0))
+    if not found: return None
+    west, north, width, height, values = esri_ascii(funzipped(member_bytes(*found, read=belfast_range)))
+    return 2 * west, 2 * north, width, height, values
+
+def belfast_chunk(e0, n0):
+    def read():
+        surface, ground = belfast_tile("dsm", e0, n0), belfast_tile("dtm", e0, n0)
+        if not surface or not ground: return array.array("h", [VOID]) * (BELFAST_TILE * BELFAST_TILE)
+        return surface_less_ground(*(placed("Belfast lidar", g, e0, n0, BELFAST_TILE) for g in (surface, ground)))
+    return kept(_belfast, (e0, n0), read, BELFAST_KEPT)
+
+def belfast_height(outline):
+    return raster_height(outline, lambda lat, lon: tuple(2 * v for v in irish_grid(lat, lon)), BELFAST_TILE, belfast_chunk)
+
+belfast = on_osm(belfast_height)
 
 # Seattle's Building Outlines 2015 (roof outlines, BP99_APEX the roof apex's elevation in feet above NAVD88) and the
 # USGS 3DEP bare-earth elevation (public domain, NAVD88 metres), exported for a block as an uncompressed float32 GeoTIFF.
