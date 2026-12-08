@@ -8,6 +8,7 @@ from builder.apis import arcgis, in_bbox, intersects, opendatasoft, socrata, wfs
 from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, estonia_lod1_buildings, gipuzkoa, hamburg, hessen_lod2, lod1_archive, plateau
 from builder.buildings_vector import mississauga, PALERMO_CTC
 from builder.overture import overture_heights
+from builder.open_buildings import open_buildings
 from builder.buildings_measured import auckland, austria, beer_sheva, czechia, flanders, florence, lidar, naples, scotland, seattle, virginia_beach, wales, washington_dc, yarra
 from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_QUEBEC, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
 
@@ -43,6 +44,13 @@ def estimated_row(name, lat, lon, boundary=None):
     `height` and `building:levels` stay, an estimate fills only what OSM leaves to the 15 m guess (downtown Mesa: a
     building of 8 levels in OSM reads 12.0 m in Microsoft's estimate). The tiles credit "Overture+OSM"."""
     return building_row(name, lat, lon, overture_heights, boundary=boundary, combine="floors", credit="Overture")
+
+def google_row(name, lat, lon, boundary=None):
+    """A city with no official heights where Overture holds none from a source other than OSM (owner, 2026-12-07, the
+    same grade as estimated_row's): Google's Open Buildings 2.5D Temporal raster (builder/open_buildings.py) read on
+    OSM's footprints, "floors" as estimated_row's: a mapper's `height` and `building:levels` stay, the raster fills
+    only what OSM leaves to the 15 m guess. The tiles credit "GoogleOpenBuildings+OSM"."""
+    return building_row(name, lat, lon, open_buildings, boundary=boundary, combine="floors", credit="GoogleOpenBuildings")
 
 CITY_BUILDINGS = [
     building_row("Melbourne", (-37.8507, -37.7755), (144.897, 144.9913), boundary=boundary("melbourne"), fetch=lambda r: footprints(opendatasoft(
@@ -633,6 +641,41 @@ CITY_BUILDINGS = [
     estimated_row("Logan City", (-27.6501, -27.6097), (153.1056, 153.1409)),
     estimated_row("Brisbane", (-27.6603, -27.022), (152.6796, 153.4683), boundary=boundary("brisbane")),
     estimated_row("Canberra", (-35.2884, -35.2744), (149.1261, 149.1433)),
+    # Wired 2026-12-07: Google's Open Buildings 2.5D Temporal (google_row) for the grade-C cities where Overture gives no
+    # height from a source other than OSM and Google's raster covers the city. Each reads a height for at least 40 % of
+    # OSM's footprints in a 1 km box at its centre (2023 rasters): Panama City, San Luis Potosí, Toluca, Cancún 100 %;
+    # Cairo, Mexico City, Puebla, Xalapa de Enríquez, Guatemala City, Tegucigalpa, Santo Domingo 99 %; Manila, Mazatlán
+    # 98 %; Kinshasa, Kolkata, Mumbai, Lima 97 %; Singapore, Ho Chi Minh City, Mérida 96 %; Zapopan 95 %;
+    # Bangalore 94 %; Managua 93 %; Tijuana 88 %; Delhi 87 %. The 45 grade-C cities still on OSM
+    # lie outside Google's coverage (Europe, Israel and Palestine, Ukraine, Turkey, Dubai, Seoul, Taipei, Australia).
+    # Jakarta, Bangkok and Kuala Lumpur are left out (owner, 2026-12-08): Google reads their towers 19-30 m low against
+    # OSM's tagged heights, worse than OSM's levels alone.
+    # Each box is the city's tiled areas' (cities.json), held to its boundary where cities.json gives one.
+    google_row("Kinshasa", (-4.6489, -4.112), (15.1298, 15.7155), boundary=boundary("kinshasa")),
+    google_row("Cairo", (30.0419, 30.0696), (31.2116, 31.2481)),
+    google_row("Kolkata", (22.4335, 22.6326), (88.2421, 88.459), boundary=boundary("kolkata")),
+    google_row("Mumbai", (18.8921, 19.2695), (72.776, 72.9816), boundary=boundary("mumbai")),
+    google_row("Bangalore", (12.8334, 13.1427), (77.4598, 77.7841), boundary=boundary("bangalore")),
+    google_row("Lima", (-12.3126, -11.68), (-77.1883, -76.6466), boundary=boundary("lima")),
+    google_row("Manila", (14.5333, 14.6433), (120.9314, 121.0873)),
+    google_row("Delhi", (28.4046, 28.8835), (76.8388, 77.3454), boundary=boundary("delhi")),
+    google_row("Singapore", (1.1586, 1.4716), (103.6056, 104.0884), boundary=boundary("singapore")),
+    google_row("Mexico City", (19.4052, 19.4269), (-99.1766, -99.1526)),
+    google_row("Ho Chi Minh City", (10.7695, 10.7835), (106.6948, 106.709)),
+    google_row("San Luis Potosí", (22.1447, 22.1601), (-100.9963, -100.9689)),
+    google_row("Puebla", (19.0362, 19.0502), (-98.2057, -98.1909)),
+    google_row("Panama City", (8.9441, 8.987), (-79.5406, -79.5169)),
+    google_row("Zapopan", (20.7044, 20.7263), (-103.4205, -103.382)),
+    google_row("Guatemala City", (14.591, 14.6493), (-90.5202, -90.5058)),
+    google_row("Managua", (12.1208, 12.1633), (-86.2788, -86.2595)),
+    google_row("Santo Domingo", (18.465, 18.4822), (-69.9469, -69.876)),
+    google_row("Tijuana", (32.5226, 32.5366), (-117.0358, -117.0192)),
+    google_row("Toluca", (19.2322, 19.2998), (-99.6625, -99.582)),
+    google_row("Mérida", (20.96, 20.9893), (-89.6309, -89.6106)),
+    google_row("Tegucigalpa", (14.089, 14.1128), (-87.2134, -87.1878)),
+    google_row("Cancún", (21.127, 21.1675), (-86.8347, -86.7395)),
+    google_row("Xalapa de Enríquez", (19.5211, 19.5351), (-96.9306, -96.9158)),
+    google_row("Mazatlán", (23.1918, 23.2504), (-106.4577, -106.4161)),
 ]
 
 def building_source(cell):
@@ -646,7 +689,8 @@ COMBINE = {b["city"] for b in CITY_BUILDINGS if b["combine"]}
 CREDIT = {b["city"]: b["credit"] or b["city"] for b in CITY_BUILDINGS}
 
 def combined_name(source):
-    """What sources/ names a combine row's cell its heights reached: "<city>+OSM", or "<credit>+OSM" ("Overture+OSM")."""
+    """What sources/ names a combine row's cell its heights reached: "<city>+OSM", or "<credit>+OSM" ("Overture+OSM",
+    "GoogleOpenBuildings+OSM")."""
     return f"{CREDIT[source]}+OSM"
 
 def next_source(source, cell):

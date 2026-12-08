@@ -80,7 +80,7 @@ def published_sources(out, cells):
 def note_sources(out, cell, published=None, **fields):
     """sources/<key>.json, one object in an array like every layer: which permit feed
     (a PERMIT_CITIES city, or null) and which building source (a CITY_BUILDINGS city,
-    "IGN", "OSM", or "<city>+OSM" for a combine row's cell the city gave heights to, "Overture+OSM" for an Overture row's) built the cell — what the app credits. Each field is written with
+    "IGN", "OSM", or "<city>+OSM" for a combine row's cell the city gave heights to, "Overture+OSM" or "GoogleOpenBuildings+OSM" for an estimated row's) built the cell — what the app credits. Each field is written with
     its own layer, over the tile already in `out`, else over the published one (`published`,
     from published_sources), so a run building one layer keeps the other's field. A cell
     whose published tile could not be read gets no tile: the upload leaves the published one."""

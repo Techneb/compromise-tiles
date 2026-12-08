@@ -485,4 +485,61 @@ for city, lat, lon in (("Canberra", -35.2810, 149.1300), ("Logan City", -27.6300
     assert mt.combined_name(city) == "Overture+OSM"
 assert mt.combined_name("London") == "London+OSM"           # every other row names its city, as before
 assert at(33.4300, -111.8320) == "OSM" and at(-27.6150, 152.7600) == "OSM"   # north of Mesa; Ipswich, in Brisbane's box past its boundary
+# Google's Open Buildings 2.5D Temporal (2026-12-07), estimated heights where Overture has none: the newest year's
+# building_height band where building_presence is 0.4 or more, read by HTTP range from the 12.5 km COGs (WGS84 / UTM,
+# half metres, three bands stored apart, DEFLATE with the floating-point predictor, -99 where none) on OSM's footprints.
+# fixtures/gob-torre-latino.bin.gz: the ranges a 64 half-metre chunk asked of the four 2023 files over Mexico City's
+# Torre Latinoamericana (each file's head, its tile index left only with the tiles asked; each band's one tile
+# re-encoded with only the chunk's window kept): 182 m to its tip, the source caps heights at 100 m, it reads 95.5 m
+# at the 90th percentile of a 12 m square.
+from builder.open_buildings import manifest_files, newest_manifests, presence_masked
+gob = fixture_bytes("gob-torre-latino.bin.gz")
+gob_index = json.loads(gob[4:4 + int.from_bytes(gob[:4], "little")])
+gob_files = [tuple(f) for f in gob_index["files"]]
+gob_ranges = {(gob_files[k][0], s, e): gob[4 + int.from_bytes(gob[:4], "little") + at:][:n] for k, s, e, at, n in gob_index["ranges"]}
+def gob_range(url, start, end):
+    asked.append((url, start, end))
+    return gob_ranges[(url, start, end)]
+patch(GOB_CHUNK=64, gob_range=gob_range, gob_files=lambda epsg: gob_files if epsg == 32614 else [])
+asked.clear()
+assert mt.gob_height(square_m(19.43393, -99.14063, 6)) == 95.5
+assert len(asked) == 12 and mt.gob_height(square_m(19.43393, -99.14063, 5)) and len(asked) == 12   # 4 heads, 2 bands × 4 tiles, held
+assert mt.gob_height(square_m(-6.2078, 106.8163, 6)) is None   # no file in the zone: nothing, and no request
+assert len(asked) == 12
+# A pixel's height counts where its presence is 0.4 or more; -99 presence is no data, left for another file.
+assert presence_masked([12.0, 12.0, 30.0, -99.0], [0.9, 0.3, -99.0, 0.8]) == [12.0, None, -99.0, None]
+# The zone's EPSG code, and its grid within a millimetre of PROJ's (pyproj 3.7, 2026-12-07), south of the equator too.
+assert mt.utm_zone(19.4339, -99.1406) == 32614 and mt.utm_zone(-6.2078, 106.8163) == 32748 and mt.utm_zone(-12.106, -77.0306) == 32718
+for (lat, lon, epsg), (east, north) in (((19.4339, -99.1406, 32614), (485240.6322, 2148844.6866)),
+                                        ((-6.2078, 106.8163, 32748), (700964.561, 9313480.1489))):
+    x, y = mt.gob_grid_point(epsg)(lat, lon)
+    assert abs(x / 2 - east) < 1e-3 and abs(y / 2 - north) < 1e-3, (x, y)
+# The newest year's manifest of each S2 cell in the zone; a file's corner in half metres from its manifest.
+names = ["v1/manifests/", "v1/manifests/85_EPSG_32614_2022_06_30.json", "v1/manifests/85_EPSG_32614_2023_06_30.json",
+         "v1/manifests/87_EPSG_32614_2016_06_30.json", "v1/manifests/85_EPSG_32613_2023_06_30.json"]
+assert newest_manifests(names, 32614) == ["v1/manifests/85_EPSG_32614_2023_06_30.json", "v1/manifests/87_EPSG_32614_2016_06_30.json"]
+manifest = {"name": "m", "uriPrefix": "gs://open-buildings-temporal-data/v1/geotiffs/85", "tilesets": [{"sources": [
+    {"uris": ["d24_2023_06_30/tile_a.tif"], "affineTransform": {"scaleX": 0.5, "translateX": 477432.0, "scaleY": -0.5, "translateY": 2156968.0},
+     "dimensions": {"width": 25000, "height": 25000}}]}]}
+assert manifest_files(manifest) == [("https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/85d24_2023_06_30/tile_a.tif",
+                                     954864, 4313936, 25000, 25000)]
+# The rows: every city Google's raster covers and Overture gives nothing to, each on its own row, credited apart.
+gob_cities = [b["city"] for b in mt.CITY_BUILDINGS if b["credit"] == "GoogleOpenBuildings"]
+assert len(gob_cities) == 25, gob_cities
+for city, lat, lon in (("Mexico City", 19.4199, -99.1600), ("Manila", 14.5995, 120.9842), ("Lima", -12.1060, -77.0306),
+                       ("Kinshasa", -4.3449, 15.3043), ("Mumbai", 19.0559, 72.8331), ("Santo Domingo", 18.4752, -69.8834)):
+    assert at(lat, lon) == city, (city, at(lat, lon))
+    row = next(b for b in mt.CITY_BUILDINGS if b["city"] == city)
+    assert row["fetch"] is mt.open_buildings and row["combine"] == "floors" and city in mt.COMBINE
+    assert mt.combined_name(city) == "GoogleOpenBuildings+OSM"
+assert at(28.4285, 76.8641) == "OSM"   # Haryana: in Delhi's box, past its boundary
+assert at(-6.2078, 106.8163) == at(13.7563, 100.5018) == at(3.1478, 101.6953) == "OSM"   # Jakarta, Bangkok, Kuala Lumpur: left out (owner, 2026-12-08: Google reads their towers 19-30 m low)
+assert at(19.5000, -99.1600) == "OSM"                                      # north of Mexico City's two tiled boxes
+# On OSM's footprints, "floors": the tower's footprint with no tag takes the raster's 95.5 m; tagged with 44 levels, the
+# mapper's 132 m stays; a footprint off every file keeps the guess.
+latino = square_m(19.43393, -99.14063, 6)
+patch(osm_buildings=lambda rect, tagged=False: [mt.building(latino), dict(mt.building(latino, mt.osm_height({"building:levels": "44"})), tagged="levels"),
+                                                mt.building(square_m(-6.2078, 106.8163, 6))])
+got = mt.FETCH_BUILDINGS["Mexico City"]((19.4, -99.2, 19.5, -99.1))
+assert [(b["height"], bool(b.get("city")), bool(b.get("guessed"))) for b in got] == [(95.5, True, False), (132.0, False, False), (15.0, False, True)], got
 print("ok")

@@ -7,7 +7,7 @@ terraces-v2/, streets/ and communes/ (French cells: the build and the coverage f
 read them, the upload leaves them out), and one per ~2 km cell, keyed
 "<int(lat*50)>,<int(lon*50)>", under venues/. Beside the first two,
 sources/ names what built each cell ([{"permits": city|null,
-"buildings": city|"IGN"|"OSM"|city+"+OSM"|"Overture+OSM", "boundaries"?: source}]) — what the app credits.
+"buildings": city|"IGN"|"OSM"|city+"+OSM"|"Overture+OSM"|"GoogleOpenBuildings+OSM", "boundaries"?: source}]) — what the app credits.
 streets/ is built only for the areas whose entry says "streets": true: each
 item is one OpenStreetMap street cut at the cell's edges, a flat array
 [kind, y0, x0, dy1, dx1, …] (kind 1 main road, 2 street, 3 pedestrian),
@@ -98,8 +98,8 @@ from builder.boundaries import do_boundaries
 
 # The scripts and tests that import names from make_tiles still find them here while they move to builder/
 # (rebound state excepted: builder.store.STORE, builder.store.LISTED, builder.extract._osm).
-import builder.cells, builder.net, builder.projections, builder.shapes, builder.formats, builder.names, builder.streets, builder.transit, builder.gtfs, builder.osmium, builder.places, builder.venues, builder.overture, builder.extract, builder.apis, builder.buildings_citygml, builder.buildings_measured, builder.buildings_vector, builder.buildings_table, builder.store, builder.permit_table, builder.permits, builder.communes, builder.area_sources, builder.boundaries
-for _m in [builder.cells, builder.net, builder.projections, builder.shapes, builder.formats, builder.names, builder.streets, builder.transit, builder.gtfs, builder.osmium, builder.places, builder.venues, builder.overture, builder.extract, builder.apis, builder.buildings_citygml, builder.buildings_measured, builder.buildings_vector, builder.buildings_table, builder.store, builder.permit_table, builder.permits, builder.communes, builder.area_sources, builder.boundaries]:
+import builder.cells, builder.net, builder.projections, builder.shapes, builder.formats, builder.names, builder.streets, builder.transit, builder.gtfs, builder.osmium, builder.places, builder.venues, builder.overture, builder.open_buildings, builder.extract, builder.apis, builder.buildings_citygml, builder.buildings_measured, builder.buildings_vector, builder.buildings_table, builder.store, builder.permit_table, builder.permits, builder.communes, builder.area_sources, builder.boundaries
+for _m in [builder.cells, builder.net, builder.projections, builder.shapes, builder.formats, builder.names, builder.streets, builder.transit, builder.gtfs, builder.osmium, builder.places, builder.venues, builder.overture, builder.open_buildings, builder.extract, builder.apis, builder.buildings_citygml, builder.buildings_measured, builder.buildings_vector, builder.buildings_table, builder.store, builder.permit_table, builder.permits, builder.communes, builder.area_sources, builder.boundaries]:
     globals().update((k, v) for k, v in vars(_m).items() if not k.startswith("__") and k not in builder.REBOUND)
 
 TERRACE_RADIUS = 400          # metres around the cell's centre: the radius the density gate is calibrated on
