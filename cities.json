@@ -2904,43 +2904,14 @@
   },
   {
     "city": "Tehran",
-    "district": "Tehran (Tajrish)",
+    "district": "Tehran (whole municipality)",
     "box": [
-      35.8002,
-      51.4202,
-      35.8142,
-      51.4374
-    ]
-  },
-  {
-    "city": "Tehran",
-    "district": "Tehran (Mellat Park)",
-    "box": [
-      35.7711,
-      51.4014,
-      35.7851,
-      51.4186
-    ]
-  },
-  {
-    "city": "Tehran",
-    "district": "Tehran (Saadat Abad)",
-    "box": [
-      35.7747,
-      51.3667,
-      35.7887,
-      51.3839
-    ]
-  },
-  {
-    "city": "Tehran",
-    "district": "Tehran (Iranshahr)",
-    "box": [
-      35.7027,
-      51.4124,
-      35.7167,
-      51.4296
-    ]
+      35.5682,
+      51.0892,
+      35.8285,
+      51.6063
+    ],
+    "boundary": "boundaries/tehran.geojson"
   },
   {
     "city": "San Luis Potos\u00ed",
@@ -3764,13 +3735,14 @@
   {
     "city": "Chisinau",
     "streets": true,
-    "district": "Chisinau (Centre (Stefan cel Mare))",
+    "district": "Chisinau (whole municipality)",
     "box": [
-      47.0176,
-      28.8216,
-      47.0316,
-      28.8422
-    ]
+      46.8581,
+      28.6309,
+      47.1555,
+      29.1235
+    ],
+    "boundary": "boundaries/chisinau.geojson"
   },
   {
     "city": "Kharkiv",
@@ -3788,25 +3760,14 @@
     "city": "Malm\u00f6",
     "streets": true,
     "overture": true,
-    "district": "Malm\u00f6 (Gamla staden)",
+    "district": "Malm\u00f6 (whole municipality + the old core)",
     "box": [
-      55.5993,
-      12.9899,
-      55.6133,
-      13.0147
-    ]
-  },
-  {
-    "city": "Malm\u00f6",
-    "streets": true,
-    "overture": true,
-    "district": "Malm\u00f6 (M\u00f6llev\u00e5ngen)",
-    "box": [
-      55.5844,
-      12.9957,
-      55.5984,
-      13.0205
-    ]
+      55.5019,
+      12.8861,
+      55.6392,
+      13.1518
+    ],
+    "boundary": "boundaries/malmo.geojson"
   },
   {
     "city": "Lviv",
@@ -3856,23 +3817,14 @@
   },
   {
     "city": "Havana",
-    "district": "Havana (Habana Vieja)",
+    "district": "Havana (whole municipality + the old core)",
     "box": [
-      23.1335,
-      -82.3581,
-      23.1475,
-      -82.3429
-    ]
-  },
-  {
-    "city": "Havana",
-    "district": "Havana (Vedado)",
-    "box": [
-      23.1361,
-      -82.3882,
-      23.1501,
-      -82.373
-    ]
+      22.9337,
+      -82.5475,
+      23.1813,
+      -82.0814
+    ],
+    "boundary": "boundaries/havana.geojson"
   },
   {
     "city": "New Orleans",
@@ -4040,13 +3992,14 @@
   {
     "city": "Sarajevo",
     "streets": true,
-    "district": "Sarajevo (Ba\u0161\u010dar\u0161ija)",
+    "district": "Sarajevo (whole City of Sarajevo: its four municipalities)",
     "box": [
-      43.8524,
-      18.4204,
-      43.8664,
-      18.4398
-    ]
+      43.8215,
+      18.2499,
+      43.9664,
+      18.5173
+    ],
+    "boundary": "boundaries/sarajevo.geojson"
   },
   {
     "city": "Guatemala City",
@@ -4133,25 +4086,14 @@
     "city": "Belfast",
     "streets": true,
     "overture": true,
-    "district": "Belfast (Cathedral Quarter)",
+    "district": "Belfast (whole municipality + the old core)",
     "box": [
-      54.5926,
-      -5.9415,
-      54.6066,
-      -5.9173
-    ]
-  },
-  {
-    "city": "Belfast",
-    "streets": true,
-    "overture": true,
-    "district": "Belfast (Botanic)",
-    "box": [
-      54.575,
-      -5.9471,
-      54.589,
-      -5.9229
-    ]
+      54.5307,
+      -6.0602,
+      54.665,
+      -5.8073
+    ],
+    "boundary": "boundaries/belfast.geojson"
   },
   {
     "city": "Gold Coast",
@@ -4237,13 +4179,14 @@
   {
     "city": "Bari",
     "streets": true,
-    "district": "Bari (Bari Vecchia)",
+    "district": "Bari (whole municipality + the old core)",
     "box": [
-      41.1223,
-      16.8604,
-      41.1363,
-      16.879
-    ]
+      41.0145,
+      16.7172,
+      41.1698,
+      17.0336
+    ],
+    "boundary": "boundaries/bari.geojson"
   },
   {
     "city": "Skopje",
@@ -4259,13 +4202,14 @@
   {
     "city": "Varna",
     "streets": true,
-    "district": "Varna (Centre)",
+    "district": "Varna (whole municipality + the old core)",
     "box": [
-      43.1978,
-      27.9021,
-      43.2118,
-      27.9213
-    ]
+      43.0979,
+      27.7364,
+      43.3039,
+      28.0508
+    ],
+    "boundary": "boundaries/varna.geojson"
   },
   {
     "city": "Kingston upon Hull",
@@ -4316,13 +4260,14 @@
   {
     "city": "Plovdiv",
     "streets": true,
-    "district": "Plovdiv (Old Town)",
+    "district": "Plovdiv (whole municipality)",
     "box": [
-      42.1402,
-      24.7401,
-      42.1542,
-      24.7589
-    ]
+      42.0896,
+      24.649,
+      42.1991,
+      24.8441
+    ],
+    "boundary": "boundaries/plovdiv.geojson"
   },
   {
     "city": "Raleigh",
@@ -4364,24 +4309,14 @@
   {
     "city": "Constan\u021ba",
     "streets": true,
-    "district": "Constan\u021ba (Old Town)",
+    "district": "Constan\u021ba (whole municipality + the old core)",
     "box": [
-      44.165,
-      28.6516,
-      44.179,
-      28.6712
-    ]
-  },
-  {
-    "city": "Constan\u021ba",
-    "streets": true,
-    "district": "Constan\u021ba (Mamaia)",
-    "box": [
-      44.2394,
-      28.613,
-      44.2534,
-      28.6326
-    ]
+      44.0842,
+      28.5091,
+      44.2729,
+      28.708
+    ],
+    "boundary": "boundaries/constanta.geojson"
   },
   {
     "city": "Albuquerque",
@@ -4478,13 +4413,14 @@
   {
     "city": "Newcastle",
     "streets": true,
-    "district": "Newcastle (City Centre (Darby Street))",
+    "district": "Newcastle (whole municipality + the old core)",
     "box": [
-      -32.936,
-      151.7727,
-      -32.922,
-      151.7893
-    ]
+      -32.963,
+      151.6067,
+      -32.7895,
+      151.8102
+    ],
+    "boundary": "boundaries/newcastle-au.geojson"
   },
   {
     "city": "Virginia Beach",
@@ -4544,24 +4480,14 @@
   {
     "city": "Ia\u0219i",
     "streets": true,
-    "district": "Ia\u0219i (Centre)",
+    "district": "Ia\u0219i (whole municipality)",
     "box": [
-      47.1527,
-      27.5743,
-      47.1667,
-      27.5949
-    ]
-  },
-  {
-    "city": "Ia\u0219i",
-    "streets": true,
-    "district": "Ia\u0219i (Copou)",
-    "box": [
-      47.1717,
-      27.5569,
-      47.1857,
-      27.5775
-    ]
+      47.0848,
+      27.4766,
+      47.2279,
+      27.6921
+    ],
+    "boundary": "boundaries/iasi.geojson"
   },
   {
     "city": "Ciudad Nezahualcoyotl",
@@ -4610,13 +4536,14 @@
   },
   {
     "city": "Santiago de Quer\u00e9taro",
-    "district": "Santiago de Quer\u00e9taro (Centro Hist\u00f3rico)",
+    "district": "Santiago de Quer\u00e9taro (whole municipality)",
     "box": [
-      20.586,
-      -100.3971,
-      20.6,
-      -100.3821
-    ]
+      20.5235,
+      -100.5966,
+      20.9285,
+      -100.3288
+    ],
+    "boundary": "boundaries/queretaro.geojson"
   },
   {
     "city": "Jacksonville",
@@ -4849,24 +4776,14 @@
   {
     "city": "Cairo",
     "streets": true,
-    "district": "Cairo (Zamalek)",
+    "district": "Cairo (whole city: the governorate's qisms without its desert + the old core)",
     "box": [
-      30.0556,
-      31.2116,
-      30.0696,
-      31.2278
-    ]
-  },
-  {
-    "city": "Cairo",
-    "streets": true,
-    "district": "Cairo (Downtown (Talaat Harb Sq))",
-    "box": [
-      30.0419,
-      31.2319,
-      30.0559,
-      31.2481
-    ]
+      29.754,
+      31.21,
+      30.1965,
+      31.7681
+    ],
+    "boundary": "boundaries/cairo.geojson"
   },
   {
     "city": "Mumbai",
