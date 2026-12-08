@@ -4,7 +4,7 @@ fixtures/<city>.json: OpenStreetMap's buildings (osm_buildings(rect, tagged=True
 features, fetched 2026-10-02 in three small boxes each: Bratislava's Old Town Hall, the Manderla block,
 Nivy Tower; Oakland's City Hall, the Laconia Apartments, the Ordway Building. fixtures/london.json: OSM's buildings
 in one 64 m lidar chunk of a Walthamstow terrace, beside the WCS's answers for it and for 30 St Mary Axe."""
-import gzip, json, math, os, struct, tempfile, zipfile
+import gzip, io, json, math, os, struct, tempfile, zipfile
 import make_tiles as mt
 from builder import patch
 from builder.lerc import lerc2, unstuff
@@ -355,6 +355,37 @@ except mt.SourceError: pass
 assert at(43.7693, 11.2560) == "Florence" and at(43.8320, 11.1990) == "OSM"   # Sesto Fiorentino, inside the box
 row = next(b for b in mt.CITY_BUILDINGS if b["city"] == "Florence")
 assert row["fetch"] is mt.florence and row["combine"] == "metres" and "Florence" in mt.COMBINE
+# Belfast (2026-12-08): DfI Rivers' Belfast City LIDAR 2006, DSM minus DTM at 0.5 m from 1 km Esri ASCII tiles in Irish
+# Grid (cut to 32 m here, on Windsor House's slab, 80 m built: the fixtures' corners in half metres); a tile the zips
+# lack, no height. The tiles are Deflate members of four zone zips, named by Irish Grid square, read by range.
+def belfast_tile(kind, e0, n0):
+    if (e0, n0) != (667392, 747648): return None
+    with open(os.path.join(FIXTURES, f"belfast-{e0}-{n0}-{kind}.asc"), "rb") as f:
+        west, north, *grid = mt.esri_ascii(f.read())
+    return (2 * west, 2 * north, *grid)
+patch(BELFAST_TILE=64, belfast_tile=belfast_tile)
+assert mt.belfast_height(square_m(54.59517, -5.93192, 8)) == 79.8
+assert mt.belfast_height(square_m(54.5960, -5.9300, 5)) is None
+# A zone zip's members by layer and corner: J3373 is the 100 km square J (300 km east, 300 km north), then 33 and 73 km.
+names = ["BelfastCityLidar_SouthEast_18032006/BelfastCityLidar_SouthEast_18032006/" + n for n in
+         ("DSM_SouthEast/J3373_DEM.asc", "DTM_SouthEast/J3373_DTM.asc", "BelfastCityLIDAR_Notes/RiverBasin_LIDAR_Grid_Index.zip", "DSM_SouthEast/")]
+tiles = mt.irish_grid_tiles("https://b/SE.zip", [zipfile.ZipInfo(n) for n in names])
+assert sorted(tiles) == [("dsm", 666000, 746000), ("dtm", 666000, 746000)] and tiles[("dtm", 666000, 746000)][0] == "https://b/SE.zip"
+# One member by range (its local header and data), inflated by funzip: the DTM fixture deflated in a zip of its own.
+buffer = io.BytesIO()
+with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as z:
+    with open(os.path.join(FIXTURES, "belfast-667392-747648-dtm.asc"), "rb") as f: z.writestr("DTM_SouthEast/J3373_DTM.asc", f.read())
+info, = zipfile.ZipFile(buffer).infolist()
+west, north, width, height, values = mt.esri_ascii(mt.funzipped(mt.member_bytes("https://b/SE.zip", info,
+                                                                               read=lambda url, a, b: buffer.getvalue()[a:b + 1])))
+assert (west, north, width, height) == (333696.0, 373856.0, 64, 64)
+# Irish Grid (EPSG:29903) through EPSG's TM75 → WGS84 (2), against PROJ's default there (pyproj 3.7, 2026-12-08): within 1 cm.
+for (lat, lon), (east, north) in (((54.5951, -5.9318), (333725.6861, 373839.4195)), ((53.35, -6.26), (315919.9953, 234694.1023))):
+    got = mt.irish_grid(lat, lon)
+    assert abs(got[0] - east) < 0.01 and abs(got[1] - north) < 0.01, got
+assert at(54.5973, -5.9301) == "Belfast" and at(54.6385, -5.8375) == "OSM"   # Holywood, inside the box
+row = next(b for b in mt.CITY_BUILDINGS if b["city"] == "Belfast")
+assert row["fetch"] is mt.belfast and row["combine"] == "metres" and "Belfast" in mt.COMBINE
 # Frankfurt (2026-12-07): HVBG's LoD2, one zip a Stadtteil listed by the download centre's JSON API (pages of 20, each
 # URI under the listing's day); the fixture is Bezirk 1's file cut to the Commerzbank Tower (its two parts, 224.5 and
 # 261.8 m), its envelope the whole Bezirk's. A box off the envelope opens no file.
@@ -478,13 +509,15 @@ lidar_block = by_place(got, 33.41490, -111.83325)          # 1 level in OSM, lid
 assert lidar_block["height"] == 3.0 and "city" not in lidar_block, lidar_block
 assert all(not b.get("guessed") for b in got if b.get("city"))
 at = lambda lat, lon: mt.building_source(cells_in(lat, lon, lat, lon)[0])
-for city, lat, lon in (("Canberra", -35.2810, 149.1300), ("Logan City", -27.6300, 153.1200)):   # Mesa and Albuquerque: 3DEP since #250
+for city, lat, lon in (("Canberra", -35.2810, 149.1300),):   # Mesa and Albuquerque: 3DEP since #250; Logan City and Brisbane Queensland's outlines
     assert at(lat, lon) == city, (city, at(lat, lon))
     row = next(b for b in mt.CITY_BUILDINGS if b["city"] == city)
     assert row["fetch"] is mt.overture_heights and row["credit"] == "Overture" and city in mt.COMBINE
     assert mt.combined_name(city) == "Overture+OSM"
 assert mt.combined_name("London") == "London+OSM"           # every other row names its city, as before
 assert at(33.4300, -111.8320) == "OSM" and at(-27.6150, 152.7600) == "OSM"   # north of Mesa; Ipswich, in Brisbane's box past its boundary
+for city in ("Logan City", "Brisbane"):   # measured since 2026-12-08: Queensland's own outlines, no longer combined
+    assert at(-27.6300, 153.1200) == "Logan City" and city not in mt.COMBINE and next(b for b in mt.CITY_BUILDINGS if b["city"] == city)["fetch"] is mt.queensland
 # Google's Open Buildings 2.5D Temporal (2026-12-07), estimated heights where Overture has none: the newest year's
 # building_height band where building_presence is 0.4 or more, read by HTTP range from the 12.5 km COGs (WGS84 / UTM,
 # half metres, three bands stored apart, DEFLATE with the floating-point predictor, -99 where none) on OSM's footprints.
@@ -533,7 +566,8 @@ for city, lat, lon in (("Mexico City", 19.4199, -99.1600), ("Manila", 14.5995, 1
     assert row["fetch"] is mt.open_buildings and row["combine"] == "floors" and city in mt.COMBINE
     assert mt.combined_name(city) == "GoogleOpenBuildings+OSM"
 assert at(28.4285, 76.8641) == "OSM"   # Haryana: in Delhi's box, past its boundary
-assert at(-6.2078, 106.8163) == at(13.7563, 100.5018) == at(3.1478, 101.6953) == "OSM"   # Jakarta, Bangkok, Kuala Lumpur: left out (owner, 2026-12-08: Google reads their towers 19-30 m low)
+assert at(3.1478, 101.6953) == "OSM"   # Kuala Lumpur: left out (owner, 2026-12-08: Google reads their towers 19-30 m low)
+assert (at(-6.2078, 106.8163), at(13.7563, 100.5018)) == ("Jakarta", "Bangkok")   # left out of Google's too: the DKI's floors, the BMA's heights
 assert at(19.5500, -99.0000) == "OSM"   # Ecatepec: in Mexico City's box (its whole built-up area since 2026-12-08), past its boundary
 assert at(19.5000, -99.1600) == at(19.3000, -99.1000) == "Mexico City"   # Gustavo A. Madero, Xochimilco: off the old two boxes
 # On OSM's footprints, "floors": the tower's footprint with no tag takes the raster's 95.5 m; tagged with 44 levels, the

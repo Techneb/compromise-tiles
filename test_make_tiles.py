@@ -240,6 +240,27 @@ assert [b["floors"] for b in next(b for b in CITY_BUILDINGS if b["city"] == "Sof
 patch(arcgis=real_arcgis)
 assert at(42.6967, 23.3215) == "Sofia" and at(48.1437, 17.1088) == "Bratislava" and at(48.3500, 17.1088) == "OSM"
 assert at(37.8053, -122.2724) == "Oakland"   # its cells are credited "Oakland+OSM" or "OSM": test_combine.py
+# Queensland, Bangkok and Jakarta (2026-12-08), on the layers' real values: Q1's outline (bsm_max 307.09, dtm_centre 4.66
+# m AHD), Mahanakhon's BL_HEIGHT, Indonesia One's 58 floors. Each asks only the fields it reads: Bangkok's layer holds
+# residents and addresses, Jakarta's only the buildings with a floor count, Queensland's only current outlines.
+asked.clear()
+def fake_arcgis(url, r, fields, where="1=1", oid="OBJECTID"):
+    asked.append((url.rsplit("/", 3)[-3], fields, where, oid))
+    return [{"geometry": {"type": "Polygon", "coordinates": [[[0, 0], [0, 1], [1, 1], [0, 0]]]},
+             "properties": {"bsm_max": 307.09, "dtm_centre": 4.66, "BL_HEIGHT": 313.94000244, "JMLLNT": 58}},
+            {"geometry": {"type": "Polygon", "coordinates": [[[0, 0], [0, 1], [1, 1], [0, 0]]]},
+             "properties": {"bsm_max": None, "dtm_centre": 4.66, "BL_HEIGHT": None, "JMLLNT": None}}]
+patch(arcgis=fake_arcgis)
+assert rule("Gold Coast") == rule("Brisbane") == rule("Logan City") == [302.4, 15.0] and rule("Bangkok") == [313.9, 15.0]
+assert rule("Jakarta") == [174.0]   # no count, no footprint: OSM's own height stays (a "floors" combine row)
+assert asked[0] == ("BuildingsAndSettlements", ["bsm_max", "dtm_centre"], "status='Current'", "objectid")
+assert ("CPUD_Basemap_2568", ["BL_HEIGHT"], "1=1", "OBJECTID") in asked and ("Master_Bangunan_View", ["JMLLNT"], "JMLLNT>0", "OBJECTID") in asked
+patch(arcgis=real_arcgis)
+row = lambda city: next(b for b in CITY_BUILDINGS if b["city"] == city)
+assert [row(c)["combine"] for c in ("Gold Coast", "Brisbane", "Logan City", "Bangkok", "Jakarta")] == [None, None, None, None, "floors"]
+assert at(-28.0063, 153.4295) == "Gold Coast" and at(-27.4698, 153.0251) == "Brisbane" and at(-27.6390, 153.1080) == "Logan City"
+assert at(13.7234, 100.5283) == "Bangkok" and at(-6.1911, 106.8219) == "Jakarta"   # Q1, Brisbane's CBD, Logan Central, Mahanakhon, Indonesia One
+assert at(-28.1000, 153.2500) == at(13.8600, 100.5100) == at(-6.1800, 106.7000) == "OSM"   # Gold Coast's hinterland; Nonthaburi; Tangerang
 
 # sources/: each layer writes its own field and keeps the other's; a cell's building source is what answered.
 import os, tempfile, make_tiles
@@ -704,7 +725,7 @@ for city, (lat, lon) in inside4.items():
     assert e["box"][0] <= s and e["box"][1] <= w and n <= e["box"][2] and e_ <= e["box"][3], city
     assert all(contains(shape, c.lat, c.lon) for b in old4[city] for c in cells_in(*b)), city
     assert contains(shape, lat, lon) and "whole" in e["district"], city
-    assert at(lat, lon) == (city if city in ["Mexico City", "Ho Chi Minh City", "San Luis Potosí", "Panama City", "Zapopan", "Tijuana", "Mérida", "Tegucigalpa", "Cancún", "Mazatlán", "Logan City", "Canberra"] else "OSM"), (city, at(lat, lon))
+    assert at(lat, lon) == (city if city in ["Mexico City", "Ho Chi Minh City", "San Luis Potosí", "Panama City", "Zapopan", "Tijuana", "Mérida", "Tegucigalpa", "Cancún", "Mazatlán", "Gold Coast", "Logan City", "Canberra"] else "OSM"), (city, at(lat, lon))
 assert not contains(json.load(open("boundaries/mexico-city.geojson")), 19.5500, -99.0000)   # Ecatepec, State of Mexico
 assert not any(contains(json.load(open("boundaries/ho-chi-minh-city.geojson")), *p) for p in ((10.9800, 106.6500), (10.3460, 107.0840)))   # Thủ Dầu Một, Vũng Tàu: the city of 2024 only (owner, 2026-12-08)
 # A permit feed is held to its boundary too (2026-10-03): a Vaughan cell (the one at 43.857, -79.515, credited
