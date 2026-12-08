@@ -457,9 +457,16 @@ none, this says so rather than guessing.
   Nottingham, Leicester, Kingston upon Hull, Reading, Preston, Coventry,
   Glasgow (`glasgow-ons.geojson`), Cardiff (`cardiff-ons.geojson`) and Swansea
   (`swansea-ons.geojson`); the tiled areas' outlines of the same
-  names stay OpenStreetMap's, ODbL: Office for National Statistics, Local Authority Districts
+  names stay OpenStreetMap's, ODbL. Since 2026-12-08 the tiled areas of
+  Bradford, Nottingham, Leicester, Kingston upon Hull
+  (`kingston-upon-hull-whole.geojson`, with the old core's cells), Reading,
+  Preston, Coventry, Cardiff and Swansea (`swansea-whole.geojson`, likewise)
+  are these districts too: Office for National Statistics, Local Authority Districts
   (December 2025) Boundaries UK BFC, Open Government Licence v3.0. Contains
   OS data © Crown copyright and database right 2025.
+- Virginia Beach (`virginia-beach.geojson`, the city less its water of 1 km²
+  or more, with the old core's cells): U.S. Census Bureau, TIGER/Line places
+  and areal hydrography (TIGERweb), public domain.
 - Graz, for its buildings row (`graz-statistik.geojson`; the tiled area's outline
   `graz.geojson` stays OpenStreetMap's, ODbL): Statistik Austria, Gliederung
   Österreichs in Gemeinden 2026-01-01, CC BY 4.0.

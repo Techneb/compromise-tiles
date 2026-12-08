@@ -2978,24 +2978,14 @@
   {
     "city": "Bradford",
     "streets": true,
-    "district": "Bradford (City Centre)",
+    "district": "Bradford (whole municipality)",
     "box": [
-      53.7855,
-      -1.7644,
-      53.7995,
-      -1.7406
-    ]
-  },
-  {
-    "city": "Bradford",
-    "streets": true,
-    "district": "Bradford (Little Germany)",
-    "box": [
-      53.7895,
-      -1.7659,
-      53.8035,
-      -1.7421
-    ]
+      53.7243,
+      -2.0613,
+      53.9632,
+      -1.6403
+    ],
+    "boundary": "boundaries/bradford.geojson"
   },
   {
     "city": "Atlanta",
@@ -3742,13 +3732,14 @@
     "city": "Nottingham",
     "streets": true,
     "overture": true,
-    "district": "Nottingham (City Centre (Old Market Square))",
+    "district": "Nottingham (whole municipality)",
     "box": [
-      52.9452,
-      -1.1587,
-      52.9592,
-      -1.1355
-    ]
+      52.8889,
+      -1.247,
+      53.0188,
+      -1.0861
+    ],
+    "boundary": "boundaries/nottingham.geojson"
   },
   {
     "city": "Tirana",
@@ -3835,24 +3826,14 @@
   {
     "city": "Cardiff",
     "streets": true,
-    "district": "Cardiff (City Centre)",
+    "district": "Cardiff (whole municipality)",
     "box": [
-      51.4732,
-      -3.193,
-      51.4872,
-      -3.1706
-    ]
-  },
-  {
-    "city": "Cardiff",
-    "streets": true,
-    "district": "Cardiff (Cardiff Bay)",
-    "box": [
-      51.458,
-      -3.1747,
-      51.472,
-      -3.1523
-    ]
+      51.3749,
+      -3.3438,
+      51.5605,
+      -3.0689
+    ],
+    "boundary": "boundaries/cardiff-ons.geojson"
   },
   {
     "city": "Havana",
@@ -4179,13 +4160,14 @@
   {
     "city": "Leicester",
     "streets": true,
-    "district": "Leicester (City Centre)",
+    "district": "Leicester (whole municipality)",
     "box": [
-      52.6286,
-      -1.147,
-      52.6426,
-      -1.124
-    ]
+      52.5806,
+      -1.216,
+      52.6915,
+      -1.0462
+    ],
+    "boundary": "boundaries/leicester.geojson"
   },
   {
     "city": "Sacramento",
@@ -4360,24 +4342,26 @@
   {
     "city": "Kingston upon Hull",
     "streets": true,
-    "district": "Kingston upon Hull (Old Town)",
+    "district": "Kingston upon Hull (whole municipality + the old core)",
     "box": [
-      53.7358,
-      -0.3482,
-      53.7498,
-      -0.3246
-    ]
+      53.7195,
+      -0.4226,
+      53.8133,
+      -0.2414
+    ],
+    "boundary": "boundaries/kingston-upon-hull-whole.geojson"
   },
   {
     "city": "Reading",
     "streets": true,
-    "district": "Reading (Town Centre)",
+    "district": "Reading (whole municipality)",
     "box": [
-      51.4499,
-      -0.9798,
-      51.4639,
-      -0.9574
-    ]
+      51.4097,
+      -1.053,
+      51.4931,
+      -0.9285
+    ],
+    "boundary": "boundaries/reading.geojson"
   },
   {
     "city": "Monterrey",
@@ -4540,24 +4524,26 @@
   {
     "city": "Swansea",
     "streets": true,
-    "district": "Swansea (City Centre (Wind Street))",
+    "district": "Swansea (whole municipality + the old core)",
     "box": [
-      51.6121,
-      -3.9509,
-      51.6261,
-      -3.9283
-    ]
+      51.5357,
+      -4.3336,
+      51.7742,
+      -3.8427
+    ],
+    "boundary": "boundaries/swansea-whole.geojson"
   },
   {
     "city": "Preston",
     "streets": true,
-    "district": "Preston (City Centre)",
+    "district": "Preston (whole municipality)",
     "box": [
-      53.753,
-      -2.7089,
-      53.767,
-      -2.6853
-    ]
+      53.7482,
+      -2.826,
+      53.8962,
+      -2.5954
+    ],
+    "boundary": "boundaries/preston.geojson"
   },
   {
     "city": "Toluca",
@@ -4629,35 +4615,26 @@
   {
     "city": "Virginia Beach",
     "streets": true,
-    "district": "Virginia Beach (Oceanfront)",
+    "district": "Virginia Beach (whole municipality + the old core)",
     "box": [
-      36.841,
-      -75.9836,
-      36.855,
-      -75.9662
-    ]
-  },
-  {
-    "city": "Virginia Beach",
-    "streets": true,
-    "district": "Virginia Beach (Town Center)",
-    "box": [
-      36.8331,
-      -76.1428,
-      36.8471,
-      -76.1254
-    ]
+      36.5504,
+      -76.2281,
+      36.9845,
+      -75.8674
+    ],
+    "boundary": "boundaries/virginia-beach.geojson"
   },
   {
     "city": "Coventry",
     "streets": true,
-    "district": "Coventry (City Centre)",
+    "district": "Coventry (whole municipality)",
     "box": [
-      52.4008,
-      -1.5182,
-      52.4148,
-      -1.4952
-    ]
+      52.3638,
+      -1.6145,
+      52.4648,
+      -1.4239
+    ],
+    "boundary": "boundaries/coventry.geojson"
   },
   {
     "city": "Tegucigalpa",
