@@ -70,7 +70,7 @@ CITY_BUILDINGS = [
         "https://vector.sitg.ge.ch/arcgis/rest/services/CAD_BATIMENT_HORSOL/FeatureServer/0", r, ["HAUTEUR"]),
         lambda p: p.get("HAUTEUR"))),
     # Aurora (2026-12-06, USA Structures, Houston's rule, below): before Denver's row, whose box reaches its district.
-    building_row("Aurora", (39.7018, 39.7158), (-104.8336, -104.8154), combine="metres", fetch=usa_structures),
+    building_row("Aurora", (39.5509, 39.8269), (-104.8867, -104.489), boundary=boundary("aurora"), combine="metres", fetch=usa_structures),
     # BLDG_HEIGH is feet.
     building_row("Denver", (39.6143, 39.9143), (-105.1099, -104.5997), lambda r: footprints(arcgis(
         "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_PROP_BUILDINGOUTLINES_A/FeatureServer/111",
@@ -258,22 +258,22 @@ CITY_BUILDINGS = [
     # tallest 109 m for ~265 m), so a mapper's height tag stays first. Atlanta and Miami are tiled whole and held to their
     # boundaries; the others' boxes are the union of their tiled districts' (cities.json), none near another tiled city
     # but Aurora, whose row stands before Denver's (Denver's box, held to no boundary, reaches Aurora's district).
-    building_row("San Antonio", (29.4179, 29.4319), (-98.4981, -98.4821), combine="metres", fetch=usa_structures),
-    building_row("Dallas", (32.7735, 32.7965), (-96.8099, -96.7768), combine="metres", fetch=usa_structures),
-    building_row("Jacksonville", (30.299, 30.3243), (-81.6931, -81.6459), combine="metres", fetch=usa_structures),
-    building_row("Fort Worth", (32.751, 32.796), (-97.355, -97.3217), combine="metres", fetch=usa_structures),
-    building_row("Charlotte", (35.2029, 35.2344), (-80.8693, -80.8366), combine="metres", fetch=usa_structures),
-    building_row("Indianapolis", (39.7615, 39.8737), (-86.1694, -86.1326), combine="metres", fetch=usa_structures),
-    building_row("Oklahoma City", (35.4572, 35.4713), (-97.5201, -97.5029), combine="metres", fetch=usa_structures),
+    building_row("San Antonio", (29.1838, 29.7311), (-98.8135, -98.2227), boundary=boundary("san-antonio"), combine="metres", fetch=usa_structures),
+    building_row("Dallas", (32.6185, 33.0238), (-96.995, -96.4637), boundary=boundary("dallas"), combine="metres", fetch=usa_structures),
+    building_row("Jacksonville", (30.1037, 30.5863), (-82.0495, -81.3926), boundary=boundary("jacksonville"), combine="metres", fetch=usa_structures),
+    building_row("Fort Worth", (32.5506, 33.0492), (-97.6002, -97.0338), boundary=boundary("fort-worth"), combine="metres", fetch=usa_structures),
+    building_row("Charlotte", (35.0104, 35.4002), (-81.0117, -80.6347), boundary=boundary("charlotte"), combine="metres", fetch=usa_structures),
+    building_row("Indianapolis", (39.6321, 39.9274), (-86.3282, -85.9373), boundary=boundary("indianapolis"), combine="metres", fetch=usa_structures),
+    building_row("Oklahoma City", (35.2907, 35.6749), (-97.8399, -97.1247), boundary=boundary("oklahoma-city"), combine="metres", fetch=usa_structures),
     building_row("Atlanta", (33.6479, 33.8869), (-84.5509, -84.2895), boundary=boundary("atlanta"), combine="metres", fetch=usa_structures),
-    building_row("Raleigh", (35.7699, 35.7839), (-78.6488, -78.6316), combine="metres", fetch=usa_structures),
-    building_row("Kansas City", (39.0463, 39.1026), (-94.6009, -94.5746), combine="metres", fetch=usa_structures),
+    building_row("Raleigh", (35.7066, 35.9709), (-78.819, -78.4707), boundary=boundary("raleigh"), combine="metres", fetch=usa_structures),
+    building_row("Kansas City", (38.8242, 39.3563), (-94.7656, -94.3854), boundary=boundary("kansas-city"), combine="metres", fetch=usa_structures),
     building_row("Miami", (25.709, 25.8558), (-80.3198, -80.1391), boundary=boundary("miami"), combine="metres", fetch=usa_structures),
-    building_row("Tampa", (27.9377, 27.9677), (-82.4667, -82.4321), combine="metres", fetch=usa_structures),
-    building_row("Tulsa", (36.132, 36.1631), (-96.0017, -95.9573), combine="metres", fetch=usa_structures),
-    building_row("Cleveland", (41.4774, 41.5041), (-81.7124, -81.6803), combine="metres", fetch=usa_structures),
-    building_row("New Orleans", (29.9507, 30.0029), (-90.0714, -90.0523), combine="metres", fetch=usa_structures),
-    building_row("Colorado Springs", (38.8263, 38.8551), (-104.8732, -104.8132), combine="metres", fetch=usa_structures),
+    building_row("Tampa", (27.8208, 28.1715), (-82.648, -82.2538), boundary=boundary("tampa"), combine="metres", fetch=usa_structures),
+    building_row("Tulsa", (35.9683, 36.3366), (-96.0734, -95.6817), boundary=boundary("tulsa"), combine="metres", fetch=usa_structures),
+    building_row("Cleveland", (41.3906, 41.5993), (-81.879, -81.5327), boundary=boundary("cleveland"), combine="metres", fetch=usa_structures),
+    building_row("New Orleans", (29.8666, 30.1775), (-90.1401, -89.625), boundary=boundary("new-orleans"), combine="metres", fetch=usa_structures),
+    building_row("Colorado Springs", (38.7157, 39.0359), (-104.9232, -104.581), boundary=boundary("colorado-springs"), combine="metres", fetch=usa_structures),
     # Point clouds (2026-12-07): where USA Structures has no height (Albuquerque, 0 of 1,401) or too few (Mesa, the Twin
     # Cities, Lexington, Sacramento, Fresno, Milwaukee, San Juan), USGS 3DEP's lidar on OSM's footprints, each city on
     # the newest project covering its tiled area (buildings_points.usgs_3dep); the box is the city's tiled districts'
@@ -318,9 +318,11 @@ CITY_BUILDINGS = [
     building_row("Brussels", (50.7963, 50.9139), (4.3137, 4.4371), boundary=boundary("brussels"), fetch=urbis),
     building_row("Seattle", (47.4956, 47.7342), (-122.436, -122.2359), boundary=boundary("seattle"), combine="metres", fetch=seattle),
     # Virginia Beach: the City's own outlines, HEIGHT_HIGHEST (feet above NAVD88) less the 3DEP ground (warranty
-    # disclaimer only: credited to the City). The box is the layer's extent; the city is not tiled yet (no user asked),
-    # and its row takes a boundary("virginia-beach") when it is, so Norfolk's and Chesapeake's edge cells stay off it.
-    building_row("Virginia Beach", (36.5487, 36.9315), (-76.2281, -75.8681), fetch=virginia_beach),
+    # disclaimer only: credited to the City). The box is the layer's extent and the city's (2026-12-08, the whole city
+    # tiled), held to its boundary (Census TIGER place 5182000 without water of 1 km² or more, united with the old core),
+    # so Norfolk's and Chesapeake's edge cells stay off it.
+    building_row("Virginia Beach", (36.5487, 36.9845), (-76.2281, -75.8674), boundary=boundary("virginia-beach"),
+                 fetch=virginia_beach),
     building_row("Riverside", (33.8726, 34.0195), (-117.5238, -117.2788), boundary=boundary("riverside"), fetch=lambda r: footprints(arcgis(
         "https://services.arcgis.com/Fu2oOWg1Aw7azh41/arcgis/rest/services/DowntownBuildings/FeatureServer/0", r,
         ["HeightFt"], oid="FID"), lambda p: number(p.get("HeightFt")) * 0.3048 if number(p.get("HeightFt")) else None)),
@@ -556,8 +558,8 @@ CITY_BUILDINGS = [
     # Cardiff and Swansea (2026-12-07): the Welsh Government's and NRW's 1 m LiDAR on DataMapWales (OGL v3), DSM minus
     # DTM on OSM's footprints like England's, read by range from the two all-Wales COGs; each held to its council, ONS
     # Local Authority Districts (December 2025) BFC simplified to 2 m, the box that outline's.
-    building_row("Cardiff", (51.375, 51.5605), (-3.3438, -3.0689), boundary=boundary("cardiff-ons"), combine="metres", fetch=wales),
-    building_row("Swansea", (51.5358, 51.7742), (-4.3336, -3.8427), boundary=boundary("swansea-ons"), combine="metres", fetch=wales),
+    building_row("Cardiff", (51.3749, 51.5605), (-3.3438, -3.0689), boundary=boundary("cardiff-ons"), combine="metres", fetch=wales),
+    building_row("Swansea", (51.5357, 51.7742), (-4.3336, -3.8427), boundary=boundary("swansea-ons"), combine="metres", fetch=wales),
     # Graz (2026-12-07): the BEV's ALS-DOM minus ALS-DGM Höhenraster 1 m (Stichtag 15.09.2025, CC BY 4.0), read by
     # range from its 50 km COG (EPSG:3035), on OSM's footprints; the Science Tower reads 54.1 m (60 m built). Held to the
     # municipality, Statistik Austria's Gemeinden 2026-01-01 (CC BY 4.0), simplified to 5 m ("-statistik": cities.json
@@ -654,7 +656,7 @@ CITY_BUILDINGS = [
     # Each box is the city's tiled areas' (cities.json), held to its boundary where cities.json gives one; the ten
     # Mexican, Central American and Vietnamese rows whose city became its whole built-up area (2026-12-08) with it.
     google_row("Kinshasa", (-4.6489, -4.112), (15.1298, 15.7155), boundary=boundary("kinshasa")),
-    google_row("Cairo", (30.0419, 30.0696), (31.2116, 31.2481)),
+    google_row("Cairo", (29.754, 30.1965), (31.21, 31.7681), boundary=boundary("cairo")),   # the whole city since 2026-12-08
     google_row("Kolkata", (22.4335, 22.6326), (88.2421, 88.459), boundary=boundary("kolkata")),
     google_row("Mumbai", (18.8921, 19.2695), (72.776, 72.9816), boundary=boundary("mumbai")),
     google_row("Bangalore", (12.8334, 13.1427), (77.4598, 77.7841), boundary=boundary("bangalore")),
