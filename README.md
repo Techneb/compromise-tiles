@@ -27,7 +27,7 @@ Tiles are served from `https://tiles.alephb.uk/tiles/<layer>/<key>.json`, gzippe
 - `venues/`: name, point, kind and outdoor seating of bars, cafés and restaurants, with optional OpenStreetMap details (and Overture Places' in some cities).
 - `streets/`, `streets-main/` and `numbers/`: street lines, main roads only, and house-number ranges.
 - `places/` and `boundaries/`: neighbourhood names, points and outlines.
-- `transit/`: metro, tram, rail, bus and cable car lines with their stops (OpenStreetMap's routes, or a city's own GTFS feed where OpenStreetMap maps none).
+- `transit/`: metro, tram, rail, bus and cable car lines with their stops (OpenStreetMap's routes, or a city's own GTFS feed where OpenStreetMap maps none or few).
 
 The street, place and transit layers exist only for the areas marked `"streets": true` in `cities.json`. A cell with nothing in a layer has no file there. [FORMAT.md](FORMAT.md) describes the rows of each layer, and [BUILDINGS.md](BUILDINGS.md) the building footprints.
 
@@ -72,6 +72,7 @@ none, this says so rather than guessing.
 - Oklahoma City: EMBARK (Central Oklahoma Transportation and Parking Authority), GTFS feed (EMBARK Terms of Use: a
   limited, revocable licence to use, reproduce, redistribute and display the data, provided as is). The feed also
   carries EMBARK Norman, Campus Area Rapid Transit (CART) and Citylink Edmond.
+- Palermo: AMAT Palermo S.p.A., GTFS feed published by the Comune di Palermo on its open-data portal (CC BY 4.0).
 
 **Venues in the cities with Overture Places**
 - Overture Maps Foundation, Overture Places (kinds of bar, chains and closures of the venues): CDLA-Permissive 2.0.

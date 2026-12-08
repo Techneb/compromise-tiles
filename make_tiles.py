@@ -86,7 +86,7 @@ from builder.net import log, SourceError
 from builder.shapes import compact_buildings, estimated, unique
 from builder.streets import MAIN_UNIT, number_rows, street_tiles
 from builder.transit import transit_tiles
-from builder.gtfs import feed_lines
+from builder.gtfs import feed_lines, GTFS_MODES_TAKEN
 from builder.osmium import buckets, crop, CROP_PAD, geofabrik, geofabrik_pbf
 from builder.overture import overture_facts, overture_places
 from builder.extract import OSM, osm_addresses, osm_main_streets, osm_places, osm_streets, osm_terraces, osm_venues
@@ -300,11 +300,14 @@ def do_places(cells, out, failures):
     except SourceError as e: failures += [(c.key, "places", str(e)) for c in cells]
 
 def do_transit(cells, out, failures, city=None):
-    """The transit/ tiles of the area's ~4 km cells, from the city's GTFS feed where GTFS_FEEDS has one, else from
-    OpenStreetMap; a cell no line stops in has no file (an earlier run's is removed)."""
+    """The transit/ tiles of the area's ~4 km cells, from the city's GTFS feed where GTFS_FEEDS has one (with
+    OpenStreetMap's lines of the modes not taken from it, GTFS_MODES_TAKEN), else from OpenStreetMap; a cell no line
+    stops in has no file (an earlier run's is removed)."""
     try:
         lines = feed_lines(city)
-        tiles = transit_tiles(cells, extract._osm.transit() if lines is None else lines)
+        if lines is None: lines = extract._osm.transit()
+        elif city in GTFS_MODES_TAKEN: lines += [l for l in extract._osm.transit() if l["mode"] not in GTFS_MODES_TAKEN[city]]
+        tiles = transit_tiles(cells, lines)
     except SourceError as e:
         failures += [(c.key, "transit", str(e)) for c in cells]; return
     for c in cells:
