@@ -652,7 +652,7 @@ CITY_BUILDINGS = [
     # OSM's tagged heights, worse than OSM's levels alone.
     # Each box is the city's tiled areas' (cities.json), held to its boundary where cities.json gives one.
     google_row("Kinshasa", (-4.6489, -4.112), (15.1298, 15.7155), boundary=boundary("kinshasa")),
-    google_row("Cairo", (30.0419, 30.0696), (31.2116, 31.2481)),
+    google_row("Cairo", (29.754, 30.1965), (31.21, 31.7681), boundary=boundary("cairo")),   # the whole city since 2026-12-08
     google_row("Kolkata", (22.4335, 22.6326), (88.2421, 88.459), boundary=boundary("kolkata")),
     google_row("Mumbai", (18.8921, 19.2695), (72.776, 72.9816), boundary=boundary("mumbai")),
     google_row("Bangalore", (12.8334, 13.1427), (77.4598, 77.7841), boundary=boundary("bangalore")),
