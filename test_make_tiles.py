@@ -623,6 +623,24 @@ for city, (lat, lon) in inside.items():
     assert contains(shape, lat, lon) and "whole" in e["district"], city
     assert at(lat, lon) == (city if city in ["Aurora", "San Antonio", "Dallas", "Jacksonville", "Fort Worth", "Charlotte", "Indianapolis", "Oklahoma City", "Raleigh", "Kansas City", "Tampa", "Tulsa", "Cleveland", "New Orleans", "Colorado Springs"] else "OSM"), (city, at(lat, lon))
 assert not contains(json.load(open("boundaries/new-orleans.geojson")), 30.10, -90.05)   # Lake Pontchartrain
+# 2026-12-08, whole-city batch 6: the large B cities were whole already (cities.json); four Catastro rows still held only
+# their old going-out boxes. Each now spans the whole municipality's box, held to the city's outline: a point past the old
+# box reads the city's row and a neighbour's point in the box reads OSM.
+old6 = {"Madrid": ((40.31, 40.56), (-3.84, -3.52)), "Valencia": ((39.40, 39.52), (-0.43, -0.30)),
+        "Las Palmas": ((28.05, 28.18), (-15.47, -15.40)), "Vigo": ((42.19, 42.26), (-8.78, -8.67))}
+inside6 = {"Madrid": (40.607, -3.623), "Valencia": (39.327, -0.303), "Las Palmas": (28.103, -15.493), "Vigo": (42.159, -8.709)}
+outside6 = {"Madrid": (40.527, -3.675), "Valencia": (39.515, -0.415), "Las Palmas": (28.043, -15.487), "Vigo": (42.145, -8.701)}
+for city, (lat, lon) in inside6.items():
+    [e] = [x for x in json.load(open("cities.json")) if x["city"] == city]
+    with open(e["boundary"]) as f: shape = json.load(f)
+    row = next(b for b in CITY_BUILDINGS if b["city"] == city)
+    assert row["boundary"] == shape and row["fetch"] is make_tiles.catastro, city
+    s, w, n, e_ = bounds(shape)
+    assert row["lat"][0] <= s and row["lon"][0] <= w and n <= row["lat"][1] and e_ <= row["lon"][1], city
+    (os_, on), (ow, oe) = old6[city]
+    assert not (os_ <= lat <= on and ow <= lon <= oe) and contains(shape, lat, lon) and at(lat, lon) == city, (city, at(lat, lon))
+    olat, olon = outside6[city]
+    assert in_box(row, olat, olon) and not contains(shape, olat, olon) and at(olat, olon) == "OSM", (city, at(olat, olon))
 # 2026-12-08, whole-city batch 5: ten cities whose heights rows already spanned the whole city become one entry each,
 # held to the row's own outline (ONS LAD December 2025 BFC; Virginia Beach the Census TIGER place without water of 1 km²
 # or more), Hull's and Swansea's united with the old cells the coastline leaves out; a point outside the old boxes is in
