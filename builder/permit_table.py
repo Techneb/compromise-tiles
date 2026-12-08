@@ -128,6 +128,15 @@ PERMIT_CITIES = [
     # Held to the City (ONS Local Authority Districts December 2025, OGL): its box reaches five boroughs.
     row("City of London", "", "raw.githubusercontent.com", "Techneb/compromise-tiles/master/permits/city-of-london.geojson",
         "", [], (51.50, 51.53), (-0.12, -0.07), shape="geojson", boundary=boundary("city-of-london"), part_of="London"),
+    # Hackney and Hammersmith and Fulham (London), 2026-12-08, both thin. Hackney: the council's public sheet of
+    # pavement-licence applications, its approved rows of the last two years (the council's site: OGL v3), business
+    # names kept. Hammersmith and Fulham: the council's NEC register, current pavement licences (no licence stated:
+    # credited to the borough), points only. Geocoded once by permits/geocode_london.py, each held to its borough.
+    row("Hackney", "", "raw.githubusercontent.com", "Techneb/compromise-tiles/master/permits/hackney.geojson",
+        "name", [], (51.51, 51.58), (-0.11, -0.01), shape="geojson", boundary=boundary("hackney"), part_of="London"),
+    row("Hammersmith and Fulham", "", "raw.githubusercontent.com",
+        "Techneb/compromise-tiles/master/permits/hammersmith-and-fulham.geojson",
+        "", [], (51.46, 51.54), (-0.26, -0.17), shape="geojson", boundary=boundary("hammersmith-and-fulham"), part_of="London"),
     # CKAN (Open Government Licence – Toronto): CaféTO's static GeoJSON, monthly, fetched whole once per run;
     # sidewalk, curb-lane and private patios are all open air. Points come as one-point MultiPoints. Held to the
     # City's own municipal boundary (Open Government Licence – Toronto): the box reaches Vaughan's tiled cells.

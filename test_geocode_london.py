@@ -30,3 +30,29 @@ import os
 assert all(os.path.exists(f"boundaries/{slug}.geojson") for slug in london.BOROUGHS)
 assert london.BOROUGHS["city-of-london"]["page"].startswith(london.CITY_IDOX) and london.BOROUGHS["city-of-london"]["points_only"]
 print("ok (boroughs)")
+
+# Hackney's sheet of applications: approved rows submitted within two years of the day (a licence runs two at most;
+# the sheet has no expiry), the business name kept, the address its number, street and postcode.
+import datetime
+SHEET = """Date of submission,Business name,Street No.,Street name,City,Postcode,Consultation start date,Consultation end date,Consultation status,Licence status,Comments
+12/06/26,Example Coffee,12,Example Street,London,N1 1AA,12/06/26,10/07/26,Closed,Approved,"Area 1: 1.0 m x 3.0 m"
+01/02/2025,Sample Bar,3-5,Sample Road,London,E8 2BB,,,Closed,Approved,
+01/02/25,Refused Cafe,7,Sample Road,London,E8 2BB,,,Closed,Declined,too narrow
+01/12/24,Old Cafe,9,Old Road,London,E5 3CC,,,Closed,Approved,
+05/11/26,Waiting Cafe,1,New Road,London,E9 4DD,,,Open,Pending,
+"""
+assert london.hackney(SHEET, datetime.date(2026, 12, 8)) == [
+    ("Example Coffee", "12 Example Street, N1 1AA"), ("Sample Bar", "3-5 Sample Road, E8 2BB")]
+assert london.hackney(SHEET, datetime.date(2028, 12, 8)) == []
+print("ok (Hackney's sheet)")
+
+# An NEC register's result table (Hammersmith and Fulham): the Details cell, a premises name then its address;
+# the name before the house number goes, a row without a number keeps its line.
+TABLE = """<table><tr><th>Reference No.</th><th>Licence Type</th><th>Details</th><th></th><th>Status</th></tr>
+<tr><td><a href="/x?referenceNumber=LN%2F1">2022/1/PAVE</a></td><td>Pavement Licence</td>
+ <td align="left">The Example Arms, 57 Example Road, London, W6 0AA</td><td></td><td>Current Licence</td></tr>
+<tr><td><a href="/x">2023/2/PAVE</a></td><td>Pavement Licence</td><td>9 Sample Parade, London, SW6 1BB</td><td></td><td>Current Licence</td></tr>
+<tr><td><a href="/x">2023/3/PAVE</a></td><td>Pavement Licence</td><td>Sample Wharf, London, W6 9ZZ</td><td></td><td>Current Licence</td></tr>
+</table><span>Total Results: 3</span>"""
+assert london.nec_addresses(TABLE) == [("", "57 Example Road, W6 0AA"), ("", "9 Sample Parade, SW6 1BB"), ("", "Sample Wharf, W6 9ZZ")]
+print("ok (NEC addresses)")
