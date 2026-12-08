@@ -536,6 +536,42 @@ none, this says so rather than guessing.
   boundaries through OCHA (COD-AB), CC BY-IGO.
 - Lahore (the district): Pakistan Bureau of Statistics through the World Food
   Programme, administrative boundaries through OCHA (COD-AB), CC BY-IGO.
+- Cairo (the governorate's qisms without its "Zemam Out" desert, dissolved):
+  Central Agency for Public Mobilization and Statistics (CAPMAS), administrative
+  boundaries through OCHA (COD-AB), CC BY-IGO.
+- Sarajevo (Centar, Novi Grad, Novo Sarajevo and Stari Grad, dissolved):
+  Federal Administration for Geodetic and Real Property Affairs (Bosnia and
+  Herzegovina), administrative boundaries through OCHA (COD-AB), CC BY-IGO.
+- Chisinau (the municipality): UNHCR, administrative boundaries through OCHA
+  (COD-AB), CC BY-IGO.
+- Plovdiv, Varna (each municipality): UNICEF, administrative boundaries through
+  OCHA (COD-AB), CC BY-IGO.
+- Constanța, Iași (each municipiu): ANCPI (Agenția Națională de Cadastru și
+  Publicitate Imobiliară), Limite UAT, 2021-12-23, Licența pentru o Guvernare
+  Deschisă v1.0.
+- Bari: ISTAT, Confini delle unità amministrative a fini statistici al 1°
+  gennaio 2025, CC BY 4.0.
+- Malmö (its DeSO areas, dissolved): Statistics Sweden (SCB), DeSO –
+  Demografiska statistikområden, CC BY 4.0.
+- Belfast: Office for National Statistics, Local Authority Districts (December
+  2025) Boundaries UK BFC, Open Government Licence v3.0. Contains OS data ©
+  Crown copyright and database right 2025.
+- Newcastle (New South Wales): Based on Australian Bureau of Statistics data,
+  Local Government Areas (ASGS 2021), CC BY 4.0.
+- Santiago de Querétaro (the municipio): Instituto Nacional de Estadística y
+  Geografía (INEGI), administrative boundaries through OCHA (COD-AB), CC BY-IGO.
+- Tehran, Havana: © OpenStreetMap contributors, ODbL (each municipality's
+  administrative boundary, relations 6663864 and 1854615).
+- Varna, Constanța, Bari, Malmö, Belfast and Havana are cut to land with the
+  OSM land polygons (osmdata.openstreetmap.de), © OpenStreetMap contributors,
+  ODbL.
+- Aurora, Milwaukee, Cleveland, Mesa, Charlotte, Dallas, Saint Paul, Sacramento,
+  Kansas City, Tampa, Raleigh, Colorado Springs, Albuquerque, Fresno,
+  Indianapolis (the consolidated city), Tulsa, Lexington (the urban county),
+  Jacksonville, San Antonio, Fort Worth, Oklahoma City, New Orleans and San Juan
+  (the municipio): U.S. Census Bureau, TIGER/Line places and counties through
+  TIGERweb, lakes, bays and sea of 1 km² or more left out with TIGER's areal
+  hydrography (public domain).
 - Buenos Aires: Gobierno de la Ciudad de Buenos Aires, Perímetro,
   CC BY 2.5 AR.
 - Milan: Comune di Milano, Confini amministrativi del Comune di Milano,
