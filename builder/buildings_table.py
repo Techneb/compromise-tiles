@@ -70,7 +70,7 @@ CITY_BUILDINGS = [
         "https://vector.sitg.ge.ch/arcgis/rest/services/CAD_BATIMENT_HORSOL/FeatureServer/0", r, ["HAUTEUR"]),
         lambda p: p.get("HAUTEUR"))),
     # Aurora (2026-12-06, USA Structures, Houston's rule, below): before Denver's row, whose box reaches its district.
-    building_row("Aurora", (39.7018, 39.7158), (-104.8336, -104.8154), combine="metres", fetch=usa_structures),
+    building_row("Aurora", (39.5509, 39.8269), (-104.8867, -104.489), boundary=boundary("aurora"), combine="metres", fetch=usa_structures),
     # BLDG_HEIGH is feet.
     building_row("Denver", (39.6143, 39.9143), (-105.1099, -104.5997), lambda r: footprints(arcgis(
         "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_PROP_BUILDINGOUTLINES_A/FeatureServer/111",
@@ -258,22 +258,22 @@ CITY_BUILDINGS = [
     # tallest 109 m for ~265 m), so a mapper's height tag stays first. Atlanta and Miami are tiled whole and held to their
     # boundaries; the others' boxes are the union of their tiled districts' (cities.json), none near another tiled city
     # but Aurora, whose row stands before Denver's (Denver's box, held to no boundary, reaches Aurora's district).
-    building_row("San Antonio", (29.4179, 29.4319), (-98.4981, -98.4821), combine="metres", fetch=usa_structures),
-    building_row("Dallas", (32.7735, 32.7965), (-96.8099, -96.7768), combine="metres", fetch=usa_structures),
-    building_row("Jacksonville", (30.299, 30.3243), (-81.6931, -81.6459), combine="metres", fetch=usa_structures),
-    building_row("Fort Worth", (32.751, 32.796), (-97.355, -97.3217), combine="metres", fetch=usa_structures),
-    building_row("Charlotte", (35.2029, 35.2344), (-80.8693, -80.8366), combine="metres", fetch=usa_structures),
-    building_row("Indianapolis", (39.7615, 39.8737), (-86.1694, -86.1326), combine="metres", fetch=usa_structures),
-    building_row("Oklahoma City", (35.4572, 35.4713), (-97.5201, -97.5029), combine="metres", fetch=usa_structures),
+    building_row("San Antonio", (29.1838, 29.7311), (-98.8135, -98.2227), boundary=boundary("san-antonio"), combine="metres", fetch=usa_structures),
+    building_row("Dallas", (32.6185, 33.0238), (-96.995, -96.4637), boundary=boundary("dallas"), combine="metres", fetch=usa_structures),
+    building_row("Jacksonville", (30.1037, 30.5863), (-82.0495, -81.3926), boundary=boundary("jacksonville"), combine="metres", fetch=usa_structures),
+    building_row("Fort Worth", (32.5506, 33.0492), (-97.6002, -97.0338), boundary=boundary("fort-worth"), combine="metres", fetch=usa_structures),
+    building_row("Charlotte", (35.0104, 35.4002), (-81.0117, -80.6347), boundary=boundary("charlotte"), combine="metres", fetch=usa_structures),
+    building_row("Indianapolis", (39.6321, 39.9274), (-86.3282, -85.9373), boundary=boundary("indianapolis"), combine="metres", fetch=usa_structures),
+    building_row("Oklahoma City", (35.2907, 35.6749), (-97.8399, -97.1247), boundary=boundary("oklahoma-city"), combine="metres", fetch=usa_structures),
     building_row("Atlanta", (33.6479, 33.8869), (-84.5509, -84.2895), boundary=boundary("atlanta"), combine="metres", fetch=usa_structures),
-    building_row("Raleigh", (35.7699, 35.7839), (-78.6488, -78.6316), combine="metres", fetch=usa_structures),
-    building_row("Kansas City", (39.0463, 39.1026), (-94.6009, -94.5746), combine="metres", fetch=usa_structures),
+    building_row("Raleigh", (35.7066, 35.9709), (-78.819, -78.4707), boundary=boundary("raleigh"), combine="metres", fetch=usa_structures),
+    building_row("Kansas City", (38.8242, 39.3563), (-94.7656, -94.3854), boundary=boundary("kansas-city"), combine="metres", fetch=usa_structures),
     building_row("Miami", (25.709, 25.8558), (-80.3198, -80.1391), boundary=boundary("miami"), combine="metres", fetch=usa_structures),
-    building_row("Tampa", (27.9377, 27.9677), (-82.4667, -82.4321), combine="metres", fetch=usa_structures),
-    building_row("Tulsa", (36.132, 36.1631), (-96.0017, -95.9573), combine="metres", fetch=usa_structures),
-    building_row("Cleveland", (41.4774, 41.5041), (-81.7124, -81.6803), combine="metres", fetch=usa_structures),
-    building_row("New Orleans", (29.9507, 30.0029), (-90.0714, -90.0523), combine="metres", fetch=usa_structures),
-    building_row("Colorado Springs", (38.8263, 38.8551), (-104.8732, -104.8132), combine="metres", fetch=usa_structures),
+    building_row("Tampa", (27.8208, 28.1715), (-82.648, -82.2538), boundary=boundary("tampa"), combine="metres", fetch=usa_structures),
+    building_row("Tulsa", (35.9683, 36.3366), (-96.0734, -95.6817), boundary=boundary("tulsa"), combine="metres", fetch=usa_structures),
+    building_row("Cleveland", (41.3906, 41.5993), (-81.879, -81.5327), boundary=boundary("cleveland"), combine="metres", fetch=usa_structures),
+    building_row("New Orleans", (29.8666, 30.1775), (-90.1401, -89.625), boundary=boundary("new-orleans"), combine="metres", fetch=usa_structures),
+    building_row("Colorado Springs", (38.7157, 39.0359), (-104.9232, -104.581), boundary=boundary("colorado-springs"), combine="metres", fetch=usa_structures),
     # Point clouds (2026-12-07): where USA Structures has no height (Albuquerque, 0 of 1,401) or too few (Mesa, the Twin
     # Cities, Lexington, Sacramento, Fresno, Milwaukee, San Juan), USGS 3DEP's lidar on OSM's footprints, each city on
     # the newest project covering its tiled area (buildings_points.usgs_3dep); the box is the city's tiled districts'

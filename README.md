@@ -529,6 +529,13 @@ none, this says so rather than guessing.
   boundaries through OCHA (COD-AB), CC BY-IGO.
 - Lahore (the district): Pakistan Bureau of Statistics through the World Food
   Programme, administrative boundaries through OCHA (COD-AB), CC BY-IGO.
+- Aurora, Milwaukee, Cleveland, Mesa, Charlotte, Dallas, Saint Paul, Sacramento,
+  Kansas City, Tampa, Raleigh, Colorado Springs, Albuquerque, Fresno,
+  Indianapolis (the consolidated city), Tulsa, Lexington (the urban county),
+  Jacksonville, San Antonio, Fort Worth, Oklahoma City, New Orleans and San Juan
+  (the municipio): U.S. Census Bureau, TIGER/Line places and counties through
+  TIGERweb, lakes, bays and sea of 1 km² or more left out with TIGER's areal
+  hydrography (public domain).
 - Buenos Aires: Gobierno de la Ciudad de Buenos Aires, Perímetro,
   CC BY 2.5 AR.
 - Milan: Comune di Milano, Confini amministrativi del Comune di Milano,
