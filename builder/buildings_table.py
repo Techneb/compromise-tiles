@@ -121,19 +121,23 @@ CITY_BUILDINGS = [
     # Spain's cadastre (owner's decision, 2026-09-25): tiles hold derived footprints and heights, never
     # Catastro's GML, which its licence forbids spreading untransformed. A cell Catastro fails gets no tile
     # (the next run retries), never an OSM tile.
-    building_row("Madrid", (40.31, 40.56), (-3.84, -3.52), catastro),
+    # 2026-12-08, whole-city batch 6: Madrid's, Valencia's, Las Palmas's and Vigo's rows widened from their old going-out
+    # boxes to the whole municipality's (cities.json), held to it (boundary(slug)): Catastro's download is the whole
+    # municipality, so the Monte de El Pardo, Valencia's pedanías, Las Palmas's western barrios and Vigo's outer parishes
+    # leave OSM (6,903 cells). Neighbours' parts in the box are still loaded, for shade; no neighbour's cell takes the row.
+    building_row("Madrid", (40.3119, 40.6438), (-3.889, -3.5183), boundary=boundary("madrid"), fetch=catastro),
     building_row("Seville", (37.32, 37.45), (-6.03, -5.87), catastro),
     building_row("Barcelona", (41.32, 41.47), (2.05, 2.23), catastro),
-    building_row("Valencia", (39.40, 39.52), (-0.43, -0.30), catastro),
+    building_row("Valencia", (39.2784, 39.5666), (-0.4326, -0.2725), boundary=boundary("valencia"), fetch=catastro),
     building_row("Zaragoza", (41.4516, 41.9315), (-1.1738, -0.6803), catastro),
     building_row("Málaga", (36.6356, 36.8941), (-4.5879, -4.2605), catastro),   # the whole municipality's box (2026-10-11)
     building_row("Palma", (39.5038, 39.6583), (2.5638, 2.847), catastro),   # the whole municipality's box (2026-10-11)
-    building_row("Las Palmas", (28.05, 28.18), (-15.47, -15.40), catastro),
+    building_row("Las Palmas", (28.0244, 28.1815), (-15.5273, -15.3949), boundary=boundary("las-palmas"), fetch=catastro),
     building_row("Murcia", (37.7159, 38.1179), (-1.3855, -0.8509), catastro),   # the whole municipality's box (2026-10-25)
     building_row("Alicante", (38.2742, 38.5371), (-0.6567, -0.375), catastro),   # the whole municipality's box (2026-10-11)
     building_row("Córdoba", (37.6658, 38.0315), (-4.9986, -4.3514), catastro),   # the whole municipality's box (2026-10-25)
     building_row("Valladolid", (41.5231, 41.8156), (-4.9282, -4.6308), catastro),
-    building_row("Vigo", (42.19, 42.26), (-8.78, -8.67), catastro),
+    building_row("Vigo", (42.1324, 42.2647), (-8.9183, -8.627), boundary=boundary("vigo"), fetch=catastro),
     building_row("Gijón", (43.4415, 43.5868), (-5.8214, -5.5628), catastro),
     # Not Catastro: the Basque cadastres are their own. Gipuzkoa's covers the whole province, so the
     # box is the municipality's (cities.json) and needs no boundary.

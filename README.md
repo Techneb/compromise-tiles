@@ -479,6 +479,10 @@ none, this says so rather than guessing.
   elementari; `florence.geojson`, the tiled area's, stays OpenStreetMap's,
   ODbL): Comune di Firenze, aree elementari 2021, Creative Commons Attribuzione
   4.0 Internazionale (CC-BY 4.0).
+- Madrid, Valencia, Las Palmas and Vigo, for their Catastro rows since
+  2026-12-08 (the tiled areas' own outlines, `madrid.geojson`,
+  `valencia.geojson`, `las-palmas.geojson`, `vigo.geojson`): © OpenStreetMap
+  contributors, ODbL (each municipality's administrative boundary).
 
 **Communes (France: their names and codes in `coverage.json`)**
 - Etalab geo API, Licence Ouverte 2.0; IGN Admin Express through apicarto
