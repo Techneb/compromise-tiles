@@ -1024,7 +1024,8 @@ LONDON_POINTS = {"Tower Hamlets": ("tower-hamlets", (51.519, -0.073, 51.524, -0.
                  "Merton": ("merton", (51.419, -0.210, 51.423, -0.200), 40),
                  "Richmond upon Thames": ("richmond-upon-thames", (51.445, -0.335, 51.450, -0.320), 70),
                  "Westminster": ("westminster", (51.512, -0.134, 51.514, -0.131), 800),
-                 "Harrow": ("harrow", (51.5925, -0.384, 51.595, -0.379), 45)}
+                 "Harrow": ("harrow", (51.5925, -0.384, 51.595, -0.379), 45),
+                 "City of London": ("city-of-london", (51.513, -0.098, 51.516, -0.095), 150)}
 for city, (slug, rect, least) in LONDON_POINTS.items():
     asked.clear()
     def fake_get(url, data=None, parse=None, slug=slug, **k):
@@ -1044,7 +1045,11 @@ assert feed(51.5300, -0.0790) is None and feed(51.4100, -0.3000) is None
 # and Stanmore pick it; Wembley (Brent) and Eastcote (Hillingdon), both in its box, do not.
 assert feed(51.5800, -0.3350) == "Harrow" and feed(51.6170, -0.3110) == "Harrow"
 assert feed(51.5560, -0.2800) is None and feed(51.5730, -0.4000) is None
-print("ok (Tower Hamlets, Merton, Richmond upon Thames, Westminster, Harrow)")
+# City of London (2026-12-08, its Idox register read by a script; the fixture's rect is by St Paul's): Bank and
+# Liverpool Street pick it; north of the Barbican (Islington) and Blackfriars Road (Southwark's own) do not.
+assert feed(51.5134, -0.0890) == "City of London" and feed(51.5175, -0.0825) == "City of London"
+assert feed(51.5250, -0.0990) is None and feed(51.5040, -0.1045) == "Southwark"
+print("ok (Tower Hamlets, Merton, Richmond upon Thames, Westminster, Harrow, City of London)")
 
 # Los Angeles: the 2021 Al Fresco snapshot, kept only where a venue of today (the published venues/ tiles) stands within
 # 60 m under a matching name. The fixture is nine real rows of the feed over seven real tile cuts (2026-10-05): Dino's
