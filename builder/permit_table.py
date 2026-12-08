@@ -123,6 +123,11 @@ PERMIT_CITIES = [
     # and geocoded the same way, points only: a dated snapshot that only a refresh by hand updates. Held to the borough.
     row("Harrow", "", "raw.githubusercontent.com", "Techneb/compromise-tiles/master/permits/harrow.geojson",
         "", [], (51.55, 51.65), (-0.41, -0.26), shape="geojson", boundary=boundary("harrow"), part_of="London"),
+    # City of London: the Corporation's Idox licensing register, current pavement licences (no licence stated on the
+    # register: credited to the Corporation), geocoded once by permits/geocode_london.py, points only, a dated snapshot.
+    # Held to the City (ONS Local Authority Districts December 2025, OGL): its box reaches five boroughs.
+    row("City of London", "", "raw.githubusercontent.com", "Techneb/compromise-tiles/master/permits/city-of-london.geojson",
+        "", [], (51.50, 51.53), (-0.12, -0.07), shape="geojson", boundary=boundary("city-of-london"), part_of="London"),
     # CKAN (Open Government Licence – Toronto): CaféTO's static GeoJSON, monthly, fetched whole once per run;
     # sidewalk, curb-lane and private patios are all open air. Points come as one-point MultiPoints. Held to the
     # City's own municipal boundary (Open Government Licence – Toronto): the box reaches Vaughan's tiled cells.
