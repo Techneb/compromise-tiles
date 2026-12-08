@@ -1313,12 +1313,6 @@
   "combine": true,
   "skip": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it"
  },
- "buildings/Jakarta": {
-  "key": "-3103,53408",
-  "picked": "2026-12-07",
-  "combine": true,
-  "skip": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it"
- },
  "buildings/Lima": {
   "key": "-6053,-38515",
   "picked": "2026-12-07",
@@ -1327,12 +1321,6 @@
  },
  "buildings/Manila": {
   "key": "7292,60515",
-  "picked": "2026-12-07",
-  "combine": true,
-  "skip": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it"
- },
- "buildings/Bangkok": {
-  "key": "6873,50269",
   "picked": "2026-12-07",
   "combine": true,
   "skip": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it"
@@ -1351,12 +1339,6 @@
  },
  "buildings/Mexico City": {
   "key": "9709,-49580",
-  "picked": "2026-12-07",
-  "combine": true,
-  "skip": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it"
- },
- "buildings/Kuala Lumpur": {
-  "key": "1575,50847",
   "picked": "2026-12-07",
   "combine": true,
   "skip": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it"

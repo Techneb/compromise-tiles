@@ -645,23 +645,22 @@ CITY_BUILDINGS = [
     # height from a source other than OSM and Google's raster covers the city. Each reads a height for at least 40 % of
     # OSM's footprints in a 1 km box at its centre (2023 rasters): Panama City, San Luis Potosí, Toluca, Cancún 100 %;
     # Cairo, Mexico City, Puebla, Xalapa de Enríquez, Guatemala City, Tegucigalpa, Santo Domingo 99 %; Manila, Mazatlán
-    # 98 %; Kinshasa, Kolkata, Mumbai, Lima, Bangkok 97 %; Singapore, Ho Chi Minh City, Mérida 96 %; Zapopan 95 %;
-    # Bangalore 94 %; Jakarta, Kuala Lumpur, Managua 93 %; Tijuana 88 %; Delhi 87 %. The 45 grade-C cities still on OSM
+    # 98 %; Kinshasa, Kolkata, Mumbai, Lima 97 %; Singapore, Ho Chi Minh City, Mérida 96 %; Zapopan 95 %;
+    # Bangalore 94 %; Managua 93 %; Tijuana 88 %; Delhi 87 %. The 45 grade-C cities still on OSM
     # lie outside Google's coverage (Europe, Israel and Palestine, Ukraine, Turkey, Dubai, Seoul, Taipei, Australia).
+    # Jakarta, Bangkok and Kuala Lumpur are left out (owner, 2026-12-08): Google reads their towers 19-30 m low against
+    # OSM's tagged heights, worse than OSM's levels alone.
     # Each box is the city's tiled areas' (cities.json), held to its boundary where cities.json gives one.
     google_row("Kinshasa", (-4.6489, -4.112), (15.1298, 15.7155), boundary=boundary("kinshasa")),
     google_row("Cairo", (30.0419, 30.0696), (31.2116, 31.2481)),
     google_row("Kolkata", (22.4335, 22.6326), (88.2421, 88.459), boundary=boundary("kolkata")),
     google_row("Mumbai", (18.8921, 19.2695), (72.776, 72.9816), boundary=boundary("mumbai")),
     google_row("Bangalore", (12.8334, 13.1427), (77.4598, 77.7841), boundary=boundary("bangalore")),
-    google_row("Jakarta", (-6.3745, -6.074), (106.6855, 106.974), boundary=boundary("jakarta")),
     google_row("Lima", (-12.3126, -11.68), (-77.1883, -76.6466), boundary=boundary("lima")),
     google_row("Manila", (14.5333, 14.6433), (120.9314, 121.0873)),
-    google_row("Bangkok", (13.4933, 13.9552), (100.3278, 100.9386), boundary=boundary("bangkok")),
     google_row("Delhi", (28.4046, 28.8835), (76.8388, 77.3454), boundary=boundary("delhi")),
     google_row("Singapore", (1.1586, 1.4716), (103.6056, 104.0884), boundary=boundary("singapore")),
     google_row("Mexico City", (19.4052, 19.4269), (-99.1766, -99.1526)),
-    google_row("Kuala Lumpur", (3.0334, 3.2446), (101.6151, 101.7585), boundary=boundary("kuala-lumpur")),
     google_row("Ho Chi Minh City", (10.7695, 10.7835), (106.6948, 106.709)),
     google_row("San Luis Potosí", (22.1447, 22.1601), (-100.9963, -100.9689)),
     google_row("Puebla", (19.0362, 19.0502), (-98.2057, -98.1909)),

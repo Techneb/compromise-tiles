@@ -525,14 +525,15 @@ assert manifest_files(manifest) == [("https://storage.googleapis.com/open-buildi
                                      954864, 4313936, 25000, 25000)]
 # The rows: every city Google's raster covers and Overture gives nothing to, each on its own row, credited apart.
 gob_cities = [b["city"] for b in mt.CITY_BUILDINGS if b["credit"] == "GoogleOpenBuildings"]
-assert len(gob_cities) == 28, gob_cities
-for city, lat, lon in (("Mexico City", 19.4199, -99.1600), ("Jakarta", -6.2078, 106.8163), ("Lima", -12.1060, -77.0306),
+assert len(gob_cities) == 25, gob_cities
+for city, lat, lon in (("Mexico City", 19.4199, -99.1600), ("Manila", 14.5995, 120.9842), ("Lima", -12.1060, -77.0306),
                        ("Kinshasa", -4.3449, 15.3043), ("Mumbai", 19.0559, 72.8331), ("Santo Domingo", 18.4752, -69.8834)):
     assert at(lat, lon) == city, (city, at(lat, lon))
     row = next(b for b in mt.CITY_BUILDINGS if b["city"] == city)
     assert row["fetch"] is mt.open_buildings and row["combine"] == "floors" and city in mt.COMBINE
     assert mt.combined_name(city) == "GoogleOpenBuildings+OSM"
-assert at(-6.3595, 106.6999) == "OSM" and at(28.4285, 76.8641) == "OSM"   # Tangerang Selatan and Haryana: in Jakarta's and Delhi's boxes, past their boundaries
+assert at(28.4285, 76.8641) == "OSM"   # Haryana: in Delhi's box, past its boundary
+assert at(-6.2078, 106.8163) == at(13.7563, 100.5018) == at(3.1478, 101.6953) == "OSM"   # Jakarta, Bangkok, Kuala Lumpur: left out (owner, 2026-12-08: Google reads their towers 19-30 m low)
 assert at(19.5000, -99.1600) == "OSM"                                      # north of Mexico City's two tiled boxes
 # On OSM's footprints, "floors": the tower's footprint with no tag takes the raster's 95.5 m; tagged with 44 levels, the
 # mapper's 132 m stays; a footprint off every file keeps the guess.

@@ -316,8 +316,8 @@ none, this says so rather than guessing.
   repository now states CDLA Permissive 2.0, credited here under the stricter ODbL), and,
   where Overture carries it, the USGS 3D Elevation Program (lidar; no licence stated by Overture,
   credited as if attribution were required).
-- Kinshasa, Cairo, Kolkata, Mumbai, Bangalore, Delhi, Jakarta, Lima, Manila, Bangkok,
-  Singapore, Kuala Lumpur, Ho Chi Minh City, Mexico City, San Luis Potosí, Puebla, Zapopan,
+- Kinshasa, Cairo, Kolkata, Mumbai, Bangalore, Delhi, Lima, Manila, Singapore,
+  Ho Chi Minh City, Mexico City, San Luis Potosí, Puebla, Zapopan,
   Toluca, Mérida, Cancún, Xalapa de Enríquez, Mazatlán, Tijuana, Panama City, Guatemala City,
   Managua, Tegucigalpa, Santo Domingo (estimated heights): Google, Open Buildings 2.5D
   Temporal Dataset (2023 rasters), offered under "the Creative Commons Attribution (CC
