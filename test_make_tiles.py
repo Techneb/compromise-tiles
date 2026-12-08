@@ -737,7 +737,7 @@ feed = lambda lat, lon: (permit_city(cells_in(lat, lon, lat + 0.0002, lon + 0.00
 assert feed(43.6500, -79.3800) == "Toronto" and feed(43.7735, -79.5019) == "Toronto" and feed(43.6200, -79.3800) == "Toronto"
 assert feed(43.8570, -79.5150) is None and feed(43.8000, -79.4200) is None
 assert feed(51.5390, -0.1430) == "Camden" and feed(51.5220, -0.1250) == "Camden" and feed(51.5470, -0.1950) == "Camden"
-assert feed(51.5226, -0.1571) == "Westminster" and feed(51.5460, -0.1040) is None and feed(51.5322, -0.1058) is None
+assert feed(51.5226, -0.1571) == "Westminster" and feed(51.5460, -0.1040) == "Islington" and feed(51.5322, -0.1058) == "Islington"
 assert feed(40.7580, -73.9855) == "New York" and feed(43.3127, -1.9582) == "San Sebastián"
 # 2026-10-04 rows: the terrace re-survey's six registers, each on a trimmed real answer. Helsinki: the kind filter folds
 # into BBOX() on singlegeom; each polygon lands on its mean vertex, the name less "Terassialue" and a size, a bare
@@ -1052,8 +1052,8 @@ assert len(southwark_all(c, datetime.date(2027, 1, 1))) == 5 and southwark_all(c
 assert asked[1] == ("https://licencesandservices.southwark.gov.uk/sf/control/searchPublicRegister;jsessionid=AB12.jvm1",
                     b"licenceType=Pavement&licenceStatus=licence&keyword=+&type=licence", {"X-CSRF-Token": "T0k"})
 patch(get=real_get)
-# Borough and Bermondsey are Southwark's; Waterloo (Lambeth) sits in its box and Westminster's, in neither borough.
-assert feed(51.5055, -0.0910) == "Southwark" and feed(51.4980, -0.0640) == "Southwark" and feed(51.5031, -0.1132) is None
+# Borough and Bermondsey are Southwark's; Waterloo (Lambeth) sits in its box and Westminster's, in neither of those.
+assert feed(51.5055, -0.0910) == "Southwark" and feed(51.4980, -0.0640) == "Southwark" and feed(51.5031, -0.1132) != "Southwark"
 print("ok (Southwark)")
 # Tower Hamlets, Merton, Richmond upon Thames, Westminster: points only (no name, no address), geocoded once by
 # permits/geocode_london.py. Each fixture is six real points of its snapshot in a rect (Brick Lane, Wimbledon's Broadway,
@@ -1085,9 +1085,9 @@ assert feed(51.5300, -0.0790) != "Tower Hamlets" and feed(51.4100, -0.3000) is N
 assert feed(51.5800, -0.3350) == "Harrow" and feed(51.6170, -0.3110) == "Harrow"
 assert feed(51.5560, -0.2800) is None and feed(51.5730, -0.4000) is None
 # City of London (2026-12-08, its Idox register read by a script; the fixture's rect is by St Paul's): Bank and
-# Liverpool Street pick it; north of the Barbican (Islington) and Blackfriars Road (Southwark's own) do not.
+# Liverpool Street pick it; north of the Barbican is Islington's and Blackfriars Road Southwark's.
 assert feed(51.5134, -0.0890) == "City of London" and feed(51.5175, -0.0825) == "City of London"
-assert feed(51.5250, -0.0990) is None and feed(51.5040, -0.1045) == "Southwark"
+assert feed(51.5250, -0.0990) == "Islington" and feed(51.5040, -0.1045) == "Southwark"
 print("ok (Tower Hamlets, Merton, Richmond upon Thames, Westminster, Harrow, City of London)")
 # Hackney and Hammersmith and Fulham (2026-12-08): two thin lists, each fixture its whole snapshot. Hackney's keeps the
 # business names of its sheet, Hammersmith and Fulham's points only; each held to its borough: Dalston and Hackney
@@ -1112,6 +1112,28 @@ assert feed(51.5460, -0.0750) == "Hackney" and feed(51.5450, -0.0550) == "Hackne
 assert feed(51.4800, -0.1950) == "Hammersmith and Fulham" and feed(51.5045, -0.2250) == "Hammersmith and Fulham"
 assert feed(51.5850, -0.1000) is None and feed(51.4920, -0.2650) is None
 print("ok (Hackney, Hammersmith and Fulham)")
+# Islington and Lambeth (2026-12-08): applications under consultation, points only. Islington's fixture is twelve points
+# of its snapshot, Lambeth's its whole snapshot, whose features carry the day each was first seen. Angel and Highbury
+# pick Islington, Brixton and Clapham High Street pick Lambeth; Waterloo is Lambeth's now, Battersea Park
+# (Wandsworth, in Lambeth's box) picks none.
+for city, slug, rect, least, keys in (("Islington", "islington", (51.51, -0.15, 51.58, -0.07), 12, {"kind", "placed"}),
+                                      ("Lambeth", "lambeth", (51.41, -0.16, 51.51, -0.07), 9, {"kind", "placed", "seen"})):
+    asked.clear()
+    def fake_get(url, data=None, parse=None, slug=slug, **k):
+        asked.append(url)
+        with open(f"fixtures/{slug}.geojson") as f: return json.load(f)
+    patch(get=fake_get)
+    c = next(c for c in PERMIT_CITIES if c["city"] == city)
+    found = permits(c, rect)
+    assert len(found) == least and all(t == {"kind": "TERRASSE", "coordinate": t["coordinate"]} for t in found), city
+    assert asked == [f"https://raw.githubusercontent.com/Techneb/compromise-tiles/master/permits/{slug}.geojson"]
+    with open(f"permits/{slug}.geojson") as f: snapshot = json.load(f)
+    assert len(snapshot["features"]) >= least and all(set(f["properties"]) == keys for f in snapshot["features"]), city
+patch(get=real_get)
+assert feed(51.5325, -0.1058) == "Islington" and feed(51.5465, -0.1035) == "Islington"
+assert feed(51.4625, -0.1145) == "Lambeth" and feed(51.4640, -0.1300) == "Lambeth" and feed(51.5031, -0.1132) == "Lambeth"
+assert feed(51.4790, -0.1560) is None
+print("ok (Islington, Lambeth)")
 
 # Los Angeles: the 2021 Al Fresco snapshot, kept only where a venue of today (the published venues/ tiles) stands within
 # 60 m under a matching name. The fixture is nine real rows of the feed over seven real tile cuts (2026-10-05): Dino's

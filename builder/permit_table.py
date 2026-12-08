@@ -137,6 +137,14 @@ PERMIT_CITIES = [
     row("Hammersmith and Fulham", "", "raw.githubusercontent.com",
         "Techneb/compromise-tiles/master/permits/hammersmith-and-fulham.geojson",
         "", [], (51.46, 51.54), (-0.26, -0.17), shape="geojson", boundary=boundary("hammersmith-and-fulham"), part_of="London"),
+    # Islington and Lambeth (London), 2026-12-08: applications under consultation, the outcome never published; the
+    # owner counts an application as a terrace. Islington: the consultations ended within six months, geocoded once.
+    # Lambeth: the live consultations' own points, added to the snapshot at each read of permits/geocode_london.py and
+    # kept two years. No licence stated: each credited to its borough, points only, each held to its borough.
+    row("Islington", "", "raw.githubusercontent.com", "Techneb/compromise-tiles/master/permits/islington.geojson",
+        "", [], (51.51, 51.58), (-0.15, -0.07), shape="geojson", boundary=boundary("islington"), part_of="London"),
+    row("Lambeth", "", "raw.githubusercontent.com", "Techneb/compromise-tiles/master/permits/lambeth.geojson",
+        "", [], (51.41, 51.51), (-0.16, -0.07), shape="geojson", boundary=boundary("lambeth"), part_of="London"),
     # CKAN (Open Government Licence – Toronto): CaféTO's static GeoJSON, monthly, fetched whole once per run;
     # sidewalk, curb-lane and private patios are all open air. Points come as one-point MultiPoints. Held to the
     # City's own municipal boundary (Open Government Licence – Toronto): the box reaches Vaughan's tiled cells.
