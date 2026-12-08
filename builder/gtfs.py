@@ -1,11 +1,12 @@
 """transit/ from a city's GTFS feed, where OpenStreetMap has no routes mapped as relations (Memphis, then Fresno,
-Virginia Beach and Oklahoma City, 2026-12-07)."""
+Virginia Beach and Oklahoma City, 2026-12-07), or maps too few of them (Palermo's buses, 2026-12-08)."""
 import csv, io, re, zipfile
-from builder.net import get
+from builder.net import get, SourceError
 from builder.streets import simplified
 from builder.transit import TRANSIT_TOLERANCE, distinct, left_out, stopping
 
-# {cities.json "city": the feed's zip}. Its lines replace OpenStreetMap's for the whole city.
+# {cities.json "city": the feed's zip, or a function that finds it}. Its lines replace OpenStreetMap's for the whole
+# city, or only those of the modes GTFS_MODES_TAKEN names for it.
 GTFS_FEEDS = {
     # Memphis Area Transit Authority (2026-12-07): OSM maps none of MATA's buses as route relations (run 47642360142
     # built no transit/ tile). The feed's link is on matatransit.com, How Do You Travel › Route Schedules › GTFS Feed.
@@ -20,7 +21,34 @@ GTFS_FEEDS = {
     # the latest data": Mecatran's server, with the public key EMBARK puts in that link (no registration). The feed also
     # holds Norman's (EMBARK Norman, CART) and Edmond's (Citylink) buses.
     "Oklahoma City": "https://mna.mecatran.com/utw/ws/gtfsfeed/static/okc?apiKey=6a3b186a334d1e3e064f42782f6002520e60394c",
+    # AMAT Palermo (2026-12-08): OSM maps 27 of AMAT's bus lines as relations, the feed 55. The Comune publishes the
+    # feed on its open-data portal (CC BY 4.0), one dataset per timetable period, every month or two since 2015, each
+    # under a new address: palermo_amat() reads the portal's catalogue for the newest.
+    "Palermo": lambda: palermo_amat(),
 }
+
+# {cities.json "city": the modes taken from its feed}; its other modes stay OpenStreetMap's. Palermo: the buses only.
+# The feed's tram lines are drawn from OpenStreetMap and licensed CC BY-SA 4.0 (the dataset's description), so under
+# the stricter reading they are left to OpenStreetMap's own (ODbL), as are the trains AMAT does not run.
+GTFS_MODES_TAKEN = {"Palermo": ("bus",)}
+
+PALERMO_CATALOGUE = "https://opendata.comune.palermo.it/dcat/dcat.php"
+
+def newest_amat(catalogue):
+    """The download address of the newest AMAT feed in the Palermo portal's DCAT-AP catalogue (Turtle): of the datasets
+    whose title names AMAT and whose distribution is a zip under dataset/gtfs/, the one modified last."""
+    found = []
+    for block in re.split(r"\n(?=<[^>\s]+>\s+a dcat:Dataset)", catalogue):
+        title = re.search(r'dc:title\s+"((?:[^"\\]|\\.)*)"', block)
+        modified = re.search(r'dc:modified\s+"(\d{4}-\d{2}-\d{2})"', block)
+        feeds = [u for u in re.findall(r"dcat:distribution\s+<([^>]+)>", block) if "/dataset/gtfs/" in u and u.endswith(".zip")]
+        if title and modified and feeds and "AMAT" in title.group(1).upper(): found.append((modified.group(1), feeds[0]))
+    if not found: raise SourceError("opendata.comune.palermo.it: no AMAT GTFS dataset in the catalogue")
+    return max(found)[1]
+
+def palermo_amat():
+    """AMAT's newest feed, found in the Palermo portal's catalogue (newest_amat())."""
+    return get(PALERMO_CATALOGUE, parse=lambda raw: newest_amat(raw.decode("utf-8", "replace")))
 
 # GTFS route_type to transit/'s mode: the basic types, and the extended types' everyday ones (local buses, urban
 # rail, trams). Coaches (200s), long-distance and night trains (101–105), ferries, funiculars, monorails and taxis have
@@ -80,6 +108,9 @@ def clean(text):
     return " ".join((text or "").split())
 
 def feed_lines(city):
-    """The city's GTFS lines (gtfs_lines() parsed inside get()'s retry, so a cut-off zip is asked again), None for a
-    city without a feed."""
-    return get(GTFS_FEEDS[city], parse=gtfs_lines) if city in GTFS_FEEDS else None
+    """The city's GTFS lines (gtfs_lines() parsed inside get()'s retry, so a cut-off zip is asked again), only the modes
+    GTFS_MODES_TAKEN names for it where it names some; None for a city without a feed."""
+    if city not in GTFS_FEEDS: return None
+    feed = GTFS_FEEDS[city]
+    lines = get(feed() if callable(feed) else feed, parse=gtfs_lines)
+    return [l for l in lines if l["mode"] in GTFS_MODES_TAKEN[city]] if city in GTFS_MODES_TAKEN else lines

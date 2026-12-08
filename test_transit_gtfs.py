@@ -3,7 +3,9 @@
 fixtures/memphis-gtfs.zip: MATA's GTFS feed (gtfs.mata.cadavl.com, fetched 2026-12-07) cut to two routes, the Main
 Street trolley (100) and the Airport bus (28): one weekday trip per stop pattern, their stops and shapes, no times.
 fixtures/fresno-gtfs.zip, virginia-beach-gtfs.zip, oklahoma-city-gtfs.zip: FAX's, HRT's and EMBARK's feeds (fetched
-2026-12-07) cut alike to one route each: one trip per stop pattern, their stops and shapes, no times."""
+2026-12-07) cut alike to one route each: one trip per stop pattern, their stops and shapes, no times.
+fixtures/palermo-gtfs.zip: AMAT Palermo's feed of 27/10–30/11/2026 (opendata.comune.palermo.it, fetched 2026-12-08)
+cut alike to the 101 bus and TRAM1."""
 import csv, io, os, tempfile, zipfile
 import make_tiles
 from builder import gtfs
@@ -125,3 +127,46 @@ try:
 finally:
     gtfs.get = real_get
 print("ok (gtfs or OpenStreetMap)")
+
+# Palermo: the newest AMAT feed is found in the portal's catalogue (Turtle), by dc:modified, among the datasets whose
+# title names AMAT and whose distribution is a zip under dataset/gtfs/; another dataset's zip is not one.
+def dataset(n, title, modified, url):
+    return (f'<https://opendata.comune.palermo.it/opendata-dataset.php?dataset={n}>\n  a dcat:Dataset, dcatapit:Dataset ;\n'
+            f'  dc:title "{title}" ;\n  dc:modified "{modified}"^^xsd:date ;\n  dcat:distribution <{url}> .\n')
+up = "https://opendata.comune.palermo.it/js/server/uploads/dataset/"
+catalogue = "@prefix dcat: <http://www.w3.org/ns/dcat#> .\n\n" + "".join([
+    dataset(1769, "AMAT PALERMO SPA - DATI DEL TRASPORTO PUBBLICO LOCALE - PERIODO dal  09/06/2025 al 30/06/2025", "2025-06-16", up + "gtfs/_16062025072354.zip"),
+    dataset(1808, "AMAT PALERMO SPA - DATI DEL TRASPORTO PUBBLICO LOCALE - Periodo dal 27/10/2026 al 30/11/2026", "2026-11-02", up + "gtfs/_02112026091604.zip"),
+    dataset(1294, "CARTA TECNICA COMUNALE - UNITA' VOLUMETRICHE", "2026-12-01", up + "shp/_09062021064719.zip"),
+    dataset(1785, "Referendum popolare confermativo 2026 - Affluenza", "2026-12-02", up + "csv/_13042026112802.csv")])
+assert gtfs.newest_amat(catalogue) == up + "gtfs/_02112026091604.zip", gtfs.newest_amat(catalogue)
+try: gtfs.newest_amat(catalogue.split("<https://opendata.comune.palermo.it/opendata-dataset.php?dataset=1769>")[0]); assert False
+except make_tiles.SourceError as e: assert "no AMAT GTFS" in str(e), e
+
+# The feed's buses are taken, its trams are not (CC BY-SA 4.0): OpenStreetMap's trams and trains stay, its buses go.
+with open(os.path.join(os.path.dirname(FIXTURE), "palermo-gtfs.zip"), "rb") as f: palermo_raw = f.read()
+assert {(l["mode"], l["ref"]) for l in gtfs_lines(palermo_raw)} == {("bus", "101"), ("tram", "TRAM1")}
+assert gtfs.GTFS_MODES_TAKEN == {"Palermo": ("bus",)} and callable(GTFS_FEEDS["Palermo"])
+class PalermoOSM:
+    def transit(self):
+        at = [(38.1100, 13.3400), (38.1180, 13.3600)]
+        return [dict(mode=m, ref=r, stops=["A", "B"], points=at, shape=[]) for m, r in
+                (("tram", "1"), ("train", "A"), ("bus", "101"), ("bus", "806"))]
+asked = []
+def palermo_get(url, data=None, parse=None, **k):
+    asked.append(url)
+    return parse(catalogue.encode()) if url == gtfs.PALERMO_CATALOGUE else parse(palermo_raw)
+real_get, make_tiles.extract._osm = gtfs.get, PalermoOSM()
+gtfs.get = palermo_get
+try:
+    with tempfile.TemporaryDirectory() as out:
+        failures, palermo = [], cells_in(38.10, 13.33, 38.13, 13.37, scale=MAIN)
+        make_tiles.do_transit(palermo, out, failures, "Palermo")
+        assert failures == [] and asked == [gtfs.PALERMO_CATALOGUE, up + "gtfs/_02112026091604.zip"], (failures, asked)
+        cell = next(c for c in palermo if c.key == f"{index(38.1180, MAIN)},{index(13.3600, MAIN)}")
+        rows = read(path(out, "transit", cell))
+        assert sorted({(r["mode"], r["ref"]) for r in rows}) == [("bus", "101"), ("train", "A"), ("tram", "1")], rows
+        assert next(r for r in rows if r["ref"] == "101")["network"] == "AMAT Palermo S.p.A.", rows
+finally:
+    gtfs.get = real_get
+print("ok (gtfs Palermo: the newest AMAT feed, its buses with OpenStreetMap's trams and trains)")
