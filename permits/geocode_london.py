@@ -11,7 +11,13 @@ reads whole through the `geojson` shape. Where they come from:
   register, current pavement licences; Merton and Richmond upon Thames: the Regulatory Services Hub's licence register, read in
   Chrome (an AWS WAF challenge stops a script) into a text file "licence|address|expiry YYYYMMDD" per line;
   Harrow: the council's NEC register, current pavement licences, read in Chrome (it turns a script away) into
-  "licence|address" lines, no dates shown. These six keep points only: no name, no address.
+  "licence|address" lines, no dates shown; Hammersmith and Fulham: the same kind of register, which answers a
+  script. These seven keep points only: no name, no address.
+- Islington and Lambeth publish applications under consultation, never the outcome; the owner counts an application
+  as a terrace (2026-12-08). Islington: the consultations ended within six months, addresses geocoded, points only.
+  Lambeth: the live consultations' own points, added to the snapshot at each read and kept two years.
+- Hackney: the council's public sheet of pavement-licence applications, its approved rows of the last two years
+  (business names kept, as the sheet shows them).
 
     python3 permits/geocode_london.py BOROUGH [--html file] [--text file] [--cache file]
 
@@ -19,8 +25,10 @@ Refresh by hand when the list changes; `_source.downloaded` records the day.
 """
 
 import argparse
+import csv
 import datetime
 import html
+import io
 import json
 import os
 import re
@@ -178,6 +186,139 @@ def idox(base):
     return load
 
 
+HACKNEY_SHEET = "https://docs.google.com/spreadsheets/d/1yYkQRSkOhprmP4nyXFDebusRV4JO0rvVH7rWRZzc6Rw/"
+HF_NEC = "https://publicprotection.lbhf.gov.uk/NECSWS/ES/Presentation/Public/OnlineLicence"
+BROWSER = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+
+
+def short_day(text):
+    """"12/06/26" or "01/02/2025", as Hackney's sheet writes a day; None for anything else."""
+    for form in ("%d/%m/%y", "%d/%m/%Y"):
+        try: return datetime.datetime.strptime(text.strip(), form).date()
+        except ValueError: pass
+    return None
+
+
+def hackney(text, today=None):
+    """Hackney's sheet of pavement-licence applications (CSV): the approved ones submitted within two years of today
+    (the sheet has no expiry; a licence runs two years at most), the business name and "12 Example Street, N1 1AA"."""
+    today = today or datetime.date.today()
+    out = []
+    for r in csv.DictReader(io.StringIO(text)):
+        submitted = short_day(r.get("Date of submission") or "")
+        if (r.get("Licence status") or "").strip() != "Approved" or submitted is None: continue
+        if not 0 <= (today - submitted).days <= 730: continue
+        street = f"{(r.get('Street No.') or '').strip()} {(r.get('Street name') or '').strip()}".strip()
+        out.append(((r.get("Business name") or "").strip(), f"{street}, {(r.get('Postcode') or '').strip()}"))
+    return out
+
+
+def nec_page(base, licence_type):
+    """An NEC "OnlineLicence" register's current licences of one type, the first 50 (Hammersmith and Fulham has 15)."""
+    import http.cookiejar
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    def ask(url, form=None):
+        time.sleep(3)
+        req = urllib.request.Request(url, data=urllib.parse.urlencode(form).encode() if form else None,
+                                     headers={"User-Agent": BROWSER, "Referer": base})  # it answers 404 to an unknown agent
+        with opener.open(req, timeout=60) as r: return r.read().decode("utf-8", "replace")
+    session = re.search(r'name="Search.PublicSessionID"[^>]*value="([^"]+)"', ask(base))
+    if not session: raise SystemExit(f"{base}: no public session on the register's page")
+    blank = {"Search." + k: "" for k in ("SearchAuthorityCode", "SearchReference", "SearchAddress", "SearchName",
+                                         "SearchDateFrom", "SearchDateTo", "DateWhen")}
+    return ask(base + "/SearchResults", {
+        **blank, "ApplyBlankLayout": "True", "Search.PublicSessionID": session.group(1), "applicationProductType": "PublicRegistar",
+        "isGISAvailable": "True", "Search.SearchLicenceType": licence_type, "Search.Status": "1",
+        "Search.AuthorityHardCoded": "False", "Search.PageNumber": "1", "Search.PageSize": "50"})
+
+
+def nec_addresses(page):
+    """Each result row's Details cell ("The Example Arms, 57 Example Road, London, W6 0AA"): the name before the
+    house number dropped and London left out, so it reads as the other lists; a row with no number keeps its line."""
+    total = re.search(r"Total Results:\s*(\d+)", page)
+    out = []
+    for tr in re.findall(r"<tr.*?</tr>", page, re.S):
+        cells = [html.unescape(re.sub(r"<[^>]+>", "", c)).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)]
+        if len(cells) < 3 or not cells[2]: continue
+        parts = [p.strip() for p in cells[2].split(",") if p.strip() and p.strip().lower() != "london"]
+        first = next((i for i, p in enumerate(parts) if p[0].isdigit()), 0)
+        out.append(("", ", ".join(parts[first:])))
+    if total and int(total.group(1)) != len(out): raise SystemExit(f"NEC register: {total.group(1)} results, {len(out)} read")
+    return out
+
+
+def fetch_text(url):
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": geo.AGENT}), timeout=60) as r:
+        return r.read().decode("utf-8")
+
+
+def saved_or(fetch):
+    """A loader's text: the saved file (--html), else fetched."""
+    def text(args):
+        if not args.html: return fetch()
+        with open(args.html[0], encoding="utf-8") as f: return f.read()
+    return text
+
+
+hackney_sheet = saved_or(lambda: fetch_text(HACKNEY_SHEET + "export?format=csv"))
+hf_register = saved_or(lambda: nec_page(HF_NEC, "0747"))
+
+
+ISLINGTON = "https://www.islington.gov.uk/business/licences-permits-registration/trading-on-our-streets/pavement-licence/pavement-licence-consultations"
+LAMBETH = "https://streetlicences.lambeth.gov.uk/app/consultations"
+
+
+def islington_links(page, today=None):
+    """Islington's archive of pavement-licence consultations: the pages of those whose consultation ended within six
+    months of today or is still open (a licence there runs six months; the outcome is never published)."""
+    today = today or datetime.date.today()
+    out = []
+    for href, body in re.findall(r'<a href="([^"]*pavement-licence-consultations/[^"]+)"[^>]*>(.*?)</a>', page, re.S):
+        dates = re.search(r"<p[^>]*>.*?\bto\s+(\d{1,2}\s+[A-Za-z]+\s+\d{4})\s*</p>", body, re.S)
+        end = day(dates.group(1)) if dates else None
+        if end is None or (today - end).days > 183: continue
+        out.append(urllib.parse.urljoin("https://www.islington.gov.uk/", href))
+    return out
+
+
+def islington_address(page):
+    """A consultation page's "Premises address"; the applicant and the premises name are never read."""
+    text = [l.strip() for l in html.unescape(re.sub(r"<[^>]+>", "\n", page)).splitlines() if l.strip()]
+    if "Premises address" not in text[:-1]: return None
+    return ("", text[text.index("Premises address") + 1])
+
+
+def islington(args):
+    """Every recent consultation's address, a page a second."""
+    out = []
+    for url in islington_links(fetch_text(ISLINGTON)):
+        time.sleep(1)
+        found = islington_address(fetch_text(url))
+        if found: out.append(found)
+    return out
+
+
+def lambeth_points(page):
+    """Lambeth's live pavement-licence consultations, embedded in the page as JSON with their own points."""
+    block = re.search(r'<script id="consultations"[^>]*>(.*?)</script>', page, re.S)
+    if not block: raise SystemExit("Lambeth: no consultations on the page")
+    return [(round(r["lat"], 6), round(r["lng"], 6)) for r in json.loads(html.unescape(block.group(1)))
+            if r.get("licenceType") == "Pavement Licence" and r.get("lat") is not None and r.get("lng") is not None]
+
+
+def merge_seen(features, points, today):
+    """A snapshot that grows: the features seen within two years of today (a licence runs two at most), plus each of
+    today's points not already there, marked with the day it was first seen. The same twice over."""
+    kept = [f for f in features if (today - datetime.date.fromisoformat(f["properties"]["seen"])).days <= 730]
+    have = {tuple(f["geometry"]["coordinates"]) for f in kept}
+    for lat, lon in points:
+        if (lon, lat) in have: continue
+        have.add((lon, lat))
+        kept.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [lon, lat]},
+                     "properties": {"kind": "TERRASSE", "placed": "register", "seen": today.isoformat()}})
+    return kept
+
+
 BOROUGHS = {
     "waltham-forest": dict(
         publisher="London Borough of Waltham Forest", parse=waltham_forest,
@@ -202,6 +343,26 @@ BOROUGHS = {
         publisher="City of London Corporation", points_only=True, load=idox(CITY_IDOX),
         page=CITY_IDOX + "search.do?action=advanced&searchType=Licencing",
         kept="current pavement licences (status Current Licence) on the day of the snapshot; points only"),
+    "hackney": dict(
+        publisher="London Borough of Hackney", load=lambda args: hackney(hackney_sheet(args)),
+        licence="UK Open Government Licence v3.0 (the council's site: all content, except where otherwise stated)",
+        page=HACKNEY_SHEET,
+        kept="approved applications submitted within two years of the snapshot (the sheet has no expiry dates); "
+             "business name only"),
+    "hammersmith-and-fulham": dict(
+        publisher="London Borough of Hammersmith and Fulham", points_only=True,
+        load=lambda args: nec_addresses(hf_register(args)), page=HF_NEC,
+        kept="current pavement licences (licence type 0747, status Current Licence) on the day of the snapshot; "
+             "points only"),
+    "islington": dict(
+        publisher="London Borough of Islington", points_only=True, load=islington, page=ISLINGTON,
+        kept="pavement-licence applications whose consultation ended within six months of the snapshot (the outcome "
+             "is not published); points only"),
+    "lambeth": dict(
+        publisher="London Borough of Lambeth", points=lambda args: lambeth_points(saved_or(lambda: fetch_text(LAMBETH))(args)),
+        page=LAMBETH,
+        kept="pavement-licence applications under consultation on each day the page was read, kept two years (the "
+             "outcome is not published); the page's own points, no name, no address"),
     "merton": dict(
         publisher="London Borough of Merton", points_only=True, load=lambda args: hub(open(args.text[0]).read()),
         page="https://rspandlp.merton.gov.uk/registers/index.html?fa=licence_register&section=licence_register",
@@ -223,10 +384,32 @@ def address(text):
     return re.sub(r"(\d+[A-Za-z]?)\s+to\s+(\d+)", r"\1-\2", text)
 
 
+def write_seen(b, slug, out, points):
+    """The growing snapshot of a borough whose page gives points: today's merged into the file, held to the borough."""
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from make_tiles import boundary, contains
+    inside = boundary(slug)
+    points = [p for p in points if contains(inside, *p)]
+    features = []
+    if os.path.exists(out):
+        with open(out) as f: features = json.load(f)["features"]
+    today = datetime.date.today()
+    collection = {
+        "type": "FeatureCollection",
+        "_source": {"dataset": b["page"], "publisher": b["publisher"],
+                    "licence": f"not stated by the publisher; credited to the {b['publisher']}",
+                    "downloaded": today.isoformat(), "kept": b["kept"],
+                    "refresh": f"by hand, as often as wanted (each read adds the day's): permits/geocode_london.py {slug}"},
+        "features": merge_seen(features, points, today),
+    }
+    with open(out, "w") as f: json.dump(collection, f, ensure_ascii=False)
+    print(f"{len(points)} points on the page, {len(collection['features'])} in the snapshot → {out}", file=sys.stderr)
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     a.add_argument("borough", choices=sorted(BOROUGHS))
-    a.add_argument("--html", nargs="+", help="the page (Westminster, City of London: the result pages), saved; downloaded when absent")
+    a.add_argument("--html", nargs="+", help="the page (Westminster, City of London: the result pages; Hackney: the CSV), saved; downloaded when absent")
     a.add_argument("--text", nargs=1, help="Merton, Richmond, Harrow: the register read in Chrome (licence|address[|expiry])")
     a.add_argument("--out")
     a.add_argument("--cache", help="a JSON file of every answer, so a re-run asks nothing twice")
@@ -235,6 +418,7 @@ def main():
     out = args.out or os.path.join(os.path.dirname(os.path.abspath(__file__)), args.borough + ".geojson")
     if args.cache and os.path.exists(args.cache):
         with open(args.cache) as f: geo._cache.update(json.load(f))
+    if "points" in b: return write_seen(b, args.borough, out, b["points"](args))
     if "load" in b:
         rows = b["load"](args)
     else:
@@ -276,7 +460,7 @@ def main():
         "type": "FeatureCollection",
         "_source": {
             "dataset": b["page"], "publisher": b["publisher"],
-            "licence": f"not stated by the publisher; credited to the {b['publisher']}",
+            "licence": b.get("licence") or f"not stated by the publisher; credited to the {b['publisher']}",
             "downloaded": datetime.date.today().isoformat(), "kept": b["kept"],
             "geocoder": "OpenStreetMap Nominatim (ODbL), house number and road checked; else the postcode's centre "
                         "from postcodes.io (ONS Postcode Directory, OGL), marked placed=postcode",

@@ -737,7 +737,7 @@ feed = lambda lat, lon: (permit_city(cells_in(lat, lon, lat + 0.0002, lon + 0.00
 assert feed(43.6500, -79.3800) == "Toronto" and feed(43.7735, -79.5019) == "Toronto" and feed(43.6200, -79.3800) == "Toronto"
 assert feed(43.8570, -79.5150) is None and feed(43.8000, -79.4200) is None
 assert feed(51.5390, -0.1430) == "Camden" and feed(51.5220, -0.1250) == "Camden" and feed(51.5470, -0.1950) == "Camden"
-assert feed(51.5226, -0.1571) == "Westminster" and feed(51.5460, -0.1040) is None and feed(51.5322, -0.1058) is None
+assert feed(51.5226, -0.1571) == "Westminster" and feed(51.5460, -0.1040) == "Islington" and feed(51.5322, -0.1058) == "Islington"
 assert feed(40.7580, -73.9855) == "New York" and feed(43.3127, -1.9582) == "San Sebastián"
 # 2026-10-04 rows: the terrace re-survey's six registers, each on a trimmed real answer. Helsinki: the kind filter folds
 # into BBOX() on singlegeom; each polygon lands on its mean vertex, the name less "Terassialue" and a size, a bare
@@ -942,7 +942,7 @@ assert vb_row["fetch"] is make_tiles.virginia_beach and not vb_row["combine"]
 assert at(36.8434, -76.1348) == "Virginia Beach" and at(36.8530, -75.9780) == "Virginia Beach"   # Town Center; Oceanfront
 assert feed(22.2810, 114.1580) == "Hong Kong" and feed(22.3820, 114.2720) == "Hong Kong" and feed(22.5430, 114.0580) is None
 assert feed(51.4977, -0.1958) == "Kensington and Chelsea" and feed(51.4913, -0.1950) == "Kensington and Chelsea" and feed(51.5150, -0.2050) == "Kensington and Chelsea"
-assert feed(51.5074, -0.1657) == "Westminster" and feed(51.5046, -0.2187) is None and feed(51.5226, -0.1571) == "Westminster"
+assert feed(51.5074, -0.1657) == "Westminster" and feed(51.5046, -0.2187) == "Hammersmith and Fulham" and feed(51.5226, -0.1571) == "Westminster"
 assert feed(60.1711, 24.9453) == "Helsinki" and feed(57.7040, 11.9782) == "Gothenburg" and feed(38.9016, -77.0204) == "Washington DC"
 assert feed(42.3574, -71.0541) == "Boston" and feed(47.6241, -122.3564) == "Seattle"
 print("ok")
@@ -1016,7 +1016,7 @@ assert len(snapshot["features"]) > 300 and all(f["properties"].get("name") for f
 print("ok (Edinburgh)")
 # Waltham Forest and Redbridge: each borough's granted pavement licences, geocoded once (permits/geocode_london.py) and
 # read whole through the geojson shape. Orford Road's three in the rect, Wake Cup (Chingford) outside it; each row held to
-# its borough: Walthamstow and Wanstead each pick their own, Stratford (Newham) and Hackney Central neither.
+# its borough: Walthamstow and Wanstead each pick their own, Stratford (Newham) neither, and Hackney Central not Waltham Forest's.
 for slug, rect, inside, other in (("waltham-forest", (51.580, -0.016, 51.585, -0.010), ["Eat17", "Gails", "Queens Arms"], (51.632, 0.005, 51.633, 0.007)),
                                   ("redbridge", (51.578, 0.023, 51.581, 0.027), ["The Cuckfield"], (51.596, 0.020, 51.597, 0.022))):
     asked.clear()
@@ -1031,7 +1031,7 @@ for slug, rect, inside, other in (("waltham-forest", (51.580, -0.016, 51.585, -0
     assert len(snapshot["features"]) > 40 and all(f["properties"].get("name") for f in snapshot["features"])
 patch(get=real_get)
 assert feed(51.5825, -0.0135) == "Waltham Forest" and feed(51.5793, 0.0250) == "Redbridge"
-assert feed(51.5430, -0.0030) is None and feed(51.5450, -0.0550) is None
+assert feed(51.5430, -0.0030) is None and feed(51.5450, -0.0550) != "Waltham Forest"
 print("ok (Waltham Forest, Redbridge)")
 # Southwark: the council's "sf/control" register, read live. The page's ;jsessionid and CSRF token go with the search;
 # the fixture is real rows (address and applicant left out) around Borough Market and one in Peckham: on 2026-11-07,
@@ -1052,8 +1052,8 @@ assert len(southwark_all(c, datetime.date(2027, 1, 1))) == 5 and southwark_all(c
 assert asked[1] == ("https://licencesandservices.southwark.gov.uk/sf/control/searchPublicRegister;jsessionid=AB12.jvm1",
                     b"licenceType=Pavement&licenceStatus=licence&keyword=+&type=licence", {"X-CSRF-Token": "T0k"})
 patch(get=real_get)
-# Borough and Bermondsey are Southwark's; Waterloo (Lambeth) sits in its box and Westminster's, in neither borough.
-assert feed(51.5055, -0.0910) == "Southwark" and feed(51.4980, -0.0640) == "Southwark" and feed(51.5031, -0.1132) is None
+# Borough and Bermondsey are Southwark's; Waterloo (Lambeth) sits in its box and Westminster's, in neither of those.
+assert feed(51.5055, -0.0910) == "Southwark" and feed(51.4980, -0.0640) == "Southwark" and feed(51.5031, -0.1132) != "Southwark"
 print("ok (Southwark)")
 # Tower Hamlets, Merton, Richmond upon Thames, Westminster: points only (no name, no address), geocoded once by
 # permits/geocode_london.py. Each fixture is six real points of its snapshot in a rect (Brick Lane, Wimbledon's Broadway,
@@ -1079,16 +1079,61 @@ for city, (slug, rect, least) in LONDON_POINTS.items():
     assert len(snapshot["features"]) >= least and all(set(f["properties"]) == {"kind", "placed"} for f in snapshot["features"])
 patch(get=real_get)
 assert feed(51.5070, -0.0590) == "Tower Hamlets" and feed(51.4020, -0.1950) == "Merton" and feed(51.4270, -0.3330) == "Richmond upon Thames"
-assert feed(51.5300, -0.0790) is None and feed(51.4100, -0.3000) is None
+assert feed(51.5300, -0.0790) != "Tower Hamlets" and feed(51.4100, -0.3000) is None
 # Harrow (2026-11-07, its NEC register read in Chrome; the fixture's rect is Pinner's High Street): Harrow town centre
 # and Stanmore pick it; Wembley (Brent) and Eastcote (Hillingdon), both in its box, do not.
 assert feed(51.5800, -0.3350) == "Harrow" and feed(51.6170, -0.3110) == "Harrow"
 assert feed(51.5560, -0.2800) is None and feed(51.5730, -0.4000) is None
 # City of London (2026-12-08, its Idox register read by a script; the fixture's rect is by St Paul's): Bank and
-# Liverpool Street pick it; north of the Barbican (Islington) and Blackfriars Road (Southwark's own) do not.
+# Liverpool Street pick it; north of the Barbican is Islington's and Blackfriars Road Southwark's.
 assert feed(51.5134, -0.0890) == "City of London" and feed(51.5175, -0.0825) == "City of London"
-assert feed(51.5250, -0.0990) is None and feed(51.5040, -0.1045) == "Southwark"
+assert feed(51.5250, -0.0990) == "Islington" and feed(51.5040, -0.1045) == "Southwark"
 print("ok (Tower Hamlets, Merton, Richmond upon Thames, Westminster, Harrow, City of London)")
+# Hackney and Hammersmith and Fulham (2026-12-08): two thin lists, each fixture its whole snapshot. Hackney's keeps the
+# business names of its sheet, Hammersmith and Fulham's points only; each held to its borough: Dalston and Hackney
+# Central pick Hackney, Fulham Broadway and Shepherd's Bush pick Hammersmith and Fulham; Stoke Newington's far side of
+# Green Lanes (Haringey) and Chiswick (Hounslow) pick neither.
+for city, slug, rect, named in (("Hackney", "hackney", (51.51, -0.11, 51.58, -0.01), True),
+                                ("Hammersmith and Fulham", "hammersmith-and-fulham", (51.46, -0.26, 51.54, -0.17), False)):
+    asked.clear()
+    def fake_get(url, data=None, parse=None, slug=slug, **k):
+        asked.append(url)
+        with open(f"fixtures/{slug}.geojson") as f: return json.load(f)
+    patch(get=fake_get)
+    c = next(c for c in PERMIT_CITIES if c["city"] == city)
+    with open(f"permits/{slug}.geojson") as f: snapshot = json.load(f)
+    found = permits(c, rect)
+    assert len(found) == len(snapshot["features"]) >= 8 and all(t["kind"] == "TERRASSE" for t in found), city
+    assert all(bool(t.get("name")) == named for t in found), city
+    assert asked == [f"https://raw.githubusercontent.com/Techneb/compromise-tiles/master/permits/{slug}.geojson"]
+    assert all(set(f["properties"]) == ({"name", "kind", "placed"} if named else {"kind", "placed"}) for f in snapshot["features"])
+patch(get=real_get)
+assert feed(51.5460, -0.0750) == "Hackney" and feed(51.5450, -0.0550) == "Hackney"
+assert feed(51.4800, -0.1950) == "Hammersmith and Fulham" and feed(51.5045, -0.2250) == "Hammersmith and Fulham"
+assert feed(51.5850, -0.1000) is None and feed(51.4920, -0.2650) is None
+print("ok (Hackney, Hammersmith and Fulham)")
+# Islington and Lambeth (2026-12-08): applications under consultation, points only. Islington's fixture is twelve points
+# of its snapshot, Lambeth's its whole snapshot, whose features carry the day each was first seen. Angel and Highbury
+# pick Islington, Brixton and Clapham High Street pick Lambeth; Waterloo is Lambeth's now, Battersea Park
+# (Wandsworth, in Lambeth's box) picks none.
+for city, slug, rect, least, keys in (("Islington", "islington", (51.51, -0.15, 51.58, -0.07), 12, {"kind", "placed"}),
+                                      ("Lambeth", "lambeth", (51.41, -0.16, 51.51, -0.07), 9, {"kind", "placed", "seen"})):
+    asked.clear()
+    def fake_get(url, data=None, parse=None, slug=slug, **k):
+        asked.append(url)
+        with open(f"fixtures/{slug}.geojson") as f: return json.load(f)
+    patch(get=fake_get)
+    c = next(c for c in PERMIT_CITIES if c["city"] == city)
+    found = permits(c, rect)
+    assert len(found) == least and all(t == {"kind": "TERRASSE", "coordinate": t["coordinate"]} for t in found), city
+    assert asked == [f"https://raw.githubusercontent.com/Techneb/compromise-tiles/master/permits/{slug}.geojson"]
+    with open(f"permits/{slug}.geojson") as f: snapshot = json.load(f)
+    assert len(snapshot["features"]) >= least and all(set(f["properties"]) == keys for f in snapshot["features"]), city
+patch(get=real_get)
+assert feed(51.5325, -0.1058) == "Islington" and feed(51.5465, -0.1035) == "Islington"
+assert feed(51.4625, -0.1145) == "Lambeth" and feed(51.4640, -0.1300) == "Lambeth" and feed(51.5031, -0.1132) == "Lambeth"
+assert feed(51.4790, -0.1560) is None
+print("ok (Islington, Lambeth)")
 
 # Los Angeles: the 2021 Al Fresco snapshot, kept only where a venue of today (the published venues/ tiles) stands within
 # 60 m under a matching name. The fixture is nine real rows of the feed over seven real tile cuts (2026-10-05): Dino's

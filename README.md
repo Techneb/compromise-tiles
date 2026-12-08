@@ -166,6 +166,19 @@ none, this says so rather than guessing.
 - City of London: © City of London Corporation, pavement licences
   (2026-12-08 snapshot, licence not stated by the publisher; geocoded with
   OpenStreetMap Nominatim, ODbL, and ONS postcode centres, OGL).
+- Hackney (London): London Borough of Hackney, pavement licence
+  applications approved in the two years to the 2026-12-08 snapshot (UK
+  Open Government Licence v3.0; geocoded with OpenStreetMap Nominatim,
+  ODbL, and ONS postcode centres, OGL).
+- Hammersmith and Fulham (London): © London Borough of Hammersmith and
+  Fulham, pavement licences (2026-12-08 snapshot, licence not stated by
+  the publisher; geocoded with OpenStreetMap Nominatim, ODbL, and ONS
+  postcode centres, OGL).
+- Islington and Lambeth (London): © London Borough of Islington and
+  © London Borough of Lambeth, pavement licence applications published
+  for consultation (snapshots from 2026-12-08, licence not stated by the
+  publishers; Islington's geocoded with OpenStreetMap Nominatim, ODbL, and
+  ONS postcode centres, OGL).
 - Edinburgh: © City of Edinburgh Council, tables and chairs permits
   (2026-10-05 snapshot, geocoded with OpenStreetMap Nominatim, ODbL, and
   ONS postcode centres, OGL).
@@ -215,7 +228,7 @@ none, this says so rather than guessing.
 - Toronto: City of Toronto, Regional Municipal Boundary. Contains
   information licensed under the Open Government Licence – Toronto.
 - Camden, Kensington and Chelsea, Waltham Forest, Redbridge, Southwark, Tower Hamlets, Westminster,
-  Merton, Richmond upon Thames, Harrow and the City of London (London): Office for National Statistics, Local Authority
+  Merton, Richmond upon Thames, Harrow, the City of London, Hackney, Hammersmith and Fulham, Islington and Lambeth (London): Office for National Statistics, Local Authority
   Districts (December 2025) Boundaries UK BFC. Source: Office for National
   Statistics licensed under the Open Government Licence v.3.0. Contains OS
   data © Crown copyright and database right 2025.
