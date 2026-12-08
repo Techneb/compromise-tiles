@@ -2945,24 +2945,14 @@
   {
     "city": "San Luis Potos\u00ed",
     "streets": true,
-    "district": "San Luis Potos\u00ed (Centro Hist\u00f3rico)",
+    "district": "San Luis Potos\u00ed (whole built-up area)",
     "box": [
-      22.1447,
-      -100.9841,
-      22.1587,
-      -100.9689
-    ]
-  },
-  {
-    "city": "San Luis Potos\u00ed",
-    "streets": true,
-    "district": "San Luis Potos\u00ed (Avenida Carranza)",
-    "box": [
-      22.1461,
-      -100.9963,
-      22.1601,
-      -100.9811
-    ]
+      22.0245,
+      -101.058,
+      22.2246,
+      -100.8579
+    ],
+    "boundary": "boundaries/san-luis-potosi.geojson"
   },
   {
     "city": "Naucalpan de Ju\u00e1rez",
@@ -3075,13 +3065,14 @@
     "city": "Halifax",
     "streets": true,
     "overture": true,
-    "district": "Halifax (the Regional Centre: the peninsula and Dartmouth)",
+    "district": "Halifax (whole built-up area + the old core)",
     "box": [
-      44.62,
-      -63.63,
-      44.705,
-      -63.53
-    ]
+      44.5829,
+      -63.7663,
+      44.8163,
+      -63.4579
+    ],
+    "boundary": "boundaries/halifax.geojson"
   },
   {
     "city": "Wellington",
@@ -3636,25 +3627,14 @@
     "city": "Mexico City",
     "streets": true,
     "overture": true,
-    "district": "Mexico City (Roma Norte)",
+    "district": "Mexico City (whole built-up area)",
     "box": [
-      19.4129,
-      -99.1674,
-      19.4269,
-      -99.1526
-    ]
-  },
-  {
-    "city": "Mexico City",
-    "streets": true,
-    "overture": true,
-    "district": "Mexico City (Condesa)",
-    "box": [
-      19.4052,
-      -99.1766,
-      19.4192,
-      -99.1618
-    ]
+      19.1662,
+      -99.3496,
+      19.583,
+      -98.9402
+    ],
+    "boundary": "boundaries/mexico-city.geojson"
   },
   {
     "city": "Porto",
@@ -3730,13 +3710,14 @@
   {
     "city": "Ho Chi Minh City",
     "streets": true,
-    "district": "Ho Chi Minh City (District 1 (Nguy\u1ec5n Hu\u1ec7))",
+    "district": "Ho Chi Minh City (whole built-up area)",
     "box": [
-      10.7695,
-      106.6948,
-      10.7835,
-      106.709
-    ]
+      8.6745,
+      106.3503,
+      11.4746,
+      107.5588
+    ],
+    "boundary": "boundaries/ho-chi-minh-city.geojson"
   },
   {
     "city": "Nottingham",
@@ -3753,13 +3734,14 @@
   {
     "city": "Tirana",
     "streets": true,
-    "district": "Tirana (Blloku)",
+    "district": "Tirana (whole built-up area)",
     "box": [
-      41.3208,
-      19.8097,
-      41.3348,
-      19.8283
-    ]
+      41.2662,
+      19.642,
+      41.4996,
+      19.9088
+    ],
+    "boundary": "boundaries/tirana.geojson"
   },
   {
     "city": "Chisinau",
@@ -3989,24 +3971,14 @@
   {
     "city": "Panama City",
     "streets": true,
-    "district": "Panama City (Casco Viejo)",
+    "district": "Panama City (whole built-up area + the old core)",
     "box": [
-      8.9441,
-      -79.5406,
-      8.9581,
-      -79.5264
-    ]
-  },
-  {
-    "city": "Panama City",
-    "streets": true,
-    "district": "Panama City (Obarrio)",
-    "box": [
-      8.973,
-      -79.5311,
-      8.987,
-      -79.5169
-    ]
+      8.9329,
+      -79.6413,
+      9.1996,
+      -79.2745
+    ],
+    "boundary": "boundaries/panama-city.geojson"
   },
   {
     "city": "Aurora",
@@ -4034,35 +4006,26 @@
   {
     "city": "Canberra",
     "streets": true,
-    "district": "Canberra (Civic)",
+    "district": "Canberra (whole built-up area + the old core)",
     "box": [
-      -35.2884,
-      149.1261,
-      -35.2744,
-      149.1433
-    ]
+      -35.4755,
+      148.992,
+      -35.1587,
+      149.1921
+    ],
+    "boundary": "boundaries/canberra.geojson"
   },
   {
     "city": "Zapopan",
     "streets": true,
-    "district": "Zapopan (Centro de Zapopan)",
+    "district": "Zapopan (whole built-up area + the old core)",
     "box": [
-      20.7123,
-      -103.397,
-      20.7263,
-      -103.382
-    ]
-  },
-  {
-    "city": "Zapopan",
-    "streets": true,
-    "district": "Zapopan (Andares)",
-    "box": [
-      20.7044,
-      -103.4205,
-      20.7184,
-      -103.4055
-    ]
+      20.5847,
+      -103.558,
+      20.833,
+      -103.3162
+    ],
+    "boundary": "boundaries/zapopan.geojson"
   },
   {
     "city": "Dallas",
@@ -4089,13 +4052,14 @@
   {
     "city": "Pristina",
     "streets": true,
-    "district": "Pristina (Centre (Mother Teresa Boulevard))",
+    "district": "Pristina (whole built-up area)",
     "box": [
-      42.6515,
-      21.1493,
-      42.6655,
-      21.1683
-    ]
+      42.5912,
+      21.042,
+      42.7413,
+      21.2088
+    ],
+    "boundary": "boundaries/pristina.geojson"
   },
   {
     "city": "Sarajevo",
@@ -4236,24 +4200,14 @@
   {
     "city": "Gold Coast",
     "streets": true,
-    "district": "Gold Coast (Surfers Paradise)",
+    "district": "Gold Coast (whole built-up area + the old core)",
     "box": [
-      -28.011,
-      153.4219,
-      -27.997,
-      153.4377
-    ]
-  },
-  {
-    "city": "Gold Coast",
-    "streets": true,
-    "district": "Gold Coast (Broadbeach)",
-    "box": [
-      -28.0386,
-      153.4211,
-      -28.0246,
-      153.4369
-    ]
+      -28.1777,
+      153.1938,
+      -27.7254,
+      153.552
+    ],
+    "boundary": "boundaries/gold-coast.geojson"
   },
   {
     "city": "Kansas City",
@@ -4292,13 +4246,14 @@
   {
     "city": "Tijuana",
     "streets": true,
-    "district": "Tijuana (Zona Centro (Avenida Revoluci\u00f3n))",
+    "district": "Tijuana (whole built-up area)",
     "box": [
-      32.5226,
-      -117.0358,
-      32.5366,
-      -117.0192
-    ]
+      32.3912,
+      -117.1242,
+      32.5558,
+      -116.7162
+    ],
+    "boundary": "boundaries/tijuana.geojson"
   },
   {
     "city": "Vinnytsia",
@@ -4338,13 +4293,14 @@
   {
     "city": "Skopje",
     "streets": true,
-    "district": "Skopje (Centre (Macedonia Square))",
+    "district": "Skopje (whole built-up area)",
     "box": [
-      41.9901,
-      21.4227,
-      42.0041,
-      21.4415
-    ]
+      41.8995,
+      21.2754,
+      42.083,
+      21.5588
+    ],
+    "boundary": "boundaries/skopje.geojson"
   },
   {
     "city": "Varna",
@@ -4574,24 +4530,14 @@
   {
     "city": "M\u00e9rida",
     "streets": true,
-    "district": "M\u00e9rida (Centro Hist\u00f3rico)",
+    "district": "M\u00e9rida (whole built-up area)",
     "box": [
-      20.96,
-      -89.6309,
-      20.974,
-      -89.6159
-    ]
-  },
-  {
-    "city": "M\u00e9rida",
-    "streets": true,
-    "district": "M\u00e9rida (Paseo de Montejo)",
-    "box": [
-      20.9753,
-      -89.6256,
-      20.9893,
-      -89.6106
-    ]
+      20.8829,
+      -89.733,
+      21.0913,
+      -89.5245
+    ],
+    "boundary": "boundaries/merida.geojson"
   },
   {
     "city": "Indianapolis",
@@ -4662,24 +4608,14 @@
   {
     "city": "Tegucigalpa",
     "streets": true,
-    "district": "Tegucigalpa (Centro Hist\u00f3rico)",
+    "district": "Tegucigalpa (whole built-up area)",
     "box": [
-      14.0988,
-      -87.2134,
-      14.1128,
-      -87.199
-    ]
-  },
-  {
-    "city": "Tegucigalpa",
-    "streets": true,
-    "district": "Tegucigalpa (Colonia Palmira)",
-    "box": [
-      14.089,
-      -87.2022,
-      14.103,
-      -87.1878
-    ]
+      13.9666,
+      -87.4246,
+      14.2913,
+      -87.1162
+    ],
+    "boundary": "boundaries/tegucigalpa.geojson"
   },
   {
     "city": "Ia\u0219i",
@@ -4739,24 +4675,14 @@
   {
     "city": "Canc\u00fan",
     "streets": true,
-    "district": "Canc\u00fan (Centro (Avenida Tulum))",
+    "district": "Canc\u00fan (whole built-up area + the old core)",
     "box": [
-      21.1535,
-      -86.8347,
-      21.1675,
-      -86.8197
-    ]
-  },
-  {
-    "city": "Canc\u00fan",
-    "streets": true,
-    "district": "Canc\u00fan (Zona Hotelera)",
-    "box": [
-      21.127,
-      -86.7545,
-      21.141,
-      -86.7395
-    ]
+      20.8495,
+      -87.2163,
+      21.2131,
+      -86.738
+    ],
+    "boundary": "boundaries/cancun.geojson"
   },
   {
     "city": "Santiago de Quer\u00e9taro",
@@ -4871,24 +4797,14 @@
   {
     "city": "Mazatl\u00e1n",
     "streets": true,
-    "district": "Mazatl\u00e1n (Centro Hist\u00f3rico)",
+    "district": "Mazatl\u00e1n (whole built-up area + the old core)",
     "box": [
-      23.1918,
-      -106.4313,
-      23.2058,
-      -106.4161
-    ]
-  },
-  {
-    "city": "Mazatl\u00e1n",
-    "streets": true,
-    "district": "Mazatl\u00e1n (Zona Dorada)",
-    "box": [
-      23.2364,
-      -106.4577,
-      23.2504,
-      -106.4425
-    ]
+      23.1829,
+      -106.4686,
+      23.2913,
+      -106.1995
+    ],
+    "boundary": "boundaries/mazatlan.geojson"
   },
   {
     "city": "Kryvyi Rih",
@@ -4905,24 +4821,14 @@
   {
     "city": "Logan City",
     "streets": true,
-    "district": "Logan City (Logan Central)",
+    "district": "Logan City (whole built-up area)",
     "box": [
-      -27.6501,
-      153.1056,
-      -27.6361,
-      153.1214
-    ]
-  },
-  {
-    "city": "Logan City",
-    "streets": true,
-    "district": "Logan City (Springwood)",
-    "box": [
-      -27.6237,
-      153.1251,
-      -27.6097,
-      153.1409
-    ]
+      -27.8338,
+      152.9337,
+      -27.5873,
+      153.2338
+    ],
+    "boundary": "boundaries/logan.geojson"
   },
   {
     "city": "Zaporizhzhia",
@@ -4938,13 +4844,14 @@
   },
   {
     "city": "Santiago de Cuba",
-    "district": "Santiago de Cuba (Centro)",
+    "district": "Santiago de Cuba (whole built-up area + the old core)",
     "box": [
-      20.0143,
-      -75.837,
-      20.0283,
-      -75.822
-    ]
+      19.9663,
+      -75.883,
+      20.0913,
+      -75.7495
+    ],
+    "boundary": "boundaries/santiago-de-cuba.geojson"
   },
   {
     "city": "Tonal\u00e1",
@@ -4959,24 +4866,26 @@
   },
   {
     "city": "Holgu\u00edn",
-    "district": "Holgu\u00edn (Centro)",
+    "district": "Holgu\u00edn (whole built-up area)",
     "box": [
-      20.875,
-      -76.2704,
-      20.889,
-      -76.2554
-    ]
+      20.8162,
+      -76.3413,
+      20.9246,
+      -76.1912
+    ],
+    "boundary": "boundaries/holguin.geojson"
   },
   {
     "city": "San Pedro Sula",
     "streets": true,
-    "district": "San Pedro Sula (Centro)",
+    "district": "San Pedro Sula (whole built-up area)",
     "box": [
-      15.4983,
-      -88.0319,
-      15.5123,
-      -88.0173
-    ]
+      15.3829,
+      -88.1996,
+      15.5996,
+      -87.9162
+    ],
+    "boundary": "boundaries/san-pedro-sula.geojson"
   },
   {
     "city": "San Juan",
@@ -5003,24 +4912,14 @@
   {
     "city": "Dubai",
     "streets": true,
-    "district": "Dubai (Downtown Dubai)",
+    "district": "Dubai (whole built-up area + the old core)",
     "box": [
-      25.1908,
-      55.2693,
-      25.2048,
-      55.2847
-    ]
-  },
-  {
-    "city": "Dubai",
-    "streets": true,
-    "district": "Dubai (Jumeirah Beach Residence)",
-    "box": [
-      25.071,
-      55.1258,
-      25.085,
-      55.1412
-    ]
+      24.7912,
+      55.0337,
+      25.3163,
+      56.1421
+    ],
+    "boundary": "boundaries/dubai.geojson"
   },
   {
     "city": "Kinshasa",
@@ -5070,23 +4969,14 @@
   },
   {
     "city": "Karachi",
-    "district": "Karachi (Clifton)",
+    "district": "Karachi (whole built-up area + the old core)",
     "box": [
-      24.8144,
-      67.0106,
-      24.8284,
-      67.026
-    ]
-  },
-  {
-    "city": "Karachi",
-    "district": "Karachi (DHA Phase 6)",
-    "box": [
-      24.7861,
-      67.0559,
-      24.8001,
-      67.0713
-    ]
+      24.7702,
+      66.767,
+      25.133,
+      67.5421
+    ],
+    "boundary": "boundaries/karachi.geojson"
   },
   {
     "city": "Lagos",

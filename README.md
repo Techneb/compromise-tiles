@@ -529,6 +529,31 @@ none, this says so rather than guessing.
   boundaries through OCHA (COD-AB), CC BY-IGO.
 - Lahore (the district): Pakistan Bureau of Statistics through the World Food
   Programme, administrative boundaries through OCHA (COD-AB), CC BY-IGO.
+- Ho Chi Minh City, Karachi, Mexico City, Dubai, Tijuana, Zapopan, Mérida,
+  Cancún, San Luis Potosí, Mazatlán, Tegucigalpa, San Pedro Sula, Gold Coast,
+  Logan City, Canberra, Panama City, Santiago de Cuba, Holguín, Tirana,
+  Pristina, Skopje, Halifax (each its built-up area): European Commission,
+  Joint Research Centre (JRC), GHS-SMOD R2023A (2025 epoch) and GHS-UCDB
+  R2024A, CC BY 4.0, held to the municipality where one is named below.
+- Ho Chi Minh City (the city): General Statistics Office of Viet Nam,
+  administrative boundaries through OCHA (COD-AB), CC BY-IGO.
+- Karachi (its six districts, dissolved): Pakistan Bureau of Statistics
+  through the World Food Programme, administrative boundaries through OCHA
+  (COD-AB), CC BY-IGO.
+- Dubai (the emirate): Federal Competitiveness and Statistics Centre (United
+  Arab Emirates), administrative boundaries through OCHA (COD-AB), CC BY-IGO.
+- Mexico City (the entity), Tijuana, Zapopan, Mérida, Cancún (Benito Juárez),
+  San Luis Potosí, Mazatlán (each municipio): Instituto Nacional de
+  Estadística y Geografía (INEGI), administrative boundaries through OCHA
+  (COD-AB), CC BY-IGO.
+- Tegucigalpa (the Distrito Central), San Pedro Sula (each municipio): Sistema
+  Nacional de Información Territorial (Honduras), administrative boundaries
+  through OCHA (COD-AB), CC BY-IGO.
+- Gold Coast, Logan City, Canberra (with the Unincorporated ACT): Based on
+  Australian Bureau of Statistics data, Local Government Areas (ASGS 2021),
+  CC BY 4.0.
+- These 22 are cut to land with the OSM land polygons
+  (osmdata.openstreetmap.de), © OpenStreetMap contributors, ODbL.
 - Buenos Aires: Gobierno de la Ciudad de Buenos Aires, Perímetro,
   CC BY 2.5 AR.
 - Milan: Comune di Milano, Confini amministrativi del Comune di Milano,
