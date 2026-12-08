@@ -1184,10 +1184,9 @@
   "skip": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it"
  },
  "buildings/Logan City": {
-  "key": "-13809,76564",
-  "picked": "2026-12-07",
-  "combine": true,
-  "skip": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it"
+  "key": "-13819,76554",
+  "picked": "2026-12-08",
+  "skip": "wired 2026-12-08, before its buildings run: delete this entry and run check_data.py pick after it"
  },
  "buildings/Lexington": {
   "key": "19023,-42248",
@@ -1202,10 +1201,9 @@
   "skip": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it"
  },
  "buildings/Brisbane": {
-  "key": "-13739,76502",
-  "picked": "2026-12-07",
-  "combine": true,
-  "skip": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it"
+  "key": "-13734,76512",
+  "picked": "2026-12-08",
+  "skip": "wired 2026-12-08, before its buildings run: delete this entry and run check_data.py pick after it"
  },
  "buildings/Canberra": {
   "key": "-17640,74566",
@@ -1444,5 +1442,27 @@
   "picked": "2026-12-07",
   "combine": true,
   "skip": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Gold Coast": {
+  "key": "-14003,76714",
+  "picked": "2026-12-08",
+  "skip": "wired 2026-12-08, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Belfast": {
+  "key": "27298,-2965",
+  "picked": "2026-12-08",
+  "combine": true,
+  "skip": "wired 2026-12-08, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Bangkok": {
+  "key": "6861,50264",
+  "picked": "2026-12-08",
+  "skip": "wired 2026-12-08, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Jakarta": {
+  "key": "-3095,53410",
+  "picked": "2026-12-08",
+  "combine": true,
+  "skip": "wired 2026-12-08, before its buildings run: delete this entry and run check_data.py pick after it"
  }
 }

@@ -294,6 +294,15 @@ none, this says so rather than guessing.
   on OpenStreetMap's footprints.
 - Oakland: City of Oakland, BuildingFootprints (licence not stated by the
   publisher); heights on OpenStreetMap's footprints.
+- Jakarta: Pemprov DKI Jakarta, Master Bangunan, Bangunan Jakarta (licence not
+  stated by the publisher); floor counts on OpenStreetMap's footprints, only
+  those OpenStreetMap does not give.
+- Gold Coast, Logan City, Brisbane: © State of Queensland (Department of Natural
+  Resources and Mines, Manufacturing, and Regional and Rural Development),
+  Building outlines [generated], CC BY 4.0.
+- Bangkok: Bangkok Metropolitan Administration, City Planning and Urban
+  Development Department, CPUD Basemap 2568, buildings (อาคาร) (licence not stated
+  by the publisher).
 - Vaughan, Toronto, Montréal, Markham, Hamilton, London (Ontario), Winnipeg, Québec, Halifax, Ottawa: Natural Resources Canada, Automatically
   Extracted Buildings. Contains information licensed under the Open
   Government Licence – Canada.
@@ -326,7 +335,7 @@ none, this says so rather than guessing.
 - Dublin: Laefer, D. F., Abuwarda, S., Vo, A.-V., Truong-Hong, L., Gharibi, H.,
   Aerial Laser and Photogrammetry Survey of Dublin City, 2015, New York
   University (CC BY 4.0); heights on OpenStreetMap's footprints.
-- Brisbane, Logan City, Canberra (estimated heights):
+- Canberra (estimated heights):
   Overture Maps Foundation, overturemaps.org, Overture Maps buildings (ODbL, the buildings
   theme's licence as Overture states it); heights on OpenStreetMap's footprints, only those
   OpenStreetMap does not give. The heights come from Global ML Building Footprints, "Licensed
@@ -360,6 +369,11 @@ none, this says so rather than guessing.
   on OpenStreetMap's footprints.
 - Florence: Comune di Firenze, DSM Lidar 2023 and DTM Lidar 2023, CC BY 4.0;
   heights on OpenStreetMap's footprints.
+- Belfast: Department for Infrastructure (Rivers), Belfast City LIDAR 2006 (DSM
+  and DTM, 0.5 m), OpenDataNI. "Belfast City LIDAR is provided by the Department
+  for Infrastructure (Rivers) with the permission of the copyright owner, Cyient
+  Europe Limited, and licensed under the Open Government Licence v3.0"; heights
+  on OpenStreetMap's footprints.
 - Tokyo, Osaka: 3D City Model (Project PLATEAU), Tokyo 23 wards and Osaka
   City, 2025 editions, Ministry of Land, Infrastructure, Transport and
   Tourism (MLIT), processed into footprints and heights. Public Data
