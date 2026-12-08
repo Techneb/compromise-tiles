@@ -553,6 +553,37 @@ for city, (lat, lon) in inside.items():
     assert all(contains(shape, c.lat, c.lon) for b in old[city] for c in cells_in(*b)), city
     assert contains(shape, lat, lon) and "whole" in e["district"], city
 assert not contains(json.load(open("boundaries/lagos.geojson")), 6.62, 3.51)   # Ikorodu, outside the 16 metropolitan LGAs
+# 2026-12-08, whole-city batch 2: fourteen cores become one entry each, the municipality (official outlines: CAPMAS, FGU,
+# OCHA, ANCPI, ISTAT, SCB, ONS, ABS, INEGI; Tehran and Havana OpenStreetMap's, owner 2026-12-08) cut to land and united with
+# every cell of the old district boxes; a point outside the old boxes is in, Havana's sea is out, and Cairo's heights row
+# (Google Open Buildings) reaches the whole city.
+old = {
+    "Cairo": [(30.0556, 31.2116, 30.0696, 31.2278), (30.0419, 31.2319, 30.0559, 31.2481)],
+    "Sarajevo": [(43.8524, 18.4204, 43.8664, 18.4398)],
+    "Chisinau": [(47.0176, 28.8216, 47.0316, 28.8422)],
+    "Plovdiv": [(42.1402, 24.7401, 42.1542, 24.7589)],
+    "Varna": [(43.1978, 27.9021, 43.2118, 27.9213)],
+    "Constan\u021ba": [(44.165, 28.6516, 44.179, 28.6712), (44.2394, 28.613, 44.2534, 28.6326)],
+    "Ia\u0219i": [(47.1527, 27.5743, 47.1667, 27.5949), (47.1717, 27.5569, 47.1857, 27.5775)],
+    "Bari": [(41.1223, 16.8604, 41.1363, 16.879)],
+    "Malm\u00f6": [(55.5993, 12.9899, 55.6133, 13.0147), (55.5844, 12.9957, 55.5984, 13.0205)],
+    "Belfast": [(54.5926, -5.9415, 54.6066, -5.9173), (54.575, -5.9471, 54.589, -5.9229)],
+    "Newcastle": [(-32.936, 151.7727, -32.922, 151.7893)],
+    "Santiago de Quer\u00e9taro": [(20.586, -100.3971, 20.6, -100.3821)],
+    "Tehran": [(35.8002, 51.4202, 35.8142, 51.4374), (35.7711, 51.4014, 35.7851, 51.4186), (35.7747, 51.3667, 35.7887, 51.3839), (35.7027, 51.4124, 35.7167, 51.4296)],
+    "Havana": [(23.1335, -82.3581, 23.1475, -82.3429), (23.1361, -82.3882, 23.1501, -82.373)],
+}
+inside = {"Cairo": (30.06, 31.33), "Sarajevo": (43.845, 18.36), "Chisinau": (46.98, 28.86), "Plovdiv": (42.14, 24.78), "Varna": (43.23, 27.87), "Constan\u021ba": (44.18, 28.6), "Ia\u0219i": (47.15, 27.62), "Bari": (41.08, 16.85), "Malm\u00f6": (55.56, 13.02), "Belfast": (54.6, -5.88), "Newcastle": (-32.9, 151.7), "Santiago de Quer\u00e9taro": (20.65, -100.43), "Tehran": (35.7, 51.5), "Havana": (23.07, -82.35)}
+for city, (lat, lon) in inside.items():
+    [e] = [x for x in json.load(open("cities.json")) if x["city"] == city]
+    with open(e["boundary"]) as f: shape = json.load(f)
+    s, w, n, e_ = bounds(shape)
+    assert e["box"][0] <= s and e["box"][1] <= w and n <= e["box"][2] and e_ <= e["box"][3], city
+    assert all(contains(shape, c.lat, c.lon) for b in old[city] for c in cells_in(*b)), city
+    assert contains(shape, lat, lon) and "whole" in e["district"], city
+assert not contains(json.load(open("boundaries/havana.geojson")), 23.20, -82.35)   # the Straits of Florida
+[cairo] = [b for b in CITY_BUILDINGS if b["city"] == "Cairo"]
+assert in_box(cairo, 30.06, 31.33) and cairo["boundary"] == json.load(open("boundaries/cairo.geojson"))   # Nasr City, past the old core
 # A permit feed is held to its boundary too (2026-10-03): a Vaughan cell (the one at 43.857, -79.515, credited
 # "Toronto" before) sits in Toronto's box but not in the City of Toronto; York University and the Islands are in
 # it. Marylebone (Westminster's own feed since 2026-11-07) and Highbury and Angel (Islington) sit in Camden's box but not in the borough;
