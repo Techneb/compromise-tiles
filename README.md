@@ -535,8 +535,9 @@ none, this says so rather than guessing.
   Pristina, Skopje, Halifax (each its built-up area): European Commission,
   Joint Research Centre (JRC), GHS-SMOD R2023A (2025 epoch) and GHS-UCDB
   R2024A, CC BY 4.0, held to the municipality where one is named below.
-- Ho Chi Minh City (the city): General Statistics Office of Viet Nam,
-  administrative boundaries through OCHA (COD-AB), CC BY-IGO.
+- Ho Chi Minh City (the city of 2024, before the 2025 merger: its 24
+  districts, dissolved): OCHA ROAP and the Government of Viet Nam,
+  administrative boundaries (2020) through geoBoundaries, CC BY 3.0 IGO.
 - Karachi (its six districts, dissolved): Pakistan Bureau of Statistics
   through the World Food Programme, administrative boundaries through OCHA
   (COD-AB), CC BY-IGO.

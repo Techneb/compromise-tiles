@@ -663,7 +663,7 @@ CITY_BUILDINGS = [
     google_row("Delhi", (28.4046, 28.8835), (76.8388, 77.3454), boundary=boundary("delhi")),
     google_row("Singapore", (1.1586, 1.4716), (103.6056, 104.0884), boundary=boundary("singapore")),
     google_row("Mexico City", (19.1662, 19.583), (-99.3496, -98.9402), boundary=boundary("mexico-city")),
-    google_row("Ho Chi Minh City", (8.6745, 11.4746), (106.3503, 107.5588), boundary=boundary("ho-chi-minh-city")),
+    google_row("Ho Chi Minh City", (10.3758, 11.1496), (106.367, 106.9755), boundary=boundary("ho-chi-minh-city")),
     google_row("San Luis Potosí", (22.0245, 22.2246), (-101.058, -100.8579), boundary=boundary("san-luis-potosi")),
     google_row("Puebla", (19.0362, 19.0502), (-98.2057, -98.1909)),
     google_row("Panama City", (8.9329, 9.1996), (-79.6413, -79.2745), boundary=boundary("panama-city")),
