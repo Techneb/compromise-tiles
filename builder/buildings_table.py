@@ -68,6 +68,10 @@ CITY_BUILDINGS = [
     # Wired 2026-11-10: the City of Yarra's 2015 meshes on OSM's footprints, held to its boundary (ABS ASGS 2021 LGA
     # 27350, CC BY 4.0): Fitzroy, Collingwood, Richmond, Abbotsford, Cremorne, Carlton North, Fitzroy North, Clifton Hill.
     building_row("Yarra", (-37.8346, -37.7753), (144.9614, 145.0453), boundary=boundary("yarra"), combine="metres", fetch=yarra),
+    # 2026-12-09 (owner): Amstelveen and Haarlem, each tiled whole, on 3DBAG too, each held to its outline (CBS Wijken en
+    # buurten 2025, CC BY 4.0) and named for its own credit; before Amsterdam's row, whose box holds part of Amstelveen.
+    building_row("Amstelveen", (52.2418, 52.3306), (4.7945, 4.9092), boundary=boundary("amstelveen"), fetch=bag3d),
+    building_row("Haarlem", (52.3389, 52.4286), (4.5995, 4.687), boundary=boundary("haarlem"), fetch=bag3d),
     building_row("Amsterdam", (52.2779, 52.4311), (4.7287, 5.1077), bag3d),   # 3DBAG is national: the whole municipality's box
     building_row("Rotterdam", (51.8421, 52.002), (3.9614, 4.6019), bag3d),
     building_row("The Hague", (52.00, 52.13), (4.18, 4.42), bag3d),
@@ -135,7 +139,15 @@ CITY_BUILDINGS = [
     # municipality, so the Monte de El Pardo, Valencia's pedanías, Las Palmas's western barrios and Vigo's outer parishes
     # leave OSM (6,903 cells). Neighbours' parts in the box are still loaded, for shade; no neighbour's cell takes the row.
     building_row("Madrid", (40.3119, 40.6438), (-3.889, -3.5183), boundary=boundary("madrid"), fetch=catastro),
+    # 2026-12-09 (owner): the municipalities beside Madrid and Barcelona tiled whole, each its own row held to its outline
+    # (Comunidad de Madrid's and ICGC's limits) and named for its own credit. L'Hospitalet's and Badalona's come before
+    # Barcelona's, whose box holds all of the one and part of the other. Overlapping boxes share one Catastro load box
+    # (catastro_focus).
+    building_row("Getafe", (40.2663, 40.335), (-3.7618, -3.57), boundary=boundary("getafe"), fetch=catastro),
+    building_row("Alcobendas", (40.5011, 40.5889), (-3.7016, -3.5502), boundary=boundary("alcobendas"), fetch=catastro),
     building_row("Seville", (37.32, 37.45), (-6.03, -5.87), catastro),
+    building_row("L'Hospitalet de Llobregat", (41.336, 41.3806), (2.0867, 2.1375), boundary=boundary("lhospitalet-de-llobregat"), fetch=catastro),
+    building_row("Badalona", (41.4261, 41.493), (2.2109, 2.27), boundary=boundary("badalona"), fetch=catastro),
     building_row("Barcelona", (41.32, 41.47), (2.05, 2.23), catastro),
     building_row("Valencia", (39.2784, 39.5666), (-0.4326, -0.2725), boundary=boundary("valencia"), fetch=catastro),
     building_row("Zaragoza", (41.4516, 41.9315), (-1.1738, -0.6803), catastro),
