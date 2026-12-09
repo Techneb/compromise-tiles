@@ -1427,6 +1427,222 @@
     "boundary": "boundaries/brussels.geojson"
   },
   {
+    "city": "Anderlecht",
+    "streets": true,
+    "district": "Anderlecht (whole commune)",
+    "box": [
+      50.807,
+      4.2437,
+      50.8504,
+      4.3402
+    ],
+    "boundary": "boundaries/anderlecht.geojson"
+  },
+  {
+    "city": "Auderghem",
+    "streets": true,
+    "district": "Auderghem (whole commune)",
+    "box": [
+      50.7897,
+      4.3941,
+      50.8271,
+      4.4823
+    ],
+    "boundary": "boundaries/auderghem.geojson"
+  },
+  {
+    "city": "Berchem-Sainte-Agathe",
+    "streets": true,
+    "district": "Berchem-Sainte-Agathe (whole commune)",
+    "box": [
+      50.8553,
+      4.2792,
+      50.8753,
+      4.3141
+    ],
+    "boundary": "boundaries/berchem-sainte-agathe.geojson"
+  },
+  {
+    "city": "Etterbeek",
+    "streets": true,
+    "district": "Etterbeek (whole commune)",
+    "box": [
+      50.8224,
+      4.3789,
+      50.8447,
+      4.4122
+    ],
+    "boundary": "boundaries/etterbeek.geojson"
+  },
+  {
+    "city": "Evere",
+    "streets": true,
+    "district": "Evere (whole commune)",
+    "box": [
+      50.852,
+      4.3873,
+      50.886,
+      4.4267
+    ],
+    "boundary": "boundaries/evere.geojson"
+  },
+  {
+    "city": "Forest",
+    "streets": true,
+    "district": "Forest (whole commune)",
+    "box": [
+      50.7975,
+      4.302,
+      50.8306,
+      4.3536
+    ],
+    "boundary": "boundaries/forest.geojson"
+  },
+  {
+    "city": "Ganshoren",
+    "streets": true,
+    "district": "Ganshoren (whole commune)",
+    "box": [
+      50.865,
+      4.2915,
+      50.8821,
+      4.3262
+    ],
+    "boundary": "boundaries/ganshoren.geojson"
+  },
+  {
+    "city": "Ixelles",
+    "streets": true,
+    "district": "Ixelles (whole commune)",
+    "box": [
+      50.8007,
+      4.3472,
+      50.8407,
+      4.4035
+    ],
+    "boundary": "boundaries/ixelles.geojson"
+  },
+  {
+    "city": "Jette",
+    "streets": true,
+    "district": "Jette (whole commune)",
+    "box": [
+      50.8645,
+      4.2937,
+      50.8942,
+      4.3406
+    ],
+    "boundary": "boundaries/jette.geojson"
+  },
+  {
+    "city": "Koekelberg",
+    "streets": true,
+    "district": "Koekelberg (whole commune)",
+    "box": [
+      50.8567,
+      4.3069,
+      50.8676,
+      4.3378
+    ],
+    "boundary": "boundaries/koekelberg.geojson"
+  },
+  {
+    "city": "Molenbeek-Saint-Jean",
+    "streets": true,
+    "district": "Molenbeek-Saint-Jean (whole commune)",
+    "box": [
+      50.8439,
+      4.2831,
+      50.8714,
+      4.3484
+    ],
+    "boundary": "boundaries/molenbeek-saint-jean.geojson"
+  },
+  {
+    "city": "Saint-Gilles",
+    "streets": true,
+    "district": "Saint-Gilles (whole commune)",
+    "box": [
+      50.8205,
+      4.3259,
+      50.8403,
+      4.3586
+    ],
+    "boundary": "boundaries/saint-gilles.geojson"
+  },
+  {
+    "city": "Saint-Josse-ten-Noode",
+    "streets": true,
+    "district": "Saint-Josse-ten-Noode (whole commune)",
+    "box": [
+      50.8471,
+      4.3552,
+      50.8604,
+      4.3841
+    ],
+    "boundary": "boundaries/saint-josse-ten-noode.geojson"
+  },
+  {
+    "city": "Schaerbeek",
+    "streets": true,
+    "district": "Schaerbeek (whole commune)",
+    "box": [
+      50.8434,
+      4.3571,
+      50.8811,
+      4.4131
+    ],
+    "boundary": "boundaries/schaerbeek.geojson"
+  },
+  {
+    "city": "Uccle",
+    "streets": true,
+    "district": "Uccle (whole commune)",
+    "box": [
+      50.7636,
+      4.3118,
+      50.817,
+      4.4127
+    ],
+    "boundary": "boundaries/uccle.geojson"
+  },
+  {
+    "city": "Watermael-Boitsfort",
+    "streets": true,
+    "district": "Watermael-Boitsfort (whole commune)",
+    "box": [
+      50.7723,
+      4.3922,
+      50.8151,
+      4.4703
+    ],
+    "boundary": "boundaries/watermael-boitsfort.geojson"
+  },
+  {
+    "city": "Woluwe-Saint-Lambert",
+    "streets": true,
+    "district": "Woluwe-Saint-Lambert (whole commune)",
+    "box": [
+      50.8337,
+      4.4,
+      50.8631,
+      4.4618
+    ],
+    "boundary": "boundaries/woluwe-saint-lambert.geojson"
+  },
+  {
+    "city": "Woluwe-Saint-Pierre",
+    "streets": true,
+    "district": "Woluwe-Saint-Pierre (whole commune)",
+    "box": [
+      50.8184,
+      4.4043,
+      50.849,
+      4.4768
+    ],
+    "boundary": "boundaries/woluwe-saint-pierre.geojson"
+  },
+  {
     "city": "Montr\u00e9al",
     "streets": true,
     "overture": true,
