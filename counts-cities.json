@@ -123,6 +123,8 @@
 {"city": "Saint-Ouen-sur-Seine", "country": "France", "lat": 48.9118, "lon": 2.3329},
 {"city": "Saint-Étienne", "country": "France", "lat": 45.4401, "lon": 4.3873},
 {"city": "Toulon", "country": "France", "lat": 43.1257, "lon": 5.9305},
+{"city": "La Seyne-sur-Mer", "country": "France", "lat": 43.1021, "lon": 5.8811},
+{"city": "Hyères", "country": "France", "lat": 43.1197, "lon": 6.1301},
 {"city": "La Valette-du-Var", "country": "France", "lat": 43.1377, "lon": 5.984},
 {"city": "Tours", "country": "France", "lat": 47.39, "lon": 0.6889},
 {"city": "Villeurbanne", "country": "France", "lat": 45.7661, "lon": 4.8796},

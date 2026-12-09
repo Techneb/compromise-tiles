@@ -3160,6 +3160,30 @@
     "boundary": "boundaries/toulon.geojson"
   },
   {
+    "city": "La Seyne-sur-Mer",
+    "streets": true,
+    "district": "La Seyne-sur-Mer (whole commune)",
+    "box": [
+      43.0458,
+      5.8464,
+      43.1217,
+      5.9113
+    ],
+    "boundary": "boundaries/la-seyne-sur-mer.geojson"
+  },
+  {
+    "city": "Hy\u00e8res",
+    "streets": true,
+    "district": "Hy\u00e8res (whole commune)",
+    "box": [
+      42.982,
+      6.0679,
+      43.2071,
+      6.5327
+    ],
+    "boundary": "boundaries/hyeres.geojson"
+  },
+  {
     "city": "La Valette-du-Var",
     "streets": true,
     "district": "La Valette-du-Var (whole commune)",

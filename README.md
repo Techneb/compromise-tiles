@@ -547,8 +547,8 @@ none, this says so rather than guessing.
   (IGN Admin Express), Licence Ouverte 2.0.
 - Mérignac, Pessac, Talence, Bègles, Le Bouscat, Cenon, Saint-Herblain, Rezé,
   Saint-Sébastien-sur-Loire, Orvault, Cesson-Sévigné, Saint-Grégoire, Bruz,
-  Castelnau-le-Lez, Lattes, Pérols, La Valette-du-Var: Etalab geo API (IGN Admin
-  Express), Licence Ouverte 2.0.
+  Castelnau-le-Lez, Lattes, Pérols, La Seyne-sur-Mer, Hyères, La Valette-du-Var:
+  Etalab geo API (IGN Admin Express), Licence Ouverte 2.0.
 - San José (Costa Rica, `san-jose-cr.geojson`): © OpenStreetMap contributors,
   ODbL (the cantón's administrative boundary).
 - Thessaloníki: Δήμος Θεσσαλονίκης, δημοτικές κοινότητες (the municipality's
