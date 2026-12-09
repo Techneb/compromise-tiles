@@ -1,6 +1,6 @@
 """Building feeds in vector formats: IGN, Turin, 3D BAG, Socrata, Catastro, Berlin, Liguria, Oakland, NRCan, DBT, UrbIS, Mississauga."""
 import csv, json, math, os, re, struct, time, urllib.error, urllib.parse, urllib.request, xml.etree.ElementTree as ET
-from builder.cells import _overlaps, bounds, contains, in_box, index, metres, padded
+from builder.cells import _overlaps, bounds, contains, index, metres, padded
 from builder.net import download, get, log, SourceError
 from builder.projections import lambert72_to_wgs84, mercator_to_wgs84, utm_to_wgs84, wgs84_to_lambert72
 from builder.shapes import building, footprints, from_floors, number, outer_rings, plan_area, triangle_rings, triangles_outline, vertex
@@ -66,8 +66,7 @@ def catastro(rect):
     A municipality is downloaded once (kept a year), its parts inside the city's box indexed by
     200 m cell; a rect is then served from memory. Coordinates come in the province's UTM zone."""
     from builder.buildings_table import CITY_BUILDINGS   # the table names this feed: imported here, once it is complete
-    focus = next((padded((b["lat"][0], b["lon"][0], b["lat"][1], b["lon"][1]), 300) for b in CITY_BUILDINGS
-                  if b["fetch"] is catastro and in_box(b, (rect[0] + rect[2]) / 2, (rect[1] + rect[3]) / 2)), rect)
+    focus = catastro_focus(CITY_BUILDINGS, (rect[0] + rect[2]) / 2, (rect[1] + rect[3]) / 2) or rect
     if _catastro["provinces"] is None: _catastro["provinces"] = _atom_entries(CATASTRO_FEED)
     for _, feed, box, _ in _catastro["provinces"]:
         if not _overlaps(box, focus): continue
@@ -77,6 +76,20 @@ def catastro(rect):
             _catastro["loaded"].add(href)
             _load_catastro(href, crs, focus, title)
     return from_grid(_catastro["grid"], rect)
+
+def catastro_focus(rows, lat, lon):
+    """The box a point's Catastro municipalities are loaded for, None outside every Catastro row: each row's box padded
+    300 m, joined with every other row's it reaches through overlapping boxes (Madrid's with Getafe's and Alcobendas's,
+    2026-12-09). A municipality is loaded once, clipped to the first box it is asked for, so two overlapping rows that
+    each kept their own box would cut each other's municipality by whichever cell came first."""
+    boxes = [padded((b["lat"][0], b["lon"][0], b["lat"][1], b["lon"][1]), 300) for b in rows if b["fetch"] is catastro]
+    group = [x for x in boxes if x[0] <= lat <= x[2] and x[1] <= lon <= x[3]]
+    while group:
+        union = (min(x[0] for x in group), min(x[1] for x in group), max(x[2] for x in group), max(x[3] for x in group))
+        grown = [x for x in boxes if _overlaps(x, union)]
+        if len(grown) == len(group): return union
+        group = grown
+    return None
 
 def to_grid(grid, b):
     """A building into a run's grid, under every cell (index()) one of its vertices is in."""

@@ -67,6 +67,30 @@
     "boundary": "boundaries/amsterdam.geojson"
   },
   {
+    "city": "Amstelveen",
+    "streets": true,
+    "district": "Amstelveen (whole municipality)",
+    "box": [
+      52.2418,
+      4.7945,
+      52.3306,
+      4.9092
+    ],
+    "boundary": "boundaries/amstelveen.geojson"
+  },
+  {
+    "city": "Haarlem",
+    "streets": true,
+    "district": "Haarlem (whole municipality)",
+    "box": [
+      52.3389,
+      4.5995,
+      52.4286,
+      4.687
+    ],
+    "boundary": "boundaries/haarlem.geojson"
+  },
+  {
     "city": "Athens",
     "streets": true,
     "district": "Athens (whole municipality)",
@@ -194,6 +218,30 @@
       -3.5183
     ],
     "boundary": "boundaries/madrid.geojson"
+  },
+  {
+    "city": "Getafe",
+    "streets": true,
+    "district": "Getafe (whole municipality)",
+    "box": [
+      40.2663,
+      -3.7618,
+      40.335,
+      -3.57
+    ],
+    "boundary": "boundaries/getafe.geojson"
+  },
+  {
+    "city": "Alcobendas",
+    "streets": true,
+    "district": "Alcobendas (whole municipality)",
+    "box": [
+      40.5011,
+      -3.7016,
+      40.5889,
+      -3.5502
+    ],
+    "boundary": "boundaries/alcobendas.geojson"
   },
   {
     "city": "Melbourne",
@@ -544,6 +592,30 @@
       2.2284
     ],
     "boundary": "boundaries/barcelona.geojson"
+  },
+  {
+    "city": "L'Hospitalet de Llobregat",
+    "streets": true,
+    "district": "L'Hospitalet de Llobregat (whole municipality)",
+    "box": [
+      41.336,
+      2.0867,
+      41.3806,
+      2.1375
+    ],
+    "boundary": "boundaries/lhospitalet-de-llobregat.geojson"
+  },
+  {
+    "city": "Badalona",
+    "streets": true,
+    "district": "Badalona (whole municipality)",
+    "box": [
+      41.4261,
+      2.2109,
+      41.493,
+      2.27
+    ],
+    "boundary": "boundaries/badalona.geojson"
   },
   {
     "city": "Valencia",
@@ -999,6 +1071,30 @@
     "boundary": "boundaries/milan-whole.geojson"
   },
   {
+    "city": "Sesto San Giovanni",
+    "streets": true,
+    "district": "Sesto San Giovanni (whole municipality)",
+    "box": [
+      45.5174,
+      9.2055,
+      45.5565,
+      9.2717
+    ],
+    "boundary": "boundaries/sesto-san-giovanni.geojson"
+  },
+  {
+    "city": "Monza",
+    "streets": true,
+    "district": "Monza (whole municipality)",
+    "box": [
+      45.5532,
+      9.2269,
+      45.6327,
+      9.3243
+    ],
+    "boundary": "boundaries/monza.geojson"
+  },
+  {
     "city": "Lisbon",
     "streets": true,
     "district": "Lisbon (whole municipality + the old core)",
@@ -1009,6 +1105,30 @@
       -9.0899
     ],
     "boundary": "boundaries/lisbon.geojson"
+  },
+  {
+    "city": "Almada",
+    "streets": true,
+    "district": "Almada (whole municipality)",
+    "box": [
+      38.5503,
+      -9.263,
+      38.6885,
+      -9.1285
+    ],
+    "boundary": "boundaries/almada.geojson"
+  },
+  {
+    "city": "Oeiras",
+    "streets": true,
+    "district": "Oeiras (whole municipality)",
+    "box": [
+      38.6731,
+      -9.3297,
+      38.752,
+      -9.2112
+    ],
+    "boundary": "boundaries/oeiras.geojson"
   },
   {
     "city": "Rome",

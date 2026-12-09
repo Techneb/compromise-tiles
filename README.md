@@ -237,7 +237,7 @@ none, this says so rather than guessing.
 
 **Building footprints and heights**
 - France: IGN BD TOPO, Licence Ouverte 2.0.
-- Amsterdam, Rotterdam, The Hague, Utrecht: © 3DBAG by tudelft3d and 3DGI
+- Amsterdam, Rotterdam, The Hague, Utrecht, Amstelveen, Haarlem: © 3DBAG by tudelft3d and 3DGI
   (https://docs.3dbag.nl/en/copyright/), CC BY 4.0.
 - Berlin: Geoportal Berlin, Gebäudehöhen 2022, Datenlizenz Deutschland –
   Zero 2.0.
@@ -473,7 +473,8 @@ none, this says so rather than guessing.
 - Genoa: Regione Liguria, DB Geotopografico NC5 3D (CC BY 4.0).
 - Sofia: Sofiaplan, Сгради 18.12.2009 (licence not stated by the publisher).
 - Spain (Madrid, Seville, Barcelona, Valencia, Zaragoza, Málaga, Palma,
-  Las Palmas, Murcia, Alicante, Córdoba, Valladolid, Vigo, Gijón):
+  Las Palmas, Murcia, Alicante, Córdoba, Valladolid, Vigo, Gijón, L'Hospitalet de
+  Llobregat, Badalona, Getafe, Alcobendas):
   outlines and heights derived from the Dirección General del Catastro's
   INSPIRE Buildings service (INSPIRE access and use licence). A derived
   dataset, not cadastral information; the cadastre's own files are not
@@ -549,6 +550,16 @@ none, this says so rather than guessing.
   Saint-Sébastien-sur-Loire, Orvault, Cesson-Sévigné, Saint-Grégoire, Bruz,
   Castelnau-le-Lez, Lattes, Pérols, La Seyne-sur-Mer, Hyères, La Valette-du-Var:
   Etalab geo API (IGN Admin Express), Licence Ouverte 2.0.
+- L'Hospitalet de Llobregat, Badalona: Institut Cartogràfic i Geològic de Catalunya
+  (ICGC), Divisions administratives, municipis 1:5 000, CC BY 4.0.
+- Getafe, Alcobendas: Comunidad de Madrid, Divisiones Administrativas de la
+  Comunidad de Madrid (IDEM), CC BY 4.0.
+- Almada, Oeiras: Direção-Geral do Território, Carta Administrativa Oficial de
+  Portugal (CAOP 2025), CC BY 4.0.
+- Sesto San Giovanni, Monza: ISTAT, Confini delle unità amministrative a fini
+  statistici al 1° gennaio 2025, CC BY 4.0.
+- Amstelveen, Haarlem: CBS, Wijken en buurten 2025 (gemeenten, through PDOK),
+  CC BY 4.0.
 - San José (Costa Rica, `san-jose-cr.geojson`): © OpenStreetMap contributors,
   ODbL (the cantón's administrative boundary).
 - Thessaloníki: Δήμος Θεσσαλονίκης, δημοτικές κοινότητες (the municipality's
