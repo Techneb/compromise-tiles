@@ -1846,6 +1846,17 @@ from make_tiles import opening_hours
 assert opening_hours({"opening_hours": " Mo-Fr 18:00-02:00; PH off "}) == "Mo-Fr 18:00-02:00; PH off"
 assert opening_hours({}) is None and opening_hours({"opening_hours": "  "}) is None
 assert opening_hours({"opening_hours": "x" * 255}) == "x" * 255 and opening_hours({"opening_hours": "x" * 256}) is None
+# booking: the venue's own booking page, else its website when that is a booking site's; reservation as OSM has it.
+from make_tiles import booking
+assert booking({"reservation:website": " https://example.com/book ; https://other.example", "website": "https://www.thefork.fr/restaurant/x-r1"}) == {"booking": "https://example.com/book"}
+assert booking({"website:booking": "example.com/reserver", "reservation": "recommended"}) == {"booking": "https://example.com/reserver", "reservation": "recommended"}
+assert booking({"website:reservation": "http://example.com/r"}) == {"booking": "http://example.com/r"}
+for site in ("https://www.thefork.fr/restaurant/x-r1", "https://www.lafourchette.com/restaurant/x/1", "https://www.opentable.co.uk/r/x", "https://bookings.zenchef.com/results?rid=1"):
+    assert booking({"contact:website": site}) == {"booking": site}, site
+assert booking({"website": "https://example.com", "reservation": "no"}) == {"reservation": "no"}, "a plain website is no booking page"
+assert booking({"website": "https://notopentable.com/", "reservation": "members_only"}) == {}
+for bad in ("yes", "+33 1 23 45 67 89", "https://", "ftp://example.com/x", "https://user@example.com/", "https://example.com/" + "x" * 250, "mailto:a@example.com", "https://localhost/book"):
+    assert booking({"reservation:website": bad}) == {}, bad
 # The subtitle's tags ride short in venues/ tiles, left out when absent or not a yes.
 from make_tiles import details
 assert details({"cuisine": " Italian; pizza ;;burger;kebab", "sport": "soccer;rugby", "microbrewery": "yes", "live_music": "yes",
