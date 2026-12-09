@@ -310,6 +310,30 @@
     "boundary": "boundaries/lingolsheim.geojson"
   },
   {
+    "city": "Schiltigheim",
+    "streets": true,
+    "district": "Schiltigheim (whole commune)",
+    "box": [
+      48.598,
+      7.701,
+      48.6351,
+      7.8037
+    ],
+    "boundary": "boundaries/schiltigheim.geojson"
+  },
+  {
+    "city": "Bischheim",
+    "streets": true,
+    "district": "Bischheim (whole commune)",
+    "box": [
+      48.6082,
+      7.7179,
+      48.6403,
+      7.8028
+    ],
+    "boundary": "boundaries/bischheim.geojson"
+  },
+  {
     "city": "The Hague",
     "streets": true,
     "overture": true,

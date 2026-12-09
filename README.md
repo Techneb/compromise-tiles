@@ -543,7 +543,7 @@ none, this says so rather than guessing.
   UrbIS, Municipalities, CC0.
 - Vénissieux, Caluire-et-Cuire, Vaulx-en-Velin, Bron, Oullins-Pierre-Bénite, Roubaix,
   Tourcoing, Villeneuve-d'Ascq, Marcq-en-Barœul, Lambersart, Illkirch-Graffenstaden,
-  Lingolsheim, Saint-Martin-d'Hères, Échirolles, Meylan, Fontaine: Etalab geo API
+  Lingolsheim, Schiltigheim, Bischheim, Saint-Martin-d'Hères, Échirolles, Meylan, Fontaine: Etalab geo API
   (IGN Admin Express), Licence Ouverte 2.0.
 - San José (Costa Rica, `san-jose-cr.geojson`): © OpenStreetMap contributors,
   ODbL (the cantón's administrative boundary).
