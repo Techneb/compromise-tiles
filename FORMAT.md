@@ -153,3 +153,20 @@ areas flagged `"streets": true`. Each tile is an array of
   distinct stop sequence of the route's trips, `stops` the feed's stop names
   as written, `shape` its first trip's `shapes.txt` track as one run. The
   filters above apply alike.
+
+## events/
+
+What is on over the next days, on the same 1/25° cells and keys as `places/`
+(since 2026-12-09), rebuilt whole every night: a cell with no event has no
+file, and yesterday's file is replaced or removed. Each tile is an array of
+`{"id", "name", "start", "coordinate", "url", "source", "venue"?, "kind"?}`,
+sorted by `start` then `id`:
+
+- `start` is the event's start in UTC, `2026-12-10T19:00:00Z`. An event
+  with no set time, not on sale, or with no point for its venue is left out.
+- `coordinate` is the venue's point, `{"latitude", "longitude"}`; the event
+  is written in that point's cell only. `venue` is the venue's name.
+- `url` is the page to open for tickets, always `https://`.
+- `kind` is `music`, `sports`, `arts` or `film`, absent otherwise.
+- `source` names where the row comes from (`ticketmaster`). A reader skips
+  a row it cannot read, and new fields can appear in later builds.
