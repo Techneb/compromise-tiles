@@ -286,6 +286,54 @@
     "boundary": "boundaries/strasbourg.geojson"
   },
   {
+    "city": "Illkirch-Graffenstaden",
+    "streets": true,
+    "district": "Illkirch-Graffenstaden (whole commune)",
+    "box": [
+      48.4927,
+      7.6936,
+      48.5513,
+      7.7668
+    ],
+    "boundary": "boundaries/illkirch-graffenstaden.geojson"
+  },
+  {
+    "city": "Lingolsheim",
+    "streets": true,
+    "district": "Lingolsheim (whole commune)",
+    "box": [
+      48.539,
+      7.6605,
+      48.5696,
+      7.7069
+    ],
+    "boundary": "boundaries/lingolsheim.geojson"
+  },
+  {
+    "city": "Schiltigheim",
+    "streets": true,
+    "district": "Schiltigheim (whole commune)",
+    "box": [
+      48.598,
+      7.701,
+      48.6351,
+      7.8037
+    ],
+    "boundary": "boundaries/schiltigheim.geojson"
+  },
+  {
+    "city": "Bischheim",
+    "streets": true,
+    "district": "Bischheim (whole commune)",
+    "box": [
+      48.6082,
+      7.7179,
+      48.6403,
+      7.8028
+    ],
+    "boundary": "boundaries/bischheim.geojson"
+  },
+  {
     "city": "The Hague",
     "streets": true,
     "overture": true,
@@ -2435,6 +2483,66 @@
     "boundary": "boundaries/lille.geojson"
   },
   {
+    "city": "Roubaix",
+    "streets": true,
+    "district": "Roubaix (whole commune)",
+    "box": [
+      50.6687,
+      3.1511,
+      50.7087,
+      3.2174
+    ],
+    "boundary": "boundaries/roubaix.geojson"
+  },
+  {
+    "city": "Tourcoing",
+    "streets": true,
+    "district": "Tourcoing (whole commune)",
+    "box": [
+      50.693,
+      3.1186,
+      50.7491,
+      3.1968
+    ],
+    "boundary": "boundaries/tourcoing.geojson"
+  },
+  {
+    "city": "Villeneuve-d'Ascq",
+    "streets": true,
+    "district": "Villeneuve-d'Ascq (whole commune)",
+    "box": [
+      50.599,
+      3.1159,
+      50.6734,
+      3.2079
+    ],
+    "boundary": "boundaries/villeneuve-d-ascq.geojson"
+  },
+  {
+    "city": "Marcq-en-Bar\u0153ul",
+    "streets": true,
+    "district": "Marcq-en-Bar\u0153ul (whole commune)",
+    "box": [
+      50.6478,
+      3.0689,
+      50.7108,
+      3.1324
+    ],
+    "boundary": "boundaries/marcq-en-baroeul.geojson"
+  },
+  {
+    "city": "Lambersart",
+    "streets": true,
+    "district": "Lambersart (whole commune)",
+    "box": [
+      50.6354,
+      3.0024,
+      50.6722,
+      3.0473
+    ],
+    "boundary": "boundaries/lambersart.geojson"
+  },
+  {
     "city": "Nantes",
     "streets": true,
     "overture": true,
@@ -2487,6 +2595,54 @@
     "boundary": "boundaries/grenoble.geojson"
   },
   {
+    "city": "Saint-Martin-d'H\u00e8res",
+    "streets": true,
+    "district": "Saint-Martin-d'H\u00e8res (whole commune)",
+    "box": [
+      45.1591,
+      5.743,
+      45.1974,
+      5.7863
+    ],
+    "boundary": "boundaries/saint-martin-d-heres.geojson"
+  },
+  {
+    "city": "\u00c9chirolles",
+    "streets": true,
+    "district": "\u00c9chirolles (whole commune)",
+    "box": [
+      45.1278,
+      5.6888,
+      45.1605,
+      5.7408
+    ],
+    "boundary": "boundaries/echirolles.geojson"
+  },
+  {
+    "city": "Meylan",
+    "streets": true,
+    "district": "Meylan (whole commune)",
+    "box": [
+      45.1869,
+      5.7524,
+      45.2425,
+      5.8205
+    ],
+    "boundary": "boundaries/meylan.geojson"
+  },
+  {
+    "city": "Fontaine",
+    "streets": true,
+    "district": "Fontaine (whole commune)",
+    "box": [
+      45.182,
+      5.6508,
+      45.206,
+      5.7018
+    ],
+    "boundary": "boundaries/fontaine.geojson"
+  },
+  {
     "city": "Clermont-Ferrand",
     "streets": true,
     "overture": true,
@@ -2522,6 +2678,66 @@
       4.9213
     ],
     "boundary": "boundaries/villeurbanne.geojson"
+  },
+  {
+    "city": "V\u00e9nissieux",
+    "streets": true,
+    "district": "V\u00e9nissieux (whole commune)",
+    "box": [
+      45.6716,
+      4.8497,
+      45.7308,
+      4.9114
+    ],
+    "boundary": "boundaries/venissieux.geojson"
+  },
+  {
+    "city": "Caluire-et-Cuire",
+    "streets": true,
+    "district": "Caluire-et-Cuire (whole commune)",
+    "box": [
+      45.7787,
+      4.819,
+      45.8185,
+      4.8799
+    ],
+    "boundary": "boundaries/caluire-et-cuire.geojson"
+  },
+  {
+    "city": "Vaulx-en-Velin",
+    "streets": true,
+    "district": "Vaulx-en-Velin (whole commune)",
+    "box": [
+      45.7442,
+      4.8798,
+      45.8109,
+      4.9702
+    ],
+    "boundary": "boundaries/vaulx-en-velin.geojson"
+  },
+  {
+    "city": "Bron",
+    "streets": true,
+    "district": "Bron (whole commune)",
+    "box": [
+      45.718,
+      4.8867,
+      45.753,
+      4.9365
+    ],
+    "boundary": "boundaries/bron.geojson"
+  },
+  {
+    "city": "Oullins-Pierre-B\u00e9nite",
+    "streets": true,
+    "district": "Oullins-Pierre-B\u00e9nite (whole commune)",
+    "box": [
+      45.6915,
+      4.7784,
+      45.7246,
+      4.844
+    ],
+    "boundary": "boundaries/oullins-pierre-benite.geojson"
   },
   {
     "city": "Dijon",
