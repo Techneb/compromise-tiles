@@ -19,7 +19,7 @@ Tiles are served from `https://tiles.alephb.uk/tiles/<layer>/<key>.json`, gzippe
 |---|---|---|
 | ~200 m | `int(lat*500),int(lon*500)` | `buildings-v2/`, `terraces-v2/`, `sources/`, `streets/`, `numbers/` |
 | ~2 km (1/50°) | `int(lat*50),int(lon*50)` | `venues/` |
-| ~4 km (1/25°) | `int(lat*25),int(lon*25)` | `streets-main/`, `places/`, `boundaries/`, `transit/` |
+| ~4 km (1/25°) | `int(lat*25),int(lon*25)` | `streets-main/`, `places/`, `boundaries/`, `transit/`, `events/` |
 
 - `buildings-v2/`: building footprints with their heights.
 - `terraces-v2/`: outdoor seating from city permits.
@@ -28,6 +28,7 @@ Tiles are served from `https://tiles.alephb.uk/tiles/<layer>/<key>.json`, gzippe
 - `streets/`, `streets-main/` and `numbers/`: street lines, main roads only, and house-number ranges.
 - `places/` and `boundaries/`: neighbourhood names, points and outlines.
 - `transit/`: metro, tram, rail, bus and cable car lines with their stops (OpenStreetMap's routes, or a city's own GTFS feed where OpenStreetMap maps none or few).
+- `events/`: what is on over the next days, rebuilt every night.
 
 The street, place and transit layers exist only for the areas marked `"streets": true` in `cities.json`. A cell with nothing in a layer has no file there. [FORMAT.md](FORMAT.md) describes the rows of each layer, and [BUILDINGS.md](BUILDINGS.md) the building footprints.
 
