@@ -62,6 +62,9 @@ field as absent, and new fields can appear in later builds.
 
 - `name_en`, `name_fr`, `name_es` and `name_de` (since 2026-11-19) are OpenStreetMap's `name:en`, `name:fr`, `name:es` and
   `name:de`, each written only when it differs from `name`.
+- `booking` (since 2026-12-09) is the address of the venue's own booking page: OpenStreetMap's `reservation:website`,
+  `website:booking` or `website:reservation`, else its `website` or `contact:website` when that is a page on a booking
+  site. `reservation` is OpenStreetMap's `reservation` when it is `yes`, `required`, `recommended` or `no`.
 - A venue OpenStreetMap marks as closed is left out: `opening_hours` of `off` or `closed`, `disused=yes` or `abandoned=yes`,
   or a lifecycle prefix (`disused:`, `abandoned:`, `was:`, `demolished:`, `removed:`, `razed:`, `destroyed:`) on its own
   `amenity` value or its own `name`. A prefix on another amenity (`amenity=cafe` beside `disused:amenity=restaurant`) does
