@@ -1472,5 +1472,9 @@
   "picked": "2026-12-08",
   "combine": true,
   "skip": "wired 2026-12-08, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "permits/Lisbon": {
+  "key": "19358,-4572",
+  "picked": "2026-12-09"
  }
 }

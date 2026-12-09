@@ -105,6 +105,7 @@ none, this says so rather than guessing.
   by the publisher).
 - Basel: Kanton Basel-Stadt open data (Allmendbewilligungen), CC BY 4.0.
 - Geneva: Ville de Genève, « Données SITG » (accès libre).
+- Lisbon: Câmara Municipal de Lisboa, Quiosques e Bancas (food kiosks), CC0.
 - Vilnius: © 2014 Vilniaus miesto savivaldybė; © 2014 SĮ 'Vilniaus Planas'
   (licence not stated by the publisher).
 - Oslo: outdoor serving licences, Copyright Plan- og bygningsetaten i Oslo

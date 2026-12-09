@@ -799,6 +799,18 @@ assert len(got) == 3 and all(t["kind"] == "TERRASSE" and "name" not in t for t i
 assert permits(vienna, (48.226, 16.392, 48.227, 16.393))[0]["coordinate"] == {"latitude": 48.22605105, "longitude": 16.39227343}
 assert permits(vienna, (48.30, 16.20, 48.31, 16.21)) == [] and len(asked) == 1   # read once, cut to the cell
 assert "typeName=ogdwien:SCHANIGARTENOGD" in asked[0] and "bbox" not in asked[0] and "BBOX" not in asked[0]
+# Lisbon: the city's kiosks layer, food kiosks only (the where clause), unnamed, a polygon at its mean vertex.
+asked = []
+def lisbon_get(url, parse=None, **k):
+    asked.append(urllib.parse.unquote_plus(url))
+    return {"features": [] if asked[1:] else [{"type": "Feature", "properties": {"OBJECTID": 7}, "geometry": {"type": "Polygon",
+            "coordinates": [[[-9.1451, 38.7161], [-9.1449, 38.7161], [-9.1449, 38.7163], [-9.1451, 38.7163]]]}}]}
+patch(get=lisbon_get)
+lisbon = next(c for c in PERMIT_CITIES if c["city"] == "Lisbon")
+got = permits(lisbon, (38.716, -9.146, 38.718, -9.144))
+assert len(got) == 1 and got[0]["kind"] == "TERRASSE" and "name" not in got[0], got
+assert abs(got[0]["coordinate"]["latitude"] - 38.7162) < 1e-6 and abs(got[0]["coordinate"]["longitude"] + 9.145) < 1e-6, got
+assert "Equipamentos_EspacoPublico/FeatureServer/4/query" in asked[0] and "ACTIV_AUTORIZADA = 'Alimentar'" in asked[0], asked
 # Gothenburg: one ';' CSV with a BOM, read whole; a terrace where Serveringstyper lists Uteservering (alone or among
 # catering and tastings) and the public is served (alone or with closed companies); no outdoor serving, a closed
 # company and a row without a point dropped.

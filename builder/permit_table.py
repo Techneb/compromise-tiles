@@ -76,6 +76,11 @@ PERMIT_CITIES = [
     row("Vilnius", "", "gis.vplanas.lt/arcgis/rest/services", "Interaktyvus_zemelapis/Zalias_Vilnius/MapServer/76", "Imone", [],
         (54.57, 54.83), (25.02, 25.48), shape="arcgis", filter="Leid_galioj IS NULL OR Leid_galioj >= CURRENT_TIMESTAMP",
         clean="vilnius"),
+    # Lisbon (2026-12-09): the city publishes no esplanada register; its kiosks layer (CC0) is the one municipal
+    # record of open-air serving. Food kiosks only (ACTIV_AUTORIZADA "Alimentar", 51 of 373; the rest sell
+    # newspapers, flowers, tickets): a kiosk serves outside by nature. Unnamed (addresses only), polygons at their mean vertex.
+    row("Lisbon", "", "services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services", "Equipamentos_EspacoPublico/FeatureServer/4",
+        "", [], (38.69, 38.80), (-9.23, -9.09), shape="arcgis", filter="ACTIV_AUTORIZADA = 'Alimentar'"),
     # MapServer WFS, UTM 32N only: serving licences, a terrace where outdoor hours (UTE_TID) are set.
     row("Oslo", "", "od2.pbe.oslo.kommune.no/cgi-bin/wms", "skjenkebevilling_punkt", "OBJEKTNAVN", [],
         (59.81, 60.00), (10.62, 10.95), shape="oslo"),
