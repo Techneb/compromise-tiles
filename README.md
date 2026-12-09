@@ -442,7 +442,7 @@ none, this says so rather than guessing.
 - San Salvador: Ministerio de Turismo (MITUR), Altura de las edificaciones, made by
   Asociación Temporal Suma Cotrans City Plan ("Propiedad absoluta del Ministerio de
   Turismo"; no licence stated, credited to the publisher), the historic centre only.
-- Brussels: paradigm.brussels, UrbIS-Buildings3D (CC0).
+- Brussels and the Region's 18 other communes: paradigm.brussels, UrbIS-Buildings3D (CC0).
 - Seattle: City of Seattle, Building Outlines 2015 (licence not stated by the publisher),
   with the U.S. Geological Survey's 3D Elevation Program (public domain), combined with
   OpenStreetMap's footprints.
@@ -511,6 +511,9 @@ none, this says so rather than guessing.
   elementari; `florence.geojson`, the tiled area's, stays OpenStreetMap's,
   ODbL): Comune di Firenze, aree elementari 2021, Creative Commons Attribuzione
   4.0 Internazionale (CC-BY 4.0).
+- Brussels's heights row (`brussels-region.geojson`, the Brussels-Capital Region; the
+  tiled area's `brussels.geojson` stays the City's): paradigm.brussels, UrbIS, Municipalities,
+  CC0, merged with the City's outline.
 - Madrid, Valencia, Las Palmas and Vigo, for their Catastro rows since
   2026-12-08 (the tiled areas' own outlines, `madrid.geojson`,
   `valencia.geojson`, `las-palmas.geojson`, `vigo.geojson`): © OpenStreetMap
@@ -534,6 +537,10 @@ none, this says so rather than guessing.
   Saint-Orens-de-Gameville: Toulouse Métropole, Communes, Licence Ouverte v2.0
   (Etalab).
 - Ramonville-Saint-Agne: Etalab geo API (IGN Admin Express), Licence Ouverte 2.0.
+- Anderlecht, Auderghem, Berchem-Sainte-Agathe, Etterbeek, Evere, Forest, Ganshoren, Ixelles,
+  Jette, Koekelberg, Molenbeek-Saint-Jean, Saint-Gilles, Saint-Josse-ten-Noode, Schaerbeek,
+  Uccle, Watermael-Boitsfort, Woluwe-Saint-Lambert, Woluwe-Saint-Pierre: paradigm.brussels,
+  UrbIS, Municipalities, CC0.
 - San José (Costa Rica, `san-jose-cr.geojson`): © OpenStreetMap contributors,
   ODbL (the cantón's administrative boundary).
 - Thessaloníki: Δήμος Θεσσαλονίκης, δημοτικές κοινότητες (the municipality's

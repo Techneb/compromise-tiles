@@ -328,7 +328,9 @@ CITY_BUILDINGS = [
     # Brussels: UrbIS-Buildings3D's LoD2 solids (CC0), the city's own footprints; the Town Hall's tower reads 93 m.
     # Seattle: Building Outlines 2015's roof apex less the 3DEP ground (licence not stated: credited to the City),
     # combined with OSM's footprints: the outlines are 2015's, OSM's are newer.
-    building_row("Brussels", (50.7963, 50.9139), (4.3137, 4.4371), boundary=boundary("brussels"), fetch=urbis),
+    # UrbIS covers the whole Region: since 2026-12-09 the row holds its 19 communes (brussels-region.geojson, UrbIS's
+    # Municipalities merged with the City's own outline), each tiled by its own entry, all under the one "Brussels" credit.
+    building_row("Brussels", (50.7636, 50.9139), (4.2437, 4.4823), boundary=boundary("brussels-region"), fetch=urbis),
     building_row("Seattle", (47.4956, 47.7342), (-122.436, -122.2359), boundary=boundary("seattle"), combine="metres", fetch=seattle),
     # Virginia Beach: the City's own outlines, HEIGHT_HIGHEST (feet above NAVD88) less the 3DEP ground (warranty
     # disclaimer only: credited to the City). The box is the layer's extent and the city's (2026-12-08, the whole city
