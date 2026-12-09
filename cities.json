@@ -2125,6 +2125,78 @@
     "boundary": "boundaries/bordeaux.geojson"
   },
   {
+    "city": "M\u00e9rignac",
+    "streets": true,
+    "district": "M\u00e9rignac (whole commune)",
+    "box": [
+      44.7997,
+      -0.7571,
+      44.8628,
+      -0.6068
+    ],
+    "boundary": "boundaries/merignac.geojson"
+  },
+  {
+    "city": "Pessac",
+    "streets": true,
+    "district": "Pessac (whole commune)",
+    "box": [
+      44.7494,
+      -0.7591,
+      44.8227,
+      -0.6029
+    ],
+    "boundary": "boundaries/pessac.geojson"
+  },
+  {
+    "city": "Talence",
+    "streets": true,
+    "district": "Talence (whole commune)",
+    "box": [
+      44.7868,
+      -0.6112,
+      44.8254,
+      -0.5725
+    ],
+    "boundary": "boundaries/talence.geojson"
+  },
+  {
+    "city": "B\u00e8gles",
+    "streets": true,
+    "district": "B\u00e8gles (whole commune)",
+    "box": [
+      44.7832,
+      -0.574,
+      44.8229,
+      -0.523
+    ],
+    "boundary": "boundaries/begles.geojson"
+  },
+  {
+    "city": "Le Bouscat",
+    "streets": true,
+    "district": "Le Bouscat (whole commune)",
+    "box": [
+      44.8531,
+      -0.631,
+      44.8768,
+      -0.5757
+    ],
+    "boundary": "boundaries/le-bouscat.geojson"
+  },
+  {
+    "city": "Cenon",
+    "streets": true,
+    "district": "Cenon (whole commune)",
+    "box": [
+      44.8422,
+      -0.5415,
+      44.8683,
+      -0.5031
+    ],
+    "boundary": "boundaries/cenon.geojson"
+  },
+  {
     "city": "Krak\u00f3w",
     "streets": true,
     "overture": true,
@@ -2556,6 +2628,54 @@
     "boundary": "boundaries/nantes.geojson"
   },
   {
+    "city": "Saint-Herblain",
+    "streets": true,
+    "district": "Saint-Herblain (whole commune)",
+    "box": [
+      47.1907,
+      -1.6774,
+      47.2585,
+      -1.5838
+    ],
+    "boundary": "boundaries/saint-herblain.geojson"
+  },
+  {
+    "city": "Rez\u00e9",
+    "streets": true,
+    "district": "Rez\u00e9 (whole commune)",
+    "box": [
+      47.1486,
+      -1.5965,
+      47.1981,
+      -1.5181
+    ],
+    "boundary": "boundaries/reze.geojson"
+  },
+  {
+    "city": "Saint-S\u00e9bastien-sur-Loire",
+    "streets": true,
+    "district": "Saint-S\u00e9bastien-sur-Loire (whole commune)",
+    "box": [
+      47.1867,
+      -1.5311,
+      47.2264,
+      -1.4735
+    ],
+    "boundary": "boundaries/saint-sebastien-sur-loire.geojson"
+  },
+  {
+    "city": "Orvault",
+    "streets": true,
+    "district": "Orvault (whole commune)",
+    "box": [
+      47.2392,
+      -1.6629,
+      47.3097,
+      -1.5762
+    ],
+    "boundary": "boundaries/orvault.geojson"
+  },
+  {
     "city": "Nice",
     "streets": true,
     "overture": true,
@@ -2580,6 +2700,42 @@
       3.9413
     ],
     "boundary": "boundaries/montpellier.geojson"
+  },
+  {
+    "city": "Castelnau-le-Lez",
+    "streets": true,
+    "district": "Castelnau-le-Lez (whole commune)",
+    "box": [
+      43.6184,
+      3.8858,
+      43.656,
+      3.9368
+    ],
+    "boundary": "boundaries/castelnau-le-lez.geojson"
+  },
+  {
+    "city": "Lattes",
+    "streets": true,
+    "district": "Lattes (whole commune)",
+    "box": [
+      43.5382,
+      3.8476,
+      43.5957,
+      3.9504
+    ],
+    "boundary": "boundaries/lattes.geojson"
+  },
+  {
+    "city": "P\u00e9rols",
+    "streets": true,
+    "district": "P\u00e9rols (whole commune)",
+    "box": [
+      43.538,
+      3.9297,
+      43.5839,
+      3.9727
+    ],
+    "boundary": "boundaries/perols.geojson"
   },
   {
     "city": "Grenoble",
@@ -2778,6 +2934,42 @@
     "boundary": "boundaries/rennes.geojson"
   },
   {
+    "city": "Cesson-S\u00e9vign\u00e9",
+    "streets": true,
+    "district": "Cesson-S\u00e9vign\u00e9 (whole commune)",
+    "box": [
+      48.0866,
+      -1.6367,
+      48.1605,
+      -1.5503
+    ],
+    "boundary": "boundaries/cesson-sevigne.geojson"
+  },
+  {
+    "city": "Saint-Gr\u00e9goire",
+    "streets": true,
+    "district": "Saint-Gr\u00e9goire (whole commune)",
+    "box": [
+      48.1327,
+      -1.7239,
+      48.1869,
+      -1.6391
+    ],
+    "boundary": "boundaries/saint-gregoire.geojson"
+  },
+  {
+    "city": "Bruz",
+    "streets": true,
+    "district": "Bruz (whole commune)",
+    "box": [
+      47.9795,
+      -1.7855,
+      48.0686,
+      -1.7084
+    ],
+    "boundary": "boundaries/bruz.geojson"
+  },
+  {
     "city": "Reims",
     "streets": true,
     "overture": true,
@@ -2966,6 +3158,18 @@
       5.9874
     ],
     "boundary": "boundaries/toulon.geojson"
+  },
+  {
+    "city": "La Valette-du-Var",
+    "streets": true,
+    "district": "La Valette-du-Var (whole commune)",
+    "box": [
+      43.1231,
+      5.9528,
+      43.1737,
+      6.0257
+    ],
+    "boundary": "boundaries/la-valette-du-var.geojson"
   },
   {
     "city": "Orl\u00e9ans",
