@@ -2488,3 +2488,19 @@ _store.published_items = lambda layer, key, bust=False: _asked.append((layer, bu
 assert _store.published_source(Cell(1, 2)) == {"built": "x"} and _asked == [("sources", True)], _asked
 _store.published_items = _real
 print("ok (sources past the cache)")
+
+# 2026-12-09: seven more Toulouse-area communes, each tiled whole by its own entry (owner): six of Toulouse Métropole and
+# Ramonville-Saint-Agne (Sicoval). Each box holds its outline, and each mairie is in its own commune's outline only.
+suburbs = {"Colomiers": (43.6109, 1.3348), "Tournefeuille": (43.5828, 1.3466), "Blagnac": (43.6348, 1.3973),
+           "Cugnaux": (43.5371, 1.345), "Balma": (43.6058, 1.5), "Ramonville-Saint-Agne": (43.5463, 1.4754),
+           "Saint-Orens-de-Gameville": (43.5519, 1.5339)}
+around = ("Toulouse", "L'Union", "Quint-Fonsegrives", *suburbs)
+entries = {e["city"]: e for e in json.load(open("cities.json")) if e["city"] in around}
+shapes = {city: json.load(open(e["boundary"])) for city, e in entries.items()}
+for city in suburbs:
+    e = entries[city]
+    s, w, n, e_ = bounds(shapes[city])
+    assert e["box"][0] <= s and e["box"][1] <= w and n <= e["box"][2] and e_ <= e["box"][3], city
+for city, (lat, lon) in suburbs.items():
+    assert [c for c in shapes if contains(shapes[c], lat, lon)] == [city], city
+print("ok (Toulouse's suburbs)")

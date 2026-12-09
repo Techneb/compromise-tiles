@@ -336,6 +336,90 @@
     "boundary": "boundaries/quint-fonsegrives.geojson"
   },
   {
+    "city": "Colomiers",
+    "streets": true,
+    "district": "Colomiers (whole commune)",
+    "box": [
+      43.5892,
+      1.2822,
+      43.634,
+      1.3668
+    ],
+    "boundary": "boundaries/colomiers.geojson"
+  },
+  {
+    "city": "Tournefeuille",
+    "streets": true,
+    "district": "Tournefeuille (whole commune)",
+    "box": [
+      43.5543,
+      1.2905,
+      43.595,
+      1.3771
+    ],
+    "boundary": "boundaries/tournefeuille.geojson"
+  },
+  {
+    "city": "Blagnac",
+    "streets": true,
+    "district": "Blagnac (whole commune)",
+    "box": [
+      43.6154,
+      1.3473,
+      43.6666,
+      1.4067
+    ],
+    "boundary": "boundaries/blagnac.geojson"
+  },
+  {
+    "city": "Cugnaux",
+    "streets": true,
+    "district": "Cugnaux (whole commune)",
+    "box": [
+      43.5275,
+      1.311,
+      43.5618,
+      1.3753
+    ],
+    "boundary": "boundaries/cugnaux.geojson"
+  },
+  {
+    "city": "Balma",
+    "streets": true,
+    "district": "Balma (whole commune)",
+    "box": [
+      43.5798,
+      1.4798,
+      43.6419,
+      1.5276
+    ],
+    "boundary": "boundaries/balma.geojson"
+  },
+  {
+    "city": "Ramonville-Saint-Agne",
+    "streets": true,
+    "district": "Ramonville-Saint-Agne (whole commune)",
+    "box": [
+      43.5302,
+      1.4547,
+      43.5573,
+      1.5022
+    ],
+    "boundary": "boundaries/ramonville-saint-agne.geojson"
+  },
+  {
+    "city": "Saint-Orens-de-Gameville",
+    "streets": true,
+    "district": "Saint-Orens-de-Gameville (whole commune)",
+    "box": [
+      43.5305,
+      1.5062,
+      43.5795,
+      1.5602
+    ],
+    "boundary": "boundaries/saint-orens-de-gameville.geojson"
+  },
+  {
     "city": "Turin",
     "streets": true,
     "overture": true,
