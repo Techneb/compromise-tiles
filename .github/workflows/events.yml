@@ -1,5 +1,5 @@
 # Nightly events tiles (events.py): what is on over the next days, from Ticketmaster's Discovery API, for the
-# cities named in the repository variable EVENTS_CITIES (comma-separated names of cities.json; default Paris).
+# cities named in the repository variable EVENTS_CITIES (comma-separated names of cities.json; default Paris and London).
 # Secret: TICKETMASTER_KEY: without it the run says so and stops, green. The tile store's as tiles.yml.
 # The whole layer is rebuilt and synced with --delete, so an event gone from the API leaves the store within a day;
 # a failed request fails the build step and nothing is uploaded. Public repo, standard runner: no minutes are billed.
@@ -41,7 +41,7 @@ jobs:
         if: steps.secrets.outputs.key == 'true'
         env:
           TICKETMASTER_KEY: ${{ secrets.TICKETMASTER_KEY }}
-          CITIES: ${{ vars.EVENTS_CITIES || 'Paris' }}
+          CITIES: ${{ vars.EVENTS_CITIES || 'Paris,London' }}
         run: |
           python3 test_events.py
           python3 events.py build --out out --only "$CITIES" | tee -a "$GITHUB_STEP_SUMMARY"
