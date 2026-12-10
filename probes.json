@@ -185,16 +185,16 @@
   "combine": true
  },
  "buildings/Amstelveen": {
-  "key": "26151,2429",
-  "picked": "2026-12-09",
+  "key": "26154,2427",
+  "picked": "2026-12-10",
   "licence": {
    "kind": "wfs",
    "url": "https://data.3dbag.nl/api/BAG3D/wfs?service=WFS&request=GetCapabilities"
   }
  },
  "buildings/Haarlem": {
-  "key": "26190,2318",
-  "picked": "2026-12-09",
+  "key": "26207,2326",
+  "picked": "2026-12-10",
   "licence": {
    "kind": "wfs",
    "url": "https://data.3dbag.nl/api/BAG3D/wfs?service=WFS&request=GetCapabilities"
@@ -322,24 +322,24 @@
   "picked": "2026-10-04"
  },
  "buildings/Getafe": {
-  "key": "20154,-1866",
-  "picked": "2026-12-09"
+  "key": "20149,-1871",
+  "picked": "2026-12-10"
  },
  "buildings/Alcobendas": {
-  "key": "20268,-1818",
-  "picked": "2026-12-09"
+  "key": "20261,-1821",
+  "picked": "2026-12-10"
  },
  "buildings/Seville": {
   "key": "18694,-2996",
   "picked": "2026-10-04"
  },
  "buildings/L'Hospitalet de Llobregat": {
-  "key": "20679,1049",
-  "picked": "2026-12-09"
+  "key": "20685,1060",
+  "picked": "2026-12-10"
  },
  "buildings/Badalona": {
-  "key": "20725,1123",
-  "picked": "2026-12-09"
+  "key": "20725,1125",
+  "picked": "2026-12-10"
  },
  "buildings/Barcelona": {
   "key": "20687,1061",
