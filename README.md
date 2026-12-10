@@ -546,6 +546,11 @@ none, this says so rather than guessing.
   Tourcoing, Villeneuve-d'Ascq, Marcq-en-Barœul, Lambersart, Illkirch-Graffenstaden,
   Lingolsheim, Schiltigheim, Bischheim, Saint-Martin-d'Hères, Échirolles, Meylan, Fontaine: Etalab geo API
   (IGN Admin Express), Licence Ouverte 2.0.
+- Ostwald, Hœnheim, Souffelweyersheim, Geispolsheim, Eckbolsheim, Vendenheim, Eschau, La Wantzenau,
+  Oberhausbergen, Fegersheim, Mundolsheim, Reichstett, Plobsheim, Wolfisheim, Holtzheim, Lampertheim,
+  Lipsheim, Achenheim, Oberschaeffolsheim, Entzheim, Mittelhausbergen, Hangenbieten, Niederhausbergen,
+  Blaesheim, Eckwersheim, Breuschwickersheim, Kolbsheim, Osthoffen: Etalab geo API (IGN Admin Express),
+  Licence Ouverte 2.0.
 - Mérignac, Pessac, Talence, Bègles, Le Bouscat, Cenon, Saint-Herblain, Rezé,
   Saint-Sébastien-sur-Loire, Orvault, Cesson-Sévigné, Saint-Grégoire, Bruz,
   Castelnau-le-Lez, Lattes, Pérols, La Seyne-sur-Mer, Hyères, La Valette-du-Var:
