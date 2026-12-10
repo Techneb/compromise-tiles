@@ -329,16 +329,18 @@ def do_sources(cells, out, failures):
     A tile that names its source and does not say "survey" (built before 2026-12-08) gets it: from the name where
     the name decides (a survey's, or OSM where no survey holds the cell), with nothing fetched; a tile named OSM
     in a survey's cell is asked again as above, when the published tile is this build's (an older one is rebuilt
-    by the next buildings run, which says it)."""
+    by the next buildings run, which says it). A tile an earlier layer of this run wrote in `out` (terraces' permits)
+    is read over its published entry, not in place of it (London, 2026-12-10)."""
     if not store.STORE:
         failures += [(c.key, "sources", "no --store to read the published tiles from") for c in cells]; return
-    published = published_sources(out, cells)
+    published = published_sources(out, cells, every=True)   # a layer before this one may have written the cell's tile
     for c in cells:
         if isinstance(published.get(c.key), SourceError): failures.append((c.key, "sources", str(published[c.key])))
     tiled = [c for c in cells if isinstance(published.get(c.key), dict) and published[c.key]]
-    need = [c for c in tiled if "buildings" not in published[c.key]]
+    entries = {c.key: (local or [published[c.key]])[0] for c in tiled for local in [read(path(out, "sources", c))]}
+    need = [c for c in tiled if "buildings" not in entries[c.key]]
     for c in tiled:
-        entry = published[c.key]
+        entry = entries[c.key]
         if "survey" in entry or "buildings" not in entry: continue
         if entry["buildings"] != "OSM": note_sources(out, c, published, survey=from_survey(entry["buildings"]))
         elif building_source(c) not in SURVEY: note_sources(out, c, published, survey=False)
