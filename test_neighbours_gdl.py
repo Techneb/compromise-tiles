@@ -27,3 +27,9 @@ counts = {c["city"]: c for c in json.load(open("counts-cities.json")) if c["city
 assert {city: (c["lat"], c["lon"]) for city, c in counts.items()} == halls and {c["country"] for c in counts.values()} == {"Mexico"}
 print("ok (Guadalajara and San Pedro Tlaquepaque)")
 
+# Heights: Google's Open Buildings 2.5D raster, as Zapopan's, one row each held to its outline, under its own name.
+for city in halls:
+    cells = clip(cells_in(*entries[city]["box"]), shapes[city])
+    assert cells and {building_source(c) for c in cells} == {city}, city
+    assert CREDIT[city] == "GoogleOpenBuildings", city
+print("ok (their heights)")
