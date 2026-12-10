@@ -10,7 +10,7 @@ from builder.buildings_vector import mississauga, PALERMO_CTC
 from builder.overture import overture_heights
 from builder.open_buildings import open_buildings
 from builder.buildings_measured import auckland, austria, beer_sheva, belfast, czechia, flanders, florence, lidar, naples, scotland, seattle, virginia_beach, wales, washington_dc, yarra
-from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_BURNABY, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_QUEBEC, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
+from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_BURNABY, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_QC_PARTIE_NO, NRCAN_QUEBEC, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
 
 def building_row(name, lat, lon, fetch, osm_on_error=False, boundary=None, combine=None, credit=None):
     """`credit`: the name sources/ gives the row's heights, when not the city's (a shared source such as Overture's)."""
@@ -621,7 +621,13 @@ CITY_BUILDINGS = [
     # Montréal: NRCan's Autobuilding_QC_VILLE_MONTREAL (the 2015 municipal lidar, Open Government Licence – Canada):
     # heightmax on 227,310 of 227,327 footprints, -1 on the rest (the flagged guess). The box is the file's extent,
     # which reaches Pont-Viau across the Rivière des Prairies; held to the agglomeration (montreal.geojson: the island,
-    # the villes liées included, which the file covers like the arrondissements), so Laval and Longueuil stay OSM.
+    # the villes liées included, which the file covers like the arrondissements), so Laval and Longueuil take none of its cells.
+    # 2026-12-10 (owner): Laval, tiled whole, on NRCan's file of the 2017-18 lidar north and east of Montréal ("600017-31
+    # Partie NO", Open Government Licence – Canada: every 0.01° square of Laval holds footprints but its eastern farmland,
+    # all with heights), held to its census subdivision; before Montréal's row, whose box holds it. Longueuil has no row:
+    # that file holds four fifths of it, the rest another file's.
+    building_row("Laval", (45.5121, 45.6996), (-73.8902, -73.5291), boundary=boundary("laval"),
+                 fetch=geopackage(NRCAN_QC_PARTIE_NO, "heightmax")),
     building_row("Montréal", (45.3933, 45.7044), (-73.9762, -73.4732), boundary=boundary("montreal"),
                  fetch=geopackage(NRCAN_MONTREAL, "heightmax")),
     # Ottawa (2026-12-06): NRCan's Ottawa–Gatineau 2020 file (the municipal lidar of April–May 2020, Open Government

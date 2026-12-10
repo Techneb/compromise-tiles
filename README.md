@@ -310,7 +310,7 @@ none, this says so rather than guessing.
 - Bangkok: Bangkok Metropolitan Administration, City Planning and Urban
   Development Department, CPUD Basemap 2568, buildings (อาคาร) (licence not stated
   by the publisher).
-- Vaughan, Toronto, Montréal, Markham, Hamilton, London (Ontario), Winnipeg, Québec, Halifax, Ottawa, Burnaby: Natural Resources Canada, Automatically
+- Vaughan, Toronto, Montréal, Markham, Hamilton, London (Ontario), Winnipeg, Québec, Halifax, Ottawa, Burnaby, Laval: Natural Resources Canada, Automatically
   Extracted Buildings. Contains information licensed under the Open
   Government Licence – Canada.
 - Bogotá: Unidad Administrativa Especial de Catastro Distrital – UAECD

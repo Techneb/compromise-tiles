@@ -50,11 +50,13 @@ print(f"ok (the {len(new)} North American neighbours)")
 
 # Heights (2026-12-10): a row of its own, named for its credit and held to its outline, only where the source was
 # checked to cover the whole municipality by sampling its cells: USA Structures (Atlanta's and Miami's, national) and
-# NRCan's Automatically Extracted Buildings (the Burnaby file, its own; Vancouver's row is the City's 2009 survey).
+# NRCan's Automatically Extracted Buildings (Burnaby's own file, Vancouver's row being the City's 2009 survey; Laval on
+# the 2017-18 lidar file "600017-31 Partie NO", Montréal's file reaching only Pont-Viau, Longueuil's left to OSM as that
+# file holds four fifths of it).
 # Every other neighbour stays on OSM's heights, whatever row a parent's unbounded box would lend its cells.
 from make_tiles import building_source, cells_in, clip, CREDIT
 from builder.buildings_table import CITY_BUILDINGS, usa_structures
-rows = {"Miami Beach": "Miami", "Coral Gables": "Miami", "Decatur": "Atlanta", "Burnaby": "Vancouver"}
+rows = {"Miami Beach": "Miami", "Coral Gables": "Miami", "Decatur": "Atlanta", "Burnaby": "Vancouver", "Laval": "Montréal"}
 named = [r["city"] for r in CITY_BUILDINGS]
 assert len(named) == len(set(named))
 for city, parent in rows.items():
