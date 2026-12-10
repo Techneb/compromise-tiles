@@ -65,6 +65,19 @@ assert read(path(out, "sources", t)) == [{"buildings": "Overture+OSM", "survey":
 assert not os.path.exists(path(out, "sources", r)) and not os.path.exists(path(out, "sources", s))
 assert sorted(set(fetched)) == ["Berlin", "OSM"] and not os.path.isdir(os.path.join(out, "buildings"))
 
+# A terraces layer before it in the same run (London, run 48605928395): its tiles in `out` do not hide the published
+# entries from the sources layer, which still says "survey" over them; a never-built cell stays without a source.
+out = tempfile.mkdtemp()
+published = mt.published_sources(out, [a, c, p, q])
+for x in (a, c, p, q): mt.note_sources(out, x, published, permits="London")
+failures = []
+mt.do_sources([a, c, p, q], out, failures)
+assert failures == []
+assert read(path(out, "sources", a)) == [{"buildings": "OSM", "permits": "London", "survey": False}], read(path(out, "sources", a))
+assert read(path(out, "sources", p)) == [{"buildings": "Berlin", "permits": "London", "built": mt.built_stamp(p), "survey": True}], read(path(out, "sources", p))
+assert read(path(out, "sources", q)) == [{"buildings": "OSM", "built": mt.built_stamp(q), "permits": "London", "survey": True}], read(path(out, "sources", q))
+assert read(path(out, "sources", c)) == [{"permits": "London"}]
+
 # No store: the sources layer fails its cells rather than writing half a tile.
 failures = []; patch(STORE=None)
 mt.do_sources([b], tempfile.mkdtemp(), failures)

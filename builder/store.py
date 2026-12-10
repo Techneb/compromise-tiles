@@ -69,10 +69,10 @@ def published_source(cell):
     if isinstance(items, SourceError): return items
     return items[0] if items and isinstance(items[0], dict) else {}
 
-def published_sources(out, cells):
+def published_sources(out, cells, every=False):
     """{key: published entry or SourceError} for the cells with no sources/ tile in `out` yet
-    (a tile there already holds them); {} without a store."""
-    todo = [c for c in cells if STORE and read(path(out, "sources", c)) is None]
+    (a tile there already holds them), or for every cell with every=True; {} without a store."""
+    todo = [c for c in cells if STORE and (every or read(path(out, "sources", c)) is None)]
     if not todo: return {}
     with concurrent.futures.ThreadPoolExecutor(STORE_THREADS) as pool:
         return dict(zip((c.key for c in todo), pool.map(published_source, todo)))
