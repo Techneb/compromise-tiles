@@ -47,3 +47,23 @@ counts = {c["city"]: c for c in json.load(open("counts-cities.json")) if c["city
 assert {city: (c["lat"], c["lon"]) for city, c in counts.items()} == new
 assert {c["country"] for city, c in counts.items() if city in ("Laval", "Longueuil", "Burnaby")} == {"Canada"}
 print(f"ok (the {len(new)} North American neighbours)")
+
+# Heights (2026-12-10): a row of its own, named for its credit and held to its outline, only where the source was
+# checked to cover the whole municipality by sampling its cells: USA Structures (Atlanta's and Miami's, national) and
+# NRCan's Automatically Extracted Buildings (the Burnaby file, its own; Vancouver's row is the City's 2009 survey).
+# Every other neighbour stays on OSM's heights, whatever row a parent's unbounded box would lend its cells.
+from make_tiles import building_source, cells_in, clip, CREDIT
+from builder.buildings_table import CITY_BUILDINGS, usa_structures
+rows = {"Miami Beach": "Miami", "Coral Gables": "Miami", "Decatur": "Atlanta", "Burnaby": "Vancouver"}
+named = [r["city"] for r in CITY_BUILDINGS]
+assert len(named) == len(set(named))
+for city, parent in rows.items():
+    row = next(r for r in CITY_BUILDINGS if r["city"] == city)
+    assert row["boundary"] == shapes[city] and CREDIT[city] == city, city
+    assert named.index(city) < named.index(parent), city
+    cells = clip(cells_in(*entries[city]["box"]), shapes[city])
+    assert cells and {building_source(c) for c in cells} == {city}, city
+assert all(next(r for r in CITY_BUILDINGS if r["city"] == c)["fetch"] is usa_structures for c in ("Miami Beach", "Coral Gables", "Decatur"))
+for city in set(new) - set(rows):
+    assert city not in named, city
+print("ok (their heights rows)")
