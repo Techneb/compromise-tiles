@@ -554,6 +554,28 @@ none, this says so rather than guessing.
   Lipsheim, Achenheim, Oberschaeffolsheim, Entzheim, Mittelhausbergen, Hangenbieten, Niederhausbergen,
   Blaesheim, Eckwersheim, Breuschwickersheim, Kolbsheim, Osthoffen: Etalab geo API (IGN Admin Express),
   Licence Ouverte 2.0.
+- Savigny-sur-Orge, Saint-Jean, Villeneuve-Tolosane, Saint-Étienne-du-Rouvray, Maromme, Ploemeur,
+  Villenave-d'Ornon, Saint-Médard-en-Jalles, Gradignan, Lormont, Eysines, Bruges, Floirac, Blanquefort,
+  Le Haillan, Aubagne, Les Pennes-Mirabeau, Allauch, Fos-sur-Mer, Septèmes-les-Vallons, Plan-de-Cuques,
+  Wattrelos, Loos, La Madeleine, Mons-en-Barœul, Wasquehal, Croix, Ronchin, Faches-Thumesnil, Hem,
+  Wattignies, Roncq, Lys-lez-Lannoy, Mouvaux, Saint-André-lez-Lille, Marquette-lez-Lille,
+  Neuville-en-Ferrain, Vertou, Couëron, Carquefou, La Chapelle-sur-Erdre, Bouguenais,
+  Sainte-Luce-sur-Loire, Saint-Laurent-du-Var, La Trinité, Juvignac, Saint-Jean-de-Védas,
+  Villeneuve-lès-Maguelone, Saint-Égrève, Seyssinet-Pariset, Sassenage, Le Pont-de-Claix, Eybens,
+  Cournon-d'Auvergne, Chamalières, Beaumont, Aubière, Gerzat, Vandœuvre-lès-Nancy, Laxou,
+  Villers-lès-Nancy, Maxéville, Saint-Priest, Rillieux-la-Pape, Décines-Charpieu, Tassin-la-Demi-Lune,
+  Sainte-Foy-lès-Lyon, Saint-Genis-Laval, Saint-Fons, Écully, Francheville, Corbas, Chassieu, Feyzin,
+  Chenôve, Talant, Chevigny-Saint-Sauveur, Montivilliers, Saint-Jacques-de-la-Lande, Betton, Pacé,
+  Chantepie, Tinqueux, Montigny-lès-Metz, Woippy, Marly, Guipavas, Plouzané, Saint-Chamond,
+  Hérouville-Saint-Clair, Ifs, Mondeville, Fillière, Joué-lès-Tours, Saint-Cyr-sur-Loire,
+  Saint-Pierre-des-Corps, Saint-Avertin, Chambray-lès-Tours, La Riche, Trélazé, Avrillé, Les
+  Ponts-de-Cé, Panazol, Couzeix, Allonnes, Saint-Gilles (Gard), Six-Fours-les-Plages, La Garde, La Crau,
+  Ollioules, Olivet, Saint-Jean-de-Braye, Fleury-les-Aubrais, Saran, Saint-Jean-de-la-Ruelle, Le Pontet,
+  Villeneuve-lès-Avignon, Vedène, Billère, Lons, Vitrolles, Gardanne, Bouc-Bel-Air, Rognac, Cabriès,
+  Canet-en-Roussillon, Saint-Estève, Cabestany, Illzach, Kingersheim, Riedisheim, Pfastatt, Le
+  Chesnay-Rocquencourt, Saint-Cyr-l'École, La Celle-Saint-Cloud, Le Cannet, Mandelieu-la-Napoule,
+  Mougins, Vallauris, Villeneuve-Loubet, Valbonne, Biot, Tarascon, Saint-Martin-de-Crau: Etalab geo API
+  (IGN Admin Express), Licence Ouverte 2.0.
 - Mérignac, Pessac, Talence, Bègles, Le Bouscat, Cenon, Saint-Herblain, Rezé,
   Saint-Sébastien-sur-Loire, Orvault, Cesson-Sévigné, Saint-Grégoire, Bruz,
   Castelnau-le-Lez, Lattes, Pérols, La Seyne-sur-Mer, Hyères, La Valette-du-Var:
