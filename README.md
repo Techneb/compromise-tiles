@@ -19,7 +19,7 @@ Tiles are served from `https://tiles.alephb.uk/tiles/<layer>/<key>.json`, gzippe
 |---|---|---|
 | ~200 m | `int(lat*500),int(lon*500)` | `buildings-v2/`, `terraces-v2/`, `sources/`, `streets/`, `numbers/` |
 | ~2 km (1/50°) | `int(lat*50),int(lon*50)` | `venues/` |
-| ~4 km (1/25°) | `int(lat*25),int(lon*25)` | `streets-main/`, `places/`, `boundaries/`, `transit/` |
+| ~4 km (1/25°) | `int(lat*25),int(lon*25)` | `streets-main/`, `places/`, `boundaries/`, `transit/`, `events/` |
 
 - `buildings-v2/`: building footprints with their heights.
 - `terraces-v2/`: outdoor seating from city permits.
@@ -28,6 +28,7 @@ Tiles are served from `https://tiles.alephb.uk/tiles/<layer>/<key>.json`, gzippe
 - `streets/`, `streets-main/` and `numbers/`: street lines, main roads only, and house-number ranges.
 - `places/` and `boundaries/`: neighbourhood names, points and outlines.
 - `transit/`: metro, tram, rail, bus and cable car lines with their stops (OpenStreetMap's routes, or a city's own GTFS feed where OpenStreetMap maps none or few).
+- `events/`: what is on over the next days, rebuilt every night.
 
 The street, place and transit layers exist only for the areas marked `"streets": true` in `cities.json`. A cell with nothing in a layer has no file there. [FORMAT.md](FORMAT.md) describes the rows of each layer, and [BUILDINGS.md](BUILDINGS.md) the building footprints.
 
@@ -104,6 +105,7 @@ none, this says so rather than guessing.
   by the publisher).
 - Basel: Kanton Basel-Stadt open data (Allmendbewilligungen), CC BY 4.0.
 - Geneva: Ville de Genève, « Données SITG » (accès libre).
+- Lisbon: Câmara Municipal de Lisboa, Quiosques e Bancas (food kiosks), CC0.
 - Vilnius: © 2014 Vilniaus miesto savivaldybė; © 2014 SĮ 'Vilniaus Planas'
   (licence not stated by the publisher).
 - Oslo: outdoor serving licences, Copyright Plan- og bygningsetaten i Oslo
@@ -235,7 +237,7 @@ none, this says so rather than guessing.
 
 **Building footprints and heights**
 - France: IGN BD TOPO, Licence Ouverte 2.0.
-- Amsterdam, Rotterdam, The Hague, Utrecht: © 3DBAG by tudelft3d and 3DGI
+- Amsterdam, Rotterdam, The Hague, Utrecht, Amstelveen, Haarlem: © 3DBAG by tudelft3d and 3DGI
   (https://docs.3dbag.nl/en/copyright/), CC BY 4.0.
 - Berlin: Geoportal Berlin, Gebäudehöhen 2022, Datenlizenz Deutschland –
   Zero 2.0.
@@ -440,7 +442,7 @@ none, this says so rather than guessing.
 - San Salvador: Ministerio de Turismo (MITUR), Altura de las edificaciones, made by
   Asociación Temporal Suma Cotrans City Plan ("Propiedad absoluta del Ministerio de
   Turismo"; no licence stated, credited to the publisher), the historic centre only.
-- Brussels: paradigm.brussels, UrbIS-Buildings3D (CC0).
+- Brussels and the Region's 18 other communes: paradigm.brussels, UrbIS-Buildings3D (CC0).
 - Seattle: City of Seattle, Building Outlines 2015 (licence not stated by the publisher),
   with the U.S. Geological Survey's 3D Elevation Program (public domain), combined with
   OpenStreetMap's footprints.
@@ -471,7 +473,8 @@ none, this says so rather than guessing.
 - Genoa: Regione Liguria, DB Geotopografico NC5 3D (CC BY 4.0).
 - Sofia: Sofiaplan, Сгради 18.12.2009 (licence not stated by the publisher).
 - Spain (Madrid, Seville, Barcelona, Valencia, Zaragoza, Málaga, Palma,
-  Las Palmas, Murcia, Alicante, Córdoba, Valladolid, Vigo, Gijón):
+  Las Palmas, Murcia, Alicante, Córdoba, Valladolid, Vigo, Gijón, L'Hospitalet de
+  Llobregat, Badalona, Getafe, Alcobendas):
   outlines and heights derived from the Dirección General del Catastro's
   INSPIRE Buildings service (INSPIRE access and use licence). A derived
   dataset, not cadastral information; the cadastre's own files are not
@@ -509,6 +512,9 @@ none, this says so rather than guessing.
   elementari; `florence.geojson`, the tiled area's, stays OpenStreetMap's,
   ODbL): Comune di Firenze, aree elementari 2021, Creative Commons Attribuzione
   4.0 Internazionale (CC-BY 4.0).
+- Brussels's heights row (`brussels-region.geojson`, the Brussels-Capital Region; the
+  tiled area's `brussels.geojson` stays the City's): paradigm.brussels, UrbIS, Municipalities,
+  CC0, merged with the City's outline.
 - Madrid, Valencia, Las Palmas and Vigo, for their Catastro rows since
   2026-12-08 (the tiled areas' own outlines, `madrid.geojson`,
   `valencia.geojson`, `las-palmas.geojson`, `vigo.geojson`): © OpenStreetMap
@@ -528,8 +534,37 @@ none, this says so rather than guessing.
 - Anglet: Etalab geo API (IGN Admin Express), Licence Ouverte 2.0.
 - Antibes, Arles, Carcassonne, Colmar, Lourdes, Saint-Malo: Etalab geo API
   (IGN Admin Express), Licence Ouverte 2.0.
-- L'Union, Quint-Fonsegrives: Toulouse Métropole, Communes, Licence Ouverte v2.0
+- L'Union, Quint-Fonsegrives, Colomiers, Tournefeuille, Blagnac, Cugnaux, Balma,
+  Saint-Orens-de-Gameville: Toulouse Métropole, Communes, Licence Ouverte v2.0
   (Etalab).
+- Ramonville-Saint-Agne: Etalab geo API (IGN Admin Express), Licence Ouverte 2.0.
+- Anderlecht, Auderghem, Berchem-Sainte-Agathe, Etterbeek, Evere, Forest, Ganshoren, Ixelles,
+  Jette, Koekelberg, Molenbeek-Saint-Jean, Saint-Gilles, Saint-Josse-ten-Noode, Schaerbeek,
+  Uccle, Watermael-Boitsfort, Woluwe-Saint-Lambert, Woluwe-Saint-Pierre: paradigm.brussels,
+  UrbIS, Municipalities, CC0.
+- Vénissieux, Caluire-et-Cuire, Vaulx-en-Velin, Bron, Oullins-Pierre-Bénite, Roubaix,
+  Tourcoing, Villeneuve-d'Ascq, Marcq-en-Barœul, Lambersart, Illkirch-Graffenstaden,
+  Lingolsheim, Schiltigheim, Bischheim, Saint-Martin-d'Hères, Échirolles, Meylan, Fontaine: Etalab geo API
+  (IGN Admin Express), Licence Ouverte 2.0.
+- Ostwald, Hœnheim, Souffelweyersheim, Geispolsheim, Eckbolsheim, Vendenheim, Eschau, La Wantzenau,
+  Oberhausbergen, Fegersheim, Mundolsheim, Reichstett, Plobsheim, Wolfisheim, Holtzheim, Lampertheim,
+  Lipsheim, Achenheim, Oberschaeffolsheim, Entzheim, Mittelhausbergen, Hangenbieten, Niederhausbergen,
+  Blaesheim, Eckwersheim, Breuschwickersheim, Kolbsheim, Osthoffen: Etalab geo API (IGN Admin Express),
+  Licence Ouverte 2.0.
+- Mérignac, Pessac, Talence, Bègles, Le Bouscat, Cenon, Saint-Herblain, Rezé,
+  Saint-Sébastien-sur-Loire, Orvault, Cesson-Sévigné, Saint-Grégoire, Bruz,
+  Castelnau-le-Lez, Lattes, Pérols, La Seyne-sur-Mer, Hyères, La Valette-du-Var:
+  Etalab geo API (IGN Admin Express), Licence Ouverte 2.0.
+- L'Hospitalet de Llobregat, Badalona: Institut Cartogràfic i Geològic de Catalunya
+  (ICGC), Divisions administratives, municipis 1:5 000, CC BY 4.0.
+- Getafe, Alcobendas: Comunidad de Madrid, Divisiones Administrativas de la
+  Comunidad de Madrid (IDEM), CC BY 4.0.
+- Almada, Oeiras: Direção-Geral do Território, Carta Administrativa Oficial de
+  Portugal (CAOP 2025), CC BY 4.0.
+- Sesto San Giovanni, Monza: ISTAT, Confini delle unità amministrative a fini
+  statistici al 1° gennaio 2025, CC BY 4.0.
+- Amstelveen, Haarlem: CBS, Wijken en buurten 2025 (gemeenten, through PDOK),
+  CC BY 4.0.
 - San José (Costa Rica, `san-jose-cr.geojson`): © OpenStreetMap contributors,
   ODbL (the cantón's administrative boundary).
 - Thessaloníki: Δήμος Θεσσαλονίκης, δημοτικές κοινότητες (the municipality's

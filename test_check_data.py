@@ -76,7 +76,7 @@ assert all(v == [] for rid, v in verdicts.items() if rid != "permits/Paris")
 parts = [part_of(ids, f"{k}/6") for k in range(1, 7)]
 assert sorted(sum(parts, [])) == sorted(ids) and max(len(p) for p in parts) - min(len(p) for p in parts) <= 1
 catastro = [rid for rid, _, b in rows() if b.get("fetch") is cd.mt.catastro]
-assert len(catastro) == 14 and all(any(r in p for r in catastro) for p in parts)
+assert len(catastro) == 18 and all(any(r in p for r in catastro) for p in parts)
 
 # Every row has a probe cell in probes.json, and no probe outlives its row; a skipped row says why.
 probes = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "probes.json")))

@@ -40,6 +40,7 @@ def read_venues(pbf, kept, amenities=AMENITIES):
         if drinks_late(tags): venue["bar"] = True
         if opening_hours(tags): venue["opening_hours"] = opening_hours(tags)
         venue.update(details(tags))
+        venue.update(booking(tags))
         if str(tags.get("brand:wikidata") or "").strip(): venue["_qid"] = str(tags["brand:wikidata"]).split(";")[0].strip()
         # The element, for the app's "Suggest an edit" to open its edit page (backlog, Keep OSM ids in venue tiles).
         if tags.get("@type") in ("node", "way", "relation") and tags.get("@id"): venue.update(osm_type=tags["@type"][0], osm_id=int(tags["@id"]))
@@ -111,6 +112,34 @@ def details(tags):
     # Venue style (owner, 2026-11-17): fine_dining True for a starred restaurant, hotel 4 or 5 for a venue that is a 4–5★ hotel too.
     if fine_dining(tags): out["fine_dining"] = True
     if hotel_class(tags): out["hotel"] = hotel_class(tags)
+    return out
+
+# Where a table is booked (owner, 2026-12-09): the venue's own booking page, for the app's "Book" button.
+BOOKING_KEYS = ("reservation:website", "website:booking", "website:reservation")
+# The booking sites a venue's plain website sometimes is (TheFork under its three names).
+BOOKING_SITES = ("thefork", "lafourchette", "eltenedor", "opentable", "resy", "sevenrooms", "zenchef", "exploretock")
+RESERVATION = ("yes", "required", "recommended", "no")
+
+def web_address(value):
+    """An OSM value as an http(s) address, or None: the first of a ;-list, https:// put before a bare host, at most 255
+    characters, nothing with a space or without a dotted host (so "yes" and a phone number are no address)."""
+    url = str(value or "").split(";")[0].strip()
+    if url and "://" not in url: url = "https://" + url
+    return url if re.fullmatch(r"https?://[^\s/@]+\.[^\s/@]+(/\S*)?", url) and len(url) <= 255 else None
+
+def booking_site(url):
+    """Whether an address's host is a booking site's: one of its dot-separated labels is in BOOKING_SITES."""
+    return any(label in BOOKING_SITES for label in url.split("/")[2].lower().split("."))
+
+def booking(tags):
+    """`booking`: the first address among BOOKING_KEYS, else the venue's website or contact:website when that is a page on a
+    booking site. `reservation`: OSM's reservation when it is one of RESERVATION ("no" lets a reader offer no booking).
+    Both left out when absent."""
+    out = {}
+    own = next((url for url in (web_address(tags.get(key)) for key in BOOKING_KEYS) if url), None)
+    site = next((url for url in (web_address(tags.get(key)) for key in ("website", "contact:website")) if url and booking_site(url)), None)
+    if own or site: out["booking"] = own or site
+    if tags.get("reservation") in RESERVATION: out["reservation"] = tags["reservation"]
     return out
 
 def fine_dining(tags):

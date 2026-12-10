@@ -67,6 +67,30 @@
     "boundary": "boundaries/amsterdam.geojson"
   },
   {
+    "city": "Amstelveen",
+    "streets": true,
+    "district": "Amstelveen (whole municipality)",
+    "box": [
+      52.2418,
+      4.7945,
+      52.3306,
+      4.9092
+    ],
+    "boundary": "boundaries/amstelveen.geojson"
+  },
+  {
+    "city": "Haarlem",
+    "streets": true,
+    "district": "Haarlem (whole municipality)",
+    "box": [
+      52.3389,
+      4.5995,
+      52.4286,
+      4.687
+    ],
+    "boundary": "boundaries/haarlem.geojson"
+  },
+  {
     "city": "Athens",
     "streets": true,
     "district": "Athens (whole municipality)",
@@ -196,6 +220,30 @@
     "boundary": "boundaries/madrid.geojson"
   },
   {
+    "city": "Getafe",
+    "streets": true,
+    "district": "Getafe (whole municipality)",
+    "box": [
+      40.2663,
+      -3.7618,
+      40.335,
+      -3.57
+    ],
+    "boundary": "boundaries/getafe.geojson"
+  },
+  {
+    "city": "Alcobendas",
+    "streets": true,
+    "district": "Alcobendas (whole municipality)",
+    "box": [
+      40.5011,
+      -3.7016,
+      40.5889,
+      -3.5502
+    ],
+    "boundary": "boundaries/alcobendas.geojson"
+  },
+  {
     "city": "Melbourne",
     "streets": true,
     "overture": true,
@@ -286,6 +334,390 @@
     "boundary": "boundaries/strasbourg.geojson"
   },
   {
+    "city": "Illkirch-Graffenstaden",
+    "streets": true,
+    "district": "Illkirch-Graffenstaden (whole commune)",
+    "box": [
+      48.4927,
+      7.6936,
+      48.5513,
+      7.7668
+    ],
+    "boundary": "boundaries/illkirch-graffenstaden.geojson"
+  },
+  {
+    "city": "Lingolsheim",
+    "streets": true,
+    "district": "Lingolsheim (whole commune)",
+    "box": [
+      48.539,
+      7.6605,
+      48.5696,
+      7.7069
+    ],
+    "boundary": "boundaries/lingolsheim.geojson"
+  },
+  {
+    "city": "Schiltigheim",
+    "streets": true,
+    "district": "Schiltigheim (whole commune)",
+    "box": [
+      48.598,
+      7.701,
+      48.6351,
+      7.8037
+    ],
+    "boundary": "boundaries/schiltigheim.geojson"
+  },
+  {
+    "city": "Bischheim",
+    "streets": true,
+    "district": "Bischheim (whole commune)",
+    "box": [
+      48.6082,
+      7.7179,
+      48.6403,
+      7.8028
+    ],
+    "boundary": "boundaries/bischheim.geojson"
+  },
+  {
+    "city": "Ostwald",
+    "streets": true,
+    "district": "Ostwald (whole commune)",
+    "box": [
+      48.5311,
+      7.6869,
+      48.5627,
+      7.7317
+    ],
+    "boundary": "boundaries/ostwald.geojson"
+  },
+  {
+    "city": "Hœnheim",
+    "streets": true,
+    "district": "Hœnheim (whole commune)",
+    "box": [
+      48.6165,
+      7.7168,
+      48.639,
+      7.7828
+    ],
+    "boundary": "boundaries/hoenheim.geojson"
+  },
+  {
+    "city": "Souffelweyersheim",
+    "streets": true,
+    "district": "Souffelweyersheim (whole commune)",
+    "box": [
+      48.6223,
+      7.7189,
+      48.6423,
+      7.7795
+    ],
+    "boundary": "boundaries/souffelweyersheim.geojson"
+  },
+  {
+    "city": "Geispolsheim",
+    "streets": true,
+    "district": "Geispolsheim (whole commune)",
+    "box": [
+      48.4768,
+      7.6128,
+      48.5467,
+      7.7045
+    ],
+    "boundary": "boundaries/geispolsheim.geojson"
+  },
+  {
+    "city": "Eckbolsheim",
+    "streets": true,
+    "district": "Eckbolsheim (whole commune)",
+    "box": [
+      48.5614,
+      7.664,
+      48.5985,
+      7.7017
+    ],
+    "boundary": "boundaries/eckbolsheim.geojson"
+  },
+  {
+    "city": "Vendenheim",
+    "streets": true,
+    "district": "Vendenheim (whole commune)",
+    "box": [
+      48.6508,
+      7.6868,
+      48.6876,
+      7.7966
+    ],
+    "boundary": "boundaries/vendenheim.geojson"
+  },
+  {
+    "city": "Eschau",
+    "streets": true,
+    "district": "Eschau (whole commune)",
+    "box": [
+      48.4501,
+      7.6933,
+      48.502,
+      7.7708
+    ],
+    "boundary": "boundaries/eschau.geojson"
+  },
+  {
+    "city": "La Wantzenau",
+    "streets": true,
+    "district": "La Wantzenau (whole commune)",
+    "box": [
+      48.6321,
+      7.784,
+      48.6875,
+      7.8959
+    ],
+    "boundary": "boundaries/la-wantzenau.geojson"
+  },
+  {
+    "city": "Oberhausbergen",
+    "streets": true,
+    "district": "Oberhausbergen (whole commune)",
+    "box": [
+      48.5972,
+      7.6659,
+      48.6213,
+      7.7088
+    ],
+    "boundary": "boundaries/oberhausbergen.geojson"
+  },
+  {
+    "city": "Fegersheim",
+    "streets": true,
+    "district": "Fegersheim (whole commune)",
+    "box": [
+      48.4814,
+      7.6662,
+      48.513,
+      7.7066
+    ],
+    "boundary": "boundaries/fegersheim.geojson"
+  },
+  {
+    "city": "Mundolsheim",
+    "streets": true,
+    "district": "Mundolsheim (whole commune)",
+    "box": [
+      48.6263,
+      7.6924,
+      48.6547,
+      7.7377
+    ],
+    "boundary": "boundaries/mundolsheim.geojson"
+  },
+  {
+    "city": "Reichstett",
+    "streets": true,
+    "district": "Reichstett (whole commune)",
+    "box": [
+      48.6345,
+      7.7278,
+      48.6674,
+      7.7852
+    ],
+    "boundary": "boundaries/reichstett.geojson"
+  },
+  {
+    "city": "Plobsheim",
+    "streets": true,
+    "district": "Plobsheim (whole commune)",
+    "box": [
+      48.4339,
+      7.699,
+      48.4845,
+      7.7667
+    ],
+    "boundary": "boundaries/plobsheim.geojson"
+  },
+  {
+    "city": "Wolfisheim",
+    "streets": true,
+    "district": "Wolfisheim (whole commune)",
+    "box": [
+      48.5625,
+      7.6484,
+      48.6089,
+      7.6766
+    ],
+    "boundary": "boundaries/wolfisheim.geojson"
+  },
+  {
+    "city": "Holtzheim",
+    "streets": true,
+    "district": "Holtzheim (whole commune)",
+    "box": [
+      48.5451,
+      7.6185,
+      48.5691,
+      7.6736
+    ],
+    "boundary": "boundaries/holtzheim.geojson"
+  },
+  {
+    "city": "Lampertheim",
+    "streets": true,
+    "district": "Lampertheim (whole commune)",
+    "box": [
+      48.6424,
+      7.6686,
+      48.6698,
+      7.7247
+    ],
+    "boundary": "boundaries/lampertheim.geojson"
+  },
+  {
+    "city": "Lipsheim",
+    "streets": true,
+    "district": "Lipsheim (whole commune)",
+    "box": [
+      48.4759,
+      7.6347,
+      48.5025,
+      7.6788
+    ],
+    "boundary": "boundaries/lipsheim.geojson"
+  },
+  {
+    "city": "Achenheim",
+    "streets": true,
+    "district": "Achenheim (whole commune)",
+    "box": [
+      48.5647,
+      7.6087,
+      48.5989,
+      7.6496
+    ],
+    "boundary": "boundaries/achenheim.geojson"
+  },
+  {
+    "city": "Oberschaeffolsheim",
+    "streets": true,
+    "district": "Oberschaeffolsheim (whole commune)",
+    "box": [
+      48.5668,
+      7.6295,
+      48.6126,
+      7.6678
+    ],
+    "boundary": "boundaries/oberschaeffolsheim.geojson"
+  },
+  {
+    "city": "Entzheim",
+    "streets": true,
+    "district": "Entzheim (whole commune)",
+    "box": [
+      48.52,
+      7.6061,
+      48.5505,
+      7.6622
+    ],
+    "boundary": "boundaries/entzheim.geojson"
+  },
+  {
+    "city": "Mittelhausbergen",
+    "streets": true,
+    "district": "Mittelhausbergen (whole commune)",
+    "box": [
+      48.6049,
+      7.6812,
+      48.6218,
+      7.7069
+    ],
+    "boundary": "boundaries/mittelhausbergen.geojson"
+  },
+  {
+    "city": "Hangenbieten",
+    "streets": true,
+    "district": "Hangenbieten (whole commune)",
+    "box": [
+      48.5418,
+      7.5976,
+      48.571,
+      7.6264
+    ],
+    "boundary": "boundaries/hangenbieten.geojson"
+  },
+  {
+    "city": "Niederhausbergen",
+    "streets": true,
+    "district": "Niederhausbergen (whole commune)",
+    "box": [
+      48.6143,
+      7.6885,
+      48.6325,
+      7.7217
+    ],
+    "boundary": "boundaries/niederhausbergen.geojson"
+  },
+  {
+    "city": "Blaesheim",
+    "streets": true,
+    "district": "Blaesheim (whole commune)",
+    "box": [
+      48.475,
+      7.5857,
+      48.5281,
+      7.6311
+    ],
+    "boundary": "boundaries/blaesheim.geojson"
+  },
+  {
+    "city": "Eckwersheim",
+    "streets": true,
+    "district": "Eckwersheim (whole commune)",
+    "box": [
+      48.6708,
+      7.6685,
+      48.7024,
+      7.7209
+    ],
+    "boundary": "boundaries/eckwersheim.geojson"
+  },
+  {
+    "city": "Breuschwickersheim",
+    "streets": true,
+    "district": "Breuschwickersheim (whole commune)",
+    "box": [
+      48.5642,
+      7.5801,
+      48.5916,
+      7.6175
+    ],
+    "boundary": "boundaries/breuschwickersheim.geojson"
+  },
+  {
+    "city": "Kolbsheim",
+    "streets": true,
+    "district": "Kolbsheim (whole commune)",
+    "box": [
+      48.5499,
+      7.57,
+      48.5754,
+      7.6014
+    ],
+    "boundary": "boundaries/kolbsheim.geojson"
+  },
+  {
+    "city": "Osthoffen",
+    "streets": true,
+    "district": "Osthoffen (whole commune)",
+    "box": [
+      48.5806,
+      7.5377,
+      48.6022,
+      7.5874
+    ],
+    "boundary": "boundaries/osthoffen.geojson"
+  },
+  {
     "city": "The Hague",
     "streets": true,
     "overture": true,
@@ -334,6 +766,90 @@
       1.5697
     ],
     "boundary": "boundaries/quint-fonsegrives.geojson"
+  },
+  {
+    "city": "Colomiers",
+    "streets": true,
+    "district": "Colomiers (whole commune)",
+    "box": [
+      43.5892,
+      1.2822,
+      43.634,
+      1.3668
+    ],
+    "boundary": "boundaries/colomiers.geojson"
+  },
+  {
+    "city": "Tournefeuille",
+    "streets": true,
+    "district": "Tournefeuille (whole commune)",
+    "box": [
+      43.5543,
+      1.2905,
+      43.595,
+      1.3771
+    ],
+    "boundary": "boundaries/tournefeuille.geojson"
+  },
+  {
+    "city": "Blagnac",
+    "streets": true,
+    "district": "Blagnac (whole commune)",
+    "box": [
+      43.6154,
+      1.3473,
+      43.6666,
+      1.4067
+    ],
+    "boundary": "boundaries/blagnac.geojson"
+  },
+  {
+    "city": "Cugnaux",
+    "streets": true,
+    "district": "Cugnaux (whole commune)",
+    "box": [
+      43.5275,
+      1.311,
+      43.5618,
+      1.3753
+    ],
+    "boundary": "boundaries/cugnaux.geojson"
+  },
+  {
+    "city": "Balma",
+    "streets": true,
+    "district": "Balma (whole commune)",
+    "box": [
+      43.5798,
+      1.4798,
+      43.6419,
+      1.5276
+    ],
+    "boundary": "boundaries/balma.geojson"
+  },
+  {
+    "city": "Ramonville-Saint-Agne",
+    "streets": true,
+    "district": "Ramonville-Saint-Agne (whole commune)",
+    "box": [
+      43.5302,
+      1.4547,
+      43.5573,
+      1.5022
+    ],
+    "boundary": "boundaries/ramonville-saint-agne.geojson"
+  },
+  {
+    "city": "Saint-Orens-de-Gameville",
+    "streets": true,
+    "district": "Saint-Orens-de-Gameville (whole commune)",
+    "box": [
+      43.5305,
+      1.5062,
+      43.5795,
+      1.5602
+    ],
+    "boundary": "boundaries/saint-orens-de-gameville.geojson"
   },
   {
     "city": "Turin",
@@ -412,6 +928,30 @@
       2.2284
     ],
     "boundary": "boundaries/barcelona.geojson"
+  },
+  {
+    "city": "L'Hospitalet de Llobregat",
+    "streets": true,
+    "district": "L'Hospitalet de Llobregat (whole municipality)",
+    "box": [
+      41.336,
+      2.0867,
+      41.3806,
+      2.1375
+    ],
+    "boundary": "boundaries/lhospitalet-de-llobregat.geojson"
+  },
+  {
+    "city": "Badalona",
+    "streets": true,
+    "district": "Badalona (whole municipality)",
+    "box": [
+      41.4261,
+      2.2109,
+      41.493,
+      2.27
+    ],
+    "boundary": "boundaries/badalona.geojson"
   },
   {
     "city": "Valencia",
@@ -867,6 +1407,30 @@
     "boundary": "boundaries/milan-whole.geojson"
   },
   {
+    "city": "Sesto San Giovanni",
+    "streets": true,
+    "district": "Sesto San Giovanni (whole municipality)",
+    "box": [
+      45.5174,
+      9.2055,
+      45.5565,
+      9.2717
+    ],
+    "boundary": "boundaries/sesto-san-giovanni.geojson"
+  },
+  {
+    "city": "Monza",
+    "streets": true,
+    "district": "Monza (whole municipality)",
+    "box": [
+      45.5532,
+      9.2269,
+      45.6327,
+      9.3243
+    ],
+    "boundary": "boundaries/monza.geojson"
+  },
+  {
     "city": "Lisbon",
     "streets": true,
     "district": "Lisbon (whole municipality + the old core)",
@@ -877,6 +1441,30 @@
       -9.0899
     ],
     "boundary": "boundaries/lisbon.geojson"
+  },
+  {
+    "city": "Almada",
+    "streets": true,
+    "district": "Almada (whole municipality)",
+    "box": [
+      38.5503,
+      -9.263,
+      38.6885,
+      -9.1285
+    ],
+    "boundary": "boundaries/almada.geojson"
+  },
+  {
+    "city": "Oeiras",
+    "streets": true,
+    "district": "Oeiras (whole municipality)",
+    "box": [
+      38.6731,
+      -9.3297,
+      38.752,
+      -9.2112
+    ],
+    "boundary": "boundaries/oeiras.geojson"
   },
   {
     "city": "Rome",
@@ -1343,6 +1931,222 @@
     "boundary": "boundaries/brussels.geojson"
   },
   {
+    "city": "Anderlecht",
+    "streets": true,
+    "district": "Anderlecht (whole commune)",
+    "box": [
+      50.807,
+      4.2437,
+      50.8504,
+      4.3402
+    ],
+    "boundary": "boundaries/anderlecht.geojson"
+  },
+  {
+    "city": "Auderghem",
+    "streets": true,
+    "district": "Auderghem (whole commune)",
+    "box": [
+      50.7897,
+      4.3941,
+      50.8271,
+      4.4823
+    ],
+    "boundary": "boundaries/auderghem.geojson"
+  },
+  {
+    "city": "Berchem-Sainte-Agathe",
+    "streets": true,
+    "district": "Berchem-Sainte-Agathe (whole commune)",
+    "box": [
+      50.8553,
+      4.2792,
+      50.8753,
+      4.3141
+    ],
+    "boundary": "boundaries/berchem-sainte-agathe.geojson"
+  },
+  {
+    "city": "Etterbeek",
+    "streets": true,
+    "district": "Etterbeek (whole commune)",
+    "box": [
+      50.8224,
+      4.3789,
+      50.8447,
+      4.4122
+    ],
+    "boundary": "boundaries/etterbeek.geojson"
+  },
+  {
+    "city": "Evere",
+    "streets": true,
+    "district": "Evere (whole commune)",
+    "box": [
+      50.852,
+      4.3873,
+      50.886,
+      4.4267
+    ],
+    "boundary": "boundaries/evere.geojson"
+  },
+  {
+    "city": "Forest",
+    "streets": true,
+    "district": "Forest (whole commune)",
+    "box": [
+      50.7975,
+      4.302,
+      50.8306,
+      4.3536
+    ],
+    "boundary": "boundaries/forest.geojson"
+  },
+  {
+    "city": "Ganshoren",
+    "streets": true,
+    "district": "Ganshoren (whole commune)",
+    "box": [
+      50.865,
+      4.2915,
+      50.8821,
+      4.3262
+    ],
+    "boundary": "boundaries/ganshoren.geojson"
+  },
+  {
+    "city": "Ixelles",
+    "streets": true,
+    "district": "Ixelles (whole commune)",
+    "box": [
+      50.8007,
+      4.3472,
+      50.8407,
+      4.4035
+    ],
+    "boundary": "boundaries/ixelles.geojson"
+  },
+  {
+    "city": "Jette",
+    "streets": true,
+    "district": "Jette (whole commune)",
+    "box": [
+      50.8645,
+      4.2937,
+      50.8942,
+      4.3406
+    ],
+    "boundary": "boundaries/jette.geojson"
+  },
+  {
+    "city": "Koekelberg",
+    "streets": true,
+    "district": "Koekelberg (whole commune)",
+    "box": [
+      50.8567,
+      4.3069,
+      50.8676,
+      4.3378
+    ],
+    "boundary": "boundaries/koekelberg.geojson"
+  },
+  {
+    "city": "Molenbeek-Saint-Jean",
+    "streets": true,
+    "district": "Molenbeek-Saint-Jean (whole commune)",
+    "box": [
+      50.8439,
+      4.2831,
+      50.8714,
+      4.3484
+    ],
+    "boundary": "boundaries/molenbeek-saint-jean.geojson"
+  },
+  {
+    "city": "Saint-Gilles",
+    "streets": true,
+    "district": "Saint-Gilles (whole commune)",
+    "box": [
+      50.8205,
+      4.3259,
+      50.8403,
+      4.3586
+    ],
+    "boundary": "boundaries/saint-gilles.geojson"
+  },
+  {
+    "city": "Saint-Josse-ten-Noode",
+    "streets": true,
+    "district": "Saint-Josse-ten-Noode (whole commune)",
+    "box": [
+      50.8471,
+      4.3552,
+      50.8604,
+      4.3841
+    ],
+    "boundary": "boundaries/saint-josse-ten-noode.geojson"
+  },
+  {
+    "city": "Schaerbeek",
+    "streets": true,
+    "district": "Schaerbeek (whole commune)",
+    "box": [
+      50.8434,
+      4.3571,
+      50.8811,
+      4.4131
+    ],
+    "boundary": "boundaries/schaerbeek.geojson"
+  },
+  {
+    "city": "Uccle",
+    "streets": true,
+    "district": "Uccle (whole commune)",
+    "box": [
+      50.7636,
+      4.3118,
+      50.817,
+      4.4127
+    ],
+    "boundary": "boundaries/uccle.geojson"
+  },
+  {
+    "city": "Watermael-Boitsfort",
+    "streets": true,
+    "district": "Watermael-Boitsfort (whole commune)",
+    "box": [
+      50.7723,
+      4.3922,
+      50.8151,
+      4.4703
+    ],
+    "boundary": "boundaries/watermael-boitsfort.geojson"
+  },
+  {
+    "city": "Woluwe-Saint-Lambert",
+    "streets": true,
+    "district": "Woluwe-Saint-Lambert (whole commune)",
+    "box": [
+      50.8337,
+      4.4,
+      50.8631,
+      4.4618
+    ],
+    "boundary": "boundaries/woluwe-saint-lambert.geojson"
+  },
+  {
+    "city": "Woluwe-Saint-Pierre",
+    "streets": true,
+    "district": "Woluwe-Saint-Pierre (whole commune)",
+    "box": [
+      50.8184,
+      4.4043,
+      50.849,
+      4.4768
+    ],
+    "boundary": "boundaries/woluwe-saint-pierre.geojson"
+  },
+  {
     "city": "Montr\u00e9al",
     "streets": true,
     "overture": true,
@@ -1777,6 +2581,78 @@
     "boundary": "boundaries/bordeaux.geojson"
   },
   {
+    "city": "M\u00e9rignac",
+    "streets": true,
+    "district": "M\u00e9rignac (whole commune)",
+    "box": [
+      44.7997,
+      -0.7571,
+      44.8628,
+      -0.6068
+    ],
+    "boundary": "boundaries/merignac.geojson"
+  },
+  {
+    "city": "Pessac",
+    "streets": true,
+    "district": "Pessac (whole commune)",
+    "box": [
+      44.7494,
+      -0.7591,
+      44.8227,
+      -0.6029
+    ],
+    "boundary": "boundaries/pessac.geojson"
+  },
+  {
+    "city": "Talence",
+    "streets": true,
+    "district": "Talence (whole commune)",
+    "box": [
+      44.7868,
+      -0.6112,
+      44.8254,
+      -0.5725
+    ],
+    "boundary": "boundaries/talence.geojson"
+  },
+  {
+    "city": "B\u00e8gles",
+    "streets": true,
+    "district": "B\u00e8gles (whole commune)",
+    "box": [
+      44.7832,
+      -0.574,
+      44.8229,
+      -0.523
+    ],
+    "boundary": "boundaries/begles.geojson"
+  },
+  {
+    "city": "Le Bouscat",
+    "streets": true,
+    "district": "Le Bouscat (whole commune)",
+    "box": [
+      44.8531,
+      -0.631,
+      44.8768,
+      -0.5757
+    ],
+    "boundary": "boundaries/le-bouscat.geojson"
+  },
+  {
+    "city": "Cenon",
+    "streets": true,
+    "district": "Cenon (whole commune)",
+    "box": [
+      44.8422,
+      -0.5415,
+      44.8683,
+      -0.5031
+    ],
+    "boundary": "boundaries/cenon.geojson"
+  },
+  {
     "city": "Krak\u00f3w",
     "streets": true,
     "overture": true,
@@ -2135,6 +3011,66 @@
     "boundary": "boundaries/lille.geojson"
   },
   {
+    "city": "Roubaix",
+    "streets": true,
+    "district": "Roubaix (whole commune)",
+    "box": [
+      50.6687,
+      3.1511,
+      50.7087,
+      3.2174
+    ],
+    "boundary": "boundaries/roubaix.geojson"
+  },
+  {
+    "city": "Tourcoing",
+    "streets": true,
+    "district": "Tourcoing (whole commune)",
+    "box": [
+      50.693,
+      3.1186,
+      50.7491,
+      3.1968
+    ],
+    "boundary": "boundaries/tourcoing.geojson"
+  },
+  {
+    "city": "Villeneuve-d'Ascq",
+    "streets": true,
+    "district": "Villeneuve-d'Ascq (whole commune)",
+    "box": [
+      50.599,
+      3.1159,
+      50.6734,
+      3.2079
+    ],
+    "boundary": "boundaries/villeneuve-d-ascq.geojson"
+  },
+  {
+    "city": "Marcq-en-Bar\u0153ul",
+    "streets": true,
+    "district": "Marcq-en-Bar\u0153ul (whole commune)",
+    "box": [
+      50.6478,
+      3.0689,
+      50.7108,
+      3.1324
+    ],
+    "boundary": "boundaries/marcq-en-baroeul.geojson"
+  },
+  {
+    "city": "Lambersart",
+    "streets": true,
+    "district": "Lambersart (whole commune)",
+    "box": [
+      50.6354,
+      3.0024,
+      50.6722,
+      3.0473
+    ],
+    "boundary": "boundaries/lambersart.geojson"
+  },
+  {
     "city": "Nantes",
     "streets": true,
     "overture": true,
@@ -2146,6 +3082,54 @@
       -1.4789
     ],
     "boundary": "boundaries/nantes.geojson"
+  },
+  {
+    "city": "Saint-Herblain",
+    "streets": true,
+    "district": "Saint-Herblain (whole commune)",
+    "box": [
+      47.1907,
+      -1.6774,
+      47.2585,
+      -1.5838
+    ],
+    "boundary": "boundaries/saint-herblain.geojson"
+  },
+  {
+    "city": "Rez\u00e9",
+    "streets": true,
+    "district": "Rez\u00e9 (whole commune)",
+    "box": [
+      47.1486,
+      -1.5965,
+      47.1981,
+      -1.5181
+    ],
+    "boundary": "boundaries/reze.geojson"
+  },
+  {
+    "city": "Saint-S\u00e9bastien-sur-Loire",
+    "streets": true,
+    "district": "Saint-S\u00e9bastien-sur-Loire (whole commune)",
+    "box": [
+      47.1867,
+      -1.5311,
+      47.2264,
+      -1.4735
+    ],
+    "boundary": "boundaries/saint-sebastien-sur-loire.geojson"
+  },
+  {
+    "city": "Orvault",
+    "streets": true,
+    "district": "Orvault (whole commune)",
+    "box": [
+      47.2392,
+      -1.6629,
+      47.3097,
+      -1.5762
+    ],
+    "boundary": "boundaries/orvault.geojson"
   },
   {
     "city": "Nice",
@@ -2174,6 +3158,42 @@
     "boundary": "boundaries/montpellier.geojson"
   },
   {
+    "city": "Castelnau-le-Lez",
+    "streets": true,
+    "district": "Castelnau-le-Lez (whole commune)",
+    "box": [
+      43.6184,
+      3.8858,
+      43.656,
+      3.9368
+    ],
+    "boundary": "boundaries/castelnau-le-lez.geojson"
+  },
+  {
+    "city": "Lattes",
+    "streets": true,
+    "district": "Lattes (whole commune)",
+    "box": [
+      43.5382,
+      3.8476,
+      43.5957,
+      3.9504
+    ],
+    "boundary": "boundaries/lattes.geojson"
+  },
+  {
+    "city": "P\u00e9rols",
+    "streets": true,
+    "district": "P\u00e9rols (whole commune)",
+    "box": [
+      43.538,
+      3.9297,
+      43.5839,
+      3.9727
+    ],
+    "boundary": "boundaries/perols.geojson"
+  },
+  {
     "city": "Grenoble",
     "streets": true,
     "overture": true,
@@ -2185,6 +3205,54 @@
       5.7531
     ],
     "boundary": "boundaries/grenoble.geojson"
+  },
+  {
+    "city": "Saint-Martin-d'H\u00e8res",
+    "streets": true,
+    "district": "Saint-Martin-d'H\u00e8res (whole commune)",
+    "box": [
+      45.1591,
+      5.743,
+      45.1974,
+      5.7863
+    ],
+    "boundary": "boundaries/saint-martin-d-heres.geojson"
+  },
+  {
+    "city": "\u00c9chirolles",
+    "streets": true,
+    "district": "\u00c9chirolles (whole commune)",
+    "box": [
+      45.1278,
+      5.6888,
+      45.1605,
+      5.7408
+    ],
+    "boundary": "boundaries/echirolles.geojson"
+  },
+  {
+    "city": "Meylan",
+    "streets": true,
+    "district": "Meylan (whole commune)",
+    "box": [
+      45.1869,
+      5.7524,
+      45.2425,
+      5.8205
+    ],
+    "boundary": "boundaries/meylan.geojson"
+  },
+  {
+    "city": "Fontaine",
+    "streets": true,
+    "district": "Fontaine (whole commune)",
+    "box": [
+      45.182,
+      5.6508,
+      45.206,
+      5.7018
+    ],
+    "boundary": "boundaries/fontaine.geojson"
   },
   {
     "city": "Clermont-Ferrand",
@@ -2224,6 +3292,66 @@
     "boundary": "boundaries/villeurbanne.geojson"
   },
   {
+    "city": "V\u00e9nissieux",
+    "streets": true,
+    "district": "V\u00e9nissieux (whole commune)",
+    "box": [
+      45.6716,
+      4.8497,
+      45.7308,
+      4.9114
+    ],
+    "boundary": "boundaries/venissieux.geojson"
+  },
+  {
+    "city": "Caluire-et-Cuire",
+    "streets": true,
+    "district": "Caluire-et-Cuire (whole commune)",
+    "box": [
+      45.7787,
+      4.819,
+      45.8185,
+      4.8799
+    ],
+    "boundary": "boundaries/caluire-et-cuire.geojson"
+  },
+  {
+    "city": "Vaulx-en-Velin",
+    "streets": true,
+    "district": "Vaulx-en-Velin (whole commune)",
+    "box": [
+      45.7442,
+      4.8798,
+      45.8109,
+      4.9702
+    ],
+    "boundary": "boundaries/vaulx-en-velin.geojson"
+  },
+  {
+    "city": "Bron",
+    "streets": true,
+    "district": "Bron (whole commune)",
+    "box": [
+      45.718,
+      4.8867,
+      45.753,
+      4.9365
+    ],
+    "boundary": "boundaries/bron.geojson"
+  },
+  {
+    "city": "Oullins-Pierre-B\u00e9nite",
+    "streets": true,
+    "district": "Oullins-Pierre-B\u00e9nite (whole commune)",
+    "box": [
+      45.6915,
+      4.7784,
+      45.7246,
+      4.844
+    ],
+    "boundary": "boundaries/oullins-pierre-benite.geojson"
+  },
+  {
     "city": "Dijon",
     "streets": true,
     "overture": true,
@@ -2260,6 +3388,42 @@
       -1.6243
     ],
     "boundary": "boundaries/rennes.geojson"
+  },
+  {
+    "city": "Cesson-S\u00e9vign\u00e9",
+    "streets": true,
+    "district": "Cesson-S\u00e9vign\u00e9 (whole commune)",
+    "box": [
+      48.0866,
+      -1.6367,
+      48.1605,
+      -1.5503
+    ],
+    "boundary": "boundaries/cesson-sevigne.geojson"
+  },
+  {
+    "city": "Saint-Gr\u00e9goire",
+    "streets": true,
+    "district": "Saint-Gr\u00e9goire (whole commune)",
+    "box": [
+      48.1327,
+      -1.7239,
+      48.1869,
+      -1.6391
+    ],
+    "boundary": "boundaries/saint-gregoire.geojson"
+  },
+  {
+    "city": "Bruz",
+    "streets": true,
+    "district": "Bruz (whole commune)",
+    "box": [
+      47.9795,
+      -1.7855,
+      48.0686,
+      -1.7084
+    ],
+    "boundary": "boundaries/bruz.geojson"
   },
   {
     "city": "Reims",
@@ -2450,6 +3614,42 @@
       5.9874
     ],
     "boundary": "boundaries/toulon.geojson"
+  },
+  {
+    "city": "La Seyne-sur-Mer",
+    "streets": true,
+    "district": "La Seyne-sur-Mer (whole commune)",
+    "box": [
+      43.0458,
+      5.8464,
+      43.1217,
+      5.9113
+    ],
+    "boundary": "boundaries/la-seyne-sur-mer.geojson"
+  },
+  {
+    "city": "Hy\u00e8res",
+    "streets": true,
+    "district": "Hy\u00e8res (whole commune)",
+    "box": [
+      42.982,
+      6.0679,
+      43.2071,
+      6.5327
+    ],
+    "boundary": "boundaries/hyeres.geojson"
+  },
+  {
+    "city": "La Valette-du-Var",
+    "streets": true,
+    "district": "La Valette-du-Var (whole commune)",
+    "box": [
+      43.1231,
+      5.9528,
+      43.1737,
+      6.0257
+    ],
+    "boundary": "boundaries/la-valette-du-var.geojson"
   },
   {
     "city": "Orl\u00e9ans",

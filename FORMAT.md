@@ -62,6 +62,9 @@ field as absent, and new fields can appear in later builds.
 
 - `name_en`, `name_fr`, `name_es` and `name_de` (since 2026-11-19) are OpenStreetMap's `name:en`, `name:fr`, `name:es` and
   `name:de`, each written only when it differs from `name`.
+- `booking` (since 2026-12-09) is the address of the venue's own booking page: OpenStreetMap's `reservation:website`,
+  `website:booking` or `website:reservation`, else its `website` or `contact:website` when that is a page on a booking
+  site. `reservation` is OpenStreetMap's `reservation` when it is `yes`, `required`, `recommended` or `no`.
 - A venue OpenStreetMap marks as closed is left out: `opening_hours` of `off` or `closed`, `disused=yes` or `abandoned=yes`,
   or a lifecycle prefix (`disused:`, `abandoned:`, `was:`, `demolished:`, `removed:`, `razed:`, `destroyed:`) on its own
   `amenity` value or its own `name`. A prefix on another amenity (`amenity=cafe` beside `disused:amenity=restaurant`) does
@@ -153,3 +156,20 @@ areas flagged `"streets": true`. Each tile is an array of
   distinct stop sequence of the route's trips, `stops` the feed's stop names
   as written, `shape` its first trip's `shapes.txt` track as one run. The
   filters above apply alike.
+
+## events/
+
+What is on over the next days, on the same 1/25° cells and keys as `places/`
+(since 2026-12-09), rebuilt whole every night: a cell with no event has no
+file, and yesterday's file is replaced or removed. Each tile is an array of
+`{"id", "name", "start", "coordinate", "url", "source", "venue"?, "kind"?}`,
+sorted by `start` then `id`:
+
+- `start` is the event's start in UTC, `2026-12-10T19:00:00Z`. An event
+  with no set time, not on sale, or with no point for its venue is left out.
+- `coordinate` is the venue's point, `{"latitude", "longitude"}`; the event
+  is written in that point's cell only. `venue` is the venue's name.
+- `url` is the page to open for tickets, always `https://`.
+- `kind` is `music`, `sports`, `arts` or `film`, absent otherwise.
+- `source` names where the row comes from (`ticketmaster`). A reader skips
+  a row it cannot read, and new fields can appear in later builds.

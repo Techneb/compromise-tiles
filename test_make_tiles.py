@@ -677,7 +677,7 @@ assert not contains(json.load(open("boundaries/new-orleans.geojson")), 30.10, -9
 old6 = {"Madrid": ((40.31, 40.56), (-3.84, -3.52)), "Valencia": ((39.40, 39.52), (-0.43, -0.30)),
         "Las Palmas": ((28.05, 28.18), (-15.47, -15.40)), "Vigo": ((42.19, 42.26), (-8.78, -8.67))}
 inside6 = {"Madrid": (40.607, -3.623), "Valencia": (39.327, -0.303), "Las Palmas": (28.103, -15.493), "Vigo": (42.159, -8.709)}
-outside6 = {"Madrid": (40.527, -3.675), "Valencia": (39.515, -0.415), "Las Palmas": (28.043, -15.487), "Vigo": (42.145, -8.701)}
+outside6 = {"Madrid": (40.435, -3.813), "Valencia": (39.515, -0.415), "Las Palmas": (28.043, -15.487), "Vigo": (42.145, -8.701)}
 for city, (lat, lon) in inside6.items():
     [e] = [x for x in json.load(open("cities.json")) if x["city"] == city]
     with open(e["boundary"]) as f: shape = json.load(f)
@@ -826,6 +826,18 @@ assert len(got) == 3 and all(t["kind"] == "TERRASSE" and "name" not in t for t i
 assert permits(vienna, (48.226, 16.392, 48.227, 16.393))[0]["coordinate"] == {"latitude": 48.22605105, "longitude": 16.39227343}
 assert permits(vienna, (48.30, 16.20, 48.31, 16.21)) == [] and len(asked) == 1   # read once, cut to the cell
 assert "typeName=ogdwien:SCHANIGARTENOGD" in asked[0] and "bbox" not in asked[0] and "BBOX" not in asked[0]
+# Lisbon: the city's kiosks layer, food kiosks only (the where clause), unnamed, a polygon at its mean vertex.
+asked = []
+def lisbon_get(url, parse=None, **k):
+    asked.append(urllib.parse.unquote_plus(url))
+    return {"features": [] if asked[1:] else [{"type": "Feature", "properties": {"OBJECTID": 7}, "geometry": {"type": "Polygon",
+            "coordinates": [[[-9.1451, 38.7161], [-9.1449, 38.7161], [-9.1449, 38.7163], [-9.1451, 38.7163]]]}}]}
+patch(get=lisbon_get)
+lisbon = next(c for c in PERMIT_CITIES if c["city"] == "Lisbon")
+got = permits(lisbon, (38.716, -9.146, 38.718, -9.144))
+assert len(got) == 1 and got[0]["kind"] == "TERRASSE" and "name" not in got[0], got
+assert abs(got[0]["coordinate"]["latitude"] - 38.7162) < 1e-6 and abs(got[0]["coordinate"]["longitude"] + 9.145) < 1e-6, got
+assert "Equipamentos_EspacoPublico/FeatureServer/4/query" in asked[0] and "ACTIV_AUTORIZADA = 'Alimentar'" in asked[0], asked
 # Gothenburg: one ';' CSV with a BOM, read whole; a terrace where Serveringstyper lists Uteservering (alone or among
 # catering and tastings) and the public is served (alone or with closed companies); no outdoor serving, a closed
 # company and a row without a point dropped.
@@ -1861,6 +1873,17 @@ from make_tiles import opening_hours
 assert opening_hours({"opening_hours": " Mo-Fr 18:00-02:00; PH off "}) == "Mo-Fr 18:00-02:00; PH off"
 assert opening_hours({}) is None and opening_hours({"opening_hours": "  "}) is None
 assert opening_hours({"opening_hours": "x" * 255}) == "x" * 255 and opening_hours({"opening_hours": "x" * 256}) is None
+# booking: the venue's own booking page, else its website when that is a booking site's; reservation as OSM has it.
+from make_tiles import booking
+assert booking({"reservation:website": " https://example.com/book ; https://other.example", "website": "https://www.thefork.fr/restaurant/x-r1"}) == {"booking": "https://example.com/book"}
+assert booking({"website:booking": "example.com/reserver", "reservation": "recommended"}) == {"booking": "https://example.com/reserver", "reservation": "recommended"}
+assert booking({"website:reservation": "http://example.com/r"}) == {"booking": "http://example.com/r"}
+for site in ("https://www.thefork.fr/restaurant/x-r1", "https://www.lafourchette.com/restaurant/x/1", "https://www.opentable.co.uk/r/x", "https://bookings.zenchef.com/results?rid=1"):
+    assert booking({"contact:website": site}) == {"booking": site}, site
+assert booking({"website": "https://example.com", "reservation": "no"}) == {"reservation": "no"}, "a plain website is no booking page"
+assert booking({"website": "https://notopentable.com/", "reservation": "members_only"}) == {}
+for bad in ("yes", "+33 1 23 45 67 89", "https://", "ftp://example.com/x", "https://user@example.com/", "https://example.com/" + "x" * 250, "mailto:a@example.com", "https://localhost/book"):
+    assert booking({"reservation:website": bad}) == {}, bad
 # The subtitle's tags ride short in venues/ tiles, left out when absent or not a yes.
 from make_tiles import details
 assert details({"cuisine": " Italian; pizza ;;burger;kebab", "sport": "soccer;rugby", "microbrewery": "yes", "live_music": "yes",
@@ -2492,3 +2515,19 @@ _store.published_items = lambda layer, key, bust=False: _asked.append((layer, bu
 assert _store.published_source(Cell(1, 2)) == {"built": "x"} and _asked == [("sources", True)], _asked
 _store.published_items = _real
 print("ok (sources past the cache)")
+
+# 2026-12-09: seven more Toulouse-area communes, each tiled whole by its own entry (owner): six of Toulouse Métropole and
+# Ramonville-Saint-Agne (Sicoval). Each box holds its outline, and each mairie is in its own commune's outline only.
+suburbs = {"Colomiers": (43.6109, 1.3348), "Tournefeuille": (43.5828, 1.3466), "Blagnac": (43.6348, 1.3973),
+           "Cugnaux": (43.5371, 1.345), "Balma": (43.6058, 1.5), "Ramonville-Saint-Agne": (43.5463, 1.4754),
+           "Saint-Orens-de-Gameville": (43.5519, 1.5339)}
+around = ("Toulouse", "L'Union", "Quint-Fonsegrives", *suburbs)
+entries = {e["city"]: e for e in json.load(open("cities.json")) if e["city"] in around}
+shapes = {city: json.load(open(e["boundary"])) for city, e in entries.items()}
+for city in suburbs:
+    e = entries[city]
+    s, w, n, e_ = bounds(shapes[city])
+    assert e["box"][0] <= s and e["box"][1] <= w and n <= e["box"][2] and e_ <= e["box"][3], city
+for city, (lat, lon) in suburbs.items():
+    assert [c for c in shapes if contains(shapes[c], lat, lon)] == [city], city
+print("ok (Toulouse's suburbs)")

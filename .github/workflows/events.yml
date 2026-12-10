@@ -1,0 +1,57 @@
+# Nightly events tiles (events.py): what is on over the next days, from Ticketmaster's Discovery API, for the
+# cities named in the repository variable EVENTS_CITIES (comma-separated names of cities.json; default Paris and London).
+# Secret: TICKETMASTER_KEY: without it the run says so and stops, green. The tile store's as tiles.yml.
+# The whole layer is rebuilt and synced with --delete, so an event gone from the API leaves the store within a day;
+# a failed request fails the build step and nothing is uploaded. Public repo, standard runner: no minutes are billed.
+name: Events
+
+on:
+  schedule:
+    - cron: "23 3 * * *"   # daily 03:23 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: events
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  AWS_DEFAULT_REGION: auto
+  AWS_REGION: auto
+  AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+  AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+  ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - id: secrets
+        env:
+          TICKETMASTER_KEY: ${{ secrets.TICKETMASTER_KEY }}
+        run: |
+          if [ -n "$TICKETMASTER_KEY" ]; then echo "key=true" >> "$GITHUB_OUTPUT"
+          else echo "TICKETMASTER_KEY is not set: nothing to build." | tee -a "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.secrets.outputs.key == 'true'
+      - name: Build
+        if: steps.secrets.outputs.key == 'true'
+        env:
+          TICKETMASTER_KEY: ${{ secrets.TICKETMASTER_KEY }}
+          CITIES: ${{ vars.EVENTS_CITIES || 'Paris,London' }}
+        run: |
+          python3 test_events.py
+          python3 events.py build --out out --only "$CITIES" | tee -a "$GITHUB_STEP_SUMMARY"
+          find out/events -name '*.json' -print0 | xargs -0 -r gzip -9n
+          find out/events -name '*.json.gz' | while read -r f; do mv "$f" "${f%.gz}"; done
+      - name: Upload to R2
+        if: steps.secrets.outputs.key == 'true'
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          aws s3 sync out/events "s3://${{ secrets.R2_BUCKET }}/tiles/events" --delete --only-show-errors --endpoint-url "$ENDPOINT" \
+            --content-type application/json --content-encoding gzip --cache-control "public, max-age=3600"
