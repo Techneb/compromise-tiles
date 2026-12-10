@@ -10,7 +10,7 @@ from builder.buildings_vector import mississauga, PALERMO_CTC
 from builder.overture import overture_heights
 from builder.open_buildings import open_buildings
 from builder.buildings_measured import auckland, austria, beer_sheva, belfast, czechia, flanders, florence, lidar, naples, scotland, seattle, virginia_beach, wales, washington_dc, yarra
-from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_QUEBEC, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
+from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_BURNABY, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_QC_PARTIE_NO, NRCAN_QUEBEC, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
 
 def building_row(name, lat, lon, fetch, osm_on_error=False, boundary=None, combine=None, credit=None):
     """`credit`: the name sources/ gives the row's heights, when not the city's (a shared source such as Overture's)."""
@@ -218,6 +218,11 @@ CITY_BUILDINGS = [
         "data.calgary.ca", "cchr-krqg", intersects("polygon", r), "rooftop_elev_z,grd_elev_min_z,polygon"),
         lambda p: None if number(p.get("rooftop_elev_z")) is None or number(p.get("grd_elev_min_z")) is None
         else number(p["rooftop_elev_z"]) - number(p["grd_elev_min_z"]))),
+    # 2026-12-10 (owner): Burnaby, tiled whole, on NRCan's Automatically Extracted Buildings, Burnaby's own file (Open
+    # Government Licence – Canada; 26 of 30 sampled cells built, all with heights, Metrotown's towers to 150 m), held to
+    # its census subdivision; before Vancouver's row, whose box reaches Burnaby's western edge.
+    building_row("Burnaby", (49.1809, 49.2953), (-123.0236, -122.8924), boundary=boundary("burnaby"),
+                 fetch=geopackage(NRCAN_BURNABY, "heightmax")),
     # The 2009 capture, height above ground in metres.
     building_row("Vancouver", (49.19, 49.32), (-123.23, -123.02), lambda r: footprints(opendatasoft(
         "opendata.vancouver.ca", "building-footprints-2009", in_bbox("geo_point_2d", r), "hgt_agl"),
@@ -316,9 +321,15 @@ CITY_BUILDINGS = [
     building_row("Charlotte", (35.0104, 35.4002), (-81.0117, -80.6347), boundary=boundary("charlotte"), combine="metres", fetch=usa_structures),
     building_row("Indianapolis", (39.6321, 39.9274), (-86.3282, -85.9373), boundary=boundary("indianapolis"), combine="metres", fetch=usa_structures),
     building_row("Oklahoma City", (35.2907, 35.6749), (-97.8399, -97.1247), boundary=boundary("oklahoma-city"), combine="metres", fetch=usa_structures),
+    # 2026-12-10 (owner): Decatur, Miami Beach and Coral Gables, each tiled whole and held to its outline, on USA Structures
+    # too (HEIGHT on 90, 92 and 94 % of the footprints in their boxes), each named for its own credit and before its
+    # parent's row, whose box overlaps it.
+    building_row("Decatur", (33.7509, 33.7937), (-84.3158, -84.2751), boundary=boundary("decatur-ga"), combine="metres", fetch=usa_structures),
     building_row("Atlanta", (33.6479, 33.8869), (-84.5509, -84.2895), boundary=boundary("atlanta"), combine="metres", fetch=usa_structures),
     building_row("Raleigh", (35.7066, 35.9709), (-78.819, -78.4707), boundary=boundary("raleigh"), combine="metres", fetch=usa_structures),
     building_row("Kansas City", (38.8242, 39.3563), (-94.7656, -94.3854), boundary=boundary("kansas-city"), combine="metres", fetch=usa_structures),
+    building_row("Miami Beach", (25.7591, 25.8727), (-80.169, -80.1187), boundary=boundary("miami-beach"), combine="metres", fetch=usa_structures),
+    building_row("Coral Gables", (25.6272, 25.7718), (-80.3013, -80.245), boundary=boundary("coral-gables"), combine="metres", fetch=usa_structures),
     building_row("Miami", (25.709, 25.8558), (-80.3198, -80.1391), boundary=boundary("miami"), combine="metres", fetch=usa_structures),
     building_row("Tampa", (27.8208, 28.1715), (-82.648, -82.2538), boundary=boundary("tampa"), combine="metres", fetch=usa_structures),
     building_row("Tulsa", (35.9683, 36.3366), (-96.0734, -95.6817), boundary=boundary("tulsa"), combine="metres", fetch=usa_structures),
@@ -650,7 +661,13 @@ CITY_BUILDINGS = [
     # Montréal: NRCan's Autobuilding_QC_VILLE_MONTREAL (the 2015 municipal lidar, Open Government Licence – Canada):
     # heightmax on 227,310 of 227,327 footprints, -1 on the rest (the flagged guess). The box is the file's extent,
     # which reaches Pont-Viau across the Rivière des Prairies; held to the agglomeration (montreal.geojson: the island,
-    # the villes liées included, which the file covers like the arrondissements), so Laval and Longueuil stay OSM.
+    # the villes liées included, which the file covers like the arrondissements), so Laval and Longueuil take none of its cells.
+    # 2026-12-10 (owner): Laval, tiled whole, on NRCan's file of the 2017-18 lidar north and east of Montréal ("600017-31
+    # Partie NO", Open Government Licence – Canada: every 0.01° square of Laval holds footprints but its eastern farmland,
+    # all with heights), held to its census subdivision; before Montréal's row, whose box holds it. Longueuil has no row:
+    # that file holds four fifths of it, the rest another file's.
+    building_row("Laval", (45.5121, 45.6996), (-73.8902, -73.5291), boundary=boundary("laval"),
+                 fetch=geopackage(NRCAN_QC_PARTIE_NO, "heightmax")),
     building_row("Montréal", (45.3933, 45.7044), (-73.9762, -73.4732), boundary=boundary("montreal"),
                  fetch=geopackage(NRCAN_MONTREAL, "heightmax")),
     # Ottawa (2026-12-06): NRCan's Ottawa–Gatineau 2020 file (the municipal lidar of April–May 2020, Open Government

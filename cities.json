@@ -276,6 +276,30 @@
     "boundary": "boundaries/chicago.geojson"
   },
   {
+    "city": "Evanston",
+    "streets": true,
+    "district": "Evanston (whole city)",
+    "box": [
+      42.0191,
+      -87.7325,
+      42.0718,
+      -87.665
+    ],
+    "boundary": "boundaries/evanston.geojson"
+  },
+  {
+    "city": "Oak Park",
+    "streets": true,
+    "district": "Oak Park (whole village)",
+    "box": [
+      41.8649,
+      -87.8058,
+      41.9093,
+      -87.7741
+    ],
+    "boundary": "boundaries/oak-park.geojson"
+  },
+  {
     "city": "Copenhagen",
     "streets": true,
     "overture": true,
@@ -496,6 +520,30 @@
       -73.6995
     ],
     "boundary": "boundaries/new-york.geojson"
+  },
+  {
+    "city": "Jersey City",
+    "streets": true,
+    "district": "Jersey City (whole city)",
+    "box": [
+      40.667,
+      -74.108,
+      40.769,
+      -74.0265
+    ],
+    "boundary": "boundaries/jersey-city.geojson"
+  },
+  {
+    "city": "Hoboken",
+    "streets": true,
+    "district": "Hoboken (whole city)",
+    "box": [
+      40.7336,
+      -74.0439,
+      40.759,
+      -74.0204
+    ],
+    "boundary": "boundaries/hoboken.geojson"
   },
   {
     "city": "Rotterdam",
@@ -1582,6 +1630,18 @@
     ]
   },
   {
+    "city": "Burnaby",
+    "streets": true,
+    "district": "Burnaby (whole city)",
+    "box": [
+      49.1809,
+      -123.0236,
+      49.2953,
+      -122.8924
+    ],
+    "boundary": "boundaries/burnaby.geojson"
+  },
+  {
     "city": "Zurich",
     "streets": true,
     "overture": true,
@@ -1631,6 +1691,78 @@
       -118.1553
     ],
     "boundary": "boundaries/los-angeles.geojson"
+  },
+  {
+    "city": "Santa Monica",
+    "streets": true,
+    "district": "Santa Monica (whole city)",
+    "box": [
+      33.9955,
+      -118.5174,
+      34.0506,
+      -118.4435
+    ],
+    "boundary": "boundaries/santa-monica.geojson"
+  },
+  {
+    "city": "West Hollywood",
+    "streets": true,
+    "district": "West Hollywood (whole city)",
+    "box": [
+      34.0763,
+      -118.3959,
+      34.098,
+      -118.3433
+    ],
+    "boundary": "boundaries/west-hollywood.geojson"
+  },
+  {
+    "city": "Beverly Hills",
+    "streets": true,
+    "district": "Beverly Hills (whole city)",
+    "box": [
+      34.0527,
+      -118.4271,
+      34.1125,
+      -118.372
+    ],
+    "boundary": "boundaries/beverly-hills.geojson"
+  },
+  {
+    "city": "Culver City",
+    "streets": true,
+    "district": "Culver City (whole city)",
+    "box": [
+      33.9769,
+      -118.4484,
+      34.0351,
+      -118.3696
+    ],
+    "boundary": "boundaries/culver-city.geojson"
+  },
+  {
+    "city": "Pasadena",
+    "streets": true,
+    "district": "Pasadena (whole city)",
+    "box": [
+      34.1172,
+      -118.1983,
+      34.2516,
+      -118.0656
+    ],
+    "boundary": "boundaries/pasadena.geojson"
+  },
+  {
+    "city": "Glendale",
+    "streets": true,
+    "district": "Glendale (whole city)",
+    "box": [
+      34.1187,
+      -118.3079,
+      34.2672,
+      -118.1815
+    ],
+    "boundary": "boundaries/glendale-ca.geojson"
   },
   {
     "city": "Philadelphia",
@@ -2460,6 +2592,30 @@
     "boundary": "boundaries/montreal-whole.geojson"
   },
   {
+    "city": "Laval",
+    "streets": true,
+    "district": "Laval (whole city)",
+    "box": [
+      45.5121,
+      -73.8902,
+      45.6996,
+      -73.5291
+    ],
+    "boundary": "boundaries/laval.geojson"
+  },
+  {
+    "city": "Longueuil",
+    "streets": true,
+    "district": "Longueuil (whole city)",
+    "box": [
+      45.4329,
+      -73.527,
+      45.5889,
+      -73.3388
+    ],
+    "boundary": "boundaries/longueuil.geojson"
+  },
+  {
     "city": "Kuala Lumpur",
     "streets": true,
     "district": "Kuala Lumpur (whole municipality + the old core)",
@@ -2533,6 +2689,18 @@
       -122.2359
     ],
     "boundary": "boundaries/seattle.geojson"
+  },
+  {
+    "city": "Bellevue",
+    "streets": true,
+    "district": "Bellevue (whole city)",
+    "box": [
+      47.535,
+      -122.2228,
+      47.6608,
+      -122.0869
+    ],
+    "boundary": "boundaries/bellevue-wa.geojson"
   },
   {
     "city": "Frankfurt",
@@ -2734,6 +2902,18 @@
       38.967,
       -76.9787
     ]
+  },
+  {
+    "city": "Alexandria",
+    "streets": true,
+    "district": "Alexandria (whole city)",
+    "box": [
+      38.7852,
+      -77.1444,
+      38.845,
+      -77.0372
+    ],
+    "boundary": "boundaries/alexandria-va.geojson"
   },
   {
     "city": "Glasgow",
@@ -3075,6 +3255,30 @@
     "boundary": "boundaries/miami.geojson"
   },
   {
+    "city": "Miami Beach",
+    "streets": true,
+    "district": "Miami Beach (whole city)",
+    "box": [
+      25.7591,
+      -80.169,
+      25.8727,
+      -80.1187
+    ],
+    "boundary": "boundaries/miami-beach.geojson"
+  },
+  {
+    "city": "Coral Gables",
+    "streets": true,
+    "district": "Coral Gables (whole city)",
+    "box": [
+      25.6272,
+      -80.3013,
+      25.7718,
+      -80.245
+    ],
+    "boundary": "boundaries/coral-gables.geojson"
+  },
+  {
     "city": "Pozna\u0144",
     "streets": true,
     "overture": true,
@@ -3354,6 +3558,18 @@
       -122.1144
     ],
     "boundary": "boundaries/oakland.geojson"
+  },
+  {
+    "city": "Berkeley",
+    "streets": true,
+    "district": "Berkeley (whole city)",
+    "box": [
+      37.8458,
+      -122.3271,
+      37.9059,
+      -122.2342
+    ],
+    "boundary": "boundaries/berkeley.geojson"
   },
   {
     "city": "Lyon",
@@ -4556,6 +4772,18 @@
       -84.2895
     ],
     "boundary": "boundaries/atlanta.geojson"
+  },
+  {
+    "city": "Decatur",
+    "streets": true,
+    "district": "Decatur (whole city)",
+    "box": [
+      33.7509,
+      -84.3158,
+      33.7937,
+      -84.2751
+    ],
+    "boundary": "boundaries/decatur-ga.geojson"
   },
   {
     "city": "Hamilton",

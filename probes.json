@@ -557,6 +557,10 @@
    "url": "https://data.calgary.ca/api/views/cchr-krqg.json"
   }
  },
+ "buildings/Burnaby": {
+  "key": "24609,-61495",
+  "picked": "2026-12-10"
+ },
  "buildings/Vancouver": {
   "key": "24614,-61531",
   "picked": "2026-10-04",
@@ -764,6 +768,10 @@
  "buildings/Toronto": {
   "key": "21841,-39724",
   "picked": "2026-10-05"
+ },
+ "buildings/Laval": {
+  "key": "22774,-36886",
+  "picked": "2026-12-10"
  },
  "buildings/Montréal": {
   "key": "22760,-36788",
@@ -1230,6 +1238,16 @@
   "key": "21629,-1466",
   "picked": "2026-12-06"
  },
+ "buildings/Miami Beach": {
+  "key": "12910,-40064",
+  "picked": "2026-12-10",
+  "combine": true
+ },
+ "buildings/Coral Gables": {
+  "key": "12853,-40130",
+  "picked": "2026-12-10",
+  "combine": true
+ },
  "buildings/Miami": {
   "key": "12880,-40110",
   "picked": "2026-12-06",
@@ -1277,6 +1295,11 @@
  "buildings/Oklahoma City": {
   "key": "17735,-48759",
   "picked": "2026-12-06",
+  "combine": true
+ },
+ "buildings/Decatur": {
+  "key": "16890,-42141",
+  "picked": "2026-12-10",
   "combine": true
  },
  "buildings/Atlanta": {

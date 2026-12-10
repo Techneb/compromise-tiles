@@ -311,7 +311,7 @@ none, this says so rather than guessing.
 - Bangkok: Bangkok Metropolitan Administration, City Planning and Urban
   Development Department, CPUD Basemap 2568, buildings (อาคาร) (licence not stated
   by the publisher).
-- Vaughan, Toronto, Montréal, Markham, Hamilton, London (Ontario), Winnipeg, Québec, Halifax, Ottawa: Natural Resources Canada, Automatically
+- Vaughan, Toronto, Montréal, Markham, Hamilton, London (Ontario), Winnipeg, Québec, Halifax, Ottawa, Burnaby, Laval: Natural Resources Canada, Automatically
   Extracted Buildings. Contains information licensed under the Open
   Government Licence – Canada.
 - Bogotá: Unidad Administrativa Especial de Catastro Distrital – UAECD
@@ -437,7 +437,8 @@ none, this says so rather than guessing.
   portal (CSDI Portal Terms and Conditions: free reuse with the source identified).
 - Houston, Orlando, San Antonio, Dallas, Jacksonville, Fort Worth, Charlotte,
   Indianapolis, Oklahoma City, Atlanta, Raleigh, Kansas City, Miami, Tampa,
-  Tulsa, Cleveland, New Orleans, Aurora, Colorado Springs: Oak Ridge National
+  Tulsa, Cleveland, New Orleans, Aurora, Colorado Springs, Decatur, Miami Beach,
+  Coral Gables: Oak Ridge National
   Laboratory (ORNL) and FEMA Geospatial Response
   Office, USA Structures (CC BY 4.0), combined with OpenStreetMap's footprints.
 - San Salvador: Ministerio de Turismo (MITUR), Altura de las edificaciones, made by
@@ -676,6 +677,13 @@ none, this says so rather than guessing.
   (the municipio): U.S. Census Bureau, TIGER/Line places and counties through
   TIGERweb, lakes, bays and sea of 1 km² or more left out with TIGER's areal
   hydrography (public domain).
+- Santa Monica, West Hollywood, Beverly Hills, Culver City, Pasadena, Glendale,
+  Miami Beach, Coral Gables, Berkeley, Jersey City, Hoboken, Evanston, Oak Park,
+  Bellevue, Alexandria and Decatur (each the whole city or village): U.S. Census
+  Bureau, TIGER/Line places through TIGERweb, lakes, bays and sea of 1 km² or
+  more left out with TIGER's areal hydrography (public domain).
+- Laval, Longueuil, Burnaby: Statistics Canada, 2026 Census cartographic
+  boundary files, census subdivisions, Open Government Licence – Canada.
 - Ho Chi Minh City, Karachi, Mexico City, Dubai, Tijuana, Zapopan, Mérida,
   Cancún, San Luis Potosí, Mazatlán, Tegucigalpa, San Pedro Sula, Gold Coast,
   Logan City, Canberra, Panama City, Santiago de Cuba, Holguín, Tirana,
