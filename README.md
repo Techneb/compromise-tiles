@@ -642,6 +642,13 @@ none, this says so rather than guessing.
   (the municipio): U.S. Census Bureau, TIGER/Line places and counties through
   TIGERweb, lakes, bays and sea of 1 km² or more left out with TIGER's areal
   hydrography (public domain).
+- Santa Monica, West Hollywood, Beverly Hills, Culver City, Pasadena, Glendale,
+  Miami Beach, Coral Gables, Berkeley, Jersey City, Hoboken, Evanston, Oak Park,
+  Bellevue, Alexandria and Decatur (each the whole city or village): U.S. Census
+  Bureau, TIGER/Line places through TIGERweb, lakes, bays and sea of 1 km² or
+  more left out with TIGER's areal hydrography (public domain).
+- Laval, Longueuil, Burnaby: Statistics Canada, 2026 Census cartographic
+  boundary files, census subdivisions, Open Government Licence – Canada.
 - Ho Chi Minh City, Karachi, Mexico City, Dubai, Tijuana, Zapopan, Mérida,
   Cancún, San Luis Potosí, Mazatlán, Tegucigalpa, San Pedro Sula, Gold Coast,
   Logan City, Canberra, Panama City, Santiago de Cuba, Holguín, Tirana,
