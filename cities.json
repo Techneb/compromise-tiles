@@ -103,6 +103,114 @@
     "boundary": "boundaries/athens.geojson"
   },
   {
+    "city": "Peristeri",
+    "streets": true,
+    "district": "Peristeri (whole municipality)",
+    "box": [
+      37.9962,
+      23.6633,
+      38.0353,
+      23.7185
+    ],
+    "boundary": "boundaries/peristeri.geojson"
+  },
+  {
+    "city": "Kallithea",
+    "streets": true,
+    "district": "Kallithea (whole municipality)",
+    "box": [
+      37.9355,
+      23.6811,
+      37.9646,
+      23.7203
+    ],
+    "boundary": "boundaries/kallithea.geojson"
+  },
+  {
+    "city": "Nea Smyrni",
+    "streets": true,
+    "district": "Nea Smyrni (whole municipality)",
+    "box": [
+      37.9303,
+      23.6994,
+      37.9554,
+      23.7288
+    ],
+    "boundary": "boundaries/nea-smyrni.geojson"
+  },
+  {
+    "city": "Zografou",
+    "streets": true,
+    "district": "Zografou (whole municipality)",
+    "box": [
+      37.9626,
+      23.7567,
+      37.9847,
+      23.8211
+    ],
+    "boundary": "boundaries/zografou.geojson"
+  },
+  {
+    "city": "Aigaleo",
+    "streets": true,
+    "district": "Aigaleo (whole municipality)",
+    "box": [
+      37.9761,
+      23.6649,
+      38.0086,
+      23.6975
+    ],
+    "boundary": "boundaries/aigaleo.geojson"
+  },
+  {
+    "city": "Nea Ionia",
+    "streets": true,
+    "district": "Nea Ionia (whole municipality)",
+    "box": [
+      38.0272,
+      23.7415,
+      38.0507,
+      23.7821
+    ],
+    "boundary": "boundaries/nea-ionia.geojson"
+  },
+  {
+    "city": "Agioi Anargyroi-Kamatero",
+    "streets": true,
+    "district": "Agioi Anargyroi-Kamatero (whole municipality)",
+    "box": [
+      38.0135,
+      23.684,
+      38.0658,
+      23.7349
+    ],
+    "boundary": "boundaries/agioi-anargyroi-kamatero.geojson"
+  },
+  {
+    "city": "Vyronas",
+    "streets": true,
+    "district": "Vyronas (whole municipality)",
+    "box": [
+      37.9351,
+      23.7445,
+      37.9659,
+      23.8121
+    ],
+    "boundary": "boundaries/vyronas.geojson"
+  },
+  {
+    "city": "Galatsi",
+    "streets": true,
+    "district": "Galatsi (whole municipality)",
+    "box": [
+      38.0047,
+      23.7432,
+      38.0325,
+      23.772
+    ],
+    "boundary": "boundaries/galatsi.geojson"
+  },
+  {
     "city": "Basel",
     "streets": true,
     "overture": true,
@@ -181,6 +289,18 @@
     "boundary": "boundaries/copenhagen.geojson"
   },
   {
+    "city": "Gentofte",
+    "streets": true,
+    "district": "Gentofte (whole municipality)",
+    "box": [
+      55.7218,
+      12.4986,
+      55.7795,
+      12.6034
+    ],
+    "boundary": "boundaries/gentofte.geojson"
+  },
+  {
     "city": "Geneva",
     "streets": true,
     "overture": true,
@@ -192,6 +312,102 @@
       6.1758
     ],
     "boundary": "boundaries/geneva.geojson"
+  },
+  {
+    "city": "Vernier",
+    "streets": true,
+    "district": "Vernier (whole commune)",
+    "box": [
+      46.1921,
+      6.0688,
+      46.225,
+      6.1193
+    ],
+    "boundary": "boundaries/vernier.geojson"
+  },
+  {
+    "city": "Lancy",
+    "streets": true,
+    "district": "Lancy (whole commune)",
+    "box": [
+      46.1673,
+      6.1028,
+      46.2029,
+      6.1404
+    ],
+    "boundary": "boundaries/lancy.geojson"
+  },
+  {
+    "city": "Meyrin",
+    "streets": true,
+    "district": "Meyrin (whole commune)",
+    "box": [
+      46.2171,
+      6.0461,
+      46.2472,
+      6.112
+    ],
+    "boundary": "boundaries/meyrin.geojson"
+  },
+  {
+    "city": "Carouge",
+    "streets": true,
+    "district": "Carouge (whole commune)",
+    "box": [
+      46.1681,
+      6.1276,
+      46.1909,
+      6.1546
+    ],
+    "boundary": "boundaries/carouge.geojson"
+  },
+  {
+    "city": "Onex",
+    "streets": true,
+    "district": "Onex (whole commune)",
+    "box": [
+      46.1739,
+      6.0865,
+      46.1969,
+      6.1127
+    ],
+    "boundary": "boundaries/onex.geojson"
+  },
+  {
+    "city": "Th\u00f4nex",
+    "streets": true,
+    "district": "Th\u00f4nex (whole commune)",
+    "box": [
+      46.1783,
+      6.1813,
+      46.2119,
+      6.2245
+    ],
+    "boundary": "boundaries/thonex.geojson"
+  },
+  {
+    "city": "Le Grand-Saconnex",
+    "streets": true,
+    "district": "Le Grand-Saconnex (whole commune)",
+    "box": [
+      46.2219,
+      6.1008,
+      46.2507,
+      6.1361
+    ],
+    "boundary": "boundaries/le-grand-saconnex.geojson"
+  },
+  {
+    "city": "Ch\u00eane-Bougeries",
+    "streets": true,
+    "district": "Ch\u00eane-Bougeries (whole commune)",
+    "box": [
+      46.1756,
+      6.1673,
+      46.2084,
+      6.202
+    ],
+    "boundary": "boundaries/chene-bougeries.geojson"
   },
   {
     "city": "London",
@@ -293,6 +509,18 @@
       4.6019
     ],
     "boundary": "boundaries/rotterdam.geojson"
+  },
+  {
+    "city": "Schiedam",
+    "streets": true,
+    "district": "Schiedam (whole municipality)",
+    "box": [
+      51.8966,
+      4.3506,
+      51.9635,
+      4.41
+    ],
+    "boundary": "boundaries/schiedam.geojson"
   },
   {
     "city": "San Francisco",
@@ -731,6 +959,30 @@
     "boundary": "boundaries/the-hague.geojson"
   },
   {
+    "city": "Delft",
+    "streets": true,
+    "district": "Delft (whole municipality)",
+    "box": [
+      51.9663,
+      4.3202,
+      52.0326,
+      4.408
+    ],
+    "boundary": "boundaries/delft.geojson"
+  },
+  {
+    "city": "Rijswijk",
+    "streets": true,
+    "district": "Rijswijk (whole municipality)",
+    "box": [
+      52.0127,
+      4.2909,
+      52.062,
+      4.3579
+    ],
+    "boundary": "boundaries/rijswijk.geojson"
+  },
+  {
     "city": "Toulouse",
     "streets": true,
     "overture": true,
@@ -952,6 +1204,54 @@
       2.27
     ],
     "boundary": "boundaries/badalona.geojson"
+  },
+  {
+    "city": "Santa Coloma de Gramenet",
+    "streets": true,
+    "district": "Santa Coloma de Gramenet (whole municipality)",
+    "box": [
+      41.4334,
+      2.187,
+      41.4735,
+      2.2228
+    ],
+    "boundary": "boundaries/santa-coloma-de-gramenet.geojson"
+  },
+  {
+    "city": "Cornell\u00e0 de Llobregat",
+    "streets": true,
+    "district": "Cornell\u00e0 de Llobregat (whole municipality)",
+    "box": [
+      41.3413,
+      2.0501,
+      41.3699,
+      2.0999
+    ],
+    "boundary": "boundaries/cornella-de-llobregat.geojson"
+  },
+  {
+    "city": "Esplugues de Llobregat",
+    "streets": true,
+    "district": "Esplugues de Llobregat (whole municipality)",
+    "box": [
+      41.3659,
+      2.0752,
+      41.3944,
+      2.1034
+    ],
+    "boundary": "boundaries/esplugues-de-llobregat.geojson"
+  },
+  {
+    "city": "Sant Adri\u00e0 de Bes\u00f2s",
+    "streets": true,
+    "district": "Sant Adri\u00e0 de Bes\u00f2s (whole municipality)",
+    "box": [
+      41.4088,
+      2.2061,
+      41.435,
+      2.2375
+    ],
+    "boundary": "boundaries/sant-adria-de-besos.geojson"
   },
   {
     "city": "Valencia",
@@ -2248,6 +2548,18 @@
     "boundary": "boundaries/frankfurt.geojson"
   },
   {
+    "city": "Offenbach am Main",
+    "streets": true,
+    "district": "Offenbach am Main (whole city)",
+    "box": [
+      50.0468,
+      8.7224,
+      50.1375,
+      8.8427
+    ],
+    "boundary": "boundaries/offenbach-am-main.geojson"
+  },
+  {
     "city": "Helsinki",
     "streets": true,
     "overture": true,
@@ -2259,6 +2571,18 @@
       25.2546
     ],
     "boundary": "boundaries/helsinki.geojson"
+  },
+  {
+    "city": "Vantaa",
+    "streets": true,
+    "district": "Vantaa (whole municipality)",
+    "box": [
+      60.2372,
+      24.7462,
+      60.4013,
+      25.1931
+    ],
+    "boundary": "boundaries/vantaa.geojson"
   },
   {
     "city": "Boston",
@@ -2298,6 +2622,42 @@
       -6.1149
     ],
     "boundary": "boundaries/dublin.geojson"
+  },
+  {
+    "city": "D\u00fan Laoghaire\u2013Rathdown",
+    "streets": true,
+    "district": "D\u00fan Laoghaire\u2013Rathdown (whole county)",
+    "box": [
+      53.1986,
+      -6.2993,
+      53.3149,
+      -6.0817
+    ],
+    "boundary": "boundaries/dun-laoghaire-rathdown.geojson"
+  },
+  {
+    "city": "South Dublin",
+    "streets": true,
+    "district": "South Dublin (whole county)",
+    "box": [
+      53.1782,
+      -6.5469,
+      53.3685,
+      -6.2694
+    ],
+    "boundary": "boundaries/south-dublin.geojson"
+  },
+  {
+    "city": "Fingal",
+    "streets": true,
+    "district": "Fingal (whole county)",
+    "box": [
+      53.3536,
+      -6.475,
+      53.6348,
+      -5.9962
+    ],
+    "boundary": "boundaries/fingal.geojson"
   },
   {
     "city": "Stuttgart",
@@ -2515,6 +2875,30 @@
       -2.818
     ],
     "boundary": "boundaries/liverpool.geojson"
+  },
+  {
+    "city": "Sefton",
+    "streets": true,
+    "district": "Sefton (whole borough)",
+    "box": [
+      53.4383,
+      -3.1048,
+      53.6985,
+      -2.8812
+    ],
+    "boundary": "boundaries/sefton.geojson"
+  },
+  {
+    "city": "Wirral",
+    "streets": true,
+    "district": "Wirral (whole borough)",
+    "box": [
+      53.2893,
+      -3.2291,
+      53.443,
+      -2.9286
+    ],
+    "boundary": "boundaries/wirral.geojson"
   },
   {
     "city": "Ottawa",
@@ -3959,6 +4343,18 @@
     "boundary": "boundaries/newcastle-upon-tyne.geojson"
   },
   {
+    "city": "Gateshead",
+    "streets": true,
+    "district": "Gateshead (whole borough)",
+    "box": [
+      54.8777,
+      -1.8528,
+      54.9845,
+      -1.5103
+    ],
+    "boundary": "boundaries/gateshead.geojson"
+  },
+  {
     "city": "Minneapolis",
     "streets": true,
     "overture": true,
@@ -4811,6 +5207,30 @@
     "boundary": "boundaries/porto.geojson"
   },
   {
+    "city": "Vila Nova de Gaia",
+    "streets": true,
+    "district": "Vila Nova de Gaia (whole municipality)",
+    "box": [
+      41.0093,
+      -8.6756,
+      41.1475,
+      -8.4487
+    ],
+    "boundary": "boundaries/vila-nova-de-gaia.geojson"
+  },
+  {
+    "city": "Matosinhos",
+    "streets": true,
+    "district": "Matosinhos (whole municipality)",
+    "box": [
+      41.1714,
+      -8.7292,
+      41.2732,
+      -8.5954
+    ],
+    "boundary": "boundaries/matosinhos.geojson"
+  },
+  {
     "city": "Bucharest",
     "streets": true,
     "overture": true,
@@ -4835,6 +5255,30 @@
       -2.1468
     ],
     "boundary": "boundaries/manchester.geojson"
+  },
+  {
+    "city": "Salford",
+    "streets": true,
+    "district": "Salford (whole borough)",
+    "box": [
+      53.4158,
+      -2.4898,
+      53.5423,
+      -2.2452
+    ],
+    "boundary": "boundaries/salford.geojson"
+  },
+  {
+    "city": "Trafford",
+    "streets": true,
+    "district": "Trafford (whole borough)",
+    "box": [
+      53.3574,
+      -2.4785,
+      53.4804,
+      -2.253
+    ],
+    "boundary": "boundaries/trafford.geojson"
   },
   {
     "city": "Luanda",

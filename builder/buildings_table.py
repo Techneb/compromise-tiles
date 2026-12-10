@@ -34,7 +34,11 @@ queensland = lambda r: footprints(arcgis(QLD_OUTLINES, r, ["bsm_max", "dtm_centr
 # Bavaria's LoD2, 2 km tiles (Nuremberg, Augsburg, Munich): download2, as download1 served the same files at ~5 KB/s on
 # 2026-11-25 (Augsburg stopped by the 290-minute cap), download2 at ~7 MB/s.
 BAVARIA_LOD2 = "https://download2.bayernwolke.de/a/lod2/citygml/{e}_{n}.gml"
-USA_STRUCTURES = "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/USA_Structures_View/FeatureServer/0"
+# The canton of Geneva's Bâtiments hors-sol (SITG): HAUTEUR, metres. Canton-wide: Geneva's row and its communes'.
+sitg_buildings = lambda r: footprints(arcgis(
+    "https://vector.sitg.ge.ch/arcgis/rest/services/CAD_BATIMENT_HORSOL/FeatureServer/0", r, ["HAUTEUR"]),
+    lambda p: p.get("HAUTEUR"))
+USA_STRUCTURES ="https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/USA_Structures_View/FeatureServer/0"
 # A combine row's fetch on USA Structures (Houston's, Orlando's and the 2026-12-06 cities'): HEIGHT in metres, no guess.
 usa_structures = lambda r: footprints(arcgis(USA_STRUCTURES, r, ["HEIGHT"]), lambda p: number(p.get("HEIGHT")), guess=False)
 
@@ -73,15 +77,31 @@ CITY_BUILDINGS = [
     building_row("Amstelveen", (52.2418, 52.3306), (4.7945, 4.9092), boundary=boundary("amstelveen"), fetch=bag3d),
     building_row("Haarlem", (52.3389, 52.4286), (4.5995, 4.687), boundary=boundary("haarlem"), fetch=bag3d),
     building_row("Amsterdam", (52.2779, 52.4311), (4.7287, 5.1077), bag3d),   # 3DBAG is national: the whole municipality's box
+    # 2026-12-10 (owner): Schiedam, Delft and Rijswijk, each tiled whole, on 3DBAG (a height on every building of 30 sampled cells),
+    # held to its outline (CBS Wijken en buurten 2025) and named for its own credit; before Rotterdam's and The Hague's
+    # rows, whose boxes hold all or part of each.
+    building_row("Schiedam", (51.8966, 51.9635), (4.3506, 4.41), boundary=boundary("schiedam"), fetch=bag3d),
+    building_row("Delft", (51.9663, 52.0326), (4.3202, 4.408), boundary=boundary("delft"), fetch=bag3d),
+    building_row("Rijswijk", (52.0127, 52.062), (4.2909, 4.3579), boundary=boundary("rijswijk"), fetch=bag3d),
     building_row("Rotterdam", (51.8421, 52.002), (3.9614, 4.6019), bag3d),
     building_row("The Hague", (52.00, 52.13), (4.18, 4.42), bag3d),
     building_row("Utrecht", (52.03, 52.14), (4.97, 5.20), bag3d),
     building_row("Berlin", (52.33, 52.68), (13.08, 13.77), lambda r: footprints(wfs(
         "https://gdi.berlin.de/services/wfs/ua_gebaeudehoehen", {"TYPENAMES": "ua_gebaeudehoehen:gebaeudehoehen",
         "OUTPUTFORMAT": "application/json", "SRSNAME": "EPSG:4326", "PROPERTYNAME": "geom,hoehe"}, r), lambda p: p.get("hoehe"))),
-    building_row("Geneva", (46.17, 46.24), (6.10, 6.19), lambda r: footprints(arcgis(
-        "https://vector.sitg.ge.ch/arcgis/rest/services/CAD_BATIMENT_HORSOL/FeatureServer/0", r, ["HAUTEUR"]),
-        lambda p: p.get("HAUTEUR"))),
+    # 2026-12-10 (owner): eight communes beside Geneva, each tiled whole, on the canton's Bâtiments hors-sol (canton-wide:
+    # a height on nearly every building of every sampled cell), held to its outline (SITG's communes) and named for its
+    # own credit; before Geneva's row, whose box holds parts of six of them.
+    *(building_row(name, lat, lon, boundary=boundary(slug), fetch=sitg_buildings) for name, slug, lat, lon in (
+        ("Vernier", "vernier", (46.1921, 46.225), (6.0688, 6.1193)),
+        ("Lancy", "lancy", (46.1673, 46.2029), (6.1028, 6.1404)),
+        ("Meyrin", "meyrin", (46.2171, 46.2472), (6.0461, 6.112)),
+        ("Carouge", "carouge", (46.1681, 46.1909), (6.1276, 6.1546)),
+        ("Onex", "onex", (46.1739, 46.1969), (6.0865, 6.1127)),
+        ("Thônex", "thonex", (46.1783, 46.2119), (6.1813, 6.2245)),
+        ("Le Grand-Saconnex", "le-grand-saconnex", (46.2219, 46.2507), (6.1008, 6.1361)),
+        ("Chêne-Bougeries", "chene-bougeries", (46.1756, 46.2084), (6.1673, 6.202)))),
+    building_row("Geneva", (46.17, 46.24), (6.10, 6.19), sitg_buildings),
     # Aurora (2026-12-06, USA Structures, Houston's rule, below): before Denver's row, whose box reaches its district.
     building_row("Aurora", (39.5509, 39.8269), (-104.8867, -104.489), boundary=boundary("aurora"), combine="metres", fetch=usa_structures),
     # BLDG_HEIGH is feet.
@@ -148,6 +168,12 @@ CITY_BUILDINGS = [
     building_row("Seville", (37.32, 37.45), (-6.03, -5.87), catastro),
     building_row("L'Hospitalet de Llobregat", (41.336, 41.3806), (2.0867, 2.1375), boundary=boundary("lhospitalet-de-llobregat"), fetch=catastro),
     building_row("Badalona", (41.4261, 41.493), (2.2109, 2.27), boundary=boundary("badalona"), fetch=catastro),
+    # 2026-12-10 (owner): four more beside Barcelona, the same way (ICGC's limits), before Barcelona's row, whose box holds
+    # parts of each; their boxes join Barcelona's Catastro load box (catastro_focus).
+    building_row("Santa Coloma de Gramenet", (41.4334, 41.4735), (2.187, 2.2228), boundary=boundary("santa-coloma-de-gramenet"), fetch=catastro),
+    building_row("Cornellà de Llobregat", (41.3413, 41.3699), (2.0501, 2.0999), boundary=boundary("cornella-de-llobregat"), fetch=catastro),
+    building_row("Esplugues de Llobregat", (41.3659, 41.3944), (2.0752, 2.1034), boundary=boundary("esplugues-de-llobregat"), fetch=catastro),
+    building_row("Sant Adrià de Besòs", (41.4088, 41.435), (2.2061, 2.2375), boundary=boundary("sant-adria-de-besos"), fetch=catastro),
     building_row("Barcelona", (41.32, 41.47), (2.05, 2.23), catastro),
     building_row("Valencia", (39.2784, 39.5666), (-0.4326, -0.2725), boundary=boundary("valencia"), fetch=catastro),
     building_row("Zaragoza", (41.4516, 41.9315), (-1.1738, -0.6803), catastro),
@@ -406,6 +432,11 @@ CITY_BUILDINGS = [
     # Prague (2026-12-07): ČÚZK's DMP 1G less its DMR 5G on OSM's footprints (buildings_measured.czechia), held to the
     # city's boundary (IPR Praha's městské části, merged). City Tower reads 116 m at its top pixel.
     building_row("Prague", (49.9418, 50.1775), (14.2244, 14.7068), boundary=boundary("prague"), combine="metres", fetch=czechia),
+    # Offenbach am Main (2026-12-10, owner), tiled whole: HVBG's LoD2 as Frankfurt's, its one file (56,612 buildings, its
+    # extent over every cell of the city), held to its outline (BKG's VG25 less Frankfurt's tiled area) and named for its
+    # own credit; before Frankfurt's row, whose box holds part of it.
+    building_row("Offenbach am Main", (50.0468, 50.1375), (8.7224, 8.8427), boundary=boundary("offenbach-am-main"), fetch=hessen_lod2(
+        "3D-Daten/3D-Gebäudemodelle/3D-Gebäudemodelle LoD2/Kreisfreie Stadt Offenbach-am-Main")),
     # Frankfurt (2026-12-07): HVBG's 3D-Gebäudemodelle LoD2 (HVBG's terms: any use, no condition; credited as dl-de/by-2-0
     # asks, the stricter reading), its 59 Stadtteil files read through the download centre's listing; held to the city, the union
     # of Stadt Frankfurt am Main's 46 Stadtteile (dl-de/by-2-0; "frankfurt.geojson", the tiled area's, is OSM's), the box
@@ -537,6 +568,15 @@ CITY_BUILDINGS = [
     # Local Authority Districts (December 2025) BFC (Open Government Licence v3.0; contains OS data © Crown copyright
     # and database right 2025), simplified to 2 m. The cities.json areas are unchanged; Liverpool's tiled area keeps
     # OpenStreetMap's boundary (liverpool.geojson, the estuary included), the lidar row the ONS one.
+    # 2026-12-10 (owner): Salford, Trafford, Gateshead, Sefton and Wirral, each tiled whole, on the same lidar (every cell
+    # inside the composite's 2022 DSM and DTM extents index but 3 of Wirral's 5,440, on its shore), each held to its
+    # outline (its ONS district, 2 m, less the parent's tiled area) and named for its own credit; before the rows of
+    # Liverpool, Manchester and Newcastle upon Tyne.
+    building_row("Salford", (53.4158, 53.5423), (-2.4898, -2.2452), boundary=boundary("salford"), combine="metres", fetch=lidar),
+    building_row("Trafford", (53.3574, 53.4804), (-2.4785, -2.253), boundary=boundary("trafford"), combine="metres", fetch=lidar),
+    building_row("Gateshead", (54.8777, 54.9845), (-1.8528, -1.5103), boundary=boundary("gateshead"), combine="metres", fetch=lidar),
+    building_row("Sefton", (53.4383, 53.6985), (-3.1048, -2.8812), boundary=boundary("sefton"), combine="metres", fetch=lidar),
+    building_row("Wirral", (53.2893, 53.443), (-3.2291, -2.9286), boundary=boundary("wirral"), combine="metres", fetch=lidar),
     building_row("Birmingham", (52.381, 52.6088), (-2.0337, -1.7288), boundary=boundary("birmingham"), combine="metres", fetch=lidar),
     building_row("Bristol", (51.3972, 51.5445), (-2.7559, -2.5104), boundary=boundary("bristol"), combine="metres", fetch=lidar),
     building_row("Leeds", (53.6989, 53.9459), (-1.8005, -1.2903), boundary=boundary("leeds"), combine="metres", fetch=lidar),

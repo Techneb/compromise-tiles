@@ -75,7 +75,8 @@ assert len([b for b in mt.CITY_BUILDINGS if b["city"] in fetch]) == len(fetch)
 # Barcelona's and Amsterdam's rows hold no outline: the neighbours' rows come first, so a neighbour's cell inside the
 # parent's box reads the neighbour, and the parent's own cells beside it still read the parent.
 assert at(41.3597, 2.0997) == "L'Hospitalet de Llobregat" and at(41.4380, 2.2290) == "Badalona"
-assert at(41.4300, 2.2150) == "Barcelona" and at(41.3870, 2.1700) == "Barcelona"   # Sant Andreu, in Badalona's box
+# 41.4300, 2.2150 (in Badalona's box) read Barcelona's row until 2026-12-10; it is Sant Adrià de Besòs's, its own row since.
+assert at(41.4300, 2.2150) == "Sant Adrià de Besòs" and at(41.3870, 2.1700) == "Barcelona"
 assert at(52.2950, 4.8800) == "Amstelveen" and at(52.3300, 4.8700) == "Amsterdam" == at(52.3730, 4.8920)   # Buitenveldert, in Amstelveen's box
 assert at(40.4169, -3.7035) == "Madrid" and at(40.3300, -3.7100) == "Madrid"   # Villaverde, in Getafe's box
 

@@ -237,11 +237,12 @@ none, this says so rather than guessing.
 
 **Building footprints and heights**
 - France: IGN BD TOPO, Licence Ouverte 2.0.
-- Amsterdam, Rotterdam, The Hague, Utrecht, Amstelveen, Haarlem: © 3DBAG by tudelft3d and 3DGI
+- Amsterdam, Rotterdam, The Hague, Utrecht, Amstelveen, Haarlem, Schiedam, Delft, Rijswijk: © 3DBAG by tudelft3d and 3DGI
   (https://docs.3dbag.nl/en/copyright/), CC BY 4.0.
 - Berlin: Geoportal Berlin, Gebäudehöhen 2022, Datenlizenz Deutschland –
   Zero 2.0.
-- Geneva: « Données SITG », Bâtiments hors-sol (accès libre).
+- Geneva, Vernier, Lancy, Meyrin, Carouge, Onex, Thônex, Le Grand-Saconnex, Chêne-Bougeries: « Données SITG »,
+  Bâtiments hors-sol (accès libre).
 - Bologna: Comune di Bologna, Carta Tecnica Comunale, CC BY 4.0.
 - Turin: Regione Piemonte, BDTRE, CC BY 4.0.
 - Wrocław: Gmina Wrocław, 2022 strategic noise map buildings (licence not
@@ -321,7 +322,7 @@ none, this says so rather than guessing.
   licensed under the Open Government Licence – City of Edmonton.
 - London, Birmingham, Bristol, Leeds, Liverpool, Sheffield, Manchester,
   Bradford, Newcastle upon Tyne, Nottingham, Leicester, Kingston upon Hull,
-  Reading, Preston, Coventry: Environment
+  Reading, Preston, Coventry, Salford, Trafford, Gateshead, Sefton, Wirral: Environment
   Agency, LIDAR Composite DSM and DTM, 1 m. © Environment Agency copyright
   and/or database right 2022. All rights reserved. Open Government Licence;
   heights on OpenStreetMap's footprints.
@@ -405,7 +406,7 @@ none, this says so rather than guessing.
   Namensnennung – Version 2.0).
 - Mannheim, Stuttgart: LGL Baden-Württemberg, 3D-Gebäudemodell LoD2 (Datenlizenz
   Deutschland – Namensnennung – Version 2.0).
-- Frankfurt: Hessische Verwaltung für Bodenmanagement und Geoinformation
+- Frankfurt, Offenbach am Main: Hessische Verwaltung für Bodenmanagement und Geoinformation
   (HVBG), 3D-Gebäudemodelle LoD2, bearbeitet (processed into footprints and
   heights). HVBG's terms allow any use without restriction or condition;
   credited as Datenlizenz Deutschland – Namensnennung – Version 2.0 asks.
@@ -474,7 +475,8 @@ none, this says so rather than guessing.
 - Sofia: Sofiaplan, Сгради 18.12.2009 (licence not stated by the publisher).
 - Spain (Madrid, Seville, Barcelona, Valencia, Zaragoza, Málaga, Palma,
   Las Palmas, Murcia, Alicante, Córdoba, Valladolid, Vigo, Gijón, L'Hospitalet de
-  Llobregat, Badalona, Getafe, Alcobendas):
+  Llobregat, Badalona, Getafe, Alcobendas, Santa Coloma de Gramenet, Cornellà de
+  Llobregat, Esplugues de Llobregat, Sant Adrià de Besòs):
   outlines and heights derived from the Dirección General del Catastro's
   INSPIRE Buildings service (INSPIRE access and use licence). A derived
   dataset, not cadastral information; the cadastre's own files are not
@@ -565,6 +567,35 @@ none, this says so rather than guessing.
   statistici al 1° gennaio 2025, CC BY 4.0.
 - Amstelveen, Haarlem: CBS, Wijken en buurten 2025 (gemeenten, through PDOK),
   CC BY 4.0.
+- Schiedam, Delft, Rijswijk: CBS, Wijken en buurten 2025 (gemeenten, through PDOK),
+  CC BY 4.0 (Schiedam's less the cells Rotterdam's tiled area already holds).
+- Santa Coloma de Gramenet, Cornellà de Llobregat, Esplugues de Llobregat, Sant Adrià de
+  Besòs: Institut Cartogràfic i Geològic de Catalunya (ICGC), Divisions administratives,
+  municipis 1:5 000, CC BY 4.0.
+- Vila Nova de Gaia, Matosinhos: Direção-Geral do Território, Carta Administrativa Oficial
+  de Portugal (CAOP 2025), CC BY 4.0 (Vila Nova de Gaia's less the cells Porto's tiled
+  area already holds).
+- Salford, Trafford, Gateshead, Sefton, Wirral: Office for National Statistics, Local
+  Authority Districts (December 2025) Boundaries UK BFC, simplified to 2 m (less the
+  cells Manchester's and Liverpool's tiled areas already hold). Source: Office for
+  National Statistics licensed under the Open Government Licence v.3.0. Contains OS
+  data © Crown copyright and database right 2025.
+- Dún Laoghaire–Rathdown, South Dublin, Fingal: © Tailte Éireann, Administrative Areas –
+  OSi National Statutory Boundaries (2019), CC BY 4.0, simplified to 2 m (less the
+  cells Dublin's tiled area already holds).
+- Vernier, Lancy, Meyrin, Carouge, Onex, Thônex, Le Grand-Saconnex, Chêne-Bougeries:
+  « Données SITG », Communes (accès libre).
+- Offenbach am Main: © BKG (2026) CC BY 4.0, Verwaltungsgebiete 1:25 000 (VG25), Datenquellen:
+  https://sg.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg25.pdf (less the
+  cells Frankfurt's tiled area already holds).
+- Vantaa: Helsingin seudun kunnat and HSY, Seutukartta (Helsinki Region Map), kuntarajat,
+  version of 2023-12-09, through Helsinki's open data; Seudullinen avoimen tietoaineiston
+  lisenssi 1.0 (less the cells Helsinki's tiled area already holds).
+- Gentofte: © OpenStreetMap contributors, ODbL (the kommune's administrative boundary).
+- Peristeri, Kallithea, Nea Smyrni, Zografou, Aigaleo, Nea Ionia, Agioi Anargyroi-Kamatero,
+  Vyronas, Galatsi: Hellenic Statistical Authority (ELSTAT), Kallikratis municipalities,
+  2021 census digital boundaries (licence not stated by the publisher), each less the
+  cells Athens's tiled area already holds.
 - San José (Costa Rica, `san-jose-cr.geojson`): © OpenStreetMap contributors,
   ODbL (the cantón's administrative boundary).
 - Thessaloníki: Δήμος Θεσσαλονίκης, δημοτικές κοινότητες (the municipality's
