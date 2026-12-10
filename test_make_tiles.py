@@ -272,9 +272,9 @@ with tempfile.TemporaryDirectory() as out:
     make_tiles.FETCH_BUILDINGS["OSM"] = lambda r: [{"height": 9, "outline": [{"latitude": cell.lat, "longitude": cell.lon}] * 3}]
     do_buildings([cell], out, [])
     from make_tiles import BUILDINGS_BUILD, built_stamp
-    assert read(path(out, "sources", cell)) == [{"permits": None, "buildings": "OSM", "built": built_stamp(cell)}]
+    assert read(path(out, "sources", cell)) == [{"permits": None, "buildings": "OSM", "survey": False, "built": built_stamp(cell)}]
     note_sources(out, cell, permits="Paris")
-    assert read(path(out, "sources", cell)) == [{"permits": "Paris", "buildings": "OSM", "built": built_stamp(cell)}]
+    assert read(path(out, "sources", cell)) == [{"permits": "Paris", "buildings": "OSM", "survey": False, "built": built_stamp(cell)}]
     # A cell whose published sources/ says this build made its buildings is not asked again, so a run the cap cut
     # resumes past it (London, 2026-11-25: two passes went through the same 17,800 of 51,466 cells); an older stamp,
     # or none, is built again, and a sources-only pass (tiles=False) stamps nothing.
@@ -297,7 +297,34 @@ with tempfile.TemporaryDirectory() as out:
         assert read(path(fresh, "sources", cell))[0]["built"] == built_stamp(cell) == BUILDINGS_BUILD + " OSM"
     with tempfile.TemporaryDirectory() as fresh:
         do_buildings([cell], fresh, [], {cell.key: {"permits": None}}, tiles=False)
-        assert read(path(fresh, "sources", cell)) == [{"permits": None, "buildings": "OSM"}]
+        assert read(path(fresh, "sources", cell)) == [{"permits": None, "buildings": "OSM", "survey": False}]
+    # "survey" (2026-12-08): whether the tile is a survey's word, for the buildings floor's waiver. A survey row's or
+    # IGN's footprints: yes. OSM alone, and an estimated row's heights: no. A survey that answers nothing: yes where
+    # OSM draws nothing either (open land), no where OSM draws buildings (the survey does not reach the cell).
+    from make_tiles import from_survey, SURVEY
+    assert from_survey("Berlin") and from_survey("IGN") and from_survey("London+OSM")
+    assert not from_survey("OSM") and not from_survey("Overture+OSM") and not from_survey("GoogleOpenBuildings+OSM")
+    assert "Canberra" not in SURVEY and "London" in SURVEY and "OSM" not in SURVEY
+    berlin, paris, canberra = (cells_in(a, o, a + 0.0002, o + 0.0002)[0] for a, o in ((52.52, 13.405), (48.8719, 2.3316), (-35.2809, 149.13)))
+    assert (make_tiles.building_source(berlin), make_tiles.building_source(paris), make_tiles.building_source(canberra)) == ("Berlin", "IGN", "Canberra")
+    kept = dict(make_tiles.FETCH_BUILDINGS)
+    def survey_of(c, **answers):
+        wall = [{"height": 9, "outline": [{"latitude": c.lat, "longitude": c.lon}] * 3}]
+        make_tiles.FETCH_BUILDINGS.update({k: (lambda r, v=v: wall if v else []) for k, v in answers.items()})
+        with tempfile.TemporaryDirectory() as o:
+            do_buildings([c], o, failures := [])
+            entry = read(path(o, "sources", c))[0]
+        assert failures == []
+        return entry["buildings"], entry["survey"]
+    assert survey_of(berlin, Berlin=True) == ("Berlin", True)
+    assert survey_of(berlin, Berlin=False, OSM=False) == ("OSM", True)        # a survey's open land
+    assert survey_of(berlin, Berlin=False, OSM=True) == ("OSM", False)     # OSM draws what the survey lacks
+    assert survey_of(paris, IGN=True) == ("IGN", True)
+    assert survey_of(paris, IGN=False, OSM=False) == ("OSM", True)
+    assert survey_of(cell, OSM=False) == ("OSM", False)                    # OSM alone, empty or not
+    make_tiles.FETCH_BUILDINGS["Canberra"] = lambda r: []               # an estimated row: its empty tile is no survey's
+    assert survey_of(canberra) == ("OSM", False)
+    make_tiles.FETCH_BUILDINGS.clear(); make_tiles.FETCH_BUILDINGS.update(kept)
     # The 15 m guess reaches the tile flagged, a measured height bare (2026-10-04); the key order is the tile's.
     from make_tiles import building, footprints, osm_height, DEFAULT_HEIGHT
     ring = [{"latitude": cell.lat, "longitude": cell.lon}] * 3

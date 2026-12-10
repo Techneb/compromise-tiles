@@ -25,7 +25,7 @@ For each city ({"city", "country", "lat", "lon"} or {"city", "country", "box": [
   coreBox, coreKm2  the box [s, w, n, e] of the cluster's cells (going-out and joined landmarks) padded by
                  CORE_PAD, and its area
   goingOutCovered  those going-out cells (same extent, same count) where the sunny filter works: the
-                 coverage feed (--coverage) marks the cell passing, at least FLOOR buildings — the
+                 coverage feed (--coverage) marks the cell passing, coverage.py's rule — the
                  cities page's "going-out blocks covered, %" divides it by goingOutCells
   goingOutCellsWide, landmarkCellsWide  the going-out and landmark cells over the wide square below
   landmarksAdded the joined landmarks (at most 15, with their cell key) whose cell lies outside the box the
@@ -72,7 +72,6 @@ RADIUS = 400     # metres
 HALF_KM = 12     # half-side of the box around a city's point
 CORE_PAD = 2000  # metres around the going-out and landmark cells
 LANDMARK_VENUES = 5  # named venues in the disk for a landmark's cell to join the core
-FLOOR = 20       # buildings a cell needs for the filter, as coverage.py
 LANDMARK_TAGS = {"tourism": {"attraction", "museum", "gallery", "viewpoint"},
                  "historic": {"castle", "palace", "monument", "memorial", "fort", "city_gate", "ruins", "archaeological_site"},
                  "building": {"cathedral", "basilica", "mosque", "synagogue", "temple", "church"}}
@@ -205,12 +204,13 @@ def count(points, box, boundary=None):
 
 
 def passing_cells(source):
-    """(ky, kx) of the cells the coverage feed marks passing (FLOOR buildings); None when it cannot be read."""
+    """(ky, kx) of the cells the coverage feed marks passing (coverage.py's rule); None when it cannot be read."""
     try:
         import urllib.request
         raw = urllib.request.urlopen(urllib.request.Request(source, headers={"User-Agent": "compromise-tiles"}), timeout=60).read() \
             if "://" in source else open(source, "rb").read()
-        return {(c[0], c[1]) for c in json.loads(raw)["cells"] if c[3] >= FLOOR}
+        from coverage import feed_passing
+        return feed_passing(json.loads(raw))
     except Exception as x:  # noqa: BLE001 — the other counts do not depend on it
         print(f"coverage feed not read, no goingOutCovered: {x}", file=sys.stderr)
         return None

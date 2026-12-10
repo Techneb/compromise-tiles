@@ -69,6 +69,51 @@ subprocess.run([sys.executable, "coverage.py", "--out", os.path.join(d, "none"),
 areas = json.load(open(feed))["areas"]
 assert [(a["name"], a["tiled"]) for a in areas] == [("Paris", 1), ("Boulogne-Billancourt", 1)], areas
 
+# The buildings floor waived (owner, 2026-12-08; MeetCore's floorWaived): a cell whose buildings tile is a survey's word
+# (its sources/ "survey") and that holds under five venues passes under the floor, open land; per cell, never per city.
+from coverage import floor_waived
+assert floor_waived(1, 0) and floor_waived(1, 4)
+assert not floor_waived(1, 5)                              # five venues and few footprints: missing data
+assert not floor_waived(1, None)                           # no venue tile counted the cell
+assert not floor_waived(0, 0) and not floor_waived(None, 0)   # OSM alone or estimated; a tile from before the flag
+json.dump([{"city": "Parkside", "box": [48.80, 2.20, 48.81, 2.22]}], open(cities, "w"))
+row = lambda kx, buildings, venues, *survey: [24401, kx, 0, buildings, buildings, -1, 0, "", venues, 0, *survey]
+json.dump({"dates": ["2026-12-08"], "communes": {}, "venueCells": [[2440, 110, 12, 0, 0]],
+           "cells": [row(1100, 30, 9, 0),     # over the floor
+                     row(1101, 3, 0, 1),      # a park: a survey's three footprints, no venue
+                     row(1102, 0, 4, 1),      # a survey's empty tile, four venues
+                     row(1103, 3, 5, 1),      # five venues: held to the floor
+                     row(1104, 3, 0, 0),      # OSM alone
+                     row(1105, 3, 0),         # a tile from before the flag
+                     [24401, 1106, 2, 0, 0, 0, -1, "", 0, 0, 1],   # no buildings tile: nothing to waive
+                     row(1110, 3, 0, 1)]},    # no venue tile over it (2 km cell 2440,111): venues unknown
+          open(prev, "w"))
+subprocess.run([sys.executable, "coverage.py", "--out", os.path.join(d, "none"), "--cities", cities, "--previous", prev, "--write", feed],
+               check=True, capture_output=True)
+f = json.load(open(feed))
+assert (f["areas"][0]["tiled"], f["areas"][0]["passing"]) == (8, 3), f["areas"]
+from coverage import cell_km2
+assert f["areas"][0]["km2"] == round(3 * cell_km2(24401), 2), f["areas"]   # area_covered_km2 follows
+assert [c[10:] for c in f["cells"]] == [[0], [1], [1], [1], [0], [], [1], [1]], f["cells"]   # the flag is kept, absent where unknown
+# The feed's other readers ask the feed's own rule (counts.py's passing_cells).
+from coverage import feed_passing
+from counts import passing_cells
+assert feed_passing(f) == {(24401, 1100), (24401, 1101), (24401, 1102)} == passing_cells(feed), feed_passing(f)
+# A build's sources/ tiles set the flag of the cells it wrote; the fragment carries it to the feed.
+built = os.path.join(d, "built")
+for layer in ("buildings-v2", "sources"): os.makedirs(os.path.join(built, layer))
+open(os.path.join(built, "buildings-v2", "24401,1105.json"), "w").write("[[9.0,0,0,1,0,1,1]]")
+json.dump([{"buildings": "London+OSM", "permits": None, "survey": True}], open(os.path.join(built, "sources", "24401,1105.json"), "w"))
+json.dump([{"buildings": "OSM", "survey": True}], open(os.path.join(built, "sources", "24401,1199.json"), "w"))   # no record: left alone
+sfrag = os.path.join(d, "sfrag", "fragment.json"); os.makedirs(os.path.dirname(sfrag))
+subprocess.run([sys.executable, "coverage.py", "--out", built, "--cities", cities, "--previous", prev, "--fragment", sfrag],
+               check=True, capture_output=True)
+assert json.load(open(sfrag))["survey"] == {"24401,1105": 1}, json.load(open(sfrag))
+subprocess.run([sys.executable, "coverage.py", "--fragments", os.path.dirname(sfrag), "--cities", cities, "--previous", prev, "--write", feed],
+               check=True, capture_output=True)
+f = json.load(open(feed))
+assert f["areas"][0]["passing"] == 4 and [c[10:] for c in f["cells"] if c[1] == 1105] == [[1]], f["areas"]
+
 # transit/: lines per city and mode, a line counted once however many cells it is written in; a fragment carries it,
 # and the feed keeps the previous run's entry of a city this run did not rebuild.
 json.dump([{"city": "Paris", "box": [48.80, 2.20, 48.90, 2.48], "streets": True},

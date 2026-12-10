@@ -20,7 +20,7 @@ on:
   workflow_dispatch:
     inputs:
       layers:
-        description: "Layers to build (comma-separated; streets, streets-main, places and boundaries only where cities.json flags \"streets\": true); sources alone restores the building source of the published sources/ tiles that lack it"
+        description: "Layers to build (comma-separated; streets, streets-main, places and boundaries only where cities.json flags \"streets\": true); sources alone restores the building source and the survey flag of the published sources/ tiles that lack them"
         default: "terraces-v2,venues"
       repo_tiles:
         description: "Skip the build and upload the tiles committed in this repository (built off GitHub, such as Tel Aviv, whose heights feed answers only from Israel)"
