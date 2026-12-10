@@ -237,11 +237,12 @@ none, this says so rather than guessing.
 
 **Building footprints and heights**
 - France: IGN BD TOPO, Licence Ouverte 2.0.
-- Amsterdam, Rotterdam, The Hague, Utrecht, Amstelveen, Haarlem: © 3DBAG by tudelft3d and 3DGI
+- Amsterdam, Rotterdam, The Hague, Utrecht, Amstelveen, Haarlem, Schiedam, Delft, Rijswijk: © 3DBAG by tudelft3d and 3DGI
   (https://docs.3dbag.nl/en/copyright/), CC BY 4.0.
 - Berlin: Geoportal Berlin, Gebäudehöhen 2022, Datenlizenz Deutschland –
   Zero 2.0.
-- Geneva: « Données SITG », Bâtiments hors-sol (accès libre).
+- Geneva, Vernier, Lancy, Meyrin, Carouge, Onex, Thônex, Le Grand-Saconnex, Chêne-Bougeries: « Données SITG »,
+  Bâtiments hors-sol (accès libre).
 - Bologna: Comune di Bologna, Carta Tecnica Comunale, CC BY 4.0.
 - Turin: Regione Piemonte, BDTRE, CC BY 4.0.
 - Wrocław: Gmina Wrocław, 2022 strategic noise map buildings (licence not
@@ -310,7 +311,7 @@ none, this says so rather than guessing.
 - Bangkok: Bangkok Metropolitan Administration, City Planning and Urban
   Development Department, CPUD Basemap 2568, buildings (อาคาร) (licence not stated
   by the publisher).
-- Vaughan, Toronto, Montréal, Markham, Hamilton, London (Ontario), Winnipeg, Québec, Halifax, Ottawa: Natural Resources Canada, Automatically
+- Vaughan, Toronto, Montréal, Markham, Hamilton, London (Ontario), Winnipeg, Québec, Halifax, Ottawa, Burnaby, Laval: Natural Resources Canada, Automatically
   Extracted Buildings. Contains information licensed under the Open
   Government Licence – Canada.
 - Bogotá: Unidad Administrativa Especial de Catastro Distrital – UAECD
@@ -321,7 +322,7 @@ none, this says so rather than guessing.
   licensed under the Open Government Licence – City of Edmonton.
 - London, Birmingham, Bristol, Leeds, Liverpool, Sheffield, Manchester,
   Bradford, Newcastle upon Tyne, Nottingham, Leicester, Kingston upon Hull,
-  Reading, Preston, Coventry: Environment
+  Reading, Preston, Coventry, Salford, Trafford, Gateshead, Sefton, Wirral: Environment
   Agency, LIDAR Composite DSM and DTM, 1 m. © Environment Agency copyright
   and/or database right 2022. All rights reserved. Open Government Licence;
   heights on OpenStreetMap's footprints.
@@ -351,8 +352,8 @@ none, this says so rather than guessing.
   where Overture carries it, the USGS 3D Elevation Program (lidar; no licence stated by Overture,
   credited as if attribution were required).
 - Kinshasa, Cairo, Kolkata, Mumbai, Bangalore, Delhi, Lima, Manila, Singapore,
-  Ho Chi Minh City, Mexico City, San Luis Potosí, Puebla, Zapopan,
-  Toluca, Mérida, Cancún, Xalapa de Enríquez, Mazatlán, Tijuana, Panama City, Guatemala City,
+  Ho Chi Minh City, Mexico City, San Luis Potosí, Puebla, Zapopan, Guadalajara,
+  San Pedro Tlaquepaque, Toluca, Mérida, Cancún, Xalapa de Enríquez, Mazatlán, Tijuana, Panama City, Guatemala City,
   Managua, Tegucigalpa, Santo Domingo (estimated heights): Google, Open Buildings 2.5D
   Temporal Dataset (2023 rasters), offered under "the Creative Commons Attribution (CC
   BY-4.0) license" or "the Open Data Commons Open Database License (ODbL) v1.0 license", the
@@ -405,7 +406,7 @@ none, this says so rather than guessing.
   Namensnennung – Version 2.0).
 - Mannheim, Stuttgart: LGL Baden-Württemberg, 3D-Gebäudemodell LoD2 (Datenlizenz
   Deutschland – Namensnennung – Version 2.0).
-- Frankfurt: Hessische Verwaltung für Bodenmanagement und Geoinformation
+- Frankfurt, Offenbach am Main: Hessische Verwaltung für Bodenmanagement und Geoinformation
   (HVBG), 3D-Gebäudemodelle LoD2, bearbeitet (processed into footprints and
   heights). HVBG's terms allow any use without restriction or condition;
   credited as Datenlizenz Deutschland – Namensnennung – Version 2.0 asks.
@@ -436,7 +437,8 @@ none, this says so rather than guessing.
   portal (CSDI Portal Terms and Conditions: free reuse with the source identified).
 - Houston, Orlando, San Antonio, Dallas, Jacksonville, Fort Worth, Charlotte,
   Indianapolis, Oklahoma City, Atlanta, Raleigh, Kansas City, Miami, Tampa,
-  Tulsa, Cleveland, New Orleans, Aurora, Colorado Springs: Oak Ridge National
+  Tulsa, Cleveland, New Orleans, Aurora, Colorado Springs, Decatur, Miami Beach,
+  Coral Gables: Oak Ridge National
   Laboratory (ORNL) and FEMA Geospatial Response
   Office, USA Structures (CC BY 4.0), combined with OpenStreetMap's footprints.
 - San Salvador: Ministerio de Turismo (MITUR), Altura de las edificaciones, made by
@@ -474,7 +476,8 @@ none, this says so rather than guessing.
 - Sofia: Sofiaplan, Сгради 18.12.2009 (licence not stated by the publisher).
 - Spain (Madrid, Seville, Barcelona, Valencia, Zaragoza, Málaga, Palma,
   Las Palmas, Murcia, Alicante, Córdoba, Valladolid, Vigo, Gijón, L'Hospitalet de
-  Llobregat, Badalona, Getafe, Alcobendas):
+  Llobregat, Badalona, Getafe, Alcobendas, Santa Coloma de Gramenet, Cornellà de
+  Llobregat, Esplugues de Llobregat, Sant Adrià de Besòs):
   outlines and heights derived from the Dirección General del Catastro's
   INSPIRE Buildings service (INSPIRE access and use licence). A derived
   dataset, not cadastral information; the cadastre's own files are not
@@ -593,6 +596,35 @@ none, this says so rather than guessing.
   statistici al 1° gennaio 2025, CC BY 4.0.
 - Amstelveen, Haarlem: CBS, Wijken en buurten 2025 (gemeenten, through PDOK),
   CC BY 4.0.
+- Schiedam, Delft, Rijswijk: CBS, Wijken en buurten 2025 (gemeenten, through PDOK),
+  CC BY 4.0 (Schiedam's less the cells Rotterdam's tiled area already holds).
+- Santa Coloma de Gramenet, Cornellà de Llobregat, Esplugues de Llobregat, Sant Adrià de
+  Besòs: Institut Cartogràfic i Geològic de Catalunya (ICGC), Divisions administratives,
+  municipis 1:5 000, CC BY 4.0.
+- Vila Nova de Gaia, Matosinhos: Direção-Geral do Território, Carta Administrativa Oficial
+  de Portugal (CAOP 2025), CC BY 4.0 (Vila Nova de Gaia's less the cells Porto's tiled
+  area already holds).
+- Salford, Trafford, Gateshead, Sefton, Wirral: Office for National Statistics, Local
+  Authority Districts (December 2025) Boundaries UK BFC, simplified to 2 m (less the
+  cells Manchester's and Liverpool's tiled areas already hold). Source: Office for
+  National Statistics licensed under the Open Government Licence v.3.0. Contains OS
+  data © Crown copyright and database right 2025.
+- Dún Laoghaire–Rathdown, South Dublin, Fingal: © Tailte Éireann, Administrative Areas –
+  OSi National Statutory Boundaries (2019), CC BY 4.0, simplified to 2 m (less the
+  cells Dublin's tiled area already holds).
+- Vernier, Lancy, Meyrin, Carouge, Onex, Thônex, Le Grand-Saconnex, Chêne-Bougeries:
+  « Données SITG », Communes (accès libre).
+- Offenbach am Main: © BKG (2026) CC BY 4.0, Verwaltungsgebiete 1:25 000 (VG25), Datenquellen:
+  https://sg.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg25.pdf (less the
+  cells Frankfurt's tiled area already holds).
+- Vantaa: Helsingin seudun kunnat and HSY, Seutukartta (Helsinki Region Map), kuntarajat,
+  version of 2023-12-09, through Helsinki's open data; Seudullinen avoimen tietoaineiston
+  lisenssi 1.0 (less the cells Helsinki's tiled area already holds).
+- Gentofte: © OpenStreetMap contributors, ODbL (the kommune's administrative boundary).
+- Peristeri, Kallithea, Nea Smyrni, Zografou, Aigaleo, Nea Ionia, Agioi Anargyroi-Kamatero,
+  Vyronas, Galatsi: Hellenic Statistical Authority (ELSTAT), Kallikratis municipalities,
+  2021 census digital boundaries (licence not stated by the publisher), each less the
+  cells Athens's tiled area already holds.
 - San José (Costa Rica, `san-jose-cr.geojson`): © OpenStreetMap contributors,
   ODbL (the cantón's administrative boundary).
 - Thessaloníki: Δήμος Θεσσαλονίκης, δημοτικές κοινότητες (the municipality's
@@ -623,6 +655,9 @@ none, this says so rather than guessing.
   Toluca, Xalapa, Veracruz (each municipio): Instituto Nacional de Estadística
   y Geografía (INEGI), administrative boundaries through OCHA (COD-AB),
   CC BY-IGO.
+- Guadalajara, San Pedro Tlaquepaque (each municipio, less what Zapopan's and Tonalá's
+  outlines hold): Instituto Nacional de Estadística y Geografía (INEGI), administrative
+  boundaries through OCHA (COD-AB), CC BY-IGO.
 - Guatemala City, Villa Nueva (each municipio): Coordinadora Nacional para la
   Reducción de Desastres (CONRED), administrative boundaries through OCHA
   (COD-AB), CC BY-IGO.
@@ -670,6 +705,13 @@ none, this says so rather than guessing.
   (the municipio): U.S. Census Bureau, TIGER/Line places and counties through
   TIGERweb, lakes, bays and sea of 1 km² or more left out with TIGER's areal
   hydrography (public domain).
+- Santa Monica, West Hollywood, Beverly Hills, Culver City, Pasadena, Glendale,
+  Miami Beach, Coral Gables, Berkeley, Jersey City, Hoboken, Evanston, Oak Park,
+  Bellevue, Alexandria and Decatur (each the whole city or village): U.S. Census
+  Bureau, TIGER/Line places through TIGERweb, lakes, bays and sea of 1 km² or
+  more left out with TIGER's areal hydrography (public domain).
+- Laval, Longueuil, Burnaby: Statistics Canada, 2026 Census cartographic
+  boundary files, census subdivisions, Open Government Licence – Canada.
 - Ho Chi Minh City, Karachi, Mexico City, Dubai, Tijuana, Zapopan, Mérida,
   Cancún, San Luis Potosí, Mazatlán, Tegucigalpa, San Pedro Sula, Gold Coast,
   Logan City, Canberra, Panama City, Santiago de Cuba, Holguín, Tirana,

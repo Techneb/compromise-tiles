@@ -1026,13 +1026,13 @@ assert "OBJECTID>-1" in asked[0] and "outFields=OBJECTID,CONNPISOS" in asked[0] 
 patch(get=real_get)
 # Each held to its boundary. Toronto: King West and York University are in, Mississauga sits in the box and is not (it
 # is its own row's, Square One), the VMC stays Vaughan's (its row comes first); Brampton, in Mississauga's box, is OSM. Montréal: Berri-UQAM and Westmount (a ville liée the file covers) are in,
-# Pont-Viau (Laval, in the file and the box) and Longueuil are not. Bogotá: Zona T.
+# Pont-Viau (Laval, in the file and the box) and Longueuil are not: Pont-Viau is Laval's own row since 2026-12-10. Bogotá: Zona T.
 assert at(43.6450, -79.3950) == "Toronto" and at(43.7735, -79.5019) == "Toronto" and at(43.5940, -79.6430) == "Mississauga"
 assert at(43.7300, -79.7600) == "OSM" and at(43.5520, -79.5870) == "Mississauga"   # Brampton; Port Credit
 assert at(38.1200, 13.3571) == "Palermo" and at(38.0819, 13.2894) == "OSM"   # Teatro Massimo; Monreale
 assert at(43.7970, -79.5290) == "Vaughan"
 assert at(45.5150, -73.5650) == "Montréal" and at(45.4840, -73.5960) == "Montréal"
-assert at(45.5670, -73.6750) == "OSM" and at(45.5350, -73.5100) == "OSM"
+assert at(45.5670, -73.6750) == "Laval" and at(45.5350, -73.5100) == "OSM"
 assert at(4.6670, -74.0550) == "Bogotá"
 print("ok (2026-10-05 rows)")
 # Edinburgh: the council's permits, geocoded once into permits/edinburgh.geojson (a trimmed copy in fixtures/), read
