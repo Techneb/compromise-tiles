@@ -30,6 +30,30 @@
     ]
   },
   {
+    "city": "Savigny-sur-Orge",
+    "streets": true,
+    "district": "Savigny-sur-Orge (whole commune)",
+    "box": [
+      48.6675,
+      2.3266,
+      48.7028,
+      2.372
+    ],
+    "boundary": "boundaries/savigny-sur-orge.geojson"
+  },
+  {
+    "city": "Viry-Châtillon",
+    "streets": true,
+    "district": "Viry-Châtillon (whole commune)",
+    "box": [
+      48.6461,
+      2.3554,
+      48.6864,
+      2.3962
+    ],
+    "boundary": "boundaries/viry-chatillon.geojson"
+  },
+  {
     "city": "Tel Aviv",
     "streets": true,
     "district": "Tel Aviv-Yafo (whole city)",
@@ -852,6 +876,30 @@
     "boundary": "boundaries/saint-orens-de-gameville.geojson"
   },
   {
+    "city": "Saint-Jean",
+    "streets": true,
+    "district": "Saint-Jean (whole commune)",
+    "box": [
+      43.6474,
+      1.4766,
+      43.6809,
+      1.5266
+    ],
+    "boundary": "boundaries/saint-jean.geojson"
+  },
+  {
+    "city": "Villeneuve-Tolosane",
+    "streets": true,
+    "district": "Villeneuve-Tolosane (whole commune)",
+    "box": [
+      43.5162,
+      1.3106,
+      43.5384,
+      1.3789
+    ],
+    "boundary": "boundaries/villeneuve-tolosane.geojson"
+  },
+  {
     "city": "Turin",
     "streets": true,
     "overture": true,
@@ -1221,6 +1269,42 @@
     ]
   },
   {
+    "city": "Saint-Étienne-du-Rouvray",
+    "streets": true,
+    "district": "Saint-Étienne-du-Rouvray (whole commune)",
+    "box": [
+      49.3567,
+      1.0579,
+      49.41,
+      1.1239
+    ],
+    "boundary": "boundaries/saint-etienne-du-rouvray.geojson"
+  },
+  {
+    "city": "Oissel-sur-Seine",
+    "streets": true,
+    "district": "Oissel-sur-Seine (whole commune)",
+    "box": [
+      49.3242,
+      1.0236,
+      49.3672,
+      1.1266
+    ],
+    "boundary": "boundaries/oissel-sur-seine.geojson"
+  },
+  {
+    "city": "Maromme",
+    "streets": true,
+    "district": "Maromme (whole commune)",
+    "box": [
+      49.4652,
+      1.0149,
+      49.4883,
+      1.0492
+    ],
+    "boundary": "boundaries/maromme.geojson"
+  },
+  {
     "city": "Lorient",
     "streets": true,
     "district": "Lorient (whole commune)",
@@ -1242,6 +1326,30 @@
       47.78,
       -3.32
     ]
+  },
+  {
+    "city": "Ploemeur",
+    "streets": true,
+    "district": "Ploemeur (whole commune)",
+    "box": [
+      47.6952,
+      -3.5056,
+      47.7673,
+      -3.3916
+    ],
+    "boundary": "boundaries/ploemeur.geojson"
+  },
+  {
+    "city": "Guidel",
+    "streets": true,
+    "district": "Guidel (whole commune)",
+    "box": [
+      47.738,
+      -3.5411,
+      47.8496,
+      -3.4401
+    ],
+    "boundary": "boundaries/guidel.geojson"
   },
   {
     "city": "Calgary",
@@ -2653,6 +2761,138 @@
     "boundary": "boundaries/cenon.geojson"
   },
   {
+    "city": "Villenave-d'Ornon",
+    "streets": true,
+    "district": "Villenave-d'Ornon (whole commune)",
+    "box": [
+      44.7417,
+      -0.5933,
+      44.8056,
+      -0.5114
+    ],
+    "boundary": "boundaries/villenave-d-ornon.geojson"
+  },
+  {
+    "city": "Saint-Médard-en-Jalles",
+    "streets": true,
+    "district": "Saint-Médard-en-Jalles (whole commune)",
+    "box": [
+      44.847,
+      -0.8841,
+      44.9251,
+      -0.6805
+    ],
+    "boundary": "boundaries/saint-medard-en-jalles.geojson"
+  },
+  {
+    "city": "Gradignan",
+    "streets": true,
+    "district": "Gradignan (whole commune)",
+    "box": [
+      44.7422,
+      -0.6472,
+      44.794,
+      -0.5854
+    ],
+    "boundary": "boundaries/gradignan.geojson"
+  },
+  {
+    "city": "Lormont",
+    "streets": true,
+    "district": "Lormont (whole commune)",
+    "box": [
+      44.8605,
+      -0.5412,
+      44.8893,
+      -0.494
+    ],
+    "boundary": "boundaries/lormont.geojson"
+  },
+  {
+    "city": "Eysines",
+    "streets": true,
+    "district": "Eysines (whole commune)",
+    "box": [
+      44.8574,
+      -0.6699,
+      44.8983,
+      -0.6221
+    ],
+    "boundary": "boundaries/eysines.geojson"
+  },
+  {
+    "city": "Bruges",
+    "streets": true,
+    "district": "Bruges (whole commune)",
+    "box": [
+      44.8691,
+      -0.6298,
+      44.9095,
+      -0.576
+    ],
+    "boundary": "boundaries/bruges.geojson"
+  },
+  {
+    "city": "Floirac",
+    "streets": true,
+    "district": "Floirac (whole commune)",
+    "box": [
+      44.8163,
+      -0.548,
+      44.848,
+      -0.495
+    ],
+    "boundary": "boundaries/floirac.geojson"
+  },
+  {
+    "city": "Blanquefort",
+    "streets": true,
+    "district": "Blanquefort (whole commune)",
+    "box": [
+      44.8949,
+      -0.6722,
+      44.9483,
+      -0.5478
+    ],
+    "boundary": "boundaries/blanquefort.geojson"
+  },
+  {
+    "city": "Le Haillan",
+    "streets": true,
+    "district": "Le Haillan (whole commune)",
+    "box": [
+      44.847,
+      -0.7194,
+      44.8956,
+      -0.6613
+    ],
+    "boundary": "boundaries/le-haillan.geojson"
+  },
+  {
+    "city": "Le Taillan-Médoc",
+    "streets": true,
+    "district": "Le Taillan-Médoc (whole commune)",
+    "box": [
+      44.8933,
+      -0.7146,
+      44.9312,
+      -0.6424
+    ],
+    "boundary": "boundaries/le-taillan-medoc.geojson"
+  },
+  {
+    "city": "Parempuyre",
+    "streets": true,
+    "district": "Parempuyre (whole commune)",
+    "box": [
+      44.934,
+      -0.6293,
+      44.9755,
+      -0.5395
+    ],
+    "boundary": "boundaries/parempuyre.geojson"
+  },
+  {
     "city": "Krak\u00f3w",
     "streets": true,
     "overture": true,
@@ -2998,6 +3238,186 @@
     "boundary": "boundaries/marseille.geojson"
   },
   {
+    "city": "Martigues",
+    "streets": true,
+    "district": "Martigues (whole commune)",
+    "box": [
+      43.3243,
+      4.9851,
+      43.4435,
+      5.1051
+    ],
+    "boundary": "boundaries/martigues.geojson"
+  },
+  {
+    "city": "Aubagne",
+    "streets": true,
+    "district": "Aubagne (whole commune)",
+    "box": [
+      43.2443,
+      5.5131,
+      43.3365,
+      5.6154
+    ],
+    "boundary": "boundaries/aubagne.geojson"
+  },
+  {
+    "city": "Istres",
+    "streets": true,
+    "district": "Istres (whole commune)",
+    "box": [
+      43.468,
+      4.8797,
+      43.623,
+      5.0156
+    ],
+    "boundary": "boundaries/istres.geojson"
+  },
+  {
+    "city": "Salon-de-Provence",
+    "streets": true,
+    "district": "Salon-de-Provence (whole commune)",
+    "box": [
+      43.5979,
+      4.9541,
+      43.688,
+      5.144
+    ],
+    "boundary": "boundaries/salon-de-provence.geojson"
+  },
+  {
+    "city": "Miramas",
+    "streets": true,
+    "district": "Miramas (whole commune)",
+    "box": [
+      43.5501,
+      4.9669,
+      43.6181,
+      5.0628
+    ],
+    "boundary": "boundaries/miramas.geojson"
+  },
+  {
+    "city": "Les Pennes-Mirabeau",
+    "streets": true,
+    "district": "Les Pennes-Mirabeau (whole commune)",
+    "box": [
+      43.3682,
+      5.2651,
+      43.4329,
+      5.3793
+    ],
+    "boundary": "boundaries/les-pennes-mirabeau.geojson"
+  },
+  {
+    "city": "Allauch",
+    "streets": true,
+    "district": "Allauch (whole commune)",
+    "box": [
+      43.3136,
+      5.4548,
+      43.3908,
+      5.5657
+    ],
+    "boundary": "boundaries/allauch.geojson"
+  },
+  {
+    "city": "Châteauneuf-les-Martigues",
+    "streets": true,
+    "district": "Châteauneuf-les-Martigues (whole commune)",
+    "box": [
+      43.3622,
+      5.0968,
+      43.4187,
+      5.1961
+    ],
+    "boundary": "boundaries/chateauneuf-les-martigues.geojson"
+  },
+  {
+    "city": "Fos-sur-Mer",
+    "streets": true,
+    "district": "Fos-sur-Mer (whole commune)",
+    "box": [
+      43.3984,
+      4.8141,
+      43.5107,
+      4.9817
+    ],
+    "boundary": "boundaries/fos-sur-mer.geojson"
+  },
+  {
+    "city": "Port-de-Bouc",
+    "streets": true,
+    "district": "Port-de-Bouc (whole commune)",
+    "box": [
+      43.3959,
+      4.9712,
+      43.4454,
+      5.0273
+    ],
+    "boundary": "boundaries/port-de-bouc.geojson"
+  },
+  {
+    "city": "Septèmes-les-Vallons",
+    "streets": true,
+    "district": "Septèmes-les-Vallons (whole commune)",
+    "box": [
+      43.3697,
+      5.3404,
+      43.4164,
+      5.4252
+    ],
+    "boundary": "boundaries/septemes-les-vallons.geojson"
+  },
+  {
+    "city": "Plan-de-Cuques",
+    "streets": true,
+    "district": "Plan-de-Cuques (whole commune)",
+    "box": [
+      43.3357,
+      5.4475,
+      43.3927,
+      5.4803
+    ],
+    "boundary": "boundaries/plan-de-cuques.geojson"
+  },
+  {
+    "city": "Pélissanne",
+    "streets": true,
+    "district": "Pélissanne (whole commune)",
+    "box": [
+      43.6011,
+      5.1274,
+      43.659,
+      5.1981
+    ],
+    "boundary": "boundaries/pelissanne.geojson"
+  },
+  {
+    "city": "Gignac-la-Nerthe",
+    "streets": true,
+    "district": "Gignac-la-Nerthe (whole commune)",
+    "box": [
+      43.3725,
+      5.1953,
+      43.4021,
+      5.2714
+    ],
+    "boundary": "boundaries/gignac-la-nerthe.geojson"
+  },
+  {
+    "city": "Lambesc",
+    "streets": true,
+    "district": "Lambesc (whole commune)",
+    "box": [
+      43.6074,
+      5.1811,
+      43.7199,
+      5.3175
+    ],
+    "boundary": "boundaries/lambesc.geojson"
+  },
+  {
     "city": "Lille",
     "streets": true,
     "overture": true,
@@ -3071,6 +3491,246 @@
     "boundary": "boundaries/lambersart.geojson"
   },
   {
+    "city": "Wattrelos",
+    "streets": true,
+    "district": "Wattrelos (whole commune)",
+    "box": [
+      50.6884,
+      3.1712,
+      50.7372,
+      3.2616
+    ],
+    "boundary": "boundaries/wattrelos.geojson"
+  },
+  {
+    "city": "Loos",
+    "streets": true,
+    "district": "Loos (whole commune)",
+    "box": [
+      50.5899,
+      2.9938,
+      50.6257,
+      3.0492
+    ],
+    "boundary": "boundaries/loos.geojson"
+  },
+  {
+    "city": "La Madeleine",
+    "streets": true,
+    "district": "La Madeleine (whole commune)",
+    "box": [
+      50.6417,
+      3.0561,
+      50.6665,
+      3.0836
+    ],
+    "boundary": "boundaries/la-madeleine.geojson"
+  },
+  {
+    "city": "Mons-en-Barœul",
+    "streets": true,
+    "district": "Mons-en-Barœul (whole commune)",
+    "box": [
+      50.6342,
+      3.0931,
+      50.653,
+      3.125
+    ],
+    "boundary": "boundaries/mons-en-baroeul.geojson"
+  },
+  {
+    "city": "Wasquehal",
+    "streets": true,
+    "district": "Wasquehal (whole commune)",
+    "box": [
+      50.6509,
+      3.1094,
+      50.6944,
+      3.1499
+    ],
+    "boundary": "boundaries/wasquehal.geojson"
+  },
+  {
+    "city": "Halluin",
+    "streets": true,
+    "district": "Halluin (whole commune)",
+    "box": [
+      50.7572,
+      3.0896,
+      50.7946,
+      3.1618
+    ],
+    "boundary": "boundaries/halluin.geojson"
+  },
+  {
+    "city": "Croix",
+    "streets": true,
+    "district": "Croix (whole commune)",
+    "box": [
+      50.6571,
+      3.136,
+      50.6937,
+      3.174
+    ],
+    "boundary": "boundaries/croix.geojson"
+  },
+  {
+    "city": "Ronchin",
+    "streets": true,
+    "district": "Ronchin (whole commune)",
+    "box": [
+      50.5887,
+      3.0713,
+      50.618,
+      3.1149
+    ],
+    "boundary": "boundaries/ronchin.geojson"
+  },
+  {
+    "city": "Faches-Thumesnil",
+    "streets": true,
+    "district": "Faches-Thumesnil (whole commune)",
+    "box": [
+      50.5785,
+      3.0533,
+      50.6126,
+      3.0895
+    ],
+    "boundary": "boundaries/faches-thumesnil.geojson"
+  },
+  {
+    "city": "Hem",
+    "streets": true,
+    "district": "Hem (whole commune)",
+    "box": [
+      50.6333,
+      3.1617,
+      50.6729,
+      3.2209
+    ],
+    "boundary": "boundaries/hem.geojson"
+  },
+  {
+    "city": "Wattignies",
+    "streets": true,
+    "district": "Wattignies (whole commune)",
+    "box": [
+      50.571,
+      3.0122,
+      50.6013,
+      3.0656
+    ],
+    "boundary": "boundaries/wattignies.geojson"
+  },
+  {
+    "city": "Haubourdin",
+    "streets": true,
+    "district": "Haubourdin (whole commune)",
+    "box": [
+      50.582,
+      2.967,
+      50.6184,
+      3.0116
+    ],
+    "boundary": "boundaries/haubourdin.geojson"
+  },
+  {
+    "city": "Roncq",
+    "streets": true,
+    "district": "Roncq (whole commune)",
+    "box": [
+      50.7208,
+      3.0866,
+      50.7697,
+      3.1438
+    ],
+    "boundary": "boundaries/roncq.geojson"
+  },
+  {
+    "city": "Lys-lez-Lannoy",
+    "streets": true,
+    "district": "Lys-lez-Lannoy (whole commune)",
+    "box": [
+      50.6601,
+      3.1994,
+      50.6858,
+      3.2379
+    ],
+    "boundary": "boundaries/lys-lez-lannoy.geojson"
+  },
+  {
+    "city": "Mouvaux",
+    "streets": true,
+    "district": "Mouvaux (whole commune)",
+    "box": [
+      50.6906,
+      3.1204,
+      50.7181,
+      3.1533
+    ],
+    "boundary": "boundaries/mouvaux.geojson"
+  },
+  {
+    "city": "Seclin",
+    "streets": true,
+    "district": "Seclin (whole commune)",
+    "box": [
+      50.5175,
+      2.9819,
+      50.573,
+      3.0716
+    ],
+    "boundary": "boundaries/seclin.geojson"
+  },
+  {
+    "city": "Saint-André-lez-Lille",
+    "streets": true,
+    "district": "Saint-André-lez-Lille (whole commune)",
+    "box": [
+      50.6478,
+      3.0204,
+      50.6721,
+      3.0625
+    ],
+    "boundary": "boundaries/saint-andre-lez-lille.geojson"
+  },
+  {
+    "city": "Marquette-lez-Lille",
+    "streets": true,
+    "district": "Marquette-lez-Lille (whole commune)",
+    "box": [
+      50.6616,
+      3.0234,
+      50.6876,
+      3.0843
+    ],
+    "boundary": "boundaries/marquette-lez-lille.geojson"
+  },
+  {
+    "city": "Wambrechies",
+    "streets": true,
+    "district": "Wambrechies (whole commune)",
+    "box": [
+      50.6715,
+      3.0133,
+      50.7251,
+      3.0765
+    ],
+    "boundary": "boundaries/wambrechies.geojson"
+  },
+  {
+    "city": "Neuville-en-Ferrain",
+    "streets": true,
+    "district": "Neuville-en-Ferrain (whole commune)",
+    "box": [
+      50.7392,
+      3.1386,
+      50.7726,
+      3.1843
+    ],
+    "boundary": "boundaries/neuville-en-ferrain.geojson"
+  },
+  {
     "city": "Nantes",
     "streets": true,
     "overture": true,
@@ -3132,6 +3792,90 @@
     "boundary": "boundaries/orvault.geojson"
   },
   {
+    "city": "Vertou",
+    "streets": true,
+    "district": "Vertou (whole commune)",
+    "box": [
+      47.117,
+      -1.5235,
+      47.1894,
+      -1.4122
+    ],
+    "boundary": "boundaries/vertou.geojson"
+  },
+  {
+    "city": "Couëron",
+    "streets": true,
+    "district": "Couëron (whole commune)",
+    "box": [
+      47.2035,
+      -1.8437,
+      47.2745,
+      -1.6509
+    ],
+    "boundary": "boundaries/coueron.geojson"
+  },
+  {
+    "city": "Carquefou",
+    "streets": true,
+    "district": "Carquefou (whole commune)",
+    "box": [
+      47.2579,
+      -1.5325,
+      47.3357,
+      -1.4049
+    ],
+    "boundary": "boundaries/carquefou.geojson"
+  },
+  {
+    "city": "La Chapelle-sur-Erdre",
+    "streets": true,
+    "district": "La Chapelle-sur-Erdre (whole commune)",
+    "box": [
+      47.2549,
+      -1.5978,
+      47.3533,
+      -1.5265
+    ],
+    "boundary": "boundaries/la-chapelle-sur-erdre.geojson"
+  },
+  {
+    "city": "Bouguenais",
+    "streets": true,
+    "district": "Bouguenais (whole commune)",
+    "box": [
+      47.1487,
+      -1.6793,
+      47.1934,
+      -1.5569
+    ],
+    "boundary": "boundaries/bouguenais.geojson"
+  },
+  {
+    "city": "Sainte-Luce-sur-Loire",
+    "streets": true,
+    "district": "Sainte-Luce-sur-Loire (whole commune)",
+    "box": [
+      47.2279,
+      -1.4971,
+      47.278,
+      -1.4437
+    ],
+    "boundary": "boundaries/sainte-luce-sur-loire.geojson"
+  },
+  {
+    "city": "Thouaré-sur-Loire",
+    "streets": true,
+    "district": "Thouaré-sur-Loire (whole commune)",
+    "box": [
+      47.2535,
+      -1.4628,
+      47.2975,
+      -1.396
+    ],
+    "boundary": "boundaries/thouare-sur-loire.geojson"
+  },
+  {
     "city": "Nice",
     "streets": true,
     "overture": true,
@@ -3143,6 +3887,54 @@
       7.3235
     ],
     "boundary": "boundaries/nice.geojson"
+  },
+  {
+    "city": "Cagnes-sur-Mer",
+    "streets": true,
+    "district": "Cagnes-sur-Mer (whole commune)",
+    "box": [
+      43.6418,
+      7.1206,
+      43.7006,
+      7.1797
+    ],
+    "boundary": "boundaries/cagnes-sur-mer.geojson"
+  },
+  {
+    "city": "Saint-Laurent-du-Var",
+    "streets": true,
+    "district": "Saint-Laurent-du-Var (whole commune)",
+    "box": [
+      43.6542,
+      7.1638,
+      43.7187,
+      7.2007
+    ],
+    "boundary": "boundaries/saint-laurent-du-var.geojson"
+  },
+  {
+    "city": "Vence",
+    "streets": true,
+    "district": "Vence (whole commune)",
+    "box": [
+      43.6916,
+      7.0518,
+      43.7831,
+      7.1471
+    ],
+    "boundary": "boundaries/vence.geojson"
+  },
+  {
+    "city": "La Trinité",
+    "streets": true,
+    "district": "La Trinité (whole commune)",
+    "box": [
+      43.7212,
+      7.2922,
+      43.7619,
+      7.3904
+    ],
+    "boundary": "boundaries/la-trinite.geojson"
   },
   {
     "city": "Montpellier",
@@ -3192,6 +3984,42 @@
       3.9727
     ],
     "boundary": "boundaries/perols.geojson"
+  },
+  {
+    "city": "Juvignac",
+    "streets": true,
+    "district": "Juvignac (whole commune)",
+    "box": [
+      43.591,
+      3.7614,
+      43.6436,
+      3.8203
+    ],
+    "boundary": "boundaries/juvignac.geojson"
+  },
+  {
+    "city": "Saint-Jean-de-Védas",
+    "streets": true,
+    "district": "Saint-Jean-de-Védas (whole commune)",
+    "box": [
+      43.5511,
+      3.8051,
+      43.5954,
+      3.8606
+    ],
+    "boundary": "boundaries/saint-jean-de-vedas.geojson"
+  },
+  {
+    "city": "Villeneuve-lès-Maguelone",
+    "streets": true,
+    "district": "Villeneuve-lès-Maguelone (whole commune)",
+    "box": [
+      43.4666,
+      3.8104,
+      43.5572,
+      3.9075
+    ],
+    "boundary": "boundaries/villeneuve-les-maguelone.geojson"
   },
   {
     "city": "Grenoble",
@@ -3255,6 +4083,66 @@
     "boundary": "boundaries/fontaine.geojson"
   },
   {
+    "city": "Saint-Égrève",
+    "streets": true,
+    "district": "Saint-Égrève (whole commune)",
+    "box": [
+      45.2136,
+      5.6552,
+      45.2495,
+      5.7103
+    ],
+    "boundary": "boundaries/saint-egreve.geojson"
+  },
+  {
+    "city": "Seyssinet-Pariset",
+    "streets": true,
+    "district": "Seyssinet-Pariset (whole commune)",
+    "box": [
+      45.1534,
+      5.6387,
+      45.1908,
+      5.7016
+    ],
+    "boundary": "boundaries/seyssinet-pariset.geojson"
+  },
+  {
+    "city": "Sassenage",
+    "streets": true,
+    "district": "Sassenage (whole commune)",
+    "box": [
+      45.1943,
+      5.6203,
+      45.2338,
+      5.6879
+    ],
+    "boundary": "boundaries/sassenage.geojson"
+  },
+  {
+    "city": "Le Pont-de-Claix",
+    "streets": true,
+    "district": "Le Pont-de-Claix (whole commune)",
+    "box": [
+      45.103,
+      5.6881,
+      45.1431,
+      5.7152
+    ],
+    "boundary": "boundaries/le-pont-de-claix.geojson"
+  },
+  {
+    "city": "Eybens",
+    "streets": true,
+    "district": "Eybens (whole commune)",
+    "box": [
+      45.1384,
+      5.7317,
+      45.1668,
+      5.7657
+    ],
+    "boundary": "boundaries/eybens.geojson"
+  },
+  {
     "city": "Clermont-Ferrand",
     "streets": true,
     "overture": true,
@@ -3268,6 +4156,66 @@
     "boundary": "boundaries/clermont-ferrand.geojson"
   },
   {
+    "city": "Cournon-d'Auvergne",
+    "streets": true,
+    "district": "Cournon-d'Auvergne (whole commune)",
+    "box": [
+      45.7204,
+      3.1499,
+      45.7636,
+      3.2271
+    ],
+    "boundary": "boundaries/cournon-d-auvergne.geojson"
+  },
+  {
+    "city": "Chamalières",
+    "streets": true,
+    "district": "Chamalières (whole commune)",
+    "box": [
+      45.7616,
+      3.0448,
+      45.7866,
+      3.0762
+    ],
+    "boundary": "boundaries/chamalieres.geojson"
+  },
+  {
+    "city": "Beaumont",
+    "streets": true,
+    "district": "Beaumont (whole commune)",
+    "box": [
+      45.7392,
+      3.0656,
+      45.7607,
+      3.105
+    ],
+    "boundary": "boundaries/beaumont.geojson"
+  },
+  {
+    "city": "Aubière",
+    "streets": true,
+    "district": "Aubière (whole commune)",
+    "box": [
+      45.7397,
+      3.1002,
+      45.7644,
+      3.1542
+    ],
+    "boundary": "boundaries/aubiere.geojson"
+  },
+  {
+    "city": "Gerzat",
+    "streets": true,
+    "district": "Gerzat (whole commune)",
+    "box": [
+      45.8056,
+      3.1214,
+      45.8498,
+      3.1987
+    ],
+    "boundary": "boundaries/gerzat.geojson"
+  },
+  {
     "city": "Nancy",
     "streets": true,
     "district": "Nancy (whole commune)",
@@ -3278,6 +4226,54 @@
       6.2127
     ],
     "boundary": "boundaries/nancy.geojson"
+  },
+  {
+    "city": "Vandœuvre-lès-Nancy",
+    "streets": true,
+    "district": "Vandœuvre-lès-Nancy (whole commune)",
+    "box": [
+      48.6426,
+      6.1236,
+      48.6774,
+      6.197
+    ],
+    "boundary": "boundaries/vandoeuvre-les-nancy.geojson"
+  },
+  {
+    "city": "Laxou",
+    "streets": true,
+    "district": "Laxou (whole commune)",
+    "box": [
+      48.6672,
+      6.0739,
+      48.7007,
+      6.1626
+    ],
+    "boundary": "boundaries/laxou.geojson"
+  },
+  {
+    "city": "Villers-lès-Nancy",
+    "streets": true,
+    "district": "Villers-lès-Nancy (whole commune)",
+    "box": [
+      48.6402,
+      6.0905,
+      48.6804,
+      6.1646
+    ],
+    "boundary": "boundaries/villers-les-nancy.geojson"
+  },
+  {
+    "city": "Maxéville",
+    "streets": true,
+    "district": "Maxéville (whole commune)",
+    "box": [
+      48.6957,
+      6.1064,
+      48.7229,
+      6.1801
+    ],
+    "boundary": "boundaries/maxeville.geojson"
   },
   {
     "city": "Villeurbanne",
@@ -3352,6 +4348,186 @@
     "boundary": "boundaries/oullins-pierre-benite.geojson"
   },
   {
+    "city": "Saint-Priest",
+    "streets": true,
+    "district": "Saint-Priest (whole commune)",
+    "box": [
+      45.6767,
+      4.8948,
+      45.726,
+      5.0001
+    ],
+    "boundary": "boundaries/saint-priest.geojson"
+  },
+  {
+    "city": "Meyzieu",
+    "streets": true,
+    "district": "Meyzieu (whole commune)",
+    "box": [
+      45.7466,
+      4.9752,
+      45.8104,
+      5.0476
+    ],
+    "boundary": "boundaries/meyzieu.geojson"
+  },
+  {
+    "city": "Rillieux-la-Pape",
+    "streets": true,
+    "district": "Rillieux-la-Pape (whole commune)",
+    "box": [
+      45.7953,
+      4.8663,
+      45.8577,
+      4.9238
+    ],
+    "boundary": "boundaries/rillieux-la-pape.geojson"
+  },
+  {
+    "city": "Décines-Charpieu",
+    "streets": true,
+    "district": "Décines-Charpieu (whole commune)",
+    "box": [
+      45.7442,
+      4.9325,
+      45.8076,
+      4.9854
+    ],
+    "boundary": "boundaries/decines-charpieu.geojson"
+  },
+  {
+    "city": "Tassin-la-Demi-Lune",
+    "streets": true,
+    "district": "Tassin-la-Demi-Lune (whole commune)",
+    "box": [
+      45.7502,
+      4.7116,
+      45.7771,
+      4.7927
+    ],
+    "boundary": "boundaries/tassin-la-demi-lune.geojson"
+  },
+  {
+    "city": "Sainte-Foy-lès-Lyon",
+    "streets": true,
+    "district": "Sainte-Foy-lès-Lyon (whole commune)",
+    "box": [
+      45.7207,
+      4.7717,
+      45.7517,
+      4.8135
+    ],
+    "boundary": "boundaries/sainte-foy-les-lyon.geojson"
+  },
+  {
+    "city": "Saint-Genis-Laval",
+    "streets": true,
+    "district": "Saint-Genis-Laval (whole commune)",
+    "box": [
+      45.6647,
+      4.7644,
+      45.7197,
+      4.8214
+    ],
+    "boundary": "boundaries/saint-genis-laval.geojson"
+  },
+  {
+    "city": "Saint-Fons",
+    "streets": true,
+    "district": "Saint-Fons (whole commune)",
+    "box": [
+      45.6805,
+      4.8361,
+      45.7189,
+      4.8666
+    ],
+    "boundary": "boundaries/saint-fons.geojson"
+  },
+  {
+    "city": "Écully",
+    "streets": true,
+    "district": "Écully (whole commune)",
+    "box": [
+      45.7636,
+      4.7522,
+      45.8009,
+      4.7952
+    ],
+    "boundary": "boundaries/ecully.geojson"
+  },
+  {
+    "city": "Francheville",
+    "streets": true,
+    "district": "Francheville (whole commune)",
+    "box": [
+      45.7252,
+      4.7255,
+      45.7519,
+      4.7818
+    ],
+    "boundary": "boundaries/francheville.geojson"
+  },
+  {
+    "city": "Mions",
+    "streets": true,
+    "district": "Mions (whole commune)",
+    "box": [
+      45.6419,
+      4.9186,
+      45.6838,
+      4.9748
+    ],
+    "boundary": "boundaries/mions.geojson"
+  },
+  {
+    "city": "Craponne",
+    "streets": true,
+    "district": "Craponne (whole commune)",
+    "box": [
+      45.7354,
+      4.7063,
+      45.7558,
+      4.7526
+    ],
+    "boundary": "boundaries/craponne.geojson"
+  },
+  {
+    "city": "Corbas",
+    "streets": true,
+    "district": "Corbas (whole commune)",
+    "box": [
+      45.6417,
+      4.8864,
+      45.6892,
+      4.9343
+    ],
+    "boundary": "boundaries/corbas.geojson"
+  },
+  {
+    "city": "Chassieu",
+    "streets": true,
+    "district": "Chassieu (whole commune)",
+    "box": [
+      45.7192,
+      4.9325,
+      45.7539,
+      4.9952
+    ],
+    "boundary": "boundaries/chassieu.geojson"
+  },
+  {
+    "city": "Feyzin",
+    "streets": true,
+    "district": "Feyzin (whole commune)",
+    "box": [
+      45.6583,
+      4.8297,
+      45.689,
+      4.8881
+    ],
+    "boundary": "boundaries/feyzin.geojson"
+  },
+  {
     "city": "Dijon",
     "streets": true,
     "overture": true,
@@ -3365,6 +4541,42 @@
     "boundary": "boundaries/dijon.geojson"
   },
   {
+    "city": "Chenôve",
+    "streets": true,
+    "district": "Chenôve (whole commune)",
+    "box": [
+      47.2783,
+      4.9688,
+      47.304,
+      5.0314
+    ],
+    "boundary": "boundaries/chenove.geojson"
+  },
+  {
+    "city": "Talant",
+    "streets": true,
+    "district": "Talant (whole commune)",
+    "box": [
+      47.3225,
+      4.9746,
+      47.3553,
+      5.0171
+    ],
+    "boundary": "boundaries/talant.geojson"
+  },
+  {
+    "city": "Chevigny-Saint-Sauveur",
+    "streets": true,
+    "district": "Chevigny-Saint-Sauveur (whole commune)",
+    "box": [
+      47.2793,
+      5.097,
+      47.3179,
+      5.1669
+    ],
+    "boundary": "boundaries/chevigny-saint-sauveur.geojson"
+  },
+  {
     "city": "Le Havre",
     "streets": true,
     "district": "Le Havre (whole commune)",
@@ -3375,6 +4587,18 @@
       0.1956
     ],
     "boundary": "boundaries/le-havre.geojson"
+  },
+  {
+    "city": "Montivilliers",
+    "streets": true,
+    "district": "Montivilliers (whole commune)",
+    "box": [
+      49.5189,
+      0.147,
+      49.5664,
+      0.239
+    ],
+    "boundary": "boundaries/montivilliers.geojson"
   },
   {
     "city": "Rennes",
@@ -3426,6 +4650,54 @@
     "boundary": "boundaries/bruz.geojson"
   },
   {
+    "city": "Saint-Jacques-de-la-Lande",
+    "streets": true,
+    "district": "Saint-Jacques-de-la-Lande (whole commune)",
+    "box": [
+      48.0585,
+      -1.7612,
+      48.0974,
+      -1.6893
+    ],
+    "boundary": "boundaries/saint-jacques-de-la-lande.geojson"
+  },
+  {
+    "city": "Betton",
+    "streets": true,
+    "district": "Betton (whole commune)",
+    "box": [
+      48.1492,
+      -1.697,
+      48.2101,
+      -1.5983
+    ],
+    "boundary": "boundaries/betton.geojson"
+  },
+  {
+    "city": "Pacé",
+    "streets": true,
+    "district": "Pacé (whole commune)",
+    "box": [
+      48.1195,
+      -1.8254,
+      48.1875,
+      -1.7234
+    ],
+    "boundary": "boundaries/pace.geojson"
+  },
+  {
+    "city": "Chantepie",
+    "streets": true,
+    "district": "Chantepie (whole commune)",
+    "box": [
+      48.0662,
+      -1.6497,
+      48.1,
+      -1.5631
+    ],
+    "boundary": "boundaries/chantepie.geojson"
+  },
+  {
     "city": "Reims",
     "streets": true,
     "overture": true,
@@ -3437,6 +4709,18 @@
       4.1242
     ],
     "boundary": "boundaries/reims.geojson"
+  },
+  {
+    "city": "Tinqueux",
+    "streets": true,
+    "district": "Tinqueux (whole commune)",
+    "box": [
+      49.2349,
+      3.9658,
+      49.2626,
+      4.0131
+    ],
+    "boundary": "boundaries/tinqueux.geojson"
   },
   {
     "city": "Metz",
@@ -3452,6 +4736,42 @@
     "boundary": "boundaries/metz.geojson"
   },
   {
+    "city": "Montigny-lès-Metz",
+    "streets": true,
+    "district": "Montigny-lès-Metz (whole commune)",
+    "box": [
+      49.0789,
+      6.1274,
+      49.1143,
+      6.1821
+    ],
+    "boundary": "boundaries/montigny-les-metz.geojson"
+  },
+  {
+    "city": "Woippy",
+    "streets": true,
+    "district": "Woippy (whole commune)",
+    "box": [
+      49.14,
+      6.1238,
+      49.1903,
+      6.1866
+    ],
+    "boundary": "boundaries/woippy.geojson"
+  },
+  {
+    "city": "Marly",
+    "streets": true,
+    "district": "Marly (whole commune)",
+    "box": [
+      49.0458,
+      6.1265,
+      49.0902,
+      6.1815
+    ],
+    "boundary": "boundaries/marly.geojson"
+  },
+  {
     "city": "Brest",
     "streets": true,
     "district": "Brest (whole commune)",
@@ -3464,6 +4784,42 @@
     "boundary": "boundaries/brest.geojson"
   },
   {
+    "city": "Guipavas",
+    "streets": true,
+    "district": "Guipavas (whole commune)",
+    "box": [
+      48.3957,
+      -4.4603,
+      48.4654,
+      -4.3283
+    ],
+    "boundary": "boundaries/guipavas.geojson"
+  },
+  {
+    "city": "Plouzané",
+    "streets": true,
+    "district": "Plouzané (whole commune)",
+    "box": [
+      48.3362,
+      -4.6449,
+      48.4134,
+      -4.5503
+    ],
+    "boundary": "boundaries/plouzane.geojson"
+  },
+  {
+    "city": "Le Relecq-Kerhuon",
+    "streets": true,
+    "district": "Le Relecq-Kerhuon (whole commune)",
+    "box": [
+      48.3898,
+      -4.4265,
+      48.4166,
+      -4.3763
+    ],
+    "boundary": "boundaries/le-relecq-kerhuon.geojson"
+  },
+  {
     "city": "Saint-\u00c9tienne",
     "streets": true,
     "district": "Saint-\u00c9tienne (whole commune)",
@@ -3474,6 +4830,18 @@
       4.4889
     ],
     "boundary": "boundaries/saint-etienne.geojson"
+  },
+  {
+    "city": "Saint-Chamond",
+    "streets": true,
+    "district": "Saint-Chamond (whole commune)",
+    "box": [
+      45.4171,
+      4.4545,
+      45.5202,
+      4.562
+    ],
+    "boundary": "boundaries/saint-chamond.geojson"
   },
   {
     "city": "Caen",
@@ -3489,6 +4857,42 @@
     "boundary": "boundaries/caen.geojson"
   },
   {
+    "city": "Hérouville-Saint-Clair",
+    "streets": true,
+    "district": "Hérouville-Saint-Clair (whole commune)",
+    "box": [
+      49.1836,
+      -0.3602,
+      49.2248,
+      -0.3045
+    ],
+    "boundary": "boundaries/herouville-saint-clair.geojson"
+  },
+  {
+    "city": "Ifs",
+    "streets": true,
+    "district": "Ifs (whole commune)",
+    "box": [
+      49.1256,
+      -0.3662,
+      49.1631,
+      -0.3107
+    ],
+    "boundary": "boundaries/ifs.geojson"
+  },
+  {
+    "city": "Mondeville",
+    "streets": true,
+    "district": "Mondeville (whole commune)",
+    "box": [
+      49.1501,
+      -0.3364,
+      49.1914,
+      -0.283
+    ],
+    "boundary": "boundaries/mondeville.geojson"
+  },
+  {
     "city": "Annecy",
     "streets": true,
     "overture": true,
@@ -3500,6 +4904,18 @@
       6.2044
     ],
     "boundary": "boundaries/annecy.geojson"
+  },
+  {
+    "city": "Fillière",
+    "streets": true,
+    "district": "Fillière (whole commune)",
+    "box": [
+      45.941,
+      6.1046,
+      46.0703,
+      6.3504
+    ],
+    "boundary": "boundaries/filliere.geojson"
   },
   {
     "city": "Tours",
@@ -3515,6 +4931,90 @@
     "boundary": "boundaries/tours.geojson"
   },
   {
+    "city": "Joué-lès-Tours",
+    "streets": true,
+    "district": "Joué-lès-Tours (whole commune)",
+    "box": [
+      47.2995,
+      0.6094,
+      47.3753,
+      0.6993
+    ],
+    "boundary": "boundaries/joue-les-tours.geojson"
+  },
+  {
+    "city": "Saint-Cyr-sur-Loire",
+    "streets": true,
+    "district": "Saint-Cyr-sur-Loire (whole commune)",
+    "box": [
+      47.3916,
+      0.6303,
+      47.4461,
+      0.6805
+    ],
+    "boundary": "boundaries/saint-cyr-sur-loire.geojson"
+  },
+  {
+    "city": "Saint-Pierre-des-Corps",
+    "streets": true,
+    "district": "Saint-Pierre-des-Corps (whole commune)",
+    "box": [
+      47.3691,
+      0.7008,
+      47.4061,
+      0.7659
+    ],
+    "boundary": "boundaries/saint-pierre-des-corps.geojson"
+  },
+  {
+    "city": "Saint-Avertin",
+    "streets": true,
+    "district": "Saint-Avertin (whole commune)",
+    "box": [
+      47.3324,
+      0.7037,
+      47.3766,
+      0.7639
+    ],
+    "boundary": "boundaries/saint-avertin.geojson"
+  },
+  {
+    "city": "Chambray-lès-Tours",
+    "streets": true,
+    "district": "Chambray-lès-Tours (whole commune)",
+    "box": [
+      47.3115,
+      0.6744,
+      47.3542,
+      0.7666
+    ],
+    "boundary": "boundaries/chambray-les-tours.geojson"
+  },
+  {
+    "city": "Fondettes",
+    "streets": true,
+    "district": "Fondettes (whole commune)",
+    "box": [
+      47.3771,
+      0.5539,
+      47.4484,
+      0.6525
+    ],
+    "boundary": "boundaries/fondettes.geojson"
+  },
+  {
+    "city": "La Riche",
+    "streets": true,
+    "district": "La Riche (whole commune)",
+    "box": [
+      47.3675,
+      0.6059,
+      47.3955,
+      0.6683
+    ],
+    "boundary": "boundaries/la-riche.geojson"
+  },
+  {
     "city": "Angers",
     "streets": true,
     "overture": true,
@@ -3526,6 +5026,54 @@
       -0.5081
     ],
     "boundary": "boundaries/angers.geojson"
+  },
+  {
+    "city": "Loire-Authion",
+    "streets": true,
+    "district": "Loire-Authion (whole commune)",
+    "box": [
+      47.4001,
+      -0.4782,
+      47.5388,
+      -0.2686
+    ],
+    "boundary": "boundaries/loire-authion.geojson"
+  },
+  {
+    "city": "Trélazé",
+    "streets": true,
+    "district": "Trélazé (whole commune)",
+    "box": [
+      47.434,
+      -0.5176,
+      47.4703,
+      -0.4384
+    ],
+    "boundary": "boundaries/trelaze.geojson"
+  },
+  {
+    "city": "Avrillé",
+    "streets": true,
+    "district": "Avrillé (whole commune)",
+    "box": [
+      47.481,
+      -0.6362,
+      47.5245,
+      -0.5661
+    ],
+    "boundary": "boundaries/avrille.geojson"
+  },
+  {
+    "city": "Les Ponts-de-Cé",
+    "streets": true,
+    "district": "Les Ponts-de-Cé (whole commune)",
+    "box": [
+      47.4026,
+      -0.5541,
+      47.4513,
+      -0.468
+    ],
+    "boundary": "boundaries/les-ponts-de-ce.geojson"
   },
   {
     "city": "Besan\u00e7on",
@@ -3553,6 +5101,30 @@
     "boundary": "boundaries/limoges.geojson"
   },
   {
+    "city": "Panazol",
+    "streets": true,
+    "district": "Panazol (whole commune)",
+    "box": [
+      45.8168,
+      1.2773,
+      45.8726,
+      1.3681
+    ],
+    "boundary": "boundaries/panazol.geojson"
+  },
+  {
+    "city": "Couzeix",
+    "streets": true,
+    "district": "Couzeix (whole commune)",
+    "box": [
+      45.8493,
+      1.153,
+      45.9197,
+      1.2677
+    ],
+    "boundary": "boundaries/couzeix.geojson"
+  },
+  {
     "city": "Amiens",
     "streets": true,
     "overture": true,
@@ -3578,6 +5150,18 @@
     "boundary": "boundaries/le-mans.geojson"
   },
   {
+    "city": "Allonnes",
+    "streets": true,
+    "district": "Allonnes (whole commune)",
+    "box": [
+      47.9333,
+      0.111,
+      47.9844,
+      0.1784
+    ],
+    "boundary": "boundaries/allonnes.geojson"
+  },
+  {
     "city": "N\u00eemes",
     "streets": true,
     "overture": true,
@@ -3589,6 +5173,18 @@
       4.4499
     ],
     "boundary": "boundaries/nimes.geojson"
+  },
+  {
+    "city": "Saint-Gilles (Gard)",
+    "streets": true,
+    "district": "Saint-Gilles (Gard) (whole commune)",
+    "box": [
+      43.5469,
+      4.3396,
+      43.7744,
+      4.4861
+    ],
+    "boundary": "boundaries/saint-gilles-gard.geojson"
   },
   {
     "city": "La Rochelle",
@@ -3652,6 +5248,66 @@
     "boundary": "boundaries/la-valette-du-var.geojson"
   },
   {
+    "city": "Six-Fours-les-Plages",
+    "streets": true,
+    "district": "Six-Fours-les-Plages (whole commune)",
+    "box": [
+      43.0467,
+      5.7609,
+      43.1219,
+      5.855
+    ],
+    "boundary": "boundaries/six-fours-les-plages.geojson"
+  },
+  {
+    "city": "La Garde",
+    "streets": true,
+    "district": "La Garde (whole commune)",
+    "box": [
+      43.1033,
+      5.9781,
+      43.1548,
+      6.0542
+    ],
+    "boundary": "boundaries/la-garde.geojson"
+  },
+  {
+    "city": "La Crau",
+    "streets": true,
+    "district": "La Crau (whole commune)",
+    "box": [
+      43.1135,
+      6.0436,
+      43.2278,
+      6.1411
+    ],
+    "boundary": "boundaries/la-crau.geojson"
+  },
+  {
+    "city": "Ollioules",
+    "streets": true,
+    "district": "Ollioules (whole commune)",
+    "box": [
+      43.1162,
+      5.8156,
+      43.1609,
+      5.8875
+    ],
+    "boundary": "boundaries/ollioules.geojson"
+  },
+  {
+    "city": "Le Pradet",
+    "streets": true,
+    "district": "Le Pradet (whole commune)",
+    "box": [
+      43.0776,
+      5.9929,
+      43.1192,
+      6.0498
+    ],
+    "boundary": "boundaries/le-pradet.geojson"
+  },
+  {
     "city": "Orl\u00e9ans",
     "streets": true,
     "district": "Orl\u00e9ans (whole commune)",
@@ -3662,6 +5318,90 @@
       1.9487
     ],
     "boundary": "boundaries/orleans.geojson"
+  },
+  {
+    "city": "Olivet",
+    "streets": true,
+    "district": "Olivet (whole commune)",
+    "box": [
+      47.8318,
+      1.8497,
+      47.8801,
+      1.9328
+    ],
+    "boundary": "boundaries/olivet.geojson"
+  },
+  {
+    "city": "Saint-Jean-de-Braye",
+    "streets": true,
+    "district": "Saint-Jean-de-Braye (whole commune)",
+    "box": [
+      47.9004,
+      1.9296,
+      47.9429,
+      2.0094
+    ],
+    "boundary": "boundaries/saint-jean-de-braye.geojson"
+  },
+  {
+    "city": "Fleury-les-Aubrais",
+    "streets": true,
+    "district": "Fleury-les-Aubrais (whole commune)",
+    "box": [
+      47.9195,
+      1.8931,
+      47.9703,
+      1.9516
+    ],
+    "boundary": "boundaries/fleury-les-aubrais.geojson"
+  },
+  {
+    "city": "Saran",
+    "streets": true,
+    "district": "Saran (whole commune)",
+    "box": [
+      47.9245,
+      1.8413,
+      47.9713,
+      1.9199
+    ],
+    "boundary": "boundaries/saran.geojson"
+  },
+  {
+    "city": "Saint-Jean-de-la-Ruelle",
+    "streets": true,
+    "district": "Saint-Jean-de-la-Ruelle (whole commune)",
+    "box": [
+      47.8933,
+      1.8558,
+      47.9269,
+      1.8882
+    ],
+    "boundary": "boundaries/saint-jean-de-la-ruelle.geojson"
+  },
+  {
+    "city": "La Chapelle-Saint-Mesmin",
+    "streets": true,
+    "district": "La Chapelle-Saint-Mesmin (whole commune)",
+    "box": [
+      47.8694,
+      1.8023,
+      47.9029,
+      1.8626
+    ],
+    "boundary": "boundaries/la-chapelle-saint-mesmin.geojson"
+  },
+  {
+    "city": "Ingré",
+    "streets": true,
+    "district": "Ingré (whole commune)",
+    "box": [
+      47.8984,
+      1.7675,
+      47.9451,
+      1.8646
+    ],
+    "boundary": "boundaries/ingre.geojson"
   },
   {
     "city": "Avignon",
@@ -3677,6 +5417,42 @@
     "boundary": "boundaries/avignon.geojson"
   },
   {
+    "city": "Le Pontet",
+    "streets": true,
+    "district": "Le Pontet (whole commune)",
+    "box": [
+      43.9506,
+      4.8379,
+      43.9908,
+      4.8849
+    ],
+    "boundary": "boundaries/le-pontet.geojson"
+  },
+  {
+    "city": "Villeneuve-lès-Avignon",
+    "streets": true,
+    "district": "Villeneuve-lès-Avignon (whole commune)",
+    "box": [
+      43.9524,
+      4.7383,
+      44.0029,
+      4.8456
+    ],
+    "boundary": "boundaries/villeneuve-les-avignon.geojson"
+  },
+  {
+    "city": "Vedène",
+    "streets": true,
+    "district": "Vedène (whole commune)",
+    "box": [
+      43.9529,
+      4.8821,
+      43.9943,
+      4.929
+    ],
+    "boundary": "boundaries/vedene.geojson"
+  },
+  {
     "city": "Pau",
     "streets": true,
     "district": "Pau (whole commune)",
@@ -3687,6 +5463,30 @@
       -0.2943
     ],
     "boundary": "boundaries/pau.geojson"
+  },
+  {
+    "city": "Billère",
+    "streets": true,
+    "district": "Billère (whole commune)",
+    "box": [
+      43.2922,
+      -0.4131,
+      43.3206,
+      -0.3773
+    ],
+    "boundary": "boundaries/billere.geojson"
+  },
+  {
+    "city": "Lons",
+    "streets": true,
+    "district": "Lons (whole commune)",
+    "box": [
+      43.296,
+      -0.4353,
+      43.3552,
+      -0.3787
+    ],
+    "boundary": "boundaries/lons.geojson"
   },
   {
     "city": "Aix-en-Provence",
@@ -3701,6 +5501,102 @@
     "boundary": "boundaries/aix-en-provence.geojson"
   },
   {
+    "city": "Vitrolles",
+    "streets": true,
+    "district": "Vitrolles (whole commune)",
+    "box": [
+      43.416,
+      5.2203,
+      43.4857,
+      5.3108
+    ],
+    "boundary": "boundaries/vitrolles.geojson"
+  },
+  {
+    "city": "Marignane",
+    "streets": true,
+    "district": "Marignane (whole commune)",
+    "box": [
+      43.3925,
+      5.1717,
+      43.4511,
+      5.264
+    ],
+    "boundary": "boundaries/marignane.geojson"
+  },
+  {
+    "city": "Gardanne",
+    "streets": true,
+    "district": "Gardanne (whole commune)",
+    "box": [
+      43.4279,
+      5.4418,
+      43.4891,
+      5.5295
+    ],
+    "boundary": "boundaries/gardanne.geojson"
+  },
+  {
+    "city": "Bouc-Bel-Air",
+    "streets": true,
+    "district": "Bouc-Bel-Air (whole commune)",
+    "box": [
+      43.4143,
+      5.3749,
+      43.474,
+      5.4487
+    ],
+    "boundary": "boundaries/bouc-bel-air.geojson"
+  },
+  {
+    "city": "Berre-l'Étang",
+    "streets": true,
+    "district": "Berre-l'Étang (whole commune)",
+    "box": [
+      43.4549,
+      5.1123,
+      43.5404,
+      5.2068
+    ],
+    "boundary": "boundaries/berre-l-etang.geojson"
+  },
+  {
+    "city": "Rognac",
+    "streets": true,
+    "district": "Rognac (whole commune)",
+    "box": [
+      43.4744,
+      5.1941,
+      43.5247,
+      5.2719
+    ],
+    "boundary": "boundaries/rognac.geojson"
+  },
+  {
+    "city": "Fuveau",
+    "streets": true,
+    "district": "Fuveau (whole commune)",
+    "box": [
+      43.4317,
+      5.4961,
+      43.4833,
+      5.6113
+    ],
+    "boundary": "boundaries/fuveau.geojson"
+  },
+  {
+    "city": "Cabriès",
+    "streets": true,
+    "district": "Cabriès (whole commune)",
+    "box": [
+      43.417,
+      5.301,
+      43.489,
+      5.3925
+    ],
+    "boundary": "boundaries/cabries.geojson"
+  },
+  {
     "city": "Perpignan",
     "streets": true,
     "district": "Perpignan (whole commune)",
@@ -3711,6 +5607,42 @@
       2.9828
     ],
     "boundary": "boundaries/perpignan.geojson"
+  },
+  {
+    "city": "Canet-en-Roussillon",
+    "streets": true,
+    "district": "Canet-en-Roussillon (whole commune)",
+    "box": [
+      42.6382,
+      2.9614,
+      42.7235,
+      3.0426
+    ],
+    "boundary": "boundaries/canet-en-roussillon.geojson"
+  },
+  {
+    "city": "Saint-Estève",
+    "streets": true,
+    "district": "Saint-Estève (whole commune)",
+    "box": [
+      42.6947,
+      2.8141,
+      42.7361,
+      2.875
+    ],
+    "boundary": "boundaries/saint-esteve.geojson"
+  },
+  {
+    "city": "Cabestany",
+    "streets": true,
+    "district": "Cabestany (whole commune)",
+    "box": [
+      42.6653,
+      2.9175,
+      42.6955,
+      2.9839
+    ],
+    "boundary": "boundaries/cabestany.geojson"
   },
   {
     "city": "Biarritz",
@@ -3749,6 +5681,90 @@
     "boundary": "boundaries/mulhouse.geojson"
   },
   {
+    "city": "Wittenheim",
+    "streets": true,
+    "district": "Wittenheim (whole commune)",
+    "box": [
+      47.7913,
+      7.2618,
+      47.8315,
+      7.355
+    ],
+    "boundary": "boundaries/wittenheim.geojson"
+  },
+  {
+    "city": "Illzach",
+    "streets": true,
+    "district": "Illzach (whole commune)",
+    "box": [
+      47.7585,
+      7.3389,
+      47.7989,
+      7.3936
+    ],
+    "boundary": "boundaries/illzach.geojson"
+  },
+  {
+    "city": "Rixheim",
+    "streets": true,
+    "district": "Rixheim (whole commune)",
+    "box": [
+      47.7155,
+      7.358,
+      47.7735,
+      7.4546
+    ],
+    "boundary": "boundaries/rixheim.geojson"
+  },
+  {
+    "city": "Kingersheim",
+    "streets": true,
+    "district": "Kingersheim (whole commune)",
+    "box": [
+      47.7766,
+      7.2748,
+      47.801,
+      7.3487
+    ],
+    "boundary": "boundaries/kingersheim.geojson"
+  },
+  {
+    "city": "Riedisheim",
+    "streets": true,
+    "district": "Riedisheim (whole commune)",
+    "box": [
+      47.7166,
+      7.3445,
+      47.7621,
+      7.3827
+    ],
+    "boundary": "boundaries/riedisheim.geojson"
+  },
+  {
+    "city": "Wittelsheim",
+    "streets": true,
+    "district": "Wittelsheim (whole commune)",
+    "box": [
+      47.7704,
+      7.2023,
+      47.8251,
+      7.2886
+    ],
+    "boundary": "boundaries/wittelsheim.geojson"
+  },
+  {
+    "city": "Pfastatt",
+    "streets": true,
+    "district": "Pfastatt (whole commune)",
+    "box": [
+      47.7552,
+      7.2526,
+      47.7813,
+      7.3181
+    ],
+    "boundary": "boundaries/pfastatt.geojson"
+  },
+  {
     "city": "Versailles",
     "streets": true,
     "district": "Versailles (whole commune)",
@@ -3759,6 +5775,66 @@
       2.1684
     ],
     "boundary": "boundaries/versailles.geojson"
+  },
+  {
+    "city": "Le Chesnay-Rocquencourt",
+    "streets": true,
+    "district": "Le Chesnay-Rocquencourt (whole commune)",
+    "box": [
+      48.8139,
+      2.0891,
+      48.8431,
+      2.1485
+    ],
+    "boundary": "boundaries/le-chesnay-rocquencourt.geojson"
+  },
+  {
+    "city": "Saint-Cyr-l'École",
+    "streets": true,
+    "district": "Saint-Cyr-l'École (whole commune)",
+    "box": [
+      48.7898,
+      2.0483,
+      48.8231,
+      2.0831
+    ],
+    "boundary": "boundaries/saint-cyr-l-ecole.geojson"
+  },
+  {
+    "city": "La Celle-Saint-Cloud",
+    "streets": true,
+    "district": "La Celle-Saint-Cloud (whole commune)",
+    "box": [
+      48.8351,
+      2.1085,
+      48.8644,
+      2.1599
+    ],
+    "boundary": "boundaries/la-celle-saint-cloud.geojson"
+  },
+  {
+    "city": "Bois-d'Arcy",
+    "streets": true,
+    "district": "Bois-d'Arcy (whole commune)",
+    "box": [
+      48.7967,
+      1.9929,
+      48.8153,
+      2.0517
+    ],
+    "boundary": "boundaries/bois-d-arcy.geojson"
+  },
+  {
+    "city": "Fontenay-le-Fleury",
+    "streets": true,
+    "district": "Fontenay-le-Fleury (whole commune)",
+    "box": [
+      48.8031,
+      2.0246,
+      48.8308,
+      2.0707
+    ],
+    "boundary": "boundaries/fontenay-le-fleury.geojson"
   },
   {
     "city": "Cannes",
@@ -3772,6 +5848,42 @@
       7.0741
     ],
     "boundary": "boundaries/cannes.geojson"
+  },
+  {
+    "city": "Le Cannet",
+    "streets": true,
+    "district": "Le Cannet (whole commune)",
+    "box": [
+      43.5606,
+      6.9642,
+      43.5884,
+      7.0378
+    ],
+    "boundary": "boundaries/le-cannet.geojson"
+  },
+  {
+    "city": "Mandelieu-la-Napoule",
+    "streets": true,
+    "district": "Mandelieu-la-Napoule (whole commune)",
+    "box": [
+      43.4949,
+      6.8785,
+      43.5718,
+      6.9575
+    ],
+    "boundary": "boundaries/mandelieu-la-napoule.geojson"
+  },
+  {
+    "city": "Mougins",
+    "streets": true,
+    "district": "Mougins (whole commune)",
+    "box": [
+      43.5678,
+      6.9545,
+      43.6183,
+      7.0546
+    ],
+    "boundary": "boundaries/mougins.geojson"
   },
   {
     "city": "Ajaccio",
@@ -3861,6 +5973,54 @@
     "boundary": "boundaries/antibes.geojson"
   },
   {
+    "city": "Vallauris",
+    "streets": true,
+    "district": "Vallauris (whole commune)",
+    "box": [
+      43.5508,
+      7.0328,
+      43.6066,
+      7.088
+    ],
+    "boundary": "boundaries/vallauris.geojson"
+  },
+  {
+    "city": "Villeneuve-Loubet",
+    "streets": true,
+    "district": "Villeneuve-Loubet (whole commune)",
+    "box": [
+      43.6179,
+      7.0515,
+      43.6761,
+      7.1453
+    ],
+    "boundary": "boundaries/villeneuve-loubet.geojson"
+  },
+  {
+    "city": "Valbonne",
+    "streets": true,
+    "district": "Valbonne (whole commune)",
+    "box": [
+      43.6014,
+      6.9879,
+      43.652,
+      7.0702
+    ],
+    "boundary": "boundaries/valbonne.geojson"
+  },
+  {
+    "city": "Biot",
+    "streets": true,
+    "district": "Biot (whole commune)",
+    "box": [
+      43.6075,
+      7.0464,
+      43.647,
+      7.1178
+    ],
+    "boundary": "boundaries/biot.geojson"
+  },
+  {
     "city": "Saint-Malo",
     "streets": true,
     "district": "Saint-Malo (whole commune)",
@@ -3919,6 +6079,30 @@
       4.8764
     ],
     "boundary": "boundaries/arles.geojson"
+  },
+  {
+    "city": "Tarascon",
+    "streets": true,
+    "district": "Tarascon (whole commune)",
+    "box": [
+      43.7285,
+      4.6283,
+      43.8659,
+      4.7421
+    ],
+    "boundary": "boundaries/tarascon.geojson"
+  },
+  {
+    "city": "Saint-Martin-de-Crau",
+    "streets": true,
+    "district": "Saint-Martin-de-Crau (whole commune)",
+    "box": [
+      43.4944,
+      4.7488,
+      43.7204,
+      4.9888
+    ],
+    "boundary": "boundaries/saint-martin-de-crau.geojson"
   },
   {
     "city": "San Diego",
