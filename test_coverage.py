@@ -114,6 +114,41 @@ subprocess.run([sys.executable, "coverage.py", "--fragments", os.path.dirname(sf
 f = json.load(open(feed))
 assert f["areas"][0]["passing"] == 4 and [c[10:] for c in f["cells"] if c[1] == 1105] == [[1]], f["areas"]
 
+# cityHeights from the cells (2026-12-10), not from the entry's name: an entry is on a city's heights when a
+# CITY_BUILDINGS survey row holds its cells with a buildings tile (HEIGHTS_SHARE of them), whatever it is called.
+# Brussels' communes are entries of their own under the one "Brussels" row; an entry named as a row whose cells
+# the row does not hold is not; a cell a row holds whose tile is not a survey's (sources/ "survey" 0) does not count.
+from coverage import HEIGHTS_SHARE
+import make_tiles as mt
+ks = [(25414, kx) for kx in range(2183, 2187)]   # four cells in a row, in Ixelles
+assert all(mt.building_source(mt.Cell(*k)) == "Brussels" for k in ks) and 0.5 <= HEIGHTS_SHARE <= 1
+box = lambda keys: [min(k[0] for k in keys) / 500, min(k[1] for k in keys) / 500, (max(k[0] for k in keys) + 0.5) / 500, (max(k[1] for k in keys) + 0.5) / 500]
+json.dump([{"city": "A commune", "box": box(ks[:2])}, {"city": "Half OSM", "box": box(ks)},
+           {"city": "Berlin", "box": [10.0, 10.0, 10.002, 10.004]}, {"city": "Mesa", "box": [20.0, 20.0, 20.002, 20.002]}], open(cities, "w"))
+tile = lambda k, *survey: [k[0], k[1], 0, 30, 30, -1, 0, "", 0, 0, *survey]
+json.dump({"dates": ["2026-12-10"], "communes": {}, "venueCells": [],
+           "cells": [tile(ks[0], 1), tile(ks[1]),             # a survey's, and a tile from before the flag
+                     tile(ks[2], 0), tile(ks[3], 0),          # held by the row, drawn by OSM alone
+                     tile((5000, 5000)), tile((5000, 5001)),  # "Berlin" by name, far from Berlin's row
+                     [10000, 10000, 2, 0, 0, 0, -1, "", 0, 0]]},   # "Mesa": tiled, no buildings tile yet
+          open(prev, "w"))
+slim_out = os.path.join(d, "slim-heights")
+subprocess.run([sys.executable, "coverage.py", "--out", os.path.join(d, "none"), "--cities", cities, "--previous", prev, "--write", feed,
+                "--slim", slim_out], check=True, capture_output=True)
+got = json.load(open(os.path.join(slim_out, "summary.json")))["cities"]
+assert got["A commune"]["cityHeights"], got["A commune"]
+assert not got["Half OSM"]["cityHeights"], got["Half OSM"]          # its own two cells: none a survey's
+assert not got["Berlin"]["cityHeights"], got["Berlin"]              # the name no longer decides
+assert got["Mesa"]["cityHeights"], got["Mesa"]                      # no buildings tile yet: what its row will build
+assert [(a["city"], a["buildingCells"], a["cityHeightCells"]) for a in json.load(open(feed))["areas"]] == \
+    [("A commune", 2, 2), ("Half OSM", 2, 0), ("Berlin", 2, 0), ("Mesa", 0, 0)]
+# The rows' boundaries are cut once a row of cells (crossings): the same answer as the generator's building_source.
+from coverage import city_height_cells
+for s0, w0 in ((50.80, 4.30), (51.45, -0.40), (52.48, 13.30), (40.70, -74.02)):   # Brussels' edge, London's, Berlin, New York
+    sample = [(int(c.key.split(",")[0]), int(c.key.split(",")[1]), c) for c in mt.cells_in(s0, w0, s0 + 0.03, w0 + 0.05)]
+    want = sum(mt.building_source(c) in mt.SURVEY - {"IGN"} for _, _, c in sample)
+    assert city_height_cells((s0, w0, s0 + 0.03, w0 + 0.05), sample, {}) == want, (s0, w0, want)
+
 # transit/: lines per city and mode, a line counted once however many cells it is written in; a fragment carries it,
 # and the feed keeps the previous run's entry of a city this run did not rebuild.
 json.dump([{"city": "Paris", "box": [48.80, 2.20, 48.90, 2.48], "streets": True},

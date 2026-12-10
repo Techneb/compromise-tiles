@@ -23,12 +23,13 @@ Output (compact JSON):
   communes    {INSEE code: name}
   venueCells  [latKey50, lonKey50, venues, withTerrace, date]  2 km cells keyed int(lat*50), int(lon*50)
   areas       [{name, city, box: [s, w, n, e] (the entry's), tiled, passing, places, seats, terracesKnown, km2, goingOut, goingOutShare, lastBuilt,
-              buildings, withHeight, layers}]
+              buildings, withHeight, buildingCells, cityHeightCells, layers}]
               (a départements entry gives one area per commune, never an aggregate)
               passing: cells with enough buildings, or the floor waived; terracesKnown: cells with enough terraces;
               km2: area of the passing cells; goingOut: going-out cells; goingOutShare: share of the going-out cells
               holding enough terraces and buildings both; buildings, withHeight: the cells' sums (a tile also
               holds its neighbours' footprints, for their shade: a share, withHeight / buildings, not a count);
+              buildingCells: cells with a buildings tile; cityHeightCells: those a city's heights reach (city_height_cells);
               layers {terraces-v2|buildings-v2|venues: {tiles, oldest, newest}}: the area's tiles of that layer with a build date
   built       {city: {layer: {tiles, date}}}: the tiles of each layer the city's last build of it wrote (the layers the cells
               above do not date: streets, streets-main, numbers, places, boundaries, sources, transit), from the build
@@ -41,13 +42,14 @@ Output (compact JSON):
 --slim writes the site's slim copies of the feed into a folder (slim() below): coverage.json stays whole for its other readers.
 With --cities it also writes summary.json there: one record per city of cities.json (summary() below).
 """
-import argparse, datetime, http.client, json, math, os, re, time, urllib.request
-from make_tiles import CITY_BUILDINGS, PERMIT_CITIES, cells_in, guessed_height
+import argparse, bisect, datetime, http.client, json, math, os, re, time, urllib.request
+from make_tiles import CITY_BUILDINGS, PERMIT_CITIES, Cell, cells_in, guessed_height, in_box
 from storage import COARSE, FINE, MAIN, areas, owners
 
 FLOOR = 20        # buildings a cell needs for the filter; terraces too where no venue tile gives a denominator
 TERRACE_RATIO, TERRACE_MINIMUM = 0.30, 5   # a terrace cell: terraces vs going-out venues nearby, the reader's rule
 GOING_OUT = 10    # bars, cafés and restaurants within about 400 m
+HEIGHTS_SHARE = 0.5    # an entry is on a city's heights when a survey row holds this share of its cells with a buildings tile
 OPEN_LAND_VENUES = 5   # a survey cell with fewer venues than this is open land: no buildings floor
 
 
@@ -57,6 +59,38 @@ def floor_waived(survey, venues):
     floor there is open land, not missing data. Per cell. Not exempt where the source (None: a tile from before
     the flag) or the venue count (None: no venue tile counted the cell) is unknown."""
     return survey == 1 and venues is not None and venues < OPEN_LAND_VENUES
+
+
+def crossings(geometry, lat):
+    """The longitudes where a GeoJSON (Multi)Polygon's rings cross a latitude, sorted: builder.cells.contains' even-odd
+    test, done once for a row of cells instead of once a cell (a boundary of thousands of vertices, millions of cells)."""
+    polygons = [geometry["coordinates"]] if geometry["type"] == "Polygon" else geometry["coordinates"]
+    return sorted(a[0] + (lat - a[1]) * (b[0] - a[0]) / (b[1] - a[1])
+                  for p in polygons for ring in p for a, b in zip(ring, ring[1:] + ring[:1]) if (a[1] > lat) != (b[1] > lat))
+
+
+def city_height_cells(box, keys, survey):
+    """How many of an area's cells with a buildings tile a city's heights reach: the first CITY_BUILDINGS row holding the
+    cell (the generator's building_source) is a survey row, not an estimated one (a `credit`), and the cell's sources/
+    does not say its tile is OSM's alone (survey 0: the row answered nothing there). `keys`: (ky, kx, record) of the
+    cells with a buildings tile. Only the rows whose box meets the area's are asked."""
+    s, w, n, e = box
+    rows = [b for b in CITY_BUILDINGS if b["lat"][0] <= n and b["lat"][1] >= s and b["lon"][0] <= e and b["lon"][1] >= w]
+    if not any(not b["credit"] for b in rows): return 0
+    cuts = {}
+    def holds(i, b, ky, lat, lon):
+        if not in_box(b, lat, lon): return False
+        if b["boundary"] is None: return True
+        if (i, ky) not in cuts: cuts[i, ky] = crossings(b["boundary"], lat)
+        xs = cuts[i, ky]
+        return (len(xs) - bisect.bisect_right(xs, lon)) % 2 == 1
+    found = 0
+    for ky, kx, _ in keys:
+        if survey.get(f"{ky},{kx}") == 0: continue
+        cell = Cell(ky, kx)
+        row = next((b for i, b in enumerate(rows) if holds(i, b, ky, cell.lat, cell.lon)), None)
+        found += row is not None and not row["credit"]
+    return found
 
 
 def feed_passing(feed):
@@ -158,7 +192,7 @@ def merge_span(a, b):
     return {"tiles": a["tiles"] + b["tiles"], "oldest": min(a["oldest"], b["oldest"]), "newest": max(a["newest"], b["newest"])}
 
 
-SUMS = ("tiled", "passing", "places", "seats", "terracesKnown", "goingOut", "buildings", "withHeight")
+SUMS = ("tiled", "passing", "places", "seats", "terracesKnown", "goingOut", "buildings", "withHeight", "buildingCells", "cityHeightCells")
 
 
 def summary(feed, entries):
@@ -205,6 +239,9 @@ def summary(feed, entries):
         if city in out:
             for layer, b in layers.items(): out[city]["layers"][layer] = {"tiles": b["tiles"], "oldest": b["date"], "newest": b["date"]}
     for c in out.values():
+        # From the cells, not the name (2026-12-10): a district or a commune tiled by its own entry under another's row
+        # (Brussels' 18 communes) is on that row's heights. An entry with no buildings tile yet keeps what its name says.
+        if c["buildingCells"]: c["cityHeights"] = c["cityHeightCells"] >= HEIGHTS_SHARE * c["buildingCells"]
         c["km2"] = round(c["km2"], 1)
         c["layers"] = {k: v for k, v in sorted(c["layers"].items()) if v}
     return {"updated": feed["updated"], "cities": out}
@@ -377,6 +414,7 @@ def main():
             ok = [(ky, kx) for ky, kx, c in keys if passes(ky, kx, c)]
             out_cells = [(ky, kx, c) for ky, kx, c in keys if going_out(ky, kx)]
             dates = [d for _, _, c in keys for d in c[3:5] if d]
+            with_tile = [k for k in keys if k[2][4] is not None]
             return {
                 "name": name, "city": city,
                 "box": [round(x, 5) for x in box], "tiled": len(keys), "passing": len(ok),
@@ -389,6 +427,7 @@ def main():
                 "lastBuilt": max(dates) if dates else None,
                 "buildings": sum(c[1] for _, _, c in keys),
                 "withHeight": sum(c[2] for _, _, c in keys),
+                "buildingCells": len(with_tile), "cityHeightCells": city_height_cells(box, with_tile, survey),
                 "layers": {"terraces-v2": span(c[3] for _, _, c in keys), "buildings-v2": span(c[4] for _, _, c in keys),
                            "venues": span((venues.get(k) or [0, 0, None])[2] for k in {f"{int(ky / 10)},{int(kx / 10)}" for ky, kx, _ in keys})},
             }
