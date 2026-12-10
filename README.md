@@ -595,6 +595,9 @@ none, this says so rather than guessing.
   Toluca, Xalapa, Veracruz (each municipio): Instituto Nacional de Estadística
   y Geografía (INEGI), administrative boundaries through OCHA (COD-AB),
   CC BY-IGO.
+- Guadalajara, San Pedro Tlaquepaque (each municipio, less what Zapopan's and Tonalá's
+  outlines hold): Instituto Nacional de Estadística y Geografía (INEGI), administrative
+  boundaries through OCHA (COD-AB), CC BY-IGO.
 - Guatemala City, Villa Nueva (each municipio): Coordinadora Nacional para la
   Reducción de Desastres (CONRED), administrative boundaries through OCHA
   (COD-AB), CC BY-IGO.

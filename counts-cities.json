@@ -544,6 +544,8 @@
 {"city": "Zaporizhzhia", "country": "Ukraine", "lat": 47.8517, "lon": 35.1171},
 {"city": "Santiago de Cuba", "country": "Cuba", "lat": 20.0229, "lon": -75.8217},
 {"city": "Tonalá", "country": "Mexico", "lat": 20.6226, "lon": -103.2417},
+{"city": "Guadalajara", "country": "Mexico", "lat": 20.6778, "lon": -103.348},
+{"city": "San Pedro Tlaquepaque", "country": "Mexico", "lat": 20.6394, "lon": -103.3109},
 {"city": "Holguín", "country": "Cuba", "lat": 20.8872, "lon": -76.2631},
 {"city": "San Pedro Sula", "country": "Honduras", "lat": 15.5059, "lon": -88.0259},
 {"city": "Bonn", "country": "Germany", "lat": 50.7344, "lon": 7.0955},

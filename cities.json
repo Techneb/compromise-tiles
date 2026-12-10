@@ -5791,6 +5791,30 @@
     "boundary": "boundaries/tonala.geojson"
   },
   {
+    "city": "Guadalajara",
+    "streets": true,
+    "district": "Guadalajara (whole municipality)",
+    "box": [
+      20.6037,
+      -103.4047,
+      20.7527,
+      -103.2638
+    ],
+    "boundary": "boundaries/guadalajara.geojson"
+  },
+  {
+    "city": "San Pedro Tlaquepaque",
+    "streets": true,
+    "district": "San Pedro Tlaquepaque (whole municipality)",
+    "box": [
+      20.5385,
+      -103.4578,
+      20.6468,
+      -103.2393
+    ],
+    "boundary": "boundaries/san-pedro-tlaquepaque.geojson"
+  },
+  {
     "city": "Holgu\u00edn",
     "district": "Holgu\u00edn (whole built-up area)",
     "box": [
