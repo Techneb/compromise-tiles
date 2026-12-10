@@ -1417,6 +1417,18 @@
   "combine": true,
   "skip": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it"
  },
+ "buildings/Guadalajara": {
+  "key": "10338,-51674",
+  "picked": "2026-12-10",
+  "combine": true,
+  "skip": "wired 2026-12-10, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/San Pedro Tlaquepaque": {
+  "key": "10319,-51655",
+  "picked": "2026-12-10",
+  "combine": true,
+  "skip": "wired 2026-12-10, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
  "buildings/Zapopan": {
   "key": "10360,-51695",
   "picked": "2026-12-07",

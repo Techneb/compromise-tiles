@@ -351,8 +351,8 @@ none, this says so rather than guessing.
   where Overture carries it, the USGS 3D Elevation Program (lidar; no licence stated by Overture,
   credited as if attribution were required).
 - Kinshasa, Cairo, Kolkata, Mumbai, Bangalore, Delhi, Lima, Manila, Singapore,
-  Ho Chi Minh City, Mexico City, San Luis Potosí, Puebla, Zapopan,
-  Toluca, Mérida, Cancún, Xalapa de Enríquez, Mazatlán, Tijuana, Panama City, Guatemala City,
+  Ho Chi Minh City, Mexico City, San Luis Potosí, Puebla, Zapopan, Guadalajara,
+  San Pedro Tlaquepaque, Toluca, Mérida, Cancún, Xalapa de Enríquez, Mazatlán, Tijuana, Panama City, Guatemala City,
   Managua, Tegucigalpa, Santo Domingo (estimated heights): Google, Open Buildings 2.5D
   Temporal Dataset (2023 rasters), offered under "the Creative Commons Attribution (CC
   BY-4.0) license" or "the Open Data Commons Open Database License (ODbL) v1.0 license", the
@@ -595,6 +595,9 @@ none, this says so rather than guessing.
   Toluca, Xalapa, Veracruz (each municipio): Instituto Nacional de Estadística
   y Geografía (INEGI), administrative boundaries through OCHA (COD-AB),
   CC BY-IGO.
+- Guadalajara, San Pedro Tlaquepaque (each municipio, less what Zapopan's and Tonalá's
+  outlines hold): Instituto Nacional de Estadística y Geografía (INEGI), administrative
+  boundaries through OCHA (COD-AB), CC BY-IGO.
 - Guatemala City, Villa Nueva (each municipio): Coordinadora Nacional para la
   Reducción de Desastres (CONRED), administrative boundaries through OCHA
   (COD-AB), CC BY-IGO.

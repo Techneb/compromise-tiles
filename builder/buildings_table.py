@@ -719,6 +719,11 @@ CITY_BUILDINGS = [
     google_row("San Luis Potosí", (22.0245, 22.2246), (-101.058, -100.8579), boundary=boundary("san-luis-potosi")),
     google_row("Puebla", (19.0362, 19.0502), (-98.2057, -98.1909)),
     google_row("Panama City", (8.9329, 9.1996), (-79.6413, -79.2745), boundary=boundary("panama-city")),
+    # 2026-12-10 (owner): Guadalajara and San Pedro Tlaquepaque, each tiled whole, on Zapopan's source, each held to its
+    # outline and named for its own credit; before Zapopan's row, whose box overlaps theirs. Checked by cells: every
+    # ~200 m cell of both outlines lies in the raster's UTM 13N files, and 16 sampled 1 km chunks hold data throughout.
+    google_row("Guadalajara", (20.6037, 20.7527), (-103.4047, -103.2638), boundary=boundary("guadalajara")),
+    google_row("San Pedro Tlaquepaque", (20.5385, 20.6468), (-103.4578, -103.2393), boundary=boundary("san-pedro-tlaquepaque")),
     google_row("Zapopan", (20.5847, 20.833), (-103.558, -103.3162), boundary=boundary("zapopan")),
     google_row("Guatemala City", (14.591, 14.6493), (-90.5202, -90.5058)),
     google_row("Managua", (12.1208, 12.1633), (-86.2788, -86.2595)),

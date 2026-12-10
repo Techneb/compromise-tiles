@@ -558,7 +558,7 @@ assert manifest_files(manifest) == [("https://storage.googleapis.com/open-buildi
                                      954864, 4313936, 25000, 25000)]
 # The rows: every city Google's raster covers and Overture gives nothing to, each on its own row, credited apart.
 gob_cities = [b["city"] for b in mt.CITY_BUILDINGS if b["credit"] == "GoogleOpenBuildings"]
-assert len(gob_cities) == 25, gob_cities
+assert len(gob_cities) == 27, gob_cities   # Guadalajara and San Pedro Tlaquepaque since 2026-12-10
 for city, lat, lon in (("Mexico City", 19.4199, -99.1600), ("Manila", 14.5995, 120.9842), ("Lima", -12.1060, -77.0306),
                        ("Kinshasa", -4.3449, 15.3043), ("Mumbai", 19.0559, 72.8331), ("Santo Domingo", 18.4752, -69.8834)):
     assert at(lat, lon) == city, (city, at(lat, lon))
