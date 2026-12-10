@@ -382,6 +382,342 @@
     "boundary": "boundaries/bischheim.geojson"
   },
   {
+    "city": "Ostwald",
+    "streets": true,
+    "district": "Ostwald (whole commune)",
+    "box": [
+      48.5311,
+      7.6869,
+      48.5627,
+      7.7317
+    ],
+    "boundary": "boundaries/ostwald.geojson"
+  },
+  {
+    "city": "Hœnheim",
+    "streets": true,
+    "district": "Hœnheim (whole commune)",
+    "box": [
+      48.6165,
+      7.7168,
+      48.639,
+      7.7828
+    ],
+    "boundary": "boundaries/hoenheim.geojson"
+  },
+  {
+    "city": "Souffelweyersheim",
+    "streets": true,
+    "district": "Souffelweyersheim (whole commune)",
+    "box": [
+      48.6223,
+      7.7189,
+      48.6423,
+      7.7795
+    ],
+    "boundary": "boundaries/souffelweyersheim.geojson"
+  },
+  {
+    "city": "Geispolsheim",
+    "streets": true,
+    "district": "Geispolsheim (whole commune)",
+    "box": [
+      48.4768,
+      7.6128,
+      48.5467,
+      7.7045
+    ],
+    "boundary": "boundaries/geispolsheim.geojson"
+  },
+  {
+    "city": "Eckbolsheim",
+    "streets": true,
+    "district": "Eckbolsheim (whole commune)",
+    "box": [
+      48.5614,
+      7.664,
+      48.5985,
+      7.7017
+    ],
+    "boundary": "boundaries/eckbolsheim.geojson"
+  },
+  {
+    "city": "Vendenheim",
+    "streets": true,
+    "district": "Vendenheim (whole commune)",
+    "box": [
+      48.6508,
+      7.6868,
+      48.6876,
+      7.7966
+    ],
+    "boundary": "boundaries/vendenheim.geojson"
+  },
+  {
+    "city": "Eschau",
+    "streets": true,
+    "district": "Eschau (whole commune)",
+    "box": [
+      48.4501,
+      7.6933,
+      48.502,
+      7.7708
+    ],
+    "boundary": "boundaries/eschau.geojson"
+  },
+  {
+    "city": "La Wantzenau",
+    "streets": true,
+    "district": "La Wantzenau (whole commune)",
+    "box": [
+      48.6321,
+      7.784,
+      48.6875,
+      7.8959
+    ],
+    "boundary": "boundaries/la-wantzenau.geojson"
+  },
+  {
+    "city": "Oberhausbergen",
+    "streets": true,
+    "district": "Oberhausbergen (whole commune)",
+    "box": [
+      48.5972,
+      7.6659,
+      48.6213,
+      7.7088
+    ],
+    "boundary": "boundaries/oberhausbergen.geojson"
+  },
+  {
+    "city": "Fegersheim",
+    "streets": true,
+    "district": "Fegersheim (whole commune)",
+    "box": [
+      48.4814,
+      7.6662,
+      48.513,
+      7.7066
+    ],
+    "boundary": "boundaries/fegersheim.geojson"
+  },
+  {
+    "city": "Mundolsheim",
+    "streets": true,
+    "district": "Mundolsheim (whole commune)",
+    "box": [
+      48.6263,
+      7.6924,
+      48.6547,
+      7.7377
+    ],
+    "boundary": "boundaries/mundolsheim.geojson"
+  },
+  {
+    "city": "Reichstett",
+    "streets": true,
+    "district": "Reichstett (whole commune)",
+    "box": [
+      48.6345,
+      7.7278,
+      48.6674,
+      7.7852
+    ],
+    "boundary": "boundaries/reichstett.geojson"
+  },
+  {
+    "city": "Plobsheim",
+    "streets": true,
+    "district": "Plobsheim (whole commune)",
+    "box": [
+      48.4339,
+      7.699,
+      48.4845,
+      7.7667
+    ],
+    "boundary": "boundaries/plobsheim.geojson"
+  },
+  {
+    "city": "Wolfisheim",
+    "streets": true,
+    "district": "Wolfisheim (whole commune)",
+    "box": [
+      48.5625,
+      7.6484,
+      48.6089,
+      7.6766
+    ],
+    "boundary": "boundaries/wolfisheim.geojson"
+  },
+  {
+    "city": "Holtzheim",
+    "streets": true,
+    "district": "Holtzheim (whole commune)",
+    "box": [
+      48.5451,
+      7.6185,
+      48.5691,
+      7.6736
+    ],
+    "boundary": "boundaries/holtzheim.geojson"
+  },
+  {
+    "city": "Lampertheim",
+    "streets": true,
+    "district": "Lampertheim (whole commune)",
+    "box": [
+      48.6424,
+      7.6686,
+      48.6698,
+      7.7247
+    ],
+    "boundary": "boundaries/lampertheim.geojson"
+  },
+  {
+    "city": "Lipsheim",
+    "streets": true,
+    "district": "Lipsheim (whole commune)",
+    "box": [
+      48.4759,
+      7.6347,
+      48.5025,
+      7.6788
+    ],
+    "boundary": "boundaries/lipsheim.geojson"
+  },
+  {
+    "city": "Achenheim",
+    "streets": true,
+    "district": "Achenheim (whole commune)",
+    "box": [
+      48.5647,
+      7.6087,
+      48.5989,
+      7.6496
+    ],
+    "boundary": "boundaries/achenheim.geojson"
+  },
+  {
+    "city": "Oberschaeffolsheim",
+    "streets": true,
+    "district": "Oberschaeffolsheim (whole commune)",
+    "box": [
+      48.5668,
+      7.6295,
+      48.6126,
+      7.6678
+    ],
+    "boundary": "boundaries/oberschaeffolsheim.geojson"
+  },
+  {
+    "city": "Entzheim",
+    "streets": true,
+    "district": "Entzheim (whole commune)",
+    "box": [
+      48.52,
+      7.6061,
+      48.5505,
+      7.6622
+    ],
+    "boundary": "boundaries/entzheim.geojson"
+  },
+  {
+    "city": "Mittelhausbergen",
+    "streets": true,
+    "district": "Mittelhausbergen (whole commune)",
+    "box": [
+      48.6049,
+      7.6812,
+      48.6218,
+      7.7069
+    ],
+    "boundary": "boundaries/mittelhausbergen.geojson"
+  },
+  {
+    "city": "Hangenbieten",
+    "streets": true,
+    "district": "Hangenbieten (whole commune)",
+    "box": [
+      48.5418,
+      7.5976,
+      48.571,
+      7.6264
+    ],
+    "boundary": "boundaries/hangenbieten.geojson"
+  },
+  {
+    "city": "Niederhausbergen",
+    "streets": true,
+    "district": "Niederhausbergen (whole commune)",
+    "box": [
+      48.6143,
+      7.6885,
+      48.6325,
+      7.7217
+    ],
+    "boundary": "boundaries/niederhausbergen.geojson"
+  },
+  {
+    "city": "Blaesheim",
+    "streets": true,
+    "district": "Blaesheim (whole commune)",
+    "box": [
+      48.475,
+      7.5857,
+      48.5281,
+      7.6311
+    ],
+    "boundary": "boundaries/blaesheim.geojson"
+  },
+  {
+    "city": "Eckwersheim",
+    "streets": true,
+    "district": "Eckwersheim (whole commune)",
+    "box": [
+      48.6708,
+      7.6685,
+      48.7024,
+      7.7209
+    ],
+    "boundary": "boundaries/eckwersheim.geojson"
+  },
+  {
+    "city": "Breuschwickersheim",
+    "streets": true,
+    "district": "Breuschwickersheim (whole commune)",
+    "box": [
+      48.5642,
+      7.5801,
+      48.5916,
+      7.6175
+    ],
+    "boundary": "boundaries/breuschwickersheim.geojson"
+  },
+  {
+    "city": "Kolbsheim",
+    "streets": true,
+    "district": "Kolbsheim (whole commune)",
+    "box": [
+      48.5499,
+      7.57,
+      48.5754,
+      7.6014
+    ],
+    "boundary": "boundaries/kolbsheim.geojson"
+  },
+  {
+    "city": "Osthoffen",
+    "streets": true,
+    "district": "Osthoffen (whole commune)",
+    "box": [
+      48.5806,
+      7.5377,
+      48.6022,
+      7.5874
+    ],
+    "boundary": "boundaries/osthoffen.geojson"
+  },
+  {
     "city": "The Hague",
     "streets": true,
     "overture": true,
