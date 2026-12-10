@@ -208,6 +208,30 @@
    "url": "https://data.3dbag.nl/api/BAG3D/wfs?service=WFS&request=GetCapabilities"
   }
  },
+ "buildings/Schiedam": {
+  "key": "25959,2201",
+  "picked": "2026-12-10",
+  "licence": {
+   "kind": "wfs",
+   "url": "https://data.3dbag.nl/api/BAG3D/wfs?service=WFS&request=GetCapabilities"
+  }
+ },
+ "buildings/Delft": {
+  "key": "26005,2179",
+  "picked": "2026-12-10",
+  "licence": {
+   "kind": "wfs",
+   "url": "https://data.3dbag.nl/api/BAG3D/wfs?service=WFS&request=GetCapabilities"
+  }
+ },
+ "buildings/Rijswijk": {
+  "key": "26024,2165",
+  "picked": "2026-12-10",
+  "licence": {
+   "kind": "wfs",
+   "url": "https://data.3dbag.nl/api/BAG3D/wfs?service=WFS&request=GetCapabilities"
+  }
+ },
  "buildings/Rotterdam": {
   "key": "25945,2251",
   "picked": "2026-10-04",
@@ -238,6 +262,70 @@
   "licence": {
    "kind": "wfs",
    "url": "https://gdi.berlin.de/services/wfs/ua_gebaeudehoehen?service=WFS&request=GetCapabilities"
+  }
+ },
+ "buildings/Vernier": {
+  "key": "23107,3042",
+  "picked": "2026-12-10",
+  "licence": {
+   "kind": "arcgis",
+   "url": "https://vector.sitg.ge.ch/arcgis/rest/services/CAD_BATIMENT_HORSOL/FeatureServer/0?f=json"
+  }
+ },
+ "buildings/Lancy": {
+  "key": "23092,3061",
+  "picked": "2026-12-10",
+  "licence": {
+   "kind": "arcgis",
+   "url": "https://vector.sitg.ge.ch/arcgis/rest/services/CAD_BATIMENT_HORSOL/FeatureServer/0?f=json"
+  }
+ },
+ "buildings/Meyrin": {
+  "key": "23116,3040",
+  "picked": "2026-12-10",
+  "licence": {
+   "kind": "arcgis",
+   "url": "https://vector.sitg.ge.ch/arcgis/rest/services/CAD_BATIMENT_HORSOL/FeatureServer/0?f=json"
+  }
+ },
+ "buildings/Carouge": {
+  "key": "23092,3070",
+  "picked": "2026-12-10",
+  "licence": {
+   "kind": "arcgis",
+   "url": "https://vector.sitg.ge.ch/arcgis/rest/services/CAD_BATIMENT_HORSOL/FeatureServer/0?f=json"
+  }
+ },
+ "buildings/Onex": {
+  "key": "23090,3050",
+  "picked": "2026-12-10",
+  "licence": {
+   "kind": "arcgis",
+   "url": "https://vector.sitg.ge.ch/arcgis/rest/services/CAD_BATIMENT_HORSOL/FeatureServer/0?f=json"
+  }
+ },
+ "buildings/Thônex": {
+  "key": "23094,3099",
+  "picked": "2026-12-10",
+  "licence": {
+   "kind": "arcgis",
+   "url": "https://vector.sitg.ge.ch/arcgis/rest/services/CAD_BATIMENT_HORSOL/FeatureServer/0?f=json"
+  }
+ },
+ "buildings/Le Grand-Saconnex": {
+  "key": "23117,3063",
+  "picked": "2026-12-10",
+  "licence": {
+   "kind": "arcgis",
+   "url": "https://vector.sitg.ge.ch/arcgis/rest/services/CAD_BATIMENT_HORSOL/FeatureServer/0?f=json"
+  }
+ },
+ "buildings/Chêne-Bougeries": {
+  "key": "23098,3093",
+  "picked": "2026-12-10",
+  "licence": {
+   "kind": "arcgis",
+   "url": "https://vector.sitg.ge.ch/arcgis/rest/services/CAD_BATIMENT_HORSOL/FeatureServer/0?f=json"
   }
  },
  "buildings/Geneva": {
@@ -339,6 +427,22 @@
  },
  "buildings/Badalona": {
   "key": "20725,1125",
+  "picked": "2026-12-10"
+ },
+ "buildings/Santa Coloma de Gramenet": {
+  "key": "20726,1103",
+  "picked": "2026-12-10"
+ },
+ "buildings/Cornellà de Llobregat": {
+  "key": "20677,1035",
+  "picked": "2026-12-10"
+ },
+ "buildings/Esplugues de Llobregat": {
+  "key": "20688,1044",
+  "picked": "2026-12-10"
+ },
+ "buildings/Sant Adrià de Besòs": {
+  "key": "20715,1108",
   "picked": "2026-12-10"
  },
  "buildings/Barcelona": {
@@ -590,6 +694,31 @@
  "buildings/London": {
   "key": "25668,-2",
   "picked": "2026-10-04",
+  "combine": true
+ },
+ "buildings/Salford": {
+  "key": "26755,-1169",
+  "picked": "2026-12-10",
+  "combine": true
+ },
+ "buildings/Trafford": {
+  "key": "26729,-1143",
+  "picked": "2026-12-10",
+  "combine": true
+ },
+ "buildings/Gateshead": {
+  "key": "27479,-801",
+  "picked": "2026-12-10",
+  "combine": true
+ },
+ "buildings/Sefton": {
+  "key": "26722,-1496",
+  "picked": "2026-12-10",
+  "combine": true
+ },
+ "buildings/Wirral": {
+  "key": "26707,-1511",
+  "picked": "2026-12-10",
   "combine": true
  },
  "buildings/Birmingham": {
@@ -1280,6 +1409,10 @@
   "picked": "2026-12-07",
   "combine": true,
   "skip": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Offenbach am Main": {
+  "key": "25052,4380",
+  "picked": "2026-12-10"
  },
  "buildings/Frankfurt": {
   "key": "25055,4341",
