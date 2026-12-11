@@ -1728,6 +1728,25 @@ assert short(2472, 3204) and short(1536, 1536) and short(6, 100)
 assert not short(5, 100) and not short(1, 100) and not short(0, 0)
 print("ok (short run)")
 
+# The buildings gate judges the cells that needed buildings (Sefton, 2026-12-11: 45 of 5,305 cells asked, all 45 lost,
+# green under short() alone); every one lost fails however few, five in a hundred do not, none asked never does.
+from make_tiles import buildings_short
+assert not short(45, 5305) and buildings_short(45, 45)
+assert buildings_short(1, 1) and buildings_short(6, 100)
+assert not buildings_short(5, 100) and not buildings_short(0, 45) and not buildings_short(0, 0)
+# And the job turns red with Sefton's numbers: run() fakes them, main() exits 1.
+import sys, tempfile
+import make_tiles
+_run, make_tiles.run = make_tiles.run, lambda label, *a, **k: (5305, [(f"0,{i}", "buildings", "environment.data.gov.uk: HTTP 429") for i in range(45)], (45, 45))
+_argv, sys.argv = sys.argv, ["make_tiles.py", "--city", "Sefton", "--lat", "53.5", "--lon", "-3.0", "--out", tempfile.mkdtemp()]
+try:
+    make_tiles.main(); raise AssertionError("Sefton's run stayed green")
+except SystemExit as e:
+    assert e.code == 1
+finally:
+    make_tiles.run, sys.argv = _run, _argv
+print("ok (buildings gate)")
+
 # boundaries/ (2026-10-10): neighbourhood outlines on places/'s 1/25° cells, rings as buildings-v2/'s from key / 25.
 import shapely
 from make_tiles import area_rings, area_tiles, simplified_coverage, titled, roman_part, logical_hebrew, BOUNDARY_UNIT, MAIN
