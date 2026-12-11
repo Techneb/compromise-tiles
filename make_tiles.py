@@ -390,6 +390,7 @@ def run(label, rect, out, block, layers, extracts, departements=None, boundary=N
     if "streets-main" in layers: do_main_streets([c for c in wide if not done(out, "streets-main", c)], out, failures)
     if "places" in layers: do_places([c for c in wide if not done(out, "places", c)], out, failures)
     if "transit" in layers: do_transit(wide, out, failures, city)
+    asked = set()   # the cells whose buildings this run asked for: the second gate's denominator (buildings_short)
     for group in build_order(cells, block, layers):
         communes, need_terraces, need_buildings, need_sources, need_streets = {}, [], [], [], []
         for c in group:
@@ -416,7 +417,7 @@ def run(label, rect, out, block, layers, extracts, departements=None, boundary=N
                 need_terraces.append(c)
         skipped += sum(1 for c in group if c not in need_buildings and c not in need_terraces and c not in need_sources
                        and c not in need_streets and c.key not in outside)
-        if need_buildings: do_buildings(need_buildings, out, failures)
+        if need_buildings: asked.update(c.key for c in need_buildings); do_buildings(need_buildings, out, failures)
         if need_streets: do_streets(need_streets, out, failures)
         if need_terraces: do_terraces(need_terraces, communes, out, failures)
         if need_sources: do_sources(need_sources, out, failures)
@@ -430,6 +431,7 @@ def run(label, rect, out, block, layers, extracts, departements=None, boundary=N
             top = [c for c in mine if c.key in keys and f"tiles/buildings-v2/{c.key}.json" not in store.LISTED
                    and not done(out, "buildings-v2", c)]
             log(f"{label}: buildings for {len(top)} cells a venue or terrace newly reaches or a small place holds")
+            asked.update(c.key for c in top)
             for group in blocks(top, block): do_buildings(group, out, failures)
             if UNSHADED:  # the cells no venue or terrace reaches: what tiles.yml's prune_buildings deletes from the store
                 with open(UNSHADED, "a") as f: f.writelines(c.key + "\n" for c in mine if c.key not in keys)
@@ -438,7 +440,9 @@ def run(label, rect, out, block, layers, extracts, departements=None, boundary=N
     failed = {k for k, _, _ in failures}
     log(f"{label}: {len(cells) - len(outside) - len(failed)} of {len(cells) - len(outside)} cells complete ({skipped} already there), "
         f"{len(failed)} failed, {time.monotonic() - started:.0f} s")
-    return len(cells) - len(outside), failures
+    lost = {k for k, layer, _ in failures if layer == "buildings"} & asked
+    if asked: log(f"{label}: buildings for {len(asked) - len(lost)} of the {len(asked)} cells asked")
+    return len(cells) - len(outside), failures, (len(lost), len(asked))
 
 def entry_layers(entry, layers):
     """The layers built for one area: streets/, streets-main/, places/ and boundaries/ only where its entry says
@@ -474,7 +478,7 @@ def main():
         entries = [{"city": args.city, "lat": args.lat, "lon": args.lon, "half_km": args.half_km}]
     else:
         a.error("give --cities, or --city with --lat and --lon")
-    total, failures = 0, []
+    total, failures, buildings = 0, [], []
     for entry in entries:
         entry["_boundary"] = None
         if entry.get("boundary"):
@@ -488,16 +492,21 @@ def main():
             log(f"{label}: no streets/ for this area (not flagged), nothing else asked"); continue
         # boundaries/ is the city's, built from all its flagged entries' areas at the first.
         city_entries = [e for e in entries if e["city"] == entry["city"] and "boundaries" in entry_layers(e, ["boundaries"])]
-        n, f = run(label, area(entry, args.half_km), args.out, args.block, layers, args.extracts,
+        n, f, b = run(label, area(entry, args.half_km), args.out, args.block, layers, args.extracts,
                    entry.get("departements"), entry["_boundary"], entry["city"], city_entries, entry.get("overture") is True)
         total += n
         failures += [(label,) + x for x in f]
+        buildings.append((label,) + b)
     failed = {(x[0], x[1]) for x in failures}
     if failures:
         log(f"\nFailures ({len(failed)} cells of {total}):")
         for label, key, layer, reason in failures: log(f"  {label} {key} {layer}: {reason}")
-    if short(len(failed), total):
-        log(f"More than {SHORT:.0%} of cells failed ({len(failed)} of {total})."); sys.exit(1)
+    red = short(len(failed), total)
+    if red: log(f"More than {SHORT:.0%} of cells failed ({len(failed)} of {total}).")
+    for label, lost, asked in buildings:
+        if buildings_short(lost, asked):
+            log(f"{label}: buildings failed for {lost} of the {asked} cells that needed them."); red = True
+    if red: sys.exit(1)
 
 SHORT = 0.05   # the share of failed cells that fails the run: the tiles still go up, the job turns red (tiles.yml)
 
@@ -505,6 +514,12 @@ def short(failed, total):
     """Too many cells failed for the run to pass (20 % until 2026-10-07, when Gijón's 1,536 of 1,536 and Genoa's
     2,472 of 3,204 failed and stayed green: the workflow's `|| true` dropped the exit code; it now turns the job red)."""
     return bool(total) and failed / total > SHORT
+
+def buildings_short(lost, asked):
+    """Too many of an area's buildings cells failed, judged on the cells that needed buildings, not on all its cells:
+    Sefton (2026-12-11) asked buildings for 45 of its 5,305 cells, lost all 45 to the lidar host's HTTP 429, and
+    passed short() at 45 of 5,305. Every one lost always fails, whatever the count."""
+    return bool(asked) and (lost == asked or lost / asked > SHORT)
 
 if __name__ == "__main__":
     main()
