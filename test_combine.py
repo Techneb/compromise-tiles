@@ -109,6 +109,30 @@ assert [b["height"] for b in mt.FETCH_BUILDINGS["London"]((0, 0, 1, 1))] == [12.
 # stays), though the chunk holds the tower's 180.6 m top.
 inside = [mt.vertex(51.51468 + a, -0.08045 + o) for a, o in ((-7e-5, -1e-4), (-7e-5, 1e-4), (7e-5, 1e-4), (7e-5, -1e-4))]
 assert mt.lidar_height(inside) is None and max(mt.lidar_chunk(533248, 181248)) == 1806
+# The WCS refusing (2026-12-11: HTTP 429 to every GetCoverage): the run turns to the survey's square files for good,
+# and the terrace reads the same heights from the same grids, zipped as the download serves them (squares cut to 64 m).
+import builder.buildings_measured as bm
+def refused(*a, **k): raise mt.SourceError("environment.data.gov.uk: HTTP 429")
+downloads, real_get = [], bm.get
+def survey_get(url, parse=None, **k):
+    downloads.append(url)
+    kind = "dsm" if "first_return_dsm" in url else "dtm"
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as z:
+        z.writestr("x.tfw", "1"); z.writestr("x_Metadata.gpkg", "")
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", f"london-537280-188864-{kind}.tif"), "rb") as f:
+            z.writestr("x.tif", f.read())
+    return parse(buffer.getvalue())
+bm._lidar.clear()
+patch(lidar_tiff=refused, EA_SQUARE=64, get=survey_get)
+patch(osm_buildings=lambda rect, tagged=False: london["osm"])
+from_files = mt.FETCH_BUILDINGS["London"]((0, 0, 1, 1))
+assert sorted(b["height"] for b in from_files) == sorted(b["height"] for b in terrace) and len(bm._wcs_refused) == 1
+assert sorted(downloads) == ["https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ3788",
+                             "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_first_return_dsm/2022/1/TQ3788"]
+assert bm.ea_square(375000, 395000) == "SJ7595" and bm.wcs_refusing("environment.data.gov.uk: skipped, failed 3 requests in a row")
+assert not bm.wcs_refusing("environment.data.gov.uk: HTTP 500")
+patch(get=real_get, EA_SQUARE=5000, lidar_tiff=lidar_tiff); bm._wcs_refused.clear(); bm._ea.clear()
 # The same outline on both sides matches whatever its shape: an L whose centre lies outside it.
 ell = {"outline": [{"latitude": a / 1e4, "longitude": o / 1e4} for a, o in ((0, 0), (0, 3), (1, 3), (1, 1), (3, 1), (3, 0))],
        "height": 15.0}
