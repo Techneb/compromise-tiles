@@ -297,8 +297,8 @@
   }
  },
  "buildings/Onex": {
-  "key": "23090,3050",
-  "picked": "2026-12-10",
+  "key": "23092,3054",
+  "picked": "2026-12-11",
   "licence": {
    "kind": "arcgis",
    "url": "https://vector.sitg.ge.ch/arcgis/rest/services/CAD_BATIMENT_HORSOL/FeatureServer/0?f=json"
