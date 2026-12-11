@@ -576,6 +576,12 @@ none, this says so rather than guessing.
   Chesnay-Rocquencourt, Saint-Cyr-l'École, La Celle-Saint-Cloud, Le Cannet, Mandelieu-la-Napoule,
   Mougins, Vallauris, Villeneuve-Loubet, Valbonne, Biot, Tarascon, Saint-Martin-de-Crau: Etalab geo API
   (IGN Admin Express), Licence Ouverte 2.0.
+- Meyzieu, Mions, Viry-Châtillon, Istres, Miramas, Port-de-Bouc, Rixheim, Wittelsheim, Wittenheim,
+  Wambrechies, Le Relecq-Kerhuon, Parempuyre, Le Taillan-Médoc, Thouaré-sur-Loire, Loire-Authion, Le
+  Pradet, Oissel-sur-Seine, Cagnes-sur-Mer, Vence, Guidel, Craponne, Berre-l'Étang, Fuveau,
+  Gignac-la-Nerthe, Marignane, Martigues, Salon-de-Provence, Halluin, Haubourdin, Seclin, Fondettes, La
+  Chapelle-Saint-Mesmin, Ingré, Bois-d'Arcy, Fontenay-le-Fleury, Châteauneuf-les-Martigues, Pélissanne,
+  Lambesc: Etalab geo API (IGN Admin Express), Licence Ouverte 2.0.
 - Mérignac, Pessac, Talence, Bègles, Le Bouscat, Cenon, Saint-Herblain, Rezé,
   Saint-Sébastien-sur-Loire, Orvault, Cesson-Sévigné, Saint-Grégoire, Bruz,
   Castelnau-le-Lez, Lattes, Pérols, La Seyne-sur-Mer, Hyères, La Valette-du-Var:
