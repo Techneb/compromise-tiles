@@ -558,8 +558,8 @@
   }
  },
  "buildings/Burnaby": {
-  "key": "24609,-61495",
-  "picked": "2026-12-10"
+  "key": "24636,-61503",
+  "picked": "2026-12-11"
  },
  "buildings/Vancouver": {
   "key": "24614,-61531",
@@ -770,8 +770,8 @@
   "picked": "2026-10-05"
  },
  "buildings/Laval": {
-  "key": "22774,-36886",
-  "picked": "2026-12-10"
+  "key": "22783,-36842",
+  "picked": "2026-12-11"
  },
  "buildings/Montréal": {
   "key": "22760,-36788",
@@ -1239,13 +1239,13 @@
   "picked": "2026-12-06"
  },
  "buildings/Miami Beach": {
-  "key": "12910,-40064",
-  "picked": "2026-12-10",
+  "key": "12889,-40067",
+  "picked": "2026-12-11",
   "combine": true
  },
  "buildings/Coral Gables": {
-  "key": "12853,-40130",
-  "picked": "2026-12-10",
+  "key": "12881,-40140",
+  "picked": "2026-12-11",
   "combine": true
  },
  "buildings/Miami": {
@@ -1298,8 +1298,8 @@
   "combine": true
  },
  "buildings/Decatur": {
-  "key": "16890,-42141",
-  "picked": "2026-12-10",
+  "key": "16883,-42151",
+  "picked": "2026-12-11",
   "combine": true
  },
  "buildings/Atlanta": {
