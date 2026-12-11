@@ -1,9 +1,9 @@
 """Building heights measured from elevation: lidar and other heights grids (London, Washington DC, Naples, Florence, Belfast,
 Flanders, Prague; COGs read by range for Wales, Austria and Auckland), USGS ground, Seattle, Virginia Beach, Yarra's
 meshes."""
-import array, functools, json, math, os, struct, zipfile
+import array, functools, io, json, math, os, struct, zipfile
 from builder.cells import contains, padded
-from builder.net import download, get, get_range, Ranged, SourceError, with_intermediate
+from builder.net import download, get, get_range, log, Ranged, SourceError, with_intermediate
 from builder.projections import bng, irish_grid, laea_europe, lcc, nztm, wgs84_to_krovak, wgs84_to_lambert72, wgs84_to_tm, wgs84_to_utm
 from builder.shapes import building, from_floors, number, outer_rings
 from builder.formats import bigtiff_tags, esri_ascii, funzipped, geotiff, mesh_faces, multipart_part, tiff_block, tiff_tags
@@ -106,7 +106,55 @@ def on_osm(height):
     """A combine row's fetch: OpenStreetMap's footprints, each with `height(outline)` where it reads one."""
     return lambda rect: [building(b["outline"], h) for b in osm_buildings(rect, True) if (h := height(b["outline"])) is not None]
 
-def lidar_height(outline): return raster_height(outline, bng, LIDAR_CHUNK, lidar_chunk)
+# The same composite as files (2026-12-11): on 2026-12-11 the WCS answered HTTP 429 to every GetCoverage, one small
+# window included, while DEFRA's survey download, on the same host, served the 2022 composite's 5 km squares (a zip
+# holding a 5000 px LZW float32 GeoTIFF, ~65 MB, OGL v3). A run turns to the files for good at the WCS's first 429
+# or once net.get gives the host up; a square the download does not have (the sea) is no data.
+EA_FILE = "https://environment.data.gov.uk/tiles/collections/survey/{}/2022/1/{}"
+EA_FILES = {"dsm": "lidar_composite_first_return_dsm", "dtm": "lidar_composite_dtm"}
+EA_SQUARE = 5000     # metres a file's side
+EA_KEPT = 6          # squares held (50 MB each as decimetres)
+_ea, _wcs_refused = {}, []
+
+def ea_square(e0, n0):
+    """The download's name for the 5 km square whose south-west corner is (e0, n0): SJ7595 for SJ79NE."""
+    return f"{os_quarter(e0, n0)[:2]}{e0 % 100_000 // 1000:02d}{n0 % 100_000 // 1000:02d}"
+
+def tif_in_zip(raw):
+    """The GeoTIFF inside a survey download's zip (beside its world file, metadata and GeoPackage)."""
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        names = [n for n in z.namelist() if n.lower().endswith(".tif")]
+        if len(names) != 1: raise SourceError(f"survey zip holds {len(names)} GeoTIFFs")
+        return z.read(names[0])
+
+def ea_file(kind, e0, n0):
+    """One square of the DSM or the DTM as geotiff() answers it; None where the download has no file."""
+    try: return get(EA_FILE.format(EA_FILES[kind], ea_square(e0, n0)), parse=lambda raw: geotiff(tif_in_zip(raw)))
+    except SourceError as e:
+        if "HTTP 404" in str(e): return None
+        raise
+
+def ea_chunk(e0, n0):
+    """Heights above ground in one 5 km square, decimetres: lidar_chunk's rule on the downloaded files."""
+    def read():
+        surface, ground = ea_file("dsm", e0, n0), ea_file("dtm", e0, n0)
+        if surface is None or ground is None: return array.array("h", [VOID]) * (EA_SQUARE * EA_SQUARE)
+        on_grid("EA survey files", (surface, ground), e0, n0, EA_SQUARE)
+        return surface_less_ground(surface, ground)
+    return kept(_ea, (e0, n0), read, EA_KEPT)
+
+def wcs_refusing(error):
+    """The WCS's answer is a refusal the files get round: a 429, or net.get giving the host up after its retries."""
+    return "HTTP 429" in str(error) or "skipped, failed" in str(error)
+
+def lidar_height(outline):
+    if not _wcs_refused:
+        try: return raster_height(outline, bng, LIDAR_CHUNK, lidar_chunk)
+        except SourceError as e:
+            if not wcs_refusing(e): raise
+            _wcs_refused.append(str(e))
+            log(f"    England lidar: the WCS refused ({e}); the survey's 5 km files for the rest of the run")
+    return raster_height(outline, bng, EA_SQUARE, ea_chunk)
 
 lidar = on_osm(lidar_height)
 
