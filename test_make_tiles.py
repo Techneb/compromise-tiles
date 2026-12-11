@@ -1745,6 +1745,13 @@ except SystemExit as e:
     assert e.code == 1
 finally:
     make_tiles.run, sys.argv = _run, _argv
+# Without OpenStreetMap run() still answers the three values main() reads (Alexandria, 2026-12-11: a ValueError).
+_geofabrik, make_tiles.geofabrik = make_tiles.geofabrik, lambda *a, **k: (_ for _ in ()).throw(make_tiles.SourceError("refused"))
+try:
+    n, failed, gate = make_tiles.run("Nowhere", (48.85, 2.34, 48.851, 2.341), tempfile.mkdtemp(), 4, ["buildings"], tempfile.mkdtemp())
+    assert n == len(failed) > 0 and gate == (0, 0), (n, len(failed), gate)
+finally:
+    make_tiles.geofabrik = _geofabrik
 print("ok (buildings gate)")
 
 # boundaries/ (2026-10-10): neighbourhood outlines on places/'s 1/25° cells, rings as buildings-v2/'s from key / 25.

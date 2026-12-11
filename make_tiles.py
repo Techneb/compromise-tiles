@@ -371,7 +371,7 @@ def run(label, rect, out, block, layers, extracts, departements=None, boundary=N
                                              max(r[2] for r in reach), max(r[3] for r in reach)))
     except SourceError as e:
         log(f"{label}: OpenStreetMap unavailable ({e})")
-        return len(cells), [(c.key, "all", str(e)) for c in cells]
+        return len(cells), [(c.key, "all", str(e)) for c in cells], (0, 0)
     if overture and "venues" in layers:   # the entry's "overture": true
         try:
             counts = overture_facts(extract._osm, overture_places(extract._osm.box))
