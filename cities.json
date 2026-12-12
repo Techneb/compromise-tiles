@@ -4331,6 +4331,834 @@
     "boundary": "boundaries/wambrechies.geojson"
   },
   {
+    "city": "Armentières",
+    "streets": true,
+    "district": "Armentières (whole commune)",
+    "box": [
+      50.6785,
+      2.8562,
+      50.7065,
+      2.9012
+    ],
+    "boundary": "boundaries/armentieres.geojson"
+  },
+  {
+    "city": "Comines",
+    "streets": true,
+    "district": "Comines (whole commune)",
+    "box": [
+      50.725,
+      2.9781,
+      50.7742,
+      3.0492
+    ],
+    "boundary": "boundaries/comines.geojson"
+  },
+  {
+    "city": "Annœullin",
+    "streets": true,
+    "district": "Annœullin (whole commune)",
+    "box": [
+      50.5073,
+      2.8954,
+      50.5477,
+      2.9531
+    ],
+    "boundary": "boundaries/annoeullin.geojson"
+  },
+  {
+    "city": "Bondues",
+    "streets": true,
+    "district": "Bondues (whole commune)",
+    "box": [
+      50.6823,
+      3.0658,
+      50.73,
+      3.1346
+    ],
+    "boundary": "boundaries/bondues.geojson"
+  },
+  {
+    "city": "Lesquin",
+    "streets": true,
+    "district": "Lesquin (whole commune)",
+    "box": [
+      50.5712,
+      3.0864,
+      50.6096,
+      3.14
+    ],
+    "boundary": "boundaries/lesquin.geojson"
+  },
+  {
+    "city": "Leers",
+    "streets": true,
+    "district": "Leers (whole commune)",
+    "box": [
+      50.6665,
+      3.2142,
+      50.6923,
+      3.2653
+    ],
+    "boundary": "boundaries/leers.geojson"
+  },
+  {
+    "city": "La Chapelle-d'Armentières",
+    "streets": true,
+    "district": "La Chapelle-d'Armentières (whole commune)",
+    "box": [
+      50.6466,
+      2.8596,
+      50.6815,
+      2.9293
+    ],
+    "boundary": "boundaries/la-chapelle-d-armentieres.geojson"
+  },
+  {
+    "city": "Pérenchies",
+    "streets": true,
+    "district": "Pérenchies (whole commune)",
+    "box": [
+      50.658,
+      2.9521,
+      50.6836,
+      2.9843
+    ],
+    "boundary": "boundaries/perenchies.geojson"
+  },
+  {
+    "city": "Linselles",
+    "streets": true,
+    "district": "Linselles (whole commune)",
+    "box": [
+      50.7186,
+      3.0347,
+      50.7548,
+      3.1101
+    ],
+    "boundary": "boundaries/linselles.geojson"
+  },
+  {
+    "city": "Houplines",
+    "streets": true,
+    "district": "Houplines (whole commune)",
+    "box": [
+      50.6623,
+      2.8943,
+      50.7041,
+      2.9599
+    ],
+    "boundary": "boundaries/houplines.geojson"
+  },
+  {
+    "city": "Wavrin",
+    "streets": true,
+    "district": "Wavrin (whole commune)",
+    "box": [
+      50.5504,
+      2.9036,
+      50.5965,
+      2.9676
+    ],
+    "boundary": "boundaries/wavrin.geojson"
+  },
+  {
+    "city": "Quesnoy-sur-Deûle",
+    "streets": true,
+    "district": "Quesnoy-sur-Deûle (whole commune)",
+    "box": [
+      50.6935,
+      2.9638,
+      50.7326,
+      3.0488
+    ],
+    "boundary": "boundaries/quesnoy-sur-deule.geojson"
+  },
+  {
+    "city": "La Bassée",
+    "streets": true,
+    "district": "La Bassée (whole commune)",
+    "box": [
+      50.527,
+      2.7943,
+      50.5516,
+      2.8262
+    ],
+    "boundary": "boundaries/la-bassee.geojson"
+  },
+  {
+    "city": "Santes",
+    "streets": true,
+    "district": "Santes (whole commune)",
+    "box": [
+      50.5703,
+      2.9287,
+      50.6057,
+      2.9835
+    ],
+    "boundary": "boundaries/santes.geojson"
+  },
+  {
+    "city": "Sainghin-en-Weppes",
+    "streets": true,
+    "district": "Sainghin-en-Weppes (whole commune)",
+    "box": [
+      50.5331,
+      2.877,
+      50.5797,
+      2.9175
+    ],
+    "boundary": "boundaries/sainghin-en-weppes.geojson"
+  },
+  {
+    "city": "Baisieux",
+    "streets": true,
+    "district": "Baisieux (whole commune)",
+    "box": [
+      50.5911,
+      3.2033,
+      50.629,
+      3.2725
+    ],
+    "boundary": "boundaries/baisieux.geojson"
+  },
+  {
+    "city": "Wervicq-Sud",
+    "streets": true,
+    "district": "Wervicq-Sud (whole commune)",
+    "box": [
+      50.7396,
+      3.0355,
+      50.7808,
+      3.0635
+    ],
+    "boundary": "boundaries/wervicq-sud.geojson"
+  },
+  {
+    "city": "Erquinghem-Lys",
+    "streets": true,
+    "district": "Erquinghem-Lys (whole commune)",
+    "box": [
+      50.6522,
+      2.8092,
+      50.6861,
+      2.8715
+    ],
+    "boundary": "boundaries/erquinghem-lys.geojson"
+  },
+  {
+    "city": "Bauvin",
+    "streets": true,
+    "district": "Bauvin (whole commune)",
+    "box": [
+      50.5003,
+      2.88,
+      50.5342,
+      2.9064
+    ],
+    "boundary": "boundaries/bauvin.geojson"
+  },
+  {
+    "city": "Bousbecque",
+    "streets": true,
+    "district": "Bousbecque (whole commune)",
+    "box": [
+      50.7484,
+      3.0562,
+      50.7808,
+      3.1002
+    ],
+    "boundary": "boundaries/bousbecque.geojson"
+  },
+  {
+    "city": "Hallennes-lez-Haubourdin",
+    "streets": true,
+    "district": "Hallennes-lez-Haubourdin (whole commune)",
+    "box": [
+      50.5998,
+      2.9363,
+      50.6263,
+      2.9742
+    ],
+    "boundary": "boundaries/hallennes-lez-haubourdin.geojson"
+  },
+  {
+    "city": "Sequedin",
+    "streets": true,
+    "district": "Sequedin (whole commune)",
+    "box": [
+      50.6153,
+      2.9634,
+      50.6352,
+      3.0141
+    ],
+    "boundary": "boundaries/sequedin.geojson"
+  },
+  {
+    "city": "Provin",
+    "streets": true,
+    "district": "Provin (whole commune)",
+    "box": [
+      50.4997,
+      2.8944,
+      50.5319,
+      2.9271
+    ],
+    "boundary": "boundaries/provin.geojson"
+  },
+  {
+    "city": "Toufflers",
+    "streets": true,
+    "district": "Toufflers (whole commune)",
+    "box": [
+      50.6505,
+      3.2179,
+      50.671,
+      3.247
+    ],
+    "boundary": "boundaries/toufflers.geojson"
+  },
+  {
+    "city": "Templemars",
+    "streets": true,
+    "district": "Templemars (whole commune)",
+    "box": [
+      50.5557,
+      3.0405,
+      50.5853,
+      3.0774
+    ],
+    "boundary": "boundaries/templemars.geojson"
+  },
+  {
+    "city": "Allennes-les-Marais",
+    "streets": true,
+    "district": "Allennes-les-Marais (whole commune)",
+    "box": [
+      50.5227,
+      2.927,
+      50.5585,
+      2.965
+    ],
+    "boundary": "boundaries/allennes-les-marais.geojson"
+  },
+  {
+    "city": "Houplin-Ancoisne",
+    "streets": true,
+    "district": "Houplin-Ancoisne (whole commune)",
+    "box": [
+      50.5533,
+      2.967,
+      50.584,
+      3.0216
+    ],
+    "boundary": "boundaries/houplin-ancoisne.geojson"
+  },
+  {
+    "city": "Fretin",
+    "streets": true,
+    "district": "Fretin (whole commune)",
+    "box": [
+      50.5482,
+      3.0947,
+      50.587,
+      3.1665
+    ],
+    "boundary": "boundaries/fretin.geojson"
+  },
+  {
+    "city": "Salomé",
+    "streets": true,
+    "district": "Salomé (whole commune)",
+    "box": [
+      50.5254,
+      2.8098,
+      50.5508,
+      2.8624
+    ],
+    "boundary": "boundaries/salome.geojson"
+  },
+  {
+    "city": "Chéreng",
+    "streets": true,
+    "district": "Chéreng (whole commune)",
+    "box": [
+      50.5974,
+      3.1951,
+      50.6243,
+      3.2269
+    ],
+    "boundary": "boundaries/chereng.geojson"
+  },
+  {
+    "city": "Emmerin",
+    "streets": true,
+    "district": "Emmerin (whole commune)",
+    "box": [
+      50.5781,
+      2.9846,
+      50.6032,
+      3.0278
+    ],
+    "boundary": "boundaries/emmerin.geojson"
+  },
+  {
+    "city": "Lezennes",
+    "streets": true,
+    "district": "Lezennes (whole commune)",
+    "box": [
+      50.5993,
+      3.0967,
+      50.6208,
+      3.1381
+    ],
+    "boundary": "boundaries/lezennes.geojson"
+  },
+  {
+    "city": "Willems",
+    "streets": true,
+    "district": "Willems (whole commune)",
+    "box": [
+      50.6207,
+      3.2036,
+      50.6437,
+      3.2592
+    ],
+    "boundary": "boundaries/willems.geojson"
+  },
+  {
+    "city": "Sainghin-en-Mélantois",
+    "streets": true,
+    "district": "Sainghin-en-Mélantois (whole commune)",
+    "box": [
+      50.5671,
+      3.133,
+      50.604,
+      3.1934
+    ],
+    "boundary": "boundaries/sainghin-en-melantois.geojson"
+  },
+  {
+    "city": "Capinghem",
+    "streets": true,
+    "district": "Capinghem (whole commune)",
+    "box": [
+      50.6385,
+      2.9521,
+      50.6574,
+      2.9746
+    ],
+    "boundary": "boundaries/capinghem.geojson"
+  },
+  {
+    "city": "Verlinghem",
+    "streets": true,
+    "district": "Verlinghem (whole commune)",
+    "box": [
+      50.6596,
+      2.9692,
+      50.7045,
+      3.0239
+    ],
+    "boundary": "boundaries/verlinghem.geojson"
+  },
+  {
+    "city": "Frelinghien",
+    "streets": true,
+    "district": "Frelinghien (whole commune)",
+    "box": [
+      50.6786,
+      2.9229,
+      50.73,
+      2.9821
+    ],
+    "boundary": "boundaries/frelinghien.geojson"
+  },
+  {
+    "city": "Herlies",
+    "streets": true,
+    "district": "Herlies (whole commune)",
+    "box": [
+      50.5647,
+      2.8259,
+      50.5981,
+      2.8749
+    ],
+    "boundary": "boundaries/herlies.geojson"
+  },
+  {
+    "city": "Fournes-en-Weppes",
+    "streets": true,
+    "district": "Fournes-en-Weppes (whole commune)",
+    "box": [
+      50.5759,
+      2.8705,
+      50.611,
+      2.9231
+    ],
+    "boundary": "boundaries/fournes-en-weppes.geojson"
+  },
+  {
+    "city": "Lompret",
+    "streets": true,
+    "district": "Lompret (whole commune)",
+    "box": [
+      50.6524,
+      2.9791,
+      50.6751,
+      3.0108
+    ],
+    "boundary": "boundaries/lompret.geojson"
+  },
+  {
+    "city": "Prémesques",
+    "streets": true,
+    "district": "Prémesques (whole commune)",
+    "box": [
+      50.6478,
+      2.9255,
+      50.6744,
+      2.9707
+    ],
+    "boundary": "boundaries/premesques.geojson"
+  },
+  {
+    "city": "Marquillies",
+    "streets": true,
+    "district": "Marquillies (whole commune)",
+    "box": [
+      50.536,
+      2.8418,
+      50.566,
+      2.8957
+    ],
+    "boundary": "boundaries/marquillies.geojson"
+  },
+  {
+    "city": "Sailly-lez-Lannoy",
+    "streets": true,
+    "district": "Sailly-lez-Lannoy (whole commune)",
+    "box": [
+      50.6334,
+      3.2032,
+      50.6581,
+      3.2507
+    ],
+    "boundary": "boundaries/sailly-lez-lannoy.geojson"
+  },
+  {
+    "city": "Lannoy",
+    "streets": true,
+    "district": "Lannoy (whole commune)",
+    "box": [
+      50.6635,
+      3.2058,
+      50.6685,
+      3.2149
+    ],
+    "boundary": "boundaries/lannoy.geojson"
+  },
+  {
+    "city": "Deûlémont",
+    "streets": true,
+    "district": "Deûlémont (whole commune)",
+    "box": [
+      50.7093,
+      2.937,
+      50.7457,
+      3.0077
+    ],
+    "boundary": "boundaries/deulemont.geojson"
+  },
+  {
+    "city": "Bois-Grenier",
+    "streets": true,
+    "district": "Bois-Grenier (whole commune)",
+    "box": [
+      50.6312,
+      2.8452,
+      50.666,
+      2.8983
+    ],
+    "boundary": "boundaries/bois-grenier.geojson"
+  },
+  {
+    "city": "Aubers",
+    "streets": true,
+    "district": "Aubers (whole commune)",
+    "box": [
+      50.5785,
+      2.7891,
+      50.6204,
+      2.8484
+    ],
+    "boundary": "boundaries/aubers.geojson"
+  },
+  {
+    "city": "Illies",
+    "streets": true,
+    "district": "Illies (whole commune)",
+    "box": [
+      50.5442,
+      2.8079,
+      50.5845,
+      2.8551
+    ],
+    "boundary": "boundaries/illies.geojson"
+  },
+  {
+    "city": "Forest-sur-Marque",
+    "streets": true,
+    "district": "Forest-sur-Marque (whole commune)",
+    "box": [
+      50.6261,
+      3.1767,
+      50.6387,
+      3.1968
+    ],
+    "boundary": "boundaries/forest-sur-marque.geojson"
+  },
+  {
+    "city": "Vendeville",
+    "streets": true,
+    "district": "Vendeville (whole commune)",
+    "box": [
+      50.5641,
+      3.0649,
+      50.582,
+      3.096
+    ],
+    "boundary": "boundaries/vendeville.geojson"
+  },
+  {
+    "city": "Anstaing",
+    "streets": true,
+    "district": "Anstaing (whole commune)",
+    "box": [
+      50.5935,
+      3.1722,
+      50.6118,
+      3.203
+    ],
+    "boundary": "boundaries/anstaing.geojson"
+  },
+  {
+    "city": "Radinghem-en-Weppes",
+    "streets": true,
+    "district": "Radinghem-en-Weppes (whole commune)",
+    "box": [
+      50.6157,
+      2.875,
+      50.6441,
+      2.9226
+    ],
+    "boundary": "boundaries/radinghem-en-weppes.geojson"
+  },
+  {
+    "city": "Don",
+    "streets": true,
+    "district": "Don (whole commune)",
+    "box": [
+      50.5358,
+      2.9004,
+      50.5542,
+      2.931
+    ],
+    "boundary": "boundaries/don.geojson"
+  },
+  {
+    "city": "Tressin",
+    "streets": true,
+    "district": "Tressin (whole commune)",
+    "box": [
+      50.6091,
+      3.1756,
+      50.6301,
+      3.2039
+    ],
+    "boundary": "boundaries/tressin.geojson"
+  },
+  {
+    "city": "Ennetières-en-Weppes",
+    "streets": true,
+    "district": "Ennetières-en-Weppes (whole commune)",
+    "box": [
+      50.6255,
+      2.8915,
+      50.6591,
+      2.9706
+    ],
+    "boundary": "boundaries/ennetieres-en-weppes.geojson"
+  },
+  {
+    "city": "Hantay",
+    "streets": true,
+    "district": "Hantay (whole commune)",
+    "box": [
+      50.5302,
+      2.8535,
+      50.5466,
+      2.8828
+    ],
+    "boundary": "boundaries/hantay.geojson"
+  },
+  {
+    "city": "Gruson",
+    "streets": true,
+    "district": "Gruson (whole commune)",
+    "box": [
+      50.5825,
+      3.1922,
+      50.6025,
+      3.239
+    ],
+    "boundary": "boundaries/gruson.geojson"
+  },
+  {
+    "city": "Fromelles",
+    "streets": true,
+    "district": "Fromelles (whole commune)",
+    "box": [
+      50.5932,
+      2.8298,
+      50.6299,
+      2.8794
+    ],
+    "boundary": "boundaries/fromelles.geojson"
+  },
+  {
+    "city": "Carnin",
+    "streets": true,
+    "district": "Carnin (whole commune)",
+    "box": [
+      50.5092,
+      2.9446,
+      50.5296,
+      2.9765
+    ],
+    "boundary": "boundaries/carnin.geojson"
+  },
+  {
+    "city": "Péronne-en-Mélantois",
+    "streets": true,
+    "district": "Péronne-en-Mélantois (whole commune)",
+    "box": [
+      50.5575,
+      3.161,
+      50.5714,
+      3.1804
+    ],
+    "boundary": "boundaries/peronne-en-melantois.geojson"
+  },
+  {
+    "city": "Beaucamps-Ligny",
+    "streets": true,
+    "district": "Beaucamps-Ligny (whole commune)",
+    "box": [
+      50.5897,
+      2.8914,
+      50.6177,
+      2.9394
+    ],
+    "boundary": "boundaries/beaucamps-ligny.geojson"
+  },
+  {
+    "city": "Noyelles-lès-Seclin",
+    "streets": true,
+    "district": "Noyelles-lès-Seclin (whole commune)",
+    "box": [
+      50.561,
+      2.989,
+      50.5824,
+      3.0397
+    ],
+    "boundary": "boundaries/noyelles-les-seclin.geojson"
+  },
+  {
+    "city": "Bouvines",
+    "streets": true,
+    "district": "Bouvines (whole commune)",
+    "box": [
+      50.5671,
+      3.1805,
+      50.5949,
+      3.2106
+    ],
+    "boundary": "boundaries/bouvines.geojson"
+  },
+  {
+    "city": "Le Maisnil",
+    "streets": true,
+    "district": "Le Maisnil (whole commune)",
+    "box": [
+      50.6031,
+      2.8619,
+      50.6337,
+      2.8934
+    ],
+    "boundary": "boundaries/le-maisnil.geojson"
+  },
+  {
+    "city": "Erquinghem-le-Sec",
+    "streets": true,
+    "district": "Erquinghem-le-Sec (whole commune)",
+    "box": [
+      50.6028,
+      2.9214,
+      50.619,
+      2.9458
+    ],
+    "boundary": "boundaries/erquinghem-le-sec.geojson"
+  },
+  {
+    "city": "Englos",
+    "streets": true,
+    "district": "Englos (whole commune)",
+    "box": [
+      50.619,
+      2.9406,
+      50.6342,
+      2.9721
+    ],
+    "boundary": "boundaries/englos.geojson"
+  },
+  {
+    "city": "Wicres",
+    "streets": true,
+    "district": "Wicres (whole commune)",
+    "box": [
+      50.5585,
+      2.8489,
+      50.5796,
+      2.8848
+    ],
+    "boundary": "boundaries/wicres.geojson"
+  },
+  {
+    "city": "Escobecques",
+    "streets": true,
+    "district": "Escobecques (whole commune)",
+    "box": [
+      50.6151,
+      2.9182,
+      50.6288,
+      2.9471
+    ],
+    "boundary": "boundaries/escobecques.geojson"
+  },
+  {
+    "city": "Warneton",
+    "streets": true,
+    "district": "Warneton (whole commune)",
+    "box": [
+      50.7357,
+      2.9405,
+      50.7574,
+      2.9915
+    ],
+    "boundary": "boundaries/warneton.geojson"
+  },
+  {
     "city": "Nantes",
     "streets": true,
     "overture": true,
