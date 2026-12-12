@@ -464,8 +464,9 @@ none, this says so rather than guessing.
 - Tallinn: Maa- ja Ruumiamet, Eesti 3D hoonete LoD1 (CC BY 4.0).
 - Christchurch: Christchurch City Council, Building (CC BY 4.0).
 - Wellington: Wellington City Council, Building Footprints (CC BY 4.0).
-- Catania: Regione Siciliana - SITR, Carta Tecnica 1:2000 DBTRS (CC BY 4.0, the
-  geoportal's terms).
+- Catania, Bagheria, Carini, Misilmeri, Villabate, Ficarazzi, Capaci, Belmonte Mezzagno,
+  Altofonte, Isola delle Femmine, Torretta: Regione Siciliana - SITR, Carta Tecnica 1:2000
+  DBTRS (CC BY 4.0, the geoportal's terms).
 - Zagreb: Grad Zagreb, ZG3D 2022 3D model Grada Zagreba (Otvorena dozvola).
 - Belgrade: Beoland, Beograd 3D (licence not stated by the publisher).
 - San José: Municipalidad de San José, SIG_SER_3D_Edificaciones ("Definidos
@@ -594,6 +595,10 @@ none, this says so rather than guessing.
   Portugal (CAOP 2025), CC BY 4.0.
 - Sesto San Giovanni, Monza: ISTAT, Confini delle unità amministrative a fini
   statistici al 1° gennaio 2025, CC BY 4.0.
+- Bagheria, Monreale, Carini, Misilmeri, Villabate, Ficarazzi, Capaci, Belmonte Mezzagno,
+  Altofonte, Isola delle Femmine, Torretta: ISTAT, Confini delle unità amministrative a fini
+  statistici al 1° gennaio 2025, CC BY 4.0 (Monreale's, Belmonte Mezzagno's, Altofonte's and
+  Torretta's less what Palermo's outline already holds).
 - Amstelveen, Haarlem: CBS, Wijken en buurten 2025 (gemeenten, through PDOK),
   CC BY 4.0.
 - Schiedam, Delft, Rijswijk: CBS, Wijken en buurten 2025 (gemeenten, through PDOK),

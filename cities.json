@@ -3557,6 +3557,138 @@
     "boundary": "boundaries/palermo.geojson"
   },
   {
+    "city": "Bagheria",
+    "streets": true,
+    "district": "Bagheria (whole municipality)",
+    "box": [
+      38.0353,
+      13.4648,
+      38.1197,
+      13.5331
+    ],
+    "boundary": "boundaries/bagheria.geojson"
+  },
+  {
+    "city": "Monreale",
+    "streets": true,
+    "district": "Monreale (whole municipality)",
+    "box": [
+      37.7774,
+      12.9288,
+      38.1088,
+      13.4244
+    ],
+    "boundary": "boundaries/monreale.geojson"
+  },
+  {
+    "city": "Carini",
+    "streets": true,
+    "district": "Carini (whole municipality)",
+    "box": [
+      38.0762,
+      13.0802,
+      38.187,
+      13.2314
+    ],
+    "boundary": "boundaries/carini.geojson"
+  },
+  {
+    "city": "Misilmeri",
+    "streets": true,
+    "district": "Misilmeri (whole municipality)",
+    "box": [
+      37.9529,
+      13.374,
+      38.0865,
+      13.4905
+    ],
+    "boundary": "boundaries/misilmeri.geojson"
+  },
+  {
+    "city": "Villabate",
+    "streets": true,
+    "district": "Villabate (whole municipality)",
+    "box": [
+      38.0645,
+      13.4299,
+      38.0923,
+      13.4554
+    ],
+    "boundary": "boundaries/villabate.geojson"
+  },
+  {
+    "city": "Ficarazzi",
+    "streets": true,
+    "district": "Ficarazzi (whole municipality)",
+    "box": [
+      38.0801,
+      13.45,
+      38.1001,
+      13.481
+    ],
+    "boundary": "boundaries/ficarazzi.geojson"
+  },
+  {
+    "city": "Capaci",
+    "streets": true,
+    "district": "Capaci (whole municipality)",
+    "box": [
+      38.1463,
+      13.2238,
+      38.1864,
+      13.2543
+    ],
+    "boundary": "boundaries/capaci.geojson"
+  },
+  {
+    "city": "Belmonte Mezzagno",
+    "streets": true,
+    "district": "Belmonte Mezzagno (whole municipality)",
+    "box": [
+      38.0024,
+      13.349,
+      38.0721,
+      13.429
+    ],
+    "boundary": "boundaries/belmonte-mezzagno.geojson"
+  },
+  {
+    "city": "Altofonte",
+    "streets": true,
+    "district": "Altofonte (whole municipality)",
+    "box": [
+      37.9919,
+      13.2696,
+      38.067,
+      13.3586
+    ],
+    "boundary": "boundaries/altofonte.geojson"
+  },
+  {
+    "city": "Isola delle Femmine",
+    "streets": true,
+    "district": "Isola delle Femmine (whole municipality)",
+    "box": [
+      38.1771,
+      13.2337,
+      38.2127,
+      13.2591
+    ],
+    "boundary": "boundaries/isola-delle-femmine.geojson"
+  },
+  {
+    "city": "Torretta",
+    "streets": true,
+    "district": "Torretta (whole municipality)",
+    "box": [
+      38.1,
+      13.2045,
+      38.1996,
+      13.276
+    ],
+    "boundary": "boundaries/torretta.geojson"
+  },
+  {
     "city": "\u0141\u00f3d\u017a",
     "streets": true,
     "district": "\u0141\u00f3d\u017a (whole municipality)",
