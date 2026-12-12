@@ -41,6 +41,19 @@ sitg_buildings = lambda r: footprints(arcgis(
 USA_STRUCTURES ="https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/USA_Structures_View/FeatureServer/0"
 # A combine row's fetch on USA Structures (Houston's, Orlando's and the 2026-12-06 cities'): HEIGHT in metres, no guess.
 usa_structures = lambda r: footprints(arcgis(USA_STRUCTURES, r, ["HEIGHT"]), lambda p: number(p.get("HEIGHT")), guess=False)
+# Regione Siciliana's 1:2000 DBTRS volumetric units (SITR, CART 2000; CC BY 4.0 on the CART 2000 download page, credited
+# "Regione Siciliana - SITR"): eaves minus ground, metres; over `cap` (when given) the flagged guess.
+SITR_DBTRS = "https://map.sitr.regione.sicilia.it/gis/rest/services/ctn_2000/cart2000_dbtrs/MapServer/30"
+
+def dbtrs_height(p, cap=None):
+    grond, terra = number(p.get("quotagrond")), number(p.get("quotaterra"))
+    if not grond or terra is None: return None
+    return None if cap is not None and grond - terra > cap else grond - terra
+
+def sitr_dbtrs(cap=None):
+    return lambda r: footprints(arcgis(SITR_DBTRS, r, ["quotaterra", "quotagrond"]), lambda p: dbtrs_height(p, cap))
+
+palermo_ring = sitr_dbtrs(45)   # the comuni beside Palermo (2026-12-12): over 45 m is the flagged guess
 
 def point_cloud(name, *args):
     """A fetch from buildings_points (lidar point clouds), imported when a cell first asks: numpy, laspy and lazrs are in
@@ -496,12 +509,9 @@ CITY_BUILDINGS = [
     building_row("Wellington", (-41.3624, -41.1435), (174.6131, 174.8955), boundary=boundary("wellington"), fetch=lambda r: footprints(arcgis(
         "https://gis.wcc.govt.nz/arcgis/rest/services/PropertyAndBoundaries/BuildingFootprints/MapServer/0", r,
         ["approx_hei"], oid="OBJECTID_1"), lambda p: number(p.get("approx_hei")))),
-    # Catania: Regione Siciliana's 1:2000 DBTRS volumetric units (SITR; no licence on the layer, the geoportal's CC BY 4.0
-    # footer, credited "Regione Siciliana - SITR"): eaves minus ground, metres (399 of 399 at Piazza del Duomo).
-    building_row("Catania", (37.3583, 37.5624), (14.9358, 15.1258), boundary=boundary("catania"), fetch=lambda r: footprints(arcgis(
-        "https://map.sitr.regione.sicilia.it/gis/rest/services/ctn_2000/cart2000_dbtrs/MapServer/30", r,
-        ["quotaterra", "quotagrond"]), lambda p: (number(p.get("quotagrond")) or 0) - (number(p.get("quotaterra")) or 0)
-        if number(p.get("quotagrond")) and number(p.get("quotaterra")) is not None else None)),
+    # Catania: Regione Siciliana's 1:2000 DBTRS volumetric units (sitr_dbtrs): eaves minus ground, metres (399 of 399 at
+    # Piazza del Duomo).
+    building_row("Catania", (37.3583, 37.5624), (14.9358, 15.1258), boundary=boundary("catania"), fetch=sitr_dbtrs()),
     # ZG3D 2022 (Otvorena dozvola): Z_Delta is metres from ground to top (the cathedral 103.5 m). The box is the layer's.
     building_row("Zagreb", (45.622, 45.969), (15.771, 16.229), lambda r: footprints(arcgis(
         "https://services8.arcgis.com/Usi0jGQwMmBUpFjr/arcgis/rest/services/ZG3D_2022_3d_model_GZ/FeatureServer/0", r,
@@ -699,7 +709,22 @@ CITY_BUILDINGS = [
     # (CC BY 4.0; 2021; RDN2008 / UTM 33N), 100,432 volumes: ALTEZZA, metres from the volume's foot to its eaves (the
     # Teatro Massimo's 46.6, the Palazzo dei Normanni's tower 41.0). Three volumes of under 100 m² read 93, 127.5 and
     # 204.1 m, over the city's tallest (71.1): over 80 is the flagged guess. The box is the city's tiled area (cities.json),
-    # held to the Comune (palermo.geojson): the neighbouring comuni stay OSM.
+    # held to the Comune (palermo.geojson): the neighbouring comuni take the rows below or stay OSM.
+    # 2026-12-12 (owner): ten of the eleven comuni beside Palermo tiled whole, on Regione Siciliana's DBTRS (sitr_dbtrs,
+    # 3,000–14,000 volumes each), each its own row held to its outline (ISTAT, CC BY 4.0) and named for its own credit,
+    # before Palermo's, whose box reaches into most of them. Units of 5–160 m² read 90–257 m there (quota errors; the
+    # tallest plausible 36–42 m): over 45 is the flagged guess. Monreale's town is outside the survey: OSM.
+    *(building_row(name, lat, lon, boundary=boundary(slug), fetch=palermo_ring) for name, slug, lat, lon in (
+        ("Bagheria", "bagheria", (38.0353, 38.1197), (13.4648, 13.5331)),
+        ("Carini", "carini", (38.0762, 38.187), (13.0802, 13.2314)),
+        ("Misilmeri", "misilmeri", (37.9529, 38.0865), (13.374, 13.4905)),
+        ("Villabate", "villabate", (38.0645, 38.0923), (13.4299, 13.4554)),
+        ("Ficarazzi", "ficarazzi", (38.0801, 38.1001), (13.45, 13.481)),
+        ("Capaci", "capaci", (38.1463, 38.1864), (13.2238, 13.2543)),
+        ("Belmonte Mezzagno", "belmonte-mezzagno", (38.0024, 38.0721), (13.349, 13.429)),
+        ("Altofonte", "altofonte", (37.9919, 38.067), (13.2696, 13.3586)),
+        ("Isola delle Femmine", "isola-delle-femmine", (38.1771, 38.2127), (13.2337, 13.2591)),
+        ("Torretta", "torretta", (38.1, 38.1996), (13.2045, 13.276)))),
     building_row("Palermo", (38.0499, 38.2246), (13.2422, 13.4521), boundary=boundary("palermo"),
                  fetch=shapefile(PALERMO_CTC, "VOLUMETRIE_7792", "palermo", ("ALTEZZA",),
                                  lambda p, f: p["ALTEZZA"] if p["ALTEZZA"] and p["ALTEZZA"] <= 80 else None)),

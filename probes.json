@@ -1151,6 +1151,46 @@
   "key": "25731,-69",
   "picked": "2026-12-08"
  },
+ "buildings/Bagheria": {
+  "key": "19039,6755",
+  "picked": "2026-12-12"
+ },
+ "buildings/Carini": {
+  "key": "19066,6591",
+  "picked": "2026-12-12"
+ },
+ "buildings/Misilmeri": {
+  "key": "19017,6725",
+  "picked": "2026-12-12"
+ },
+ "buildings/Villabate": {
+  "key": "19037,6721",
+  "picked": "2026-12-12"
+ },
+ "buildings/Ficarazzi": {
+  "key": "19043,6731",
+  "picked": "2026-12-12"
+ },
+ "buildings/Capaci": {
+  "key": "19085,6619",
+  "picked": "2026-12-12"
+ },
+ "buildings/Belmonte Mezzagno": {
+  "key": "19024,6695",
+  "picked": "2026-12-12"
+ },
+ "buildings/Altofonte": {
+  "key": "19022,6649",
+  "picked": "2026-12-12"
+ },
+ "buildings/Isola delle Femmine": {
+  "key": "19098,6624",
+  "picked": "2026-12-12"
+ },
+ "buildings/Torretta": {
+  "key": "19065,6616",
+  "picked": "2026-12-12"
+ },
  "buildings/Palermo": {
   "key": "19056,6680",
   "picked": "2026-11-25"

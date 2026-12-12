@@ -61,3 +61,42 @@ assert cnames[first:first + len(NEW)] == list(NEW), cnames[first:first + len(NEW
 for city, (_, (lat, lon)) in NEW.items():
     assert counts[cnames.index(city)] == {"city": city, "country": "Italy", "lat": lat, "lon": lon}, city
 print("ok (Palermo's neighbours' counts)")
+
+# Heights: Palermo's Carta Tecnica Comunale stops at the Comune's line. Regione Siciliana's 1:2000 DBTRS (SITR, CART
+# 2000; CC BY 4.0 on its download page), Catania's source, covers ten of the eleven: each its own row, held to its
+# outline and named for its own credit, before Palermo's. Monreale's town is outside the survey (166 units, in its
+# hamlets): OSM's heights.
+import make_tiles as mt
+from builder.buildings_table import dbtrs_height
+row = {b["city"]: b for b in mt.CITY_BUILDINGS}
+order = [b["city"] for b in mt.CITY_BUILDINGS]
+measured = [c for c in NEW if c != "Monreale"]
+ring = row[measured[0]]["fetch"]
+for city in measured:
+    b = row[city]
+    assert b["fetch"] is ring and b["boundary"] == outline[city] and b["combine"] is None and b["credit"] is None, city
+    assert (b["lat"][0], b["lon"][0], b["lat"][1], b["lon"][1]) == tuple(entries[names.index(city)]["box"]), city
+    assert order.index(city) < order.index("Palermo"), city
+    assert mt.CREDIT[city] == city
+assert "Monreale" not in row and len(set(order)) == len(order)
+assert row["Catania"]["fetch"].__code__ is ring.__code__   # one DBTRS fetch, two caps
+at = lambda lat, lon: mt.building_source(mt.cells_in(lat, lon, lat, lon)[0])
+assert at(*NEW["Monreale"][1]) == "OSM"
+assert at(38.1112, 13.3524) == "Palermo"   # Palermo's own town hall still reads the Comune's survey
+# Eaves minus ground, metres. Over 45 m is the flagged guess: in these comuni, units of 5–160 m² read 90–257 m
+# (quota errors); the tallest plausible read 36–42 m. Catania's row keeps no cap.
+assert dbtrs_height({"quotaterra": 12.5, "quotagrond": 30.0}, 45) == 17.5
+assert dbtrs_height({"quotaterra": 12.0, "quotagrond": 257.5}, 45) is None
+assert dbtrs_height({"quotaterra": 0, "quotagrond": 9.0}, 45) == 9.0
+assert dbtrs_height({"quotaterra": None, "quotagrond": 9.0}, 45) is None and dbtrs_height({"quotaterra": 3, "quotagrond": None}) is None
+assert dbtrs_height({"quotaterra": 12.0, "quotagrond": 257.5}) == 245.5
+# A probe cell at each row's town hall, or beside it where the hall's cell centre is past the outline (Isola delle
+# Femmine's, in the harbour); each probe cell takes its own row.
+probes = json.load(open("probes.json"))
+for city in measured:
+    lat, lon = NEW[city][1]
+    ky, kx = map(int, probes[f"buildings/{city}"]["key"].split(","))
+    assert abs(ky - int(lat * 500)) <= 1 and abs(kx - int(lon * 500)) <= 1, city
+    assert (ky, kx) == (int(lat * 500), int(lon * 500)) or city == "Isola delle Femmine", city
+    assert mt.building_source(mt.Cell(ky, kx)) == city, city
+print("ok (Palermo's neighbours' heights rows)")
