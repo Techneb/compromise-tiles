@@ -583,6 +583,16 @@ none, this says so rather than guessing.
   Gignac-la-Nerthe, Marignane, Martigues, Salon-de-Provence, Halluin, Haubourdin, Seclin, Fondettes, La
   Chapelle-Saint-Mesmin, Ingré, Bois-d'Arcy, Fontenay-le-Fleury, Châteauneuf-les-Martigues, Pélissanne,
   Lambesc: Etalab geo API (IGN Admin Express), Licence Ouverte 2.0.
+- Armentières, Comines, Annœullin, Bondues, Lesquin, Leers, La Chapelle-d'Armentières, Pérenchies,
+  Linselles, Houplines, Wavrin, Quesnoy-sur-Deûle, La Bassée, Santes, Sainghin-en-Weppes, Baisieux,
+  Wervicq-Sud, Erquinghem-Lys, Bauvin, Bousbecque, Hallennes-lez-Haubourdin, Sequedin, Provin,
+  Toufflers, Templemars, Allennes-les-Marais, Houplin-Ancoisne, Fretin, Salomé, Chéreng, Emmerin,
+  Lezennes, Willems, Sainghin-en-Mélantois, Capinghem, Verlinghem, Frelinghien, Herlies,
+  Fournes-en-Weppes, Lompret, Prémesques, Marquillies, Sailly-lez-Lannoy, Lannoy, Deûlémont,
+  Bois-Grenier, Aubers, Illies, Forest-sur-Marque, Vendeville, Anstaing, Radinghem-en-Weppes, Don,
+  Tressin, Ennetières-en-Weppes, Hantay, Gruson, Fromelles, Carnin, Péronne-en-Mélantois,
+  Beaucamps-Ligny, Noyelles-lès-Seclin, Bouvines, Le Maisnil, Erquinghem-le-Sec, Englos, Wicres,
+  Escobecques, Warneton: Etalab geo API (IGN Admin Express), Licence Ouverte 2.0.
 - Mérignac, Pessac, Talence, Bègles, Le Bouscat, Cenon, Saint-Herblain, Rezé,
   Saint-Sébastien-sur-Loire, Orvault, Cesson-Sévigné, Saint-Grégoire, Bruz,
   Castelnau-le-Lez, Lattes, Pérols, La Seyne-sur-Mer, Hyères, La Valette-du-Var:
