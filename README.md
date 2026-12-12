@@ -594,6 +594,10 @@ none, this says so rather than guessing.
   Portugal (CAOP 2025), CC BY 4.0.
 - Sesto San Giovanni, Monza: ISTAT, Confini delle unità amministrative a fini
   statistici al 1° gennaio 2025, CC BY 4.0.
+- Bagheria, Monreale, Carini, Misilmeri, Villabate, Ficarazzi, Capaci, Belmonte Mezzagno,
+  Altofonte, Isola delle Femmine, Torretta: ISTAT, Confini delle unità amministrative a fini
+  statistici al 1° gennaio 2025, CC BY 4.0 (Monreale's, Belmonte Mezzagno's, Altofonte's and
+  Torretta's less what Palermo's outline already holds).
 - Amstelveen, Haarlem: CBS, Wijken en buurten 2025 (gemeenten, through PDOK),
   CC BY 4.0.
 - Schiedam, Delft, Rijswijk: CBS, Wijken en buurten 2025 (gemeenten, through PDOK),
