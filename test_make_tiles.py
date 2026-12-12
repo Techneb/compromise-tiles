@@ -2408,8 +2408,22 @@ for r in (near, near_too, far): assert any(b[0] <= p[0] and b[1] <= p[1] and p[2
 import make_tiles
 real_pbf = make_tiles.geofabrik_pbf
 make_tiles.geofabrik_pbf = lambda lat, lon: "france" if lon < 4 else "paca"
-try: assert make_tiles.extract_areas("paca", [{"city": "C", "box": list(near)}, {"city": "M", "box": list(far)}]) == [far]
-finally: make_tiles.geofabrik_pbf = real_pbf
+try:
+    assert make_tiles.extract_areas("paca", [{"city": "C", "box": list(near)}, {"city": "M", "box": list(far)}]) == [far]
+    # A box whose centre is outside its own outline (Sefton, 2026-12-12: an L whose box centres in Lancashire while
+    # the borough is Merseyside's, so its build read an extract with none of its venues) takes the outline's extract,
+    # for the build, the crop and the plan alike; a centre inside the outline is asked as before.
+    ell = {"type": "Polygon", "coordinates": [[[5.0, 43.0], [5.1, 43.0], [5.1, 43.1], [3.0, 43.1], [3.0, 43.0], [3.1, 43.0], [3.1, 43.09], [5.0, 43.09], [5.0, 43.0]]]}
+    make_tiles.geofabrik_pbf = lambda lat, lon: "france" if lat < 43.08 and 3.2 < lon < 4.9 else "paca"
+    real_holding, make_tiles.extracts_holding = make_tiles.extracts_holding, lambda lat, lon: {make_tiles.geofabrik_pbf(lat, lon)}
+    assert make_tiles.geofabrik_pbf(43.05, 4.05) == "france"                  # the box's centre, in the L's hollow
+    assert make_tiles.extract_of((43.0, 3.0, 43.1, 5.1), ell) == "paca"
+    assert make_tiles.extract_of((43.0, 3.0, 43.1, 5.1)) == "france"          # no outline: the centre
+    assert make_tiles.extract_of((43.0, 5.0, 43.1, 5.1), ell) == "paca"       # centre inside the outline
+    assert make_tiles.extract_areas("paca", [{"city": "L", "box": [43.0, 3.0, 43.1, 5.1], "_boundary": ell}]) == [(43.0, 3.0, 43.1, 5.1)]
+    make_tiles.extracts_holding = lambda lat, lon: {"france", "paca"}         # the centre's region holds the outline too
+    assert make_tiles.extract_of((43.0, 3.0, 43.1, 5.1), ell) == "france"     # (Bremen inside Niedersachsen's): kept
+finally: make_tiles.geofabrik_pbf, make_tiles.extracts_holding = real_pbf, real_holding
 real_crop_of = osmium.crop_of
 osmium.crop_of = lambda pbf: boxes if open(pbf).read() == COPY else None   # the store's copy is the crop
 try:

@@ -145,7 +145,7 @@ def holds(pbf, rect):
     boxes = rect and crop_of(pbf)
     return not boxes or any(b[0] <= rect[0] and b[1] <= rect[1] and rect[2] <= b[2] and rect[3] <= b[3] for b in boxes)
 
-def geofabrik_pbf(lat, lon):
+def _index():
     global _regions
     if _regions is None:
         # tiles.yml's plan job fetches the index once for all its build jobs (2026-11-18: ~357 fetches a run, each
@@ -155,7 +155,14 @@ def geofabrik_pbf(lat, lon):
             with open(path) as f: _regions = json.load(f)["features"]
         else:
             with open(geofabrik(GEOFABRIK, "extracts", max_days=1)[0]) as f: _regions = json.load(f)["features"]
-    return smallest_region(_regions, lat, lon)["properties"]["urls"]["pbf"]
+    return _regions
+
+def geofabrik_pbf(lat, lon):
+    return smallest_region(_index(), lat, lon)["properties"]["urls"]["pbf"]
+
+def extracts_holding(lat, lon):
+    """Every extract whose region holds the point, the parents of its smallest one included."""
+    return {f["properties"]["urls"]["pbf"] for f in _index() if "pbf" in f["properties"].get("urls", {}) and contains(f["geometry"], lat, lon)}
 
 def smallest_region(regions, lat, lon):
     """The smallest region holding the point: the deepest in its chain of parents, and among

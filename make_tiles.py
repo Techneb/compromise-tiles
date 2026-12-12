@@ -89,7 +89,7 @@ from builder.shapes import compact_buildings, estimated, unique
 from builder.streets import MAIN_UNIT, number_rows, street_tiles
 from builder.transit import transit_tiles
 from builder.gtfs import feed_lines, GTFS_MODES_TAKEN
-from builder.osmium import buckets, crop, CROP_PAD, geofabrik, geofabrik_pbf
+from builder.osmium import buckets, crop, CROP_PAD, extracts_holding, geofabrik, geofabrik_pbf
 from builder.overture import overture_facts, overture_places
 from builder.extract import OSM, osm_addresses, osm_main_streets, osm_places, osm_streets, osm_terraces, osm_venues
 from builder.buildings_table import building_source, CITY_BUILDINGS, COMBINE, combined_name, FETCH_BUILDINGS, from_survey, next_source, SURVEY
@@ -347,10 +347,34 @@ def do_sources(cells, out, failures):
         elif entry.get("built") == built_stamp(c): need.append(c)
     if need: do_buildings(need, out, failures, published, tiles=False)
 
+def extract_of(rect, boundary=None):
+    """The Geofabrik extract a box is read from: its centre's, unless that extract does not hold the entry's own
+    outline, then the one most of the outline is in (Sefton, 2026-12-12: an L-shaped borough of Merseyside whose box
+    centres in Lancashire, so its build read an extract with none of its venues). A centre outside the outline but in
+    a region that holds it keeps its extract (Bremen, inside Niedersachsen's)."""
+    centre = geofabrik_pbf((rect[0] + rect[2]) / 2, (rect[1] + rect[3]) / 2)
+    if not boundary or contains(boundary, (rect[0] + rect[2]) / 2, (rect[1] + rect[3]) / 2): return centre
+    ring = max((p[0] for p in ([boundary["coordinates"]] if boundary["type"] == "Polygon" else boundary["coordinates"])), key=len)
+    sample = ring[::max(1, len(ring) // 24)]
+    if all(centre in extracts_holding(y, x) for x, y in sample): return centre
+    votes = collections.Counter()
+    for x, y in sample:
+        try: votes[geofabrik_pbf(y, x)] += 1
+        except SourceError: pass   # a vertex at sea, in no region
+    return votes.most_common(1)[0][0] if votes else centre
+
+def entry_extract(entry):
+    """extract_of a cities.json entry, its boundary read from the repo when main() has not loaded it."""
+    boundary = entry.get("_boundary")
+    if boundary is None and entry.get("boundary"):
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), entry["boundary"])) as f: boundary = json.load(f)
+        boundary = boundary.get("geometry", boundary)
+    return extract_of(area(entry, 0.5), boundary)
+
 def extract_areas(url, entries):
-    """The boxes of the cities.json entries whose extract is `url` (run() asks geofabrik_pbf at the box's centre): what
-    the store's crop of it holds (crop())."""
-    return [r for e in entries if geofabrik_pbf(((r := area(e, 0.5))[0] + r[2]) / 2, (r[1] + r[3]) / 2) == url]
+    """The boxes of the cities.json entries whose extract is `url` (entry_extract, as run() asks): what the store's
+    crop of it holds (crop())."""
+    return [area(e, 0.5) for e in entries if entry_extract(e) == url]
 
 def run(label, rect, out, block, layers, extracts, departements=None, boundary=None, city=None, city_entries=(), overture=False):
     started = time.monotonic()
@@ -363,9 +387,8 @@ def run(label, rect, out, block, layers, extracts, departements=None, boundary=N
         wide = [c for c in wide if c.key in kept]
     failures, skipped, outside = [], 0, set()
     log(f"{label}: {len(cells)} cells, {len(coarse)} venue cells, blocks of {block}×{block}")
-    lat, lon = (rect[0] + rect[2]) / 2, (rect[1] + rect[3]) / 2
     try:  # the box every OSM question can reach: venue cells whole, buildings and terraces past the edge
-        pbf = geofabrik_pbf(lat, lon)
+        pbf = extract_of(rect, boundary)
         reach = union(coarse), padded(rect, 600)
         extract._osm = OSM(geofabrik(pbf, extracts, rect=padded(rect, CROP_PAD))[0], (min(r[0] for r in reach), min(r[1] for r in reach),
                                              max(r[2] for r in reach), max(r[3] for r in reach)))

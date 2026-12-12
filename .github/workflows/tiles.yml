@@ -113,11 +113,9 @@ jobs:
           # so the first of them has copied it to the store when the next builds.
           if os.path.exists("index-v1.json"):
               os.environ["GEOFABRIK_INDEX"] = "index-v1.json"
-              from make_tiles import area, geofabrik_pbf, store_key
+              from make_tiles import entry_extract, store_key
               pbf, group = {}, {}
-              for e in entries:
-                  s, w, n, e_ = area(e, 0.5)
-                  pbf.setdefault(e["city"], geofabrik_pbf((s + n) / 2, (w + e_) / 2))
+              for e in entries: pbf.setdefault(e["city"], entry_extract(e))
               for c in names: group.setdefault(pbf[c], len(group))
               names.sort(key=lambda c: group[pbf[c]])
               json.dump({c: {"url": pbf[c], "path": "extracts/" + pbf[c].rsplit("/", 1)[1], "key": store_key(pbf[c])} for c in names},
