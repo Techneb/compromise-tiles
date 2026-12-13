@@ -1376,6 +1376,126 @@
     "boundary": "boundaries/zaragoza.geojson"
   },
   {
+    "city": "Utebo",
+    "streets": true,
+    "district": "Utebo (whole municipality)",
+    "box": [
+      41.6913,
+      -1.041,
+      41.7447,
+      -0.966
+    ],
+    "boundary": "boundaries/utebo.geojson"
+  },
+  {
+    "city": "Cuarte de Huerva",
+    "streets": true,
+    "district": "Cuarte de Huerva (whole municipality)",
+    "box": [
+      41.5687,
+      -0.9565,
+      41.608,
+      -0.9062
+    ],
+    "boundary": "boundaries/cuarte-de-huerva.geojson"
+  },
+  {
+    "city": "La Puebla de Alfind\u00e9n",
+    "streets": true,
+    "district": "La Puebla de Alfind\u00e9n (whole municipality)",
+    "box": [
+      41.6074,
+      -0.7806,
+      41.6664,
+      -0.7125
+    ],
+    "boundary": "boundaries/la-puebla-de-alfinden.geojson"
+  },
+  {
+    "city": "Cadrete",
+    "streets": true,
+    "district": "Cadrete (whole municipality)",
+    "box": [
+      41.5174,
+      -0.9825,
+      41.5782,
+      -0.9336
+    ],
+    "boundary": "boundaries/cadrete.geojson"
+  },
+  {
+    "city": "Mar\u00eda de Huerva",
+    "streets": true,
+    "district": "Mar\u00eda de Huerva (whole municipality)",
+    "box": [
+      41.4261,
+      -1.1043,
+      41.5894,
+      -0.9145
+    ],
+    "boundary": "boundaries/maria-de-huerva.geojson"
+  },
+  {
+    "city": "Villanueva de G\u00e1llego",
+    "streets": true,
+    "district": "Villanueva de G\u00e1llego (whole municipality)",
+    "box": [
+      41.727,
+      -0.9367,
+      41.8452,
+      -0.7965
+    ],
+    "boundary": "boundaries/villanueva-de-gallego.geojson"
+  },
+  {
+    "city": "Zuera",
+    "streets": true,
+    "district": "Zuera (whole municipality)",
+    "box": [
+      41.7932,
+      -0.9554,
+      42.0151,
+      -0.6241
+    ],
+    "boundary": "boundaries/zuera.geojson"
+  },
+  {
+    "city": "Alag\u00f3n",
+    "streets": true,
+    "district": "Alag\u00f3n (whole municipality)",
+    "box": [
+      41.7408,
+      -1.1533,
+      41.8019,
+      -1.0902
+    ],
+    "boundary": "boundaries/alagon.geojson"
+  },
+  {
+    "city": "La Muela",
+    "streets": true,
+    "district": "La Muela (whole municipality)",
+    "box": [
+      41.4804,
+      -1.2095,
+      41.6472,
+      -1.0324
+    ],
+    "boundary": "boundaries/la-muela.geojson"
+  },
+  {
+    "city": "Tauste",
+    "streets": true,
+    "district": "Tauste (whole municipality)",
+    "box": [
+      41.8216,
+      -1.3863,
+      42.043,
+      -0.979
+    ],
+    "boundary": "boundaries/tauste.geojson"
+  },
+  {
     "city": "M\u00e1laga",
     "streets": true,
     "overture": true,

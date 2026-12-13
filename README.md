@@ -478,7 +478,8 @@ none, this says so rather than guessing.
 - Spain (Madrid, Seville, Barcelona, Valencia, Zaragoza, Málaga, Palma,
   Las Palmas, Murcia, Alicante, Córdoba, Valladolid, Vigo, Gijón, L'Hospitalet de
   Llobregat, Badalona, Getafe, Alcobendas, Santa Coloma de Gramenet, Cornellà de
-  Llobregat, Esplugues de Llobregat, Sant Adrià de Besòs):
+  Llobregat, Esplugues de Llobregat, Sant Adrià de Besòs, Utebo, Cuarte de Huerva, La Puebla
+  de Alfindén, Cadrete, María de Huerva, Villanueva de Gállego, Zuera, Alagón, La Muela, Tauste):
   outlines and heights derived from the Dirección General del Catastro's
   INSPIRE Buildings service (INSPIRE access and use licence). A derived
   dataset, not cadastral information; the cadastre's own files are not
@@ -601,6 +602,11 @@ none, this says so rather than guessing.
   (ICGC), Divisions administratives, municipis 1:5 000, CC BY 4.0.
 - Getafe, Alcobendas: Comunidad de Madrid, Divisiones Administrativas de la
   Comunidad de Madrid (IDEM), CC BY 4.0.
+- Utebo, Cuarte de Huerva, La Puebla de Alfindén, Cadrete, María de Huerva, Villanueva de Gállego,
+  Zuera, Alagón, La Muela, Tauste: Gobierno de Aragón, Instituto Geográfico de Aragón (IGEAR),
+  Límites administrativos de Aragón, municipios (Aragón Open Data), CC BY 4.0 (Utebo's, Cuarte de
+  Huerva's, Cadrete's, María de Huerva's, Villanueva de Gállego's and La Muela's less the cells
+  Zaragoza's tiled area already holds).
 - Almada, Oeiras: Direção-Geral do Território, Carta Administrativa Oficial de
   Portugal (CAOP 2025), CC BY 4.0.
 - Sesto San Giovanni, Monza: ISTAT, Confini delle unità amministrative a fini

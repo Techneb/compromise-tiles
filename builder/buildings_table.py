@@ -189,6 +189,19 @@ CITY_BUILDINGS = [
     building_row("Sant Adrià de Besòs", (41.4088, 41.435), (2.2061, 2.2375), boundary=boundary("sant-adria-de-besos"), fetch=catastro),
     building_row("Barcelona", (41.32, 41.47), (2.05, 2.23), catastro),
     building_row("Valencia", (39.2784, 39.5666), (-0.4326, -0.2725), boundary=boundary("valencia"), fetch=catastro),
+    # 2026-12-13 (owner): ten municipalities around Zaragoza, each tiled whole, the same way (IGEAR's limits, each named
+    # for its own credit), smallest box first, before Zaragoza's row, whose box holds all or part of each; their boxes
+    # join Zaragoza's Catastro load box (catastro_focus), Tauste's and Zuera's widening it north, La Muela's and Tauste's west.
+    building_row("Cuarte de Huerva", (41.5687, 41.608), (-0.9565, -0.9062), boundary=boundary("cuarte-de-huerva"), fetch=catastro),
+    building_row("Cadrete", (41.5174, 41.5782), (-0.9825, -0.9336), boundary=boundary("cadrete"), fetch=catastro),
+    building_row("Alagón", (41.7408, 41.8019), (-1.1533, -1.0902), boundary=boundary("alagon"), fetch=catastro),
+    building_row("Utebo", (41.6913, 41.7447), (-1.041, -0.966), boundary=boundary("utebo"), fetch=catastro),
+    building_row("La Puebla de Alfindén", (41.6074, 41.6664), (-0.7806, -0.7125), boundary=boundary("la-puebla-de-alfinden"), fetch=catastro),
+    building_row("Villanueva de Gállego", (41.727, 41.8452), (-0.9367, -0.7965), boundary=boundary("villanueva-de-gallego"), fetch=catastro),
+    building_row("La Muela", (41.4804, 41.6472), (-1.2095, -1.0324), boundary=boundary("la-muela"), fetch=catastro),
+    building_row("María de Huerva", (41.4261, 41.5894), (-1.1043, -0.9145), boundary=boundary("maria-de-huerva"), fetch=catastro),
+    building_row("Zuera", (41.7932, 42.0151), (-0.9554, -0.6241), boundary=boundary("zuera"), fetch=catastro),
+    building_row("Tauste", (41.8216, 42.043), (-1.3863, -0.979), boundary=boundary("tauste"), fetch=catastro),
     building_row("Zaragoza", (41.4516, 41.9315), (-1.1738, -0.6803), catastro),
     building_row("Málaga", (36.6356, 36.8941), (-4.5879, -4.2605), catastro),   # the whole municipality's box (2026-10-11)
     building_row("Palma", (39.5038, 39.6583), (2.5638, 2.847), catastro),   # the whole municipality's box (2026-10-11)
