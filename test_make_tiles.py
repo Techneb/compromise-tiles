@@ -1746,12 +1746,15 @@ except SystemExit as e:
 finally:
     make_tiles.run, sys.argv = _run, _argv
 # Without OpenStreetMap run() still answers the three values main() reads (Alexandria, 2026-12-11: a ValueError).
+# Offline: extract_of (the Sefton fix, 8f84958) reads Geofabrik's index before geofabrik(), so it is stubbed too,
+# or the test waits on Geofabrik's retries and the job's 300 s limit (2026-12-13: every Tiles run failed its tests).
 _geofabrik, make_tiles.geofabrik = make_tiles.geofabrik, lambda *a, **k: (_ for _ in ()).throw(make_tiles.SourceError("refused"))
+_extract_of, make_tiles.extract_of = make_tiles.extract_of, lambda *a, **k: "https://example.invalid/nowhere.osm.pbf"
 try:
     n, failed, gate = make_tiles.run("Nowhere", (48.85, 2.34, 48.851, 2.341), tempfile.mkdtemp(), 4, ["buildings"], tempfile.mkdtemp())
     assert n == len(failed) > 0 and gate == (0, 0), (n, len(failed), gate)
 finally:
-    make_tiles.geofabrik = _geofabrik
+    make_tiles.geofabrik, make_tiles.extract_of = _geofabrik, _extract_of
 print("ok (buildings gate)")
 
 # boundaries/ (2026-10-10): neighbourhood outlines on places/'s 1/25° cells, rings as buildings-v2/'s from key / 25.
