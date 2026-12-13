@@ -445,9 +445,73 @@
   "key": "20715,1108",
   "picked": "2026-12-10"
  },
+ "buildings/Sant Boi de Llobregat": {
+  "key": "20673,1021",
+  "picked": "2026-12-13"
+ },
+ "buildings/El Prat de Llobregat": {
+  "key": "20665,1046",
+  "picked": "2026-12-13"
+ },
+ "buildings/Viladecans": {
+  "key": "20658,1010",
+  "picked": "2026-12-13"
+ },
+ "buildings/Castelldefels": {
+  "key": "20640,988",
+  "picked": "2026-12-13"
+ },
+ "buildings/Gavà": {
+  "key": "20652,999",
+  "picked": "2026-12-13"
+ },
+ "buildings/Sant Feliu de Llobregat": {
+  "key": "20690,1022",
+  "picked": "2026-12-13"
+ },
+ "buildings/Sant Joan Despí": {
+  "key": "20683,1027",
+  "picked": "2026-12-13"
+ },
+ "buildings/Sant Just Desvern": {
+  "key": "20693,1037",
+  "picked": "2026-12-13"
+ },
+ "buildings/Molins de Rei": {
+  "key": "20706,1008",
+  "picked": "2026-12-13"
+ },
+ "buildings/Sant Cugat del Vallès": {
+  "key": "20735,1042",
+  "picked": "2026-12-13"
+ },
+ "buildings/Cerdanyola del Vallès": {
+  "key": "20745,1070",
+  "picked": "2026-12-13"
+ },
+ "buildings/Ripollet": {
+  "key": "20748,1076",
+  "picked": "2026-12-13"
+ },
+ "buildings/Montcada i Reixac": {
+  "key": "20740,1093",
+  "picked": "2026-12-13"
+ },
  "buildings/Barcelona": {
   "key": "20687,1061",
   "picked": "2026-10-04"
+ },
+ "buildings/Sabadell": {
+  "key": "20773,1054",
+  "picked": "2026-12-13"
+ },
+ "buildings/Terrassa": {
+  "key": "20781,1005",
+  "picked": "2026-12-13"
+ },
+ "buildings/Mataró": {
+  "key": "20769,1222",
+  "picked": "2026-12-13"
  },
  "buildings/Valencia": {
   "key": "19736,-187",
