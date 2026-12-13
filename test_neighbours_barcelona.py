@@ -87,3 +87,34 @@ for after, items in GROUPS.items():
         assert counts[cnames.index(city)] == {"city": city, "country": "Spain", "lat": lat, "lon": lon}, city
 print("ok (the new counts)")
 
+# Heights: Catastro covers every one, each its own row held to its outline and named for its own credit.
+row = {b["city"]: b for b in mt.CITY_BUILDINGS}
+for city in NEW:
+    b = row[city]
+    assert b["fetch"] is mt.catastro and b["boundary"] == outline[city] and b["credit"] is None and b["combine"] is None, city
+    assert mt.CREDIT[city] == city
+    s, w, n, e = bounds(outline[city])
+    assert b["lat"][0] <= s and b["lon"][0] <= w and n <= b["lat"][1] and e <= b["lon"][1], city
+at = lambda lat, lon: mt.building_source(mt.cells_in(lat, lon, lat, lon)[0])
+for city, (_, (lat, lon)) in NEW.items():
+    assert at(lat, lon) == city, (city, at(lat, lon))
+# Each ring row comes before Barcelona's, whose box (it holds no outline) reaches into ten of them; Barcelona's own cells
+# beside them still read Barcelona.
+order = [b["city"] for b in mt.CITY_BUILDINGS]
+for city in RING:
+    assert order.index(city) < order.index("Barcelona"), city
+assert at(41.4036, 2.1744) == "Barcelona" and at(41.3870, 2.1700) == "Barcelona"
+assert at(41.4180, 2.1100) == "Barcelona"   # Vallvidrera, in Sant Cugat's box
+assert len(set(order)) == len(order)
+# Catastro: the ring's boxes, and Sabadell's and Terrassa's through Sant Cugat's, join Barcelona's load box; Mataró's,
+# apart, loads on its own.
+rows = mt.CITY_BUILDINGS
+barcelona = catastro_focus(rows, 41.3870, 2.1700)
+for city in [*RING, "Sabadell", "Terrassa"]:
+    lat, lon = NEW[city][1]
+    assert catastro_focus(rows, lat, lon) == barcelona, city
+    b = row[city]
+    assert barcelona[0] <= b["lat"][0] and barcelona[1] <= b["lon"][0] and b["lat"][1] <= barcelona[2] and b["lon"][1] <= barcelona[3]
+mataro = catastro_focus(rows, *NEW["Mataró"][1])
+assert mataro != barcelona and mataro[0] > barcelona[2] - 0.2 and mataro[1] > barcelona[3]
+print("ok (the new heights rows)")

@@ -187,7 +187,27 @@ CITY_BUILDINGS = [
     building_row("Cornellà de Llobregat", (41.3413, 41.3699), (2.0501, 2.0999), boundary=boundary("cornella-de-llobregat"), fetch=catastro),
     building_row("Esplugues de Llobregat", (41.3659, 41.3944), (2.0752, 2.1034), boundary=boundary("esplugues-de-llobregat"), fetch=catastro),
     building_row("Sant Adrià de Besòs", (41.4088, 41.435), (2.2061, 2.2375), boundary=boundary("sant-adria-de-besos"), fetch=catastro),
+    # 2026-12-13 (owner): thirteen more of Barcelona's ring, the same way (ICGC's limits, each named for its own credit),
+    # before Barcelona's row, whose box holds parts of ten of them; their boxes join Barcelona's Catastro load box.
+    building_row("Sant Boi de Llobregat", (41.2874, 41.3623), (1.9984, 2.0785), boundary=boundary("sant-boi-de-llobregat"), fetch=catastro),
+    building_row("El Prat de Llobregat", (41.2765, 41.3478), (2.0573, 2.1676), boundary=boundary("el-prat-de-llobregat"), fetch=catastro),
+    building_row("Viladecans", (41.2703, 41.3378), (1.9882, 2.0748), boundary=boundary("viladecans"), fetch=catastro),
+    building_row("Castelldefels", (41.2634, 41.2965), (1.9373, 2.0032), boundary=boundary("castelldefels"), fetch=catastro),
+    building_row("Gavà", (41.2644, 41.3233), (1.9148, 2.0459), boundary=boundary("gava"), fetch=catastro),
+    building_row("Sant Feliu de Llobregat", (41.3701, 41.4189), (2.0218, 2.0786), boundary=boundary("sant-feliu-de-llobregat"), fetch=catastro),
+    building_row("Sant Joan Despí", (41.3475, 41.3796), (2.0356, 2.0791), boundary=boundary("sant-joan-despi"), fetch=catastro),
+    building_row("Sant Just Desvern", (41.3734, 41.4098), (2.0525, 2.1039), boundary=boundary("sant-just-desvern"), fetch=catastro),
+    building_row("Molins de Rei", (41.3897, 41.4456), (2.0056, 2.0642), boundary=boundary("molins-de-rei"), fetch=catastro),
+    building_row("Sant Cugat del Vallès", (41.415, 41.5197), (1.9997, 2.1299), boundary=boundary("sant-cugat-del-valles"), fetch=catastro),
+    building_row("Cerdanyola del Vallès", (41.4431, 41.5117), (2.0742, 2.1599), boundary=boundary("cerdanyola-del-valles"), fetch=catastro),
+    building_row("Ripollet", (41.4885, 41.5114), (2.1349, 2.1733), boundary=boundary("ripollet"), fetch=catastro),
+    building_row("Montcada i Reixac", (41.4499, 41.575), (2.1523, 2.2247), boundary=boundary("montcada-i-reixac"), fetch=catastro),
     building_row("Barcelona", (41.32, 41.47), (2.05, 2.23), catastro),
+    # 2026-12-13 (owner): Sabadell, Terrassa and Mataró, each tiled whole, the same way; no earlier row's box reaches them.
+    # Sabadell's and Terrassa's boxes join Barcelona's load box through Sant Cugat's (catastro_focus), Mataró's loads alone.
+    building_row("Sabadell", (41.5067, 41.5907), (2.0464, 2.15), boundary=boundary("sabadell"), fetch=catastro),
+    building_row("Terrassa", (41.517, 41.6489), (1.9436, 2.0689), boundary=boundary("terrassa"), fetch=catastro),
+    building_row("Mataró", (41.5191, 41.5806), (2.4152, 2.4872), boundary=boundary("mataro"), fetch=catastro),
     building_row("Valencia", (39.2784, 39.5666), (-0.4326, -0.2725), boundary=boundary("valencia"), fetch=catastro),
     building_row("Zaragoza", (41.4516, 41.9315), (-1.1738, -0.6803), catastro),
     building_row("Málaga", (36.6356, 36.8941), (-4.5879, -4.2605), catastro),   # the whole municipality's box (2026-10-11)

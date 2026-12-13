@@ -478,7 +478,10 @@ none, this says so rather than guessing.
 - Spain (Madrid, Seville, Barcelona, Valencia, Zaragoza, Málaga, Palma,
   Las Palmas, Murcia, Alicante, Córdoba, Valladolid, Vigo, Gijón, L'Hospitalet de
   Llobregat, Badalona, Getafe, Alcobendas, Santa Coloma de Gramenet, Cornellà de
-  Llobregat, Esplugues de Llobregat, Sant Adrià de Besòs):
+  Llobregat, Esplugues de Llobregat, Sant Adrià de Besòs, Sant Boi de Llobregat, El Prat
+  de Llobregat, Viladecans, Castelldefels, Gavà, Sant Feliu de Llobregat, Sant Joan Despí,
+  Sant Just Desvern, Molins de Rei, Sant Cugat del Vallès, Cerdanyola del Vallès, Ripollet,
+  Montcada i Reixac, Sabadell, Terrassa, Mataró):
   outlines and heights derived from the Dirección General del Catastro's
   INSPIRE Buildings service (INSPIRE access and use licence). A derived
   dataset, not cadastral information; the cadastre's own files are not
