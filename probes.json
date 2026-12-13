@@ -1151,6 +1151,26 @@
   "key": "26181,8441",
   "picked": "2026-10-26"
  },
+ "buildings/Radom": {
+  "key": "25700,10578",
+  "picked": "2026-12-13"
+ },
+ "buildings/Białystok": {
+  "key": "26567,11586",
+  "picked": "2026-12-13"
+ },
+ "buildings/Katowice": {
+  "key": "25129,9510",
+  "picked": "2026-12-13"
+ },
+ "buildings/Gdynia": {
+  "key": "27254,9269",
+  "picked": "2026-12-13"
+ },
+ "buildings/Częstochowa": {
+  "key": "25404,9557",
+  "picked": "2026-12-13"
+ },
  "buildings/Warsaw": {
   "key": "26114,10506",
   "picked": "2026-10-25"

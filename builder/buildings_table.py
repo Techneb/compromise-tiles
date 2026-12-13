@@ -505,7 +505,8 @@ CITY_BUILDINGS = [
         "https://services6.arcgis.com/fUWVlHWZNxUvTUh8/arcgis/rest/services/V%C3%BD%C5%A1ka_budov/FeatureServer/0", r,
         ["vyska_komp"], oid="FID"), lambda p: number(p.get("vyska_komp")))),
     # GUGiK's Modele 3D budynków, LoD1 2024 (CC BY 4.0): one zip of CityGML sheets per powiat, each
-    # the city itself: Lublin, Bydgoszcz, Gdańsk, and since 2026-10-25 Szczecin, Warsaw, Kraków, Łódź, Poznań (lod1_archive).
+    # the city itself: Lublin, Bydgoszcz, Gdańsk, and since 2026-10-25 Szczecin, Warsaw, Kraków, Łódź, Poznań, and since
+    # 2026-12-13 Radom, Białystok, Katowice, Gdynia, Częstochowa (lod1_archive).
     building_row("Lublin", (51.1398, 51.2966), (22.4537, 22.6736), boundary=boundary("lublin"),
                  fetch=lod1_archive("https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD1/2024/06/0663.zip")),
     building_row("Bydgoszcz", (53.0501, 53.2094), (17.8741, 18.2026), boundary=boundary("bydgoszcz"),
@@ -522,6 +523,16 @@ CITY_BUILDINGS = [
                  fetch=lod1_archive("https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD1/2024/10/1061.zip")),
     building_row("Poznań", (52.2919, 52.5094), (16.7315, 17.0718), boundary=boundary("poznan"),
                  fetch=lod1_archive("https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD1/2024/30/3064.zip")),
+    building_row("Radom", (51.3473, 51.4859), (21.0531, 21.2591), boundary=boundary("radom"),   # 2026-12-13
+                 fetch=lod1_archive("https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD1/2024/14/1463.zip")),
+    building_row("Białystok", (53.0666, 53.1886), (23.0657, 23.2472), boundary=boundary("bialystok"),
+                 fetch=lod1_archive("https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD1/2024/20/2061.zip")),
+    building_row("Katowice", (50.13, 50.2977), (18.8915, 19.1245), boundary=boundary("katowice"),
+                 fetch=lod1_archive("https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD1/2024/24/2469.zip")),
+    building_row("Gdynia", (54.4227, 54.6242), (18.3579, 18.9099), boundary=boundary("gdynia"),
+                 fetch=lod1_archive("https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD1/2024/22/2262.zip")),
+    building_row("Częstochowa", (50.7347, 50.8846), (19.0112, 19.2332), boundary=boundary("czestochowa"),
+                 fetch=lod1_archive("https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD1/2024/24/2464.zip")),
     # Riga (2026-10-25): the State Land Service's cadastre buildings through GEO RĪGA (licence not stated by the
     # publisher), surfacenumberoffloors × 3 m (69 of 83 in the Old Town), held to the city's boundary.
     building_row("Riga", (56.8573, 57.0862), (23.9325, 24.3245), boundary=boundary("riga"), fetch=lambda r: footprints(arcgis(
