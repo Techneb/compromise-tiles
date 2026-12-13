@@ -616,6 +616,12 @@ none, this says so rather than guessing.
 - Santa Coloma de Gramenet, Cornellà de Llobregat, Esplugues de Llobregat, Sant Adrià de
   Besòs: Institut Cartogràfic i Geològic de Catalunya (ICGC), Divisions administratives,
   municipis 1:5 000, CC BY 4.0.
+- Sant Boi de Llobregat, El Prat de Llobregat, Viladecans, Castelldefels, Gavà, Sant Feliu de
+  Llobregat, Sant Joan Despí, Sant Just Desvern, Molins de Rei, Sant Cugat del Vallès,
+  Cerdanyola del Vallès, Ripollet, Montcada i Reixac, Sabadell, Terrassa, Mataró: Institut
+  Cartogràfic i Geològic de Catalunya (ICGC), Divisions administratives, municipis 1:5 000,
+  CC BY 4.0 (El Prat's, Sant Cugat's, Cerdanyola's and Montcada's less the cells Barcelona's
+  tiled area already holds).
 - Vila Nova de Gaia, Matosinhos: Direção-Geral do Território, Carta Administrativa Oficial
   de Portugal (CAOP 2025), CC BY 4.0 (Vila Nova de Gaia's less the cells Porto's tiled
   area already holds).
