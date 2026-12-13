@@ -8750,6 +8750,66 @@
     "boundary": "boundaries/bydgoszcz.geojson"
   },
   {
+    "city": "Radom",
+    "streets": true,
+    "district": "Radom (whole municipality)",
+    "box": [
+      51.3473,
+      21.0531,
+      51.4859,
+      21.2591
+    ],
+    "boundary": "boundaries/radom.geojson"
+  },
+  {
+    "city": "Bia\u0142ystok",
+    "streets": true,
+    "district": "Bia\u0142ystok (whole municipality)",
+    "box": [
+      53.0666,
+      23.0657,
+      53.1886,
+      23.2472
+    ],
+    "boundary": "boundaries/bialystok.geojson"
+  },
+  {
+    "city": "Katowice",
+    "streets": true,
+    "district": "Katowice (whole municipality)",
+    "box": [
+      50.13,
+      18.8915,
+      50.2977,
+      19.1245
+    ],
+    "boundary": "boundaries/katowice.geojson"
+  },
+  {
+    "city": "Gdynia",
+    "streets": true,
+    "district": "Gdynia (whole municipality)",
+    "box": [
+      54.4227,
+      18.3579,
+      54.6242,
+      18.9099
+    ],
+    "boundary": "boundaries/gdynia.geojson"
+  },
+  {
+    "city": "Cz\u0119stochowa",
+    "streets": true,
+    "district": "Cz\u0119stochowa (whole municipality)",
+    "box": [
+      50.7347,
+      19.0112,
+      50.8846,
+      19.2332
+    ],
+    "boundary": "boundaries/czestochowa.geojson"
+  },
+  {
     "city": "Espoo",
     "streets": true,
     "district": "Espoo (whole municipality)",

@@ -456,8 +456,8 @@ none, this says so rather than guessing.
 - Hannover: LGLN, 3D-Gebäudemodell LoD2 (Datenlizenz Deutschland – Namensnennung
   – Version 2.0).
 - Brno: Statutární město Brno (data.brno.cz), Výška budov (CC BY).
-- Lublin, Bydgoszcz, Gdańsk, Szczecin, Warsaw, Kraków, Łódź, Poznań: Główny Urząd Geodezji i Kartografii (GUGiK), Modele 3D
-  budynków LoD1 (CC BY 4.0).
+- Lublin, Bydgoszcz, Gdańsk, Szczecin, Warsaw, Kraków, Łódź, Poznań, Radom, Białystok, Katowice, Gdynia,
+  Częstochowa: Główny Urząd Geodezji i Kartografii (GUGiK), Modele 3D budynków LoD1 (CC BY 4.0).
 - Riga: Valsts zemes dienests (State Land Service of Latvia), cadastre buildings,
   through GEO RĪGA (licence not stated by the publisher).
 - Espoo: City of Espoo, Espoon rakennukset (Helsinki Region Infoshare, CC BY 4.0).
@@ -785,7 +785,8 @@ none, this says so rather than guessing.
   Winnipeg, Québec, Essen, Dortmund, Wuppertal, Duisburg, Bochum, Bielefeld, Bonn,
   Hannover, Augsburg, Brno, Wellington, Catania, Tucson, Leipzig, Dresden, Mannheim, Bremen, Detroit, Pittsburgh,
   Columbus, Anaheim, Las Vegas, Long Beach, Cincinnati, Nashville, Louisville, Phoenix, Omaha, Memphis,
-  Riverside, Lublin, Bydgoszcz, Espoo, Graz, Tallinn, Gdańsk, Portland, Baltimore,
+  Riverside, Lublin, Bydgoszcz, Radom, Białystok, Katowice, Gdynia, Częstochowa, Espoo, Graz,
+  Tallinn, Gdańsk, Portland, Baltimore,
   Orlando, Houston, San Salvador:
   © OpenStreetMap contributors, ODbL (each municipality's
   administrative boundary).
