@@ -478,7 +478,10 @@ none, this says so rather than guessing.
 - Spain (Madrid, Seville, Barcelona, Valencia, Zaragoza, Málaga, Palma,
   Las Palmas, Murcia, Alicante, Córdoba, Valladolid, Vigo, Gijón, L'Hospitalet de
   Llobregat, Badalona, Getafe, Alcobendas, Santa Coloma de Gramenet, Cornellà de
-  Llobregat, Esplugues de Llobregat, Sant Adrià de Besòs, Utebo, Cuarte de Huerva, La Puebla
+  Llobregat, Esplugues de Llobregat, Sant Adrià de Besòs, Sant Boi de Llobregat, El Prat
+  de Llobregat, Viladecans, Castelldefels, Gavà, Sant Feliu de Llobregat, Sant Joan Despí,
+  Sant Just Desvern, Molins de Rei, Sant Cugat del Vallès, Cerdanyola del Vallès, Ripollet,
+  Montcada i Reixac, Sabadell, Terrassa, Mataró, Utebo, Cuarte de Huerva, La Puebla
   de Alfindén, Cadrete, María de Huerva, Villanueva de Gállego, Zuera, Alagón, La Muela, Tauste):
   outlines and heights derived from the Dirección General del Catastro's
   INSPIRE Buildings service (INSPIRE access and use licence). A derived
@@ -622,6 +625,12 @@ none, this says so rather than guessing.
 - Santa Coloma de Gramenet, Cornellà de Llobregat, Esplugues de Llobregat, Sant Adrià de
   Besòs: Institut Cartogràfic i Geològic de Catalunya (ICGC), Divisions administratives,
   municipis 1:5 000, CC BY 4.0.
+- Sant Boi de Llobregat, El Prat de Llobregat, Viladecans, Castelldefels, Gavà, Sant Feliu de
+  Llobregat, Sant Joan Despí, Sant Just Desvern, Molins de Rei, Sant Cugat del Vallès,
+  Cerdanyola del Vallès, Ripollet, Montcada i Reixac, Sabadell, Terrassa, Mataró: Institut
+  Cartogràfic i Geològic de Catalunya (ICGC), Divisions administratives, municipis 1:5 000,
+  CC BY 4.0 (El Prat's, Sant Cugat's, Cerdanyola's and Montcada's less the cells Barcelona's
+  tiled area already holds).
 - Vila Nova de Gaia, Matosinhos: Direção-Geral do Território, Carta Administrativa Oficial
   de Portugal (CAOP 2025), CC BY 4.0 (Vila Nova de Gaia's less the cells Porto's tiled
   area already holds).

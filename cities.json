@@ -1350,6 +1350,198 @@
     "boundary": "boundaries/sant-adria-de-besos.geojson"
   },
   {
+    "city": "Sant Boi de Llobregat",
+    "streets": true,
+    "district": "Sant Boi de Llobregat (whole municipality)",
+    "box": [
+      41.2874,
+      1.9984,
+      41.3623,
+      2.0785
+    ],
+    "boundary": "boundaries/sant-boi-de-llobregat.geojson"
+  },
+  {
+    "city": "El Prat de Llobregat",
+    "streets": true,
+    "district": "El Prat de Llobregat (whole municipality)",
+    "box": [
+      41.2765,
+      2.0573,
+      41.3478,
+      2.1676
+    ],
+    "boundary": "boundaries/el-prat-de-llobregat.geojson"
+  },
+  {
+    "city": "Viladecans",
+    "streets": true,
+    "district": "Viladecans (whole municipality)",
+    "box": [
+      41.2703,
+      1.9882,
+      41.3378,
+      2.0748
+    ],
+    "boundary": "boundaries/viladecans.geojson"
+  },
+  {
+    "city": "Castelldefels",
+    "streets": true,
+    "district": "Castelldefels (whole municipality)",
+    "box": [
+      41.2634,
+      1.9373,
+      41.2965,
+      2.0032
+    ],
+    "boundary": "boundaries/castelldefels.geojson"
+  },
+  {
+    "city": "Gav\u00e0",
+    "streets": true,
+    "district": "Gav\u00e0 (whole municipality)",
+    "box": [
+      41.2644,
+      1.9148,
+      41.3233,
+      2.0459
+    ],
+    "boundary": "boundaries/gava.geojson"
+  },
+  {
+    "city": "Sant Feliu de Llobregat",
+    "streets": true,
+    "district": "Sant Feliu de Llobregat (whole municipality)",
+    "box": [
+      41.3701,
+      2.0218,
+      41.4189,
+      2.0786
+    ],
+    "boundary": "boundaries/sant-feliu-de-llobregat.geojson"
+  },
+  {
+    "city": "Sant Joan Desp\u00ed",
+    "streets": true,
+    "district": "Sant Joan Desp\u00ed (whole municipality)",
+    "box": [
+      41.3475,
+      2.0356,
+      41.3796,
+      2.0791
+    ],
+    "boundary": "boundaries/sant-joan-despi.geojson"
+  },
+  {
+    "city": "Sant Just Desvern",
+    "streets": true,
+    "district": "Sant Just Desvern (whole municipality)",
+    "box": [
+      41.3734,
+      2.0525,
+      41.4098,
+      2.1039
+    ],
+    "boundary": "boundaries/sant-just-desvern.geojson"
+  },
+  {
+    "city": "Molins de Rei",
+    "streets": true,
+    "district": "Molins de Rei (whole municipality)",
+    "box": [
+      41.3897,
+      2.0056,
+      41.4456,
+      2.0642
+    ],
+    "boundary": "boundaries/molins-de-rei.geojson"
+  },
+  {
+    "city": "Sant Cugat del Vall\u00e8s",
+    "streets": true,
+    "district": "Sant Cugat del Vall\u00e8s (whole municipality)",
+    "box": [
+      41.415,
+      1.9997,
+      41.5197,
+      2.1299
+    ],
+    "boundary": "boundaries/sant-cugat-del-valles.geojson"
+  },
+  {
+    "city": "Cerdanyola del Vall\u00e8s",
+    "streets": true,
+    "district": "Cerdanyola del Vall\u00e8s (whole municipality)",
+    "box": [
+      41.4431,
+      2.0742,
+      41.5117,
+      2.1599
+    ],
+    "boundary": "boundaries/cerdanyola-del-valles.geojson"
+  },
+  {
+    "city": "Ripollet",
+    "streets": true,
+    "district": "Ripollet (whole municipality)",
+    "box": [
+      41.4885,
+      2.1349,
+      41.5114,
+      2.1733
+    ],
+    "boundary": "boundaries/ripollet.geojson"
+  },
+  {
+    "city": "Montcada i Reixac",
+    "streets": true,
+    "district": "Montcada i Reixac (whole municipality)",
+    "box": [
+      41.4499,
+      2.1523,
+      41.575,
+      2.2247
+    ],
+    "boundary": "boundaries/montcada-i-reixac.geojson"
+  },
+  {
+    "city": "Sabadell",
+    "streets": true,
+    "district": "Sabadell (whole municipality)",
+    "box": [
+      41.5067,
+      2.0464,
+      41.5907,
+      2.15
+    ],
+    "boundary": "boundaries/sabadell.geojson"
+  },
+  {
+    "city": "Terrassa",
+    "streets": true,
+    "district": "Terrassa (whole municipality)",
+    "box": [
+      41.517,
+      1.9436,
+      41.6489,
+      2.0689
+    ],
+    "boundary": "boundaries/terrassa.geojson"
+  },
+  {
+    "city": "Matar\u00f3",
+    "streets": true,
+    "district": "Matar\u00f3 (whole municipality)",
+    "box": [
+      41.5191,
+      2.4152,
+      41.5806,
+      2.4872
+    ],
+    "boundary": "boundaries/mataro.geojson"
+  },
+  {
     "city": "Valencia",
     "streets": true,
     "overture": true,
