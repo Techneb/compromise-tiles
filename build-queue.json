@@ -1,0 +1,40 @@
+{
+ "_comment": "The tile build queue, read by build_queue.py (.github/workflows/queue.yml): each entry is one Tiles dispatch (layers, only), run in order, one waiting behind the one building. An entry with \"run\" was dispatched by hand before the queue workflow existed; the others are found by their run name, \"Tiles · <name>\". Add a line at the end to queue a build; a held line waits until it is moved into entries. QUEUE.md has the rules.",
+ "entries": [
+  {
+   "name": "barcelona-amb",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Sant Boi de Llobregat,El Prat de Llobregat,Viladecans,Castelldefels,Gavà,Sant Feliu de Llobregat,Sant Joan Despí,Sant Just Desvern,Molins de Rei,Sant Cugat del Vallès,Cerdanyola del Vallès,Ripollet,Montcada i Reixac,Sabadell,Terrassa,Mataró",
+   "run": 49249374809
+  },
+  {
+   "name": "retry-preston-isola",
+   "layers": "buildings",
+   "only": "Preston,Isola delle Femmine",
+   "run": 49249449452
+  },
+  {
+   "name": "zaragoza-rebuild",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Zaragoza,Utebo,Cuarte de Huerva,La Puebla de Alfindén,Cadrete,María de Huerva,Villanueva de Gállego,Zuera,Alagón,La Muela,Tauste"
+  },
+  {
+   "name": "poland-five",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Radom,Białystok,Katowice,Gdynia,Częstochowa"
+  },
+  {
+   "name": "retry-sources-5",
+   "layers": "sources",
+   "only": "Agioi Anargyroi-Kamatero,Zurich,Sainte-Foy-lès-Lyon,Sacramento,Fresno"
+  }
+ ],
+ "held": [
+  {
+   "name": "bangkok-heights",
+   "layers": "buildings",
+   "only": "Bangkok",
+   "why": "Bangkok's building server (cpudgiapp.bangkok.go.th) reset every connection and failed 41% of cells (survey4, 2026-12-11). Re-check it on 2026-12-15: if it answers, move this line into entries; if not, move Bangkok onto estimated heights."
+  }
+ ]
+}

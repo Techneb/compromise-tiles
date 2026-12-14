@@ -1,0 +1,38 @@
+# The tile build queue (QUEUE.md, 2026-12-14): dispatches the next entry of build-queue.json as a Tiles run once no
+# Tiles run is waiting, after every Tiles run, every 30 minutes, and by hand; each dispatch is named "Tiles · <entry>",
+# which is how the queue knows it was sent. The job summary shows the whole queue. With the queue empty it does nothing.
+# Stops with an error, dispatching nothing, when tiles/ in the store passes 8.5 GB (R2's free 10 GB).
+name: Queue
+
+on:
+  workflow_run:
+    workflows: [Tiles]
+    types: [completed]
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Print what would be dispatched; dispatch nothing"
+        type: boolean
+        default: false
+
+# One at a time, so two triggers never send the same entry twice.
+concurrency:
+  group: queue
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: write    # dispatch tiles.yml and read its runs
+
+jobs:
+  queue:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: python3 build_queue.py $DRY_RUN
