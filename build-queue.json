@@ -42,6 +42,21 @@
    "name": "retry-zaragoza",
    "layers": "buildings,terraces-v2",
    "only": "Zaragoza"
+  },
+  {
+   "name": "retry-saint-gilles-gard",
+   "layers": "buildings,terraces-v2,venues",
+   "only": "Saint-Gilles (Gard)"
+  },
+  {
+   "name": "retry-newcastle",
+   "layers": "buildings",
+   "only": "Newcastle upon Tyne"
+  },
+  {
+   "name": "retry-sources-bruges-graz",
+   "layers": "sources",
+   "only": "Bruges,Graz"
   }
  ],
  "held": [
