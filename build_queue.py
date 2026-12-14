@@ -1,6 +1,8 @@
 """The tile build queue (QUEUE.md): dispatches the next entry of build-queue.json as a Tiles run once no Tiles run is
 waiting, and writes the queue's state to the job summary. Run by .github/workflows/queue.yml after every Tiles run,
-every 30 minutes and by hand; `python3 build_queue.py --dry-run` prints what it would dispatch. Stdlib and the gh CLI."""
+every 30 minutes and by hand; `python3 build_queue.py --dry-run` prints what it would dispatch. Stdlib and the gh CLI.
+On an error it opens or comments on the one issue titled "Build queue stalled"; the next clean run closes it."""
+import datetime
 import json
 import os
 import subprocess
@@ -11,6 +13,12 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "Techneb/compromise-tiles")
 QUEUE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build-queue.json")
 WAITING = {"queued", "pending", "waiting", "requested"}
 TILES_CAP = 8_500_000_000   # bytes under tiles/ in the store: past it the queue stops and says so (R2's free 10 GB)
+STALL = datetime.timedelta(minutes=60)
+ISSUE = "Build queue stalled"
+
+
+def parse(iso):
+    return datetime.datetime.fromisoformat(iso.replace("Z", "+00:00"))
 
 
 def title(name):
@@ -41,6 +49,14 @@ def slot_free(runs):
     """True when no Tiles run is waiting: tiles.yml's concurrency keeps one building and one waiting, and a new
     dispatch would cancel the waiting one."""
     return not any(r["status"] in WAITING for r in runs)
+
+
+def stalled_since(entries, runs, now):
+    """When the last Tiles run ended, if an entry waits, no Tiles run is queued or building, and that was over STALL ago."""
+    if next_entry(entries, runs) is None or not runs or any(r["status"] != "completed" for r in runs):
+        return None
+    last = max(runs, key=lambda r: r["updated_at"])["updated_at"]
+    return last if now - parse(last) > STALL else None
 
 
 def state(run):
@@ -81,11 +97,47 @@ def tiles_bytes():
     return d["bytes"] - d["other"]["bytes"]
 
 
+def file_issue(problem, since):
+    """The one issue (data-check.yml's pattern): opened on a problem, commented on while it lasts, closed by a clean run."""
+    url = f"https://github.com/{REPO}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}"
+    day = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    number = subprocess.check_output(
+        ["gh", "issue", "list", "-R", REPO, "--state", "open", "--search", f'"{ISSUE}" in:title', "--json", "number,title",
+         "--jq", f'[.[] | select(.title == "{ISSUE}")][0].number // empty'], text=True).strip()
+    if problem and number:
+        subprocess.check_call(["gh", "issue", "comment", number, "-R", REPO, "--body", f"{day}: {problem} ([run]({url}))"])
+    elif problem:
+        subprocess.check_call(["gh", "issue", "create", "-R", REPO, "--title", ISSUE, "--body", f"{problem}\n\nSince {since}. [Run]({url})."])
+    elif number:
+        subprocess.check_call(["gh", "issue", "close", number, "-R", REPO, "--comment", f"{day}: the queue runs again ([run]({url}))."])
+
+
 def main(dry_run):
+    now = datetime.datetime.now(datetime.timezone.utc)
+    say, entries, held, runs = [], [], [], []
+    try:
+        step(dry_run, say, entries, held, runs)
+    except Exception as e:  # any failure (a 403, gh down) is the issue's, not only a red run's
+        say.append(f"::error title=Queue failed::{type(e).__name__}: {str(e)[:300]}")
+    errors = [s.split("::", 2)[2] for s in say if s.startswith("::error")]
+    report = "\n".join(say) + "\n\n" + summary(entries, held, runs)
+    print(report)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8").write(report)
+    if not dry_run:
+        try:
+            file_issue("; ".join(errors), stalled_since(entries, runs, now) or now.isoformat(timespec="minutes"))
+        except Exception as e:
+            print(f"::warning title=Issue not updated::{type(e).__name__}")
+    return 1 if errors else 0
+
+
+def step(dry_run, say, entries, held, runs):
+    """One pass: fills say, entries, held and runs in place, so main can report what was read before a failure."""
     queue = json.load(open(QUEUE, encoding="utf-8"))
-    entries, held = queue["entries"], queue.get("held", [])
-    runs = tiles_runs()
-    say = []
+    entries += queue["entries"]
+    held += queue.get("held", [])
+    runs += tiles_runs()
     nxt = next_entry(entries, runs)
     if nxt is None:
         say.append("Queue empty: nothing to dispatch.")
@@ -101,11 +153,6 @@ def main(dry_run):
             gh("-X", "POST", f"repos/{REPO}/actions/workflows/tiles.yml/dispatches", "-f", "ref=master",
                "-f", f"inputs[layers]={nxt['layers']}", "-f", f"inputs[only]={nxt['only']}", "-f", f"inputs[label]={nxt['name']}")
             say.append(f"Dispatched {nxt['name']} (tiles/ {size} bytes).")
-    report = "\n".join(say) + "\n\n" + summary(entries, held, runs)
-    print(report)
-    if os.environ.get("GITHUB_STEP_SUMMARY"):
-        open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8").write(report)
-    return 1 if any(s.startswith("::error") for s in say) else 0
 
 
 if __name__ == "__main__":

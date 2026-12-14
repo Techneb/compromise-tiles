@@ -2,6 +2,7 @@
 # Tiles run is waiting, after every Tiles run, every 30 minutes, and by hand; each dispatch is named "Tiles · <entry>",
 # which is how the queue knows it was sent. The job summary shows the whole queue. With the queue empty it does nothing.
 # Stops with an error, dispatching nothing, when tiles/ in the store passes 8.5 GB (R2's free 10 GB).
+# Any error opens or comments on the one issue "Build queue stalled"; the next clean run closes it.
 name: Queue
 
 on:
@@ -25,6 +26,7 @@ concurrency:
 permissions:
   contents: read
   actions: write    # dispatch tiles.yml and read its runs
+  issues: write     # the "Build queue stalled" issue
 
 jobs:
   queue:
