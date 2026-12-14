@@ -265,16 +265,43 @@ def do_buildings(cells, out, failures, published=None, tiles=True):
             survey = from_survey(name) or (not items and c.key in surveyed_empty)
             note_sources(out, c, published, buildings=name, survey=survey, **({"built": built_stamp(c)} if tiles else {}))
 
+# A permit feed that answers but comes back short (2026-12-14, coverage audit: Philadelphia's 0 near its probe against
+# 34 published) must not overwrite the published tiles with OSM's alone: when a block's permits fall under
+# PERMITS_SHORT of the published tiles' (at least PERMITS_FLOOR of them), its cells write no tile, so the upload keeps
+# the published ones, and the job counts them failed. A feed that fails outright already writes nothing.
+PERMITS_SHORT, PERMITS_FLOOR = 0.5, 10
+
+def short_permits(group, found, published):
+    """Why the feed's answer for the group is short of the published tiles (`published`: {key: items or SourceError}),
+    or None. A published tile not read, or too few permits on record, judges nothing."""
+    answered = [c for c in group if not isinstance(found.get(c.key), SourceError)]
+    if not answered or any(isinstance(published.get(c.key), SourceError) for c in answered): return None
+    before = sum(1 for c in answered for t in published.get(c.key) or [] if t.get("kind") != OSM_TERRACE_KIND)
+    now = sum(len(near_terraces(c, found[c.key])) for c in answered)
+    return f"permits short: {now} against {before} published, the published tiles kept" \
+        if before >= PERMITS_FLOOR and now < PERMITS_SHORT * before else None
+
+OSM_TERRACE_KIND = "TERRASSE (OSM)"   # osm_terraces()'s kind: a terraces tile's other entries are the feed's
+
 def do_terraces(cells, communes, out, failures):
     osm = gather(cells, osm_terraces, TERRACE_RADIUS, "OSM terraces")
     feeds, feed_of = {}, {}
     for c in cells:
         feed = feed_of[c.key] = permit_city(c, communes.get(c.key))
         if feed: feeds.setdefault(id(feed), (feed, []))[1].append(c)
-    found, published = {}, published_sources(out, cells)
+    found, published, short = {}, published_sources(out, cells), {}
     for feed, group in feeds.values():
-        found.update(gather(group, lambda r, feed=feed: permits(feed, r), TERRACE_RADIUS, feed["city"] + " permits"))
+        answers = gather(group, lambda r, feed=feed: permits(feed, r), TERRACE_RADIUS, feed["city"] + " permits")
+        found.update(answers)
+        if store.STORE:
+            with concurrent.futures.ThreadPoolExecutor(STORE_THREADS) as pool:
+                before = dict(zip((c.key for c in group), pool.map(lambda c: published_items("terraces-v2", c.key, bust=True), group)))
+            if why := short_permits(group, answers, before):
+                log(f"    {feed['city']}: {why}")
+                short.update((c.key, f"{feed['city']} {why}") for c in group)
     for c in cells:
+        if c.key in short:
+            failures.append((c.key, "terraces-v2", short[c.key])); continue
         answers = [osm[c.key]] + ([found[c.key]] if c.key in found else [])
         errors = [a for a in answers if isinstance(a, SourceError)]
         if errors:  # half an answer is not a tile

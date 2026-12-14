@@ -2590,3 +2590,32 @@ for city in suburbs:
 for city, (lat, lon) in suburbs.items():
     assert [c for c in shapes if contains(shapes[c], lat, lon)] == [city], city
 print("ok (Toulouse's suburbs)")
+
+# A permit feed that answers short of the published tiles (2026-12-14): the block writes no terraces tile, so the upload
+# keeps the published ones, and its cells count as failed; at half or more, or with few on record, it writes as before.
+import tempfile
+import make_tiles as mt
+from builder import patch, store
+cell = mt.cells_in(48.8600, 2.3400, 48.8601, 2.3401)[0]
+pin = lambda n, kind="TERRASSE": [{"kind": kind, "coordinate": {"latitude": cell.lat, "longitude": cell.lon}, "name": str(i)} for i in range(n)]
+published = {cell.key: pin(20) + pin(30, "TERRASSE (OSM)")}
+assert "3 against 20" in mt.short_permits([cell], {cell.key: pin(3)}, published)
+assert mt.short_permits([cell], {cell.key: pin(10)}, published) is None                               # half: kept
+assert mt.short_permits([cell], {cell.key: []}, {cell.key: pin(9)}) is None                           # too few on record
+assert mt.short_permits([cell], {cell.key: []}, {cell.key: mt.SourceError("store: HTTP 500")}) is None  # not read: no judgement
+feed = {"city": "Testville"}
+saved_store = store.STORE
+try:
+    store.STORE = "https://store.invalid/tiles/"
+    patch(osm_terraces=lambda r: [], permit_city=lambda c, communes: feed, published_sources=lambda out, cells: {},
+          published_items=lambda layer, key, bust=False: published[key] if layer == "terraces-v2" else [])
+    for answer, written in ((pin(2), False), (pin(15), True)):
+        patch(permits=lambda f, r, answer=answer: answer)
+        with tempfile.TemporaryDirectory() as out:
+            failures = []
+            mt.do_terraces([cell], {}, out, failures)
+            assert (mt.read(mt.path(out, "terraces-v2", cell)) is not None) == written, (answer, failures)
+            assert bool(failures) != written and (written or "2 against 20" in failures[0][2]), failures
+finally:
+    store.STORE = saved_store
+print("ok (a short permit feed keeps the published tiles)")
