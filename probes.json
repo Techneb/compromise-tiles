@@ -782,10 +782,7 @@
   "key": "18896,-61124",
   "picked": "2026-10-04",
   "combine": true,
-  "licence": {
-   "kind": "socrata",
-   "url": "https://data.oaklandca.gov/api/views/iqfp-6kz5.json"
-  }
+  "skip": "USGS 3DEP lidar wired 2026-12-14, before its buildings run: delete this entry and run check_data.py pick after it"
  },
  "buildings/Vaughan": {
   "key": "21922,-39758",
@@ -1053,11 +1050,15 @@
  },
  "buildings/Las Vegas": {
   "key": "18083,-57572",
-  "picked": "2026-10-21"
+  "picked": "2026-10-21",
+  "combine": true,
+  "skip": "USGS 3DEP lidar wired 2026-12-14, before its buildings run: delete this entry and run check_data.py pick after it"
  },
  "buildings/Honolulu": {
   "key": "10653,-78929",
-  "picked": "2026-10-21"
+  "picked": "2026-10-21",
+  "combine": true,
+  "skip": "USGS 3DEP lidar wired 2026-12-14, before its buildings run: delete this entry and run check_data.py pick after it"
  },
  "buildings/Cincinnati": {
   "key": "19551,-42256",

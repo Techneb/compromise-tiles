@@ -1,0 +1,165 @@
+{
+ "_comment": "Rows whose feed was dead or short at the 2026-12-14 coverage audit (check_data.py report reads this): once a row answers cleanly on or after its retry date, the weekly report flags it `back` with the build to queue. Drop a row once its rebuild is queued.",
+ "rows": {
+  "buildings/Milan": {
+   "since": "2026-12-14",
+   "retry": "2026-12-21",
+   "why": "the portal's download answers 403",
+   "rebuild": {
+    "name": "back-milan",
+    "layers": "buildings",
+    "only": "Milan"
+   }
+  },
+  "buildings/Hamburg": {
+   "since": "2026-12-14",
+   "retry": "2026-12-21",
+   "why": "api.hamburg.de times out",
+   "rebuild": {
+    "name": "back-hamburg",
+    "layers": "buildings",
+    "only": "Hamburg"
+   }
+  },
+  "buildings/Zurich": {
+   "since": "2026-12-14",
+   "retry": "2026-12-21",
+   "why": "ogd.stadt-zuerich.ch refuses",
+   "rebuild": {
+    "name": "back-zurich",
+    "layers": "buildings",
+    "only": "Zurich"
+   }
+  },
+  "buildings/Wrocław": {
+   "since": "2026-12-14",
+   "retry": "2026-12-21",
+   "why": "gis.um.wroc.pl refuses connections",
+   "rebuild": {
+    "name": "back-wroclaw",
+    "layers": "buildings,sources",
+    "only": "Wrocław"
+   }
+  },
+  "buildings/Johannesburg": {
+   "since": "2026-12-14",
+   "retry": "2026-12-21",
+   "why": "ags.joburg.org.za closes the connection",
+   "rebuild": {
+    "name": "back-johannesburg",
+    "layers": "buildings",
+    "only": "Johannesburg"
+   }
+  },
+  "buildings/Yarra": {
+   "since": "2026-12-14",
+   "retry": "2026-12-21",
+   "why": "no answer in 25 min",
+   "rebuild": {
+    "name": "back-yarra",
+    "layers": "buildings",
+    "only": "Yarra"
+   }
+  },
+  "buildings/Naples": {
+   "since": "2026-12-14",
+   "retry": "2026-12-21",
+   "why": "Geofabrik refused (transient)",
+   "rebuild": {
+    "name": "back-naples",
+    "layers": "buildings",
+    "only": "Naples"
+   }
+  },
+  "buildings/Sefton": {
+   "since": "2026-12-14",
+   "retry": "2026-12-21",
+   "why": "Geofabrik refused (transient)",
+   "rebuild": {
+    "name": "back-sefton",
+    "layers": "buildings",
+    "only": "Sefton"
+   }
+  },
+  "buildings/Sheffield": {
+   "since": "2026-12-14",
+   "retry": "2026-12-21",
+   "why": "Geofabrik refused (transient)",
+   "rebuild": {
+    "name": "back-sheffield",
+    "layers": "buildings",
+    "only": "Sheffield"
+   }
+  },
+  "permits/Seville": {
+   "since": "2026-12-14",
+   "retry": "2026-12-21",
+   "why": "the host's TLS certificate fails",
+   "rebuild": {
+    "name": "back-seville",
+    "layers": "terraces-v2",
+    "only": "Seville"
+   }
+  },
+  "permits/Anglet": {
+   "since": "2026-12-14",
+   "retry": "2026-12-21",
+   "why": "the dataset answers 404",
+   "rebuild": {
+    "name": "back-anglet",
+    "layers": "terraces-v2",
+    "only": "Anglet"
+   }
+  },
+  "permits/Oslo": {
+   "since": "2026-12-14",
+   "retry": "2026-12-21",
+   "why": "the API answers no JSON",
+   "rebuild": {
+    "name": "back-oslo",
+    "layers": "terraces-v2",
+    "only": "Oslo"
+   }
+  },
+  "permits/Stockholm": {
+   "since": "2026-12-14",
+   "retry": "2026-12-21",
+   "why": "the API answers no JSON",
+   "rebuild": {
+    "name": "back-stockholm",
+    "layers": "terraces-v2",
+    "only": "Stockholm"
+   }
+  },
+  "permits/Philadelphia": {
+   "since": "2026-12-14",
+   "retry": "2026-12-21",
+   "why": "0 permits near the probe, 34 in the tile",
+   "rebuild": {
+    "name": "back-philadelphia",
+    "layers": "terraces-v2",
+    "only": "Philadelphia"
+   }
+  },
+  "buildings/Houston": {
+   "since": "2026-12-14",
+   "retry": "2026-12-21",
+   "why": "38 buildings near the probe, 129 in the tile",
+   "rebuild": {
+    "name": "back-houston",
+    "layers": "buildings",
+    "only": "Houston"
+   }
+  },
+  "buildings/Leeds": {
+   "since": "2026-12-14",
+   "retry": "2026-12-21",
+   "why": "68 buildings near the probe, 272 in the tile",
+   "rebuild": {
+    "name": "back-leeds",
+    "layers": "buildings",
+    "only": "Leeds"
+   }
+  }
+ }
+}

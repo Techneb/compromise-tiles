@@ -38,6 +38,7 @@ from builder import patch
 STORE = "https://tiles.alephb.uk/tiles/"
 FEED = "https://tiles.alephb.uk/coverage.json"
 PROBES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "probes.json")
+WATCH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "watch.json")
 HALF = 0.5                 # a count or share under this fraction of its reference is a fall
 ROW_TIMEOUT = 25 * 60      # seconds one row may take: Catastro parses a whole municipality for its first cell
 OSM_KIND = "TERRASSE (OSM)"  # the kind osm_terraces() writes: the other entries of a terraces tile are the feed's
@@ -334,6 +335,14 @@ def feed_known(feed):
     return out
 
 
+
+def back(records, flagged, watch, today):
+    """{id: [("back", detail)]}: a watch.json row that answers cleanly (status ok, no flag) on or after its retry date."""
+    return {rid: [("back", f"answers again (watched since {w['since']}: {w['why']}); queue "
+                           f"{json.dumps(w['rebuild'], ensure_ascii=False)} in build-queue.json, then drop it from watch.json")]
+            for rid, w in (watch.get("rows") or {}).items()
+            if (records.get(rid) or {}).get("status") == "ok" and not flagged.get(rid) and today >= w["retry"]}
+
 # ---------------------------------------------------------------- the report
 
 def fmt_share(v): return "–" if v is None else f"{v:.0%}"
@@ -467,6 +476,8 @@ def main():
         run = {"run": datetime.date.today().isoformat(), "rows": records,
                "feed": {k: (len(v) if isinstance(v, list) else v) for k, v in (feed or {}).items() if k != "known"}}
         flagged = {rid: fl for rid, fl in compare(records, previous, probes).items() if fl}
+        watch = json.load(open(WATCH)) if os.path.exists(WATCH) else {}
+        flagged.update(back(records, flagged, watch, run["run"]))
         n = sum(len(v) for v in flagged.values()) + (1 if feed and feed.get("mismatches") else 0)
         text = summary(run, records, previous, probes, flagged, feed)
         if args.summary:

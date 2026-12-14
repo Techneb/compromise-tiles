@@ -44,7 +44,8 @@ assert mt.combined(levels, [manderla], metres=False)[0]["height"] == 21.0
 
 # Oakland (nostory × 3 m): the Laconia Apartments take the city's 4 floors; the Ordway Building is in the
 # layer (28 floors, 84 m) but keeps OSM's height tag, 123 m; City Hall is tagged 98 m.
-oakland = run("Oakland", fixture("oakland"))
+data = fixture("oakland"); patch(socrata=lambda *a, **k: data["city"])
+oakland = mt.combined(data["osm"], mt.oakland((0, 0, 1, 1)), False)   # the floors combine, as Oakland's 2015 row ran it
 laconia = by_place(oakland, 37.80493, -122.26610)
 assert laconia["height"] == 12.0 and laconia["city"], laconia
 ordway = by_place(oakland, 37.80995, -122.26414)

@@ -97,3 +97,7 @@ runs named `Tiles · <entry>`.
 | 2026-12-13T20:50Z | palermo-buildings | [49162088319](https://github.com/Techneb/compromise-tiles/actions/runs/49162088319) | success |
 | 2026-12-14T08:59Z | barcelona-amb | [49249374809](https://github.com/Techneb/compromise-tiles/actions/runs/49249374809) | in_progress |
 | 2026-12-14T08:59Z | retry-preston-isola | [49249449452](https://github.com/Techneb/compromise-tiles/actions/runs/49249449452) | pending |
+
+`watch.json` (2026-12-14) lists rows whose feed was dead or short: once one answers cleanly on or after its
+retry date, the weekly data check's report flags it `back` with the entry to add here; drop the row from
+`watch.json` once the entry is queued.

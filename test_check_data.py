@@ -153,3 +153,12 @@ finally:
     urllib.request.urlopen = real
 assert len(asked) == 2 and all("?v=" in u for u in asked), asked
 print("ok (published reads past the cache)")
+
+# watch.json (2026-12-14): a watched row that answers cleanly on or after its retry date is flagged "back".
+w = {"rows": {"buildings/X": {"since": "2026-12-14", "retry": "2026-12-21", "why": "dead", "rebuild": {"name": "back-x", "layers": "buildings", "only": "X"}}}}
+assert cd.back({"buildings/X": {"status": "ok"}}, {}, w, "2026-12-21")["buildings/X"][0][0] == "back"
+assert cd.back({"buildings/X": {"status": "ok"}}, {}, w, "2026-12-20") == {}                                # before its retry date
+assert cd.back({"buildings/X": {"status": "dead"}}, {}, w, "2026-12-28") == {}                              # still dead
+assert cd.back({"buildings/X": {"status": "ok"}}, {"buildings/X": [("count", "")]}, w, "2026-12-28") == {}  # still short
+assert all(rid in json.load(open("probes.json")) for rid in json.load(open("watch.json"))["rows"])
+print("ok (watch.json)")

@@ -327,14 +327,12 @@ CITY_BUILDINGS = [
     building_row("Anaheim", (33.7889, 33.8791), (-118.0174, -117.6739), boundary=boundary("anaheim"), fetch=lambda r: footprints(arcgis(
         "https://gis.anaheim.net/map/rest/services/OpenData2/FeatureServer/47", r,
         ["BUILDINGHEIGHT"], oid="OBJECTID"), lambda p: number(p.get("BUILDINGHEIGHT")) * 0.3048 if number(p.get("BUILDINGHEIGHT")) else None)),
-    # Las Vegas: downtown only; a cell it leaves empty asks OSM next.
-    building_row("Las Vegas", (36.1295, 36.4015), (-115.4066, -115.062), boundary=boundary("las-vegas"), fetch=lambda r: footprints(arcgis(
-        "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/BuildingFoot_Downtown_Building_Heights/FeatureServer/173", r,
-        ["HEIGHT"], oid="OBJECTID"), lambda p: number(p.get("HEIGHT")) * 0.3048 if number(p.get("HEIGHT")) else None)),
-    # Honolulu: HoLIS gis_height (never the owner fields).
-    building_row("Honolulu", (21.26, 21.35), (-157.89, -157.76), fetch=lambda r: footprints(arcgis(
-        "https://services.arcgis.com/tNJpAOha4mODLkXz/arcgis/rest/services/Structures_Facilities/FeatureServer/0", r,
-        ["gis_height"], oid="objectid"), lambda p: number(p.get("gis_height")) * 0.3048 if number(p.get("gis_height")) else None)),
+    # Las Vegas and Honolulu (2026-12-14, coverage audit): USGS 3DEP lidar on OSM's footprints, in place of the city
+    # layers (downtown Las Vegas only, 35 % of venue cells; HoLIS gis_height blank on much of the core, 46 %).
+    building_row("Las Vegas", (36.1295, 36.4015), (-115.4066, -115.062), boundary=boundary("las-vegas"), combine="metres",
+                 fetch=point_cloud("usgs_3dep", "NV_ClarkCo_2_B22", 36.2)),
+    building_row("Honolulu", (21.26, 21.35), (-157.89, -157.76), combine="metres",
+                 fetch=point_cloud("usgs_3dep", "HI_NOAAMauiOahu_2_B20", 21.3)),
     building_row("Cincinnati", (39.052, 39.2211), (-84.7124, -84.3695), boundary=boundary("cincinnati"), fetch=lambda r: footprints(arcgis(
         "https://services.arcgis.com/JyZag7oO4NteHGiq/arcgis/rest/services/Open_Data_Feature_Collection/FeatureServer/58", r,
         ["HEIGHT_IN_FEET"], oid="OBJECTID"), lambda p: number(p.get("HEIGHT_IN_FEET")) * 0.3048 if number(p.get("HEIGHT_IN_FEET")) else None)),
@@ -599,9 +597,11 @@ CITY_BUILDINGS = [
     building_row("Bratislava", (48.0059, 48.2894), (16.9578, 17.3772), combine="metres", fetch=lambda r: footprints(arcgis(
         "https://services8.arcgis.com/pRlN1m0su5BYaFAS/arcgis/rest/services/Pocet_obyvatelov_budovy/FeatureServer/0", r,
         ["Vyska"]), lambda p: number(p.get("Vyska")), guess=False)),
-    # Oakland's 2015 BuildingFootprints (Socrata iqfp-6kz5; licence not stated by the publisher): nostory
-    # floors × 3 m, combined with OSM (complete in few cells). The box is the layer's extent.
-    building_row("Oakland", (37.7224, 37.8527), (-122.3301, -122.1622), combine="floors", fetch=oakland),
+    # Oakland (2026-12-14, coverage audit): USGS 3DEP lidar on OSM's footprints. The 2015 BuildingFootprints held
+    # 10,651 footprints (15 % of venue cells); oakland() stays in buildings_vector.py for test_combine.py's floors
+    # combine. The box also takes in the area's Emeryville and Berkeley cells.
+    building_row("Oakland", (37.6992, 37.8855), (-122.3427, -122.1144), combine="metres",
+                 fetch=point_cloud("usgs_3dep", "CA_AlamedaCo_2_2021", 37.8)),
     # Wired 2026-10-03. NRCan's Automatically Extracted Buildings, the GTA's 2023 lidar (Open Government Licence –
     # Canada): heightmax, metres above ground, on every footprint. One GeoPackage for the whole GTA, cut to Vaughan's
     # box and held to its boundary (York Region's Municipal Boundary, York Region Open Data Licence): Toronto,

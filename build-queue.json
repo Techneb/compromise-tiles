@@ -57,6 +57,11 @@
    "name": "retry-sources-bruges-graz",
    "layers": "sources",
    "only": "Bruges,Graz"
+  },
+  {
+   "name": "lidar-oakland-vegas-honolulu",
+   "layers": "buildings",
+   "only": "Oakland,Las Vegas,Honolulu"
   }
  ],
  "held": [
