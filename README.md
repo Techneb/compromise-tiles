@@ -291,6 +291,8 @@ none, this says so rather than guessing.
 - Vancouver: City of Vancouver, Building footprints 2009. Contains
   information licensed under the Open Government Licence – Vancouver.
 - Zurich: Stadt Zürich, Blockmodell, CC0.
+- Basel: Federal Office of Topography swisstopo, swissBUILDINGS3D 3.0 Beta (terms of use for free
+  geodata and geoservices, OGD).
 - Austin: City of Austin, Building Footprints 2013 (licence not stated by
   the publisher).
 - Los Angeles: City of Los Angeles, LARIAC4 Building Footprints (licence not
@@ -661,6 +663,10 @@ none, this says so rather than guessing.
   open licence); dissolved into one.
 - Vancouver: City of Vancouver, City boundary. Contains information licensed
   under the Open Government Licence – Vancouver.
+- Vaughan, for its heights row: The Regional Municipality of York, Municipal Boundaries, Open
+  Government Licence – York Region.
+- Edmonton, for its heights row: City of Edmonton, City of Edmonton – Corporate Boundary. Contains
+  information licensed under the Open Government Licence – City of Edmonton.
 - Adelaide (the City of Adelaide): Government of South Australia, Local
   Government Areas (Location SA, CC BY 3.0 AU).
 - Yarra: Based on Australian Bureau of Statistics data, Local Government

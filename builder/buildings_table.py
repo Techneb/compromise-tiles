@@ -5,12 +5,15 @@ from builder.shapes import combined, difference, footprints, from_floors, number
 from builder.formats import geopackage, shapefile
 from builder.extract import osm_buildings
 from builder.apis import arcgis, in_bbox, intersects, opendatasoft, socrata, wfs
-from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, estonia_lod1_buildings, gipuzkoa, hamburg, hessen_lod2, lod1_archive, plateau
+from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, estonia_lod1_buildings, gipuzkoa, hamburg, hessen_lod2, lod1_archive, plateau, swissbuildings3d
 from builder.buildings_vector import mississauga, PALERMO_CTC
 from builder.overture import overture_heights
 from builder.open_buildings import open_buildings
 from builder.buildings_measured import auckland, austria, beer_sheva, belfast, czechia, flanders, florence, lidar, naples, scotland, seattle, virginia_beach, wales, washington_dc, yarra
 from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_BURNABY, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_QC_PARTIE_NO, NRCAN_QUEBEC, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
+
+SWISSBUILDINGS3D = ("https://data.geo.admin.ch/ch.swisstopo.swissbuildings3d_3_0/swissbuildings3d_3_0_{0}_{1}/"
+                    "swissbuildings3d_3_0_{0}_{1}_2056_5728.citygml.zip")
 
 def building_row(name, lat, lon, fetch, osm_on_error=False, boundary=None, combine=None, credit=None):
     """`credit`: the name sources/ gives the row's heights, when not the city's (a shared source such as Overture's)."""
@@ -278,6 +281,14 @@ CITY_BUILDINGS = [
         "https://www.ogd.stadt-zuerich.ch/wfs/geoportal/Bauten___Blockmodell", {"VERSION": "1.1.0",
         "TYPENAME": "bauten_blockmodell_2d", "MAXFEATURES": "5000", "OUTPUTFORMAT": "application/vnd.geo+json",
         "SRSNAME": "EPSG:4326", "PROPERTYNAME": "geometry,h_rel_mean_boden"}, r), lambda p: p.get("h_rel_mean_boden"))),
+    # Basel (2026-12-14): swisstopo's swissBUILDINGS3D 3.0 Beta (swissbuildings3d), the six sheet quarters over the city,
+    # each the newest year with a CityGML file (2024, else 2021). The STAC collection's licence field reads "proprietary";
+    # swisstopo's terms are open use with the source named: credited under that stricter reading. Held to the
+    # municipality (basel.geojson): Riehen, Bettingen and the French and German sides stay OSM.
+    building_row("Basel", (47.5193, 47.5899), (7.5547, 7.6341), boundary=boundary("basel"), fetch=swissbuildings3d([
+        SWISSBUILDINGS3D.format(year, sheet) for year, sheet in (
+            ("2024", "1047-34"), ("2024", "1047-43"), ("2024", "1067-12"), ("2024", "1067-21"),
+            ("2021", "1047-32"), ("2021", "1047-41"))])),
     # max_height is feet (2013 capture).
     building_row("Austin", (30.10, 30.52), (-97.94, -97.56), socrata_buildings(
         "data.austintexas.gov", "3qcc-8uhz", "the_geom", "max_height", lambda h: h * 0.3048 if h else None)),

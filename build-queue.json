@@ -27,6 +27,11 @@
    "name": "retry-sources-5",
    "layers": "sources",
    "only": "Agioi Anargyroi-Kamatero,Zurich,Sainte-Foy-lès-Lyon,Sacramento,Fresno"
+  },
+  {
+   "name": "basel-heights",
+   "layers": "buildings",
+   "only": "Basel"
   }
  ],
  "held": [

@@ -76,6 +76,16 @@ def _krovak():
     import pyproj
     return pyproj.Transformer.from_pipeline(KROVAK)
 
+@functools.cache
+def _lv95():
+    import pyproj
+    return pyproj.Transformer.from_crs("EPSG:2056", "EPSG:4326", always_xy=True)
+
+def lv95_to_wgs84(easting, northing):
+    """CH1903+ / LV95 (EPSG:2056, swisstopo's grid) → WGS84 (lat, lon), through pyproj (installed for a buildings run)."""
+    lon, lat = _lv95().transform(easting, northing)
+    return lat, lon
+
 def wgs84_to_krovak(lat, lon):
     """WGS84 → S-JTSK / Krovak East North (east, north), both negative over Czechia."""
     return _krovak().transform(lon, lat)
