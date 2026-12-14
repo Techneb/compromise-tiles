@@ -123,6 +123,22 @@ built = citygml_buildings(gml)
 assert [b["height"] for b in built] == [8.9, 15.0] and len(built[0]["outline"]) == 7
 assert [b.get("guessed") for b in built] == [None, True]
 assert abs(built[0]["outline"][0]["latitude"] - 51.2251) < 0.0001 and abs(built[0]["outline"][0]["longitude"] - 6.7750) < 0.001
+# swisstopo's swissBUILDINGS3D (Basel, a real building's ground ring, trimmed): LV95 positions; the ground surfaces are the
+# parent's own and the heights its parts' (no surfaces of their own): the parent takes the tallest part's, the parts add nothing.
+from builder.projections import lv95_to_wgs84
+lat, lon = lv95_to_wgs84(2611220.0, 1267520.0)   # Basel's Marktplatz
+assert abs(lat - 47.5582) < 0.001 and abs(lon - 7.5878) < 0.001, (lat, lon)
+swiss_ring = "2611220 1267520 255 2611230 1267520 255 2611230 1267530 255 2611220 1267530 255 2611220 1267520 255"
+swiss_part = lambda h: f"<bldg:consistsOfBuildingPart><bldg:BuildingPart><bldg:measuredHeight uom=\"meters\">{h}</bldg:measuredHeight></bldg:BuildingPart></bldg:consistsOfBuildingPart>"
+swiss = ('<core:CityModel xmlns:core="http://www.opengis.net/citygml/2.0" xmlns:bldg="http://www.opengis.net/citygml/building/2.0" '
+         'xmlns:gml="http://www.opengis.net/gml"><core:cityObjectMember><bldg:Building><bldg:boundedBy><bldg:GroundSurface>'
+         '<bldg:lod2MultiSurface><gml:MultiSurface srsName="EPSG:2056" srsDimension="3"><gml:surfaceMember><gml:Polygon><gml:exterior>'
+         f'<gml:LinearRing><gml:posList>{swiss_ring}</gml:posList></gml:LinearRing></gml:exterior></gml:Polygon></gml:surfaceMember>'
+         '</gml:MultiSurface></bldg:lod2MultiSurface></bldg:GroundSurface></bldg:boundedBy>'
+         + swiss_part(16.59) + swiss_part(20.08) + "</bldg:Building></core:cityObjectMember></core:CityModel>").encode()
+built = citygml_buildings(swiss, to_wgs84=lv95_to_wgs84)
+assert [b["height"] for b in built] == [20.1] and len(built[0]["outline"]) == 5 and not built[0].get("guessed"), built
+assert abs(built[0]["outline"][0]["latitude"] - 47.5582) < 0.001
 # The tiles a box touches, by their south-west corner in km (Bavaria: 2 km, even); a missing tile (404) is empty.
 asked = []
 def fake_get(url, data=None, parse=None, **k):

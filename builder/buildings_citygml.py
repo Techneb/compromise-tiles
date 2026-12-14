@@ -1,8 +1,8 @@
-"""Building feeds in CityGML and its relatives (Hamburg, Gipuzkoa, Espoo, Estonia, PLATEAU, Hesse)."""
+"""Building feeds in CityGML and its relatives (Hamburg, Gipuzkoa, Espoo, Estonia, PLATEAU, Hesse, swisstopo)."""
 import gzip, io, json, math, os, re, urllib.error, urllib.parse, urllib.request, xml.etree.ElementTree as ET, zipfile
 from builder.net import download, get, get_json, SourceError
 from builder.buildings_measured import kept
-from builder.projections import cs92_to_wgs84, GK25, lcc3301_to_wgs84, tm_to_wgs84, utm_to_wgs84, wgs84_to_tm, wgs84_to_utm
+from builder.projections import cs92_to_wgs84, GK25, lcc3301_to_wgs84, lv95_to_wgs84, tm_to_wgs84, utm_to_wgs84, wgs84_to_tm, wgs84_to_utm
 from builder.shapes import building, from_floors, number, triangles_outline, vertex
 
 def hamburg(rect):
@@ -85,17 +85,22 @@ def espoo(rect, cap=2000, depth=0):
         return [b for part in ((s, w, ms, me), (s, me, ms, e), (ms, w, n, me), (ms, me, n, e)) for b in espoo(part, cap, depth + 1)]
     return espoo_buildings(raw)
 
-def citygml_buildings(raw, zone=32):
-    """LoD2 CityGML in UTM (NRW's, Bavaria's): each Building's or BuildingPart's ground surface as an outline,
-    its measuredHeight (metres, ground to roof) as the height; a parent made only of parts gives none itself."""
+def citygml_buildings(raw, zone=32, to_wgs84=None):
+    """LoD2 CityGML in UTM (NRW's, Bavaria's), or any grid `to_wgs84` reads (swisstopo's LV95): each Building's or
+    BuildingPart's ground surface as an outline, its measuredHeight (metres, ground to roof) as the height; a parent
+    made only of parts gives none itself. `raw` is bytes or an open file (a sheet streamed out of its zip)."""
+    to_wgs84 = to_wgs84 or (lambda x, y: utm_to_wgs84(x, y, zone))
     out = []
-    for _, el in ET.iterparse(io.BytesIO(raw)):
+    for _, el in ET.iterparse(raw if hasattr(raw, "read") else io.BytesIO(raw)):
         if el.tag.rsplit("}", 1)[-1] != "Building": continue
-        for obj in [el] + el.findall(".//{*}BuildingPart"):
-            h = number(obj.findtext("{*}measuredHeight"))
+        parts = el.findall(".//{*}BuildingPart")
+        for obj in [el] + parts:
+            # A building whose ground surfaces are its own and whose heights are its parts' (swisstopo's) takes the tallest.
+            h = number(obj.findtext("{*}measuredHeight")) or (obj is el and max(
+                (number(p.findtext("{*}measuredHeight")) or 0 for p in parts), default=0)) or None
             for pos in obj.findall("{*}boundedBy/{*}GroundSurface//{*}exterior//{*}posList"):
                 v, d = [float(x) for x in pos.text.split()], int(pos.get("srsDimension") or 3)
-                ring = [vertex(*utm_to_wgs84(v[i], v[i + 1], zone)) for i in range(0, len(v) - d + 1, d)]
+                ring = [vertex(*to_wgs84(v[i], v[i + 1])) for i in range(0, len(v) - d + 1, d)]
                 if len(ring) >= 3: out.append(building(ring, h if h and h > 0 else None))
         el.clear()
     return out
@@ -264,6 +269,25 @@ def lod1_archive(url, reader=lod1_buildings):
             with zipfile.ZipFile(download(url, os.path.join("extracts", "citygml"), max_days=30)) as z:
                 _citygml[url] = [b for m in z.namelist() if m.lower().endswith(".gml") for b in reader(z.open(m))]
         return [b for b in _citygml[url] if any(s <= p["latitude"] <= n and w <= p["longitude"] <= e for p in b["outline"])]
+    return fetch
+
+# swisstopo's swissBUILDINGS3D 3.0 Beta (Basel, 2026-12-14): LoD2 CityGML in LV95 (EPSG:2056), one zip per quarter of
+# a 1:25,000 sheet (~130 MB, 1.3 GB of GML), from the STAC items of ch.swisstopo.swissbuildings3d_3_0. Each Building
+# has a GroundSurface and measuredHeight, metres from its ground point (GELAENDEPUNKT) to its roof's top (DACH_MAX).
+# Read with the standard library: the FileGDB and DWG downloads would need GDAL.
+def swissbuildings3d(urls):
+    """A fetch over swissBUILDINGS3D CityGML zips: each downloaded once a run (kept a month), streamed and parsed
+    whole on first use; the buildings with a vertex in the box."""
+    def fetch(rect):
+        s, w, n, e = rect
+        out = []
+        for url in urls:
+            if url not in _citygml:
+                with zipfile.ZipFile(download(url, os.path.join("extracts", "citygml", "swisstopo"), max_days=30)) as z:
+                    _citygml[url] = [b for m in z.namelist() if m.lower().endswith(".gml")
+                                     for b in citygml_buildings(z.open(m), to_wgs84=lv95_to_wgs84)]
+            out += [b for b in _citygml[url] if any(s <= p["latitude"] <= n and w <= p["longitude"] <= e for p in b["outline"])]
+        return out
     return fetch
 
 # MLIT's Project PLATEAU (3D都市モデル): CityGML 2.0 per city, one building file per 1 km mesh, listed by the

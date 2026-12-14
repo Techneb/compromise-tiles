@@ -1840,5 +1840,9 @@
  "permits/Lisbon": {
   "key": "19354,-4571",
   "picked": "2026-12-09"
+ },
+ "buildings/Basel": {
+  "key": "23779,3793",
+  "picked": "2026-12-14"
  }
 }
