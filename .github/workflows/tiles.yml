@@ -12,6 +12,8 @@
 # only for the cells near a venue or terrace (BUILDINGS.md); the weekly run builds those a new venue or terrace reaches, and,
 # dispatched with prune_buildings, deletes the buildings-v2/ tiles of the cells none reaches.
 name: Tiles
+# A queue dispatch (build_queue.py) is named after its entry, which is how the queue finds it again.
+run-name: ${{ inputs.label && format('Tiles · {0}', inputs.label) || 'Tiles' }}
 
 on:
   schedule:
@@ -37,6 +39,9 @@ on:
         description: "With terraces-v2: also delete the buildings-v2/ tiles of the cells no venue or terrace reaches (owner-approved; dry_run first)"
         type: boolean
         default: false
+      label:
+        description: "The build queue's entry name (build-queue.json), shown in the run's name; empty for a dispatch by hand"
+        default: ""
 
 # One run at a time, whatever the branch: the feed job merges into the published coverage.json and must not race another run.
 concurrency:
