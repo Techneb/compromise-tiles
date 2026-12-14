@@ -8,8 +8,8 @@ E = [{"name": "a", "layers": "buildings", "only": "X", "run": 1},
      {"name": "c", "layers": "sources", "only": ""}]
 
 
-def run(i, status="completed", conclusion="success", name=None):
-    return {"id": i, "status": status, "conclusion": conclusion, "display_title": q.title(name) if name else "Tiles"}
+def run(i, status="completed", conclusion="success", name=None, updated="2026-12-14T10:00:00Z"):
+    return {"id": i, "status": status, "conclusion": conclusion, "display_title": q.title(name) if name else "Tiles", "updated_at": updated}
 
 
 def test_next_skips_recorded_and_named_runs():
@@ -41,6 +41,15 @@ def test_states_and_summary():
     assert q.state(run(1, conclusion="failure")) == "failed"
     s = q.summary(E, [{"name": "h", "layers": "buildings", "only": "Z", "why": "server down"}], [run(1)])
     assert "| 1 | a | buildings | X | done |" in s and "| 3 | c | sources | every city | queued |" in s and "held: server down" in s
+
+
+def test_stalled_since():
+    now = q.parse("2026-12-14T11:30:00Z")
+    assert q.stalled_since(E, [run(1)], now) == "2026-12-14T10:00:00Z", "b waits and the last run ended 90 min ago"
+    assert q.stalled_since(E, [run(1, updated="2026-12-14T11:00:00Z")], now) is None, "30 min is not a stall"
+    assert q.stalled_since(E, [run(1), run(2, status="in_progress")], now) is None, "a run is building"
+    assert q.stalled_since(E, [run(1), run(2, name="b"), run(3, name="c")], now) is None, "nothing waits"
+    assert q.stalled_since(E, [], now) is None, "no run to date it from"
 
 
 def test_queue_file():

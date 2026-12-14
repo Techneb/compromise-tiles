@@ -1,13 +1,13 @@
-# Nightly events tiles (events.py): what is on over the next days, from Ticketmaster's Discovery API, for the
+# Events tiles (events.py): what is on over the next days, from Ticketmaster's Discovery API, for the
 # cities named in the repository variable EVENTS_CITIES (comma-separated names of cities.json; default Paris and London).
 # Secret: TICKETMASTER_KEY: without it the run says so and stops, green. The tile store's as tiles.yml.
 # The whole layer is rebuilt and synced with --delete, so an event gone from the API leaves the store within a day;
 # a failed request fails the build step and nothing is uploaded. Public repo, standard runner: no minutes are billed.
 name: Events
 
+# By hand only until the key exists (2026-12-14: a daily run without it did nothing); put back
+# `schedule: - cron: "23 3 * * *"` (daily 03:23 UTC) when TICKETMASTER_KEY is set.
 on:
-  schedule:
-    - cron: "23 3 * * *"   # daily 03:23 UTC
   workflow_dispatch:
 
 concurrency:

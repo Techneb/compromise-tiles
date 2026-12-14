@@ -179,6 +179,8 @@ jobs:
   build:
     needs: [plan, remote]
     if: ${{ !inputs.repo_tiles && needs.plan.outputs.cities != '[]' }}
+    # A failed city does not turn the run red by itself: the verdict job decides (build_verdict.py).
+    continue-on-error: true
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     strategy:
@@ -391,6 +393,7 @@ jobs:
     name: build (${{ matrix.city }})
     needs: [plan, remote]
     if: ${{ !inputs.repo_tiles && needs.plan.outputs.cities_b != '[]' }}
+    continue-on-error: true   # as build: the verdict job decides
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     strategy:
@@ -499,3 +502,21 @@ jobs:
             --previous "https://tiles.alephb.uk/stats.json" --run "${{ github.run_id }}" --repo "${{ github.repository }}" --write stats.json
           aws s3 cp stats.json "s3://${{ secrets.R2_BUCKET }}/stats.json" --only-show-errors --endpoint-url "$ENDPOINT" \
             --content-type application/json --cache-control "public, max-age=300"
+
+  # The run's colour (build_verdict.py): green while failed cities stay within 5 % of the weekly run's cities (none on a
+  # dispatch, so the queue's retry rule holds), red above it or when a store step or the feed failed. Lists them in the summary.
+  verdict:
+    needs: [plan, build, build_b, feed]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.cities != '[]' && !inputs.repo_tiles }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          SHARE: ${{ github.event_name == 'schedule' && '0.05' || '0' }}
+        run: |
+          gh api --paginate "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}/jobs?per_page=100" \
+            --jq '.jobs[]' > jobs.jsonl
+          python3 build_verdict.py jobs.jsonl --share "$SHARE" | tee -a "$GITHUB_STEP_SUMMARY"
+          exit "${PIPESTATUS[0]}"

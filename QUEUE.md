@@ -11,6 +11,8 @@ replaces a queue a cloud session kept in its own container, whose restarts left 
   before the workflow existed. A failed run still counts as sent: queue a retry as a new entry
   (`retry-<what>`, only the cities that failed), with a name not used before.
 - It stops with an error, dispatching nothing, when `tiles/` in the store passes 8.5 GB (R2's free 10 GB).
+- Any error (that one, a refused request) opens the one issue titled "Build queue stalled", or comments on it while it
+  lasts; the next clean run closes it.
 - With every entry sent it does nothing. The job summary of each Queue run shows the whole queue, with each
   entry's state and run.
 - A held line waits, with its reason, until someone moves it into the entries.
