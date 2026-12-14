@@ -37,6 +37,11 @@
    "name": "retry-terrassa",
    "layers": "buildings,terraces-v2",
    "only": "Terrassa"
+  },
+  {
+   "name": "retry-zaragoza",
+   "layers": "buildings,terraces-v2",
+   "only": "Zaragoza"
   }
  ],
  "held": [
