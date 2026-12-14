@@ -74,7 +74,9 @@ def tiles_runs():
 
 
 def tiles_bytes():
-    with urllib.request.urlopen("https://tiles.alephb.uk/stats.json", timeout=60) as f:
+    # Cloudflare answers Python's default user agent with a 403 (2026-12-14).
+    req = urllib.request.Request("https://tiles.alephb.uk/stats.json", headers={"User-Agent": "compromise-tiles-queue/1.0"})
+    with urllib.request.urlopen(req, timeout=60) as f:
         d = json.load(f)
     return d["bytes"] - d["other"]["bytes"]
 
