@@ -32,6 +32,11 @@
    "name": "basel-heights",
    "layers": "buildings",
    "only": "Basel"
+  },
+  {
+   "name": "retry-terrassa",
+   "layers": "buildings,terraces-v2",
+   "only": "Terrassa"
   }
  ],
  "held": [
