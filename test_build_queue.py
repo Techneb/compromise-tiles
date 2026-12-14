@@ -18,6 +18,12 @@ def test_next_skips_recorded_and_named_runs():
     assert q.next_entry(E, [run(1), run(2, name="b"), run(3, name="c")]) is None
 
 
+def test_an_entry_whose_run_aged_out_is_not_sent_again():
+    # b's run is older than the runs read, but c's is there: b was sent before c.
+    assert q.next_entry(E, [run(3, name="c")]) is None
+    assert "sent (run older" in q.summary(E, [], [run(3, name="c")])
+
+
 def test_a_failed_run_still_counts_as_dispatched():
     assert q.next_entry(E, [run(2, conclusion="failure", name="b")])["name"] == "c"
 

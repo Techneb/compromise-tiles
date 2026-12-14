@@ -25,9 +25,16 @@ def run_of(entry, runs):
     return next((r for r in runs if r.get("display_title") == title(entry["name"])), None)
 
 
+def sent_upto(entries, runs):
+    """How many entries were sent: through the last one with a run. Entries go out in order, so an earlier entry whose
+    run fell out of the 100 runs read (about three weeks) still counts as sent and is never dispatched twice."""
+    return max((i + 1 for i, e in enumerate(entries) if run_of(e, runs)), default=0)
+
+
 def next_entry(entries, runs):
-    """The first entry with no run yet, or None when the queue is empty."""
-    return next((e for e in entries if run_of(e, runs) is None), None)
+    """The first entry after the last one sent, or None when the queue is empty."""
+    i = sent_upto(entries, runs)
+    return entries[i] if i < len(entries) else None
 
 
 def slot_free(runs):
@@ -47,10 +54,12 @@ def state(run):
 def summary(entries, held, runs):
     """The queue as a markdown table, for the job summary (this replaces the queue page that a cloud session kept)."""
     lines = ["| # | Entry | Layers | Cities | State | Run |", "|---|---|---|---|---|---|"]
+    sent = sent_upto(entries, runs)
     for i, e in enumerate(entries, 1):
         r = run_of(e, runs)
         link = f"[{r['id']}](https://github.com/{REPO}/actions/runs/{r['id']})" if r else ""
-        lines.append(f"| {i} | {e['name']} | {e['layers']} | {e['only'] or 'every city'} | {state(r)} | {link} |")
+        st = state(r) if r or i > sent else "sent (run older than the last 100)"
+        lines.append(f"| {i} | {e['name']} | {e['layers']} | {e['only'] or 'every city'} | {st} | {link} |")
     for h in held:
         lines.append(f"| held | {h['name']} | {h['layers']} | {h['only']} | held: {h['why']} | |")
     return "\n".join(lines) + "\n"
