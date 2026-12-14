@@ -4,7 +4,7 @@ Tile builds that would not fit one dispatch, or that wait on each other, go thro
 replaces a queue a cloud session kept in its own container, whose restarts left it idle.
 
 - `build-queue.json` holds the entries, in order. Each one is a Tiles dispatch: `layers` and `only`, as typed by hand.
-- `.github/workflows/queue.yml` runs `build_queue.py` after every Tiles run, every 30 minutes, and by hand. If no Tiles
+- `.github/workflows/queue.yml` runs `build_queue.py` after every Tiles run (tiles.yml's last job, `queue`, dispatches it: GitHub starts no `workflow_run` from a run the queue itself dispatched), every 30 minutes, and by hand. If no Tiles
   run is waiting, it dispatches the first entry that has no run yet, named `Tiles · <entry>` (tiles.yml's `label`
   input). `tiles.yml`'s concurrency keeps one run building and one waiting, and a new dispatch would cancel the one waiting.
 - The queue knows an entry was sent by that run name, or by the `run` id written beside the entries dispatched by hand

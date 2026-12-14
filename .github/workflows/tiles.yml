@@ -520,3 +520,17 @@ jobs:
             --jq '.jobs[]' > jobs.jsonl
           python3 build_verdict.py jobs.jsonl --share "$SHARE" | tee -a "$GITHUB_STEP_SUMMARY"
           exit "${PIPESTATUS[0]}"
+
+  # Wakes the queue (queue.yml) when this run ends. Its workflow_run trigger never fires for a run the queue dispatched:
+  # GitHub starts no workflow_run from a run created with GITHUB_TOKEN, but it does start a workflow_dispatch (2026-12-14).
+  queue:
+    needs: [plan, verdict]
+    if: ${{ always() && !inputs.dry_run }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run queue.yml --repo "${{ github.repository }}"
