@@ -2255,5 +2255,43 @@
   "key": "24212,-61683",
   "picked": "2026-12-16",
   "skip": "wired 2026-12-16, before its permits run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Linz": {
+  "key": "24152,7143",
+  "picked": "2026-12-16",
+  "combine": true
+ },
+ "buildings/Salzburg": {
+  "key": "23899,6523",
+  "picked": "2026-12-16",
+  "combine": true
+ },
+ "buildings/Innsbruck": {
+  "key": "23634,5696",
+  "picked": "2026-12-16",
+  "combine": true
+ },
+ "buildings/Venice": {
+  "key": "22717,6169",
+  "picked": "2026-12-16",
+  "combine": true
+ },
+ "buildings/Verona": {
+  "key": "22719,5497",
+  "picked": "2026-12-16",
+  "combine": true
+ },
+ "buildings/Padua": {
+  "key": "22703,5937",
+  "picked": "2026-12-16",
+  "combine": true
+ },
+ "buildings/Trieste": {
+  "key": "22825,6884",
+  "picked": "2026-12-16"
+ },
+ "buildings/Granada": {
+  "key": "18588,-1799",
+  "picked": "2026-12-16"
  }
 }

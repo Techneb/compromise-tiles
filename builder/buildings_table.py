@@ -68,6 +68,14 @@ def sitr_dbtrs(cap=None):
 
 palermo_ring = sitr_dbtrs(45)   # the comuni beside Palermo (2026-12-12): over 45 m is the flagged guess
 
+# Regione Friuli Venezia Giulia's CTRN 1:5000 buildings, 2nd edition (CC BY 4.0), one WFS layer per IGM 1:50,000 sheet:
+# ALTEZZA, eaves above the foot (QUOTA_GRONDA − QUOTA_PIEDE), metres; 0 the flagged guess.
+FVG_EDIFICI = "https://serviziogc.regione.fvg.it/geoserver/EDIFICI/wfs"
+
+def fvg_ctrn(sheet):
+    return lambda r: footprints(wfs(FVG_EDIFICI, {"TYPENAMES": f"EDIFICI:EDIFICATO_CTRN_ED2_{sheet}", "OUTPUTFORMAT": "application/json",
+                                                  "SRSNAME": "urn:ogc:def:crs:EPSG::4326"}, r), lambda p: number(p.get("ALTEZZA")))
+
 def point_cloud(name, *args):
     """A fetch from buildings_points (lidar point clouds), imported when a cell first asks: numpy, laspy and lazrs are in
     requirements.txt, which a run without such a row does not need. `source` names it, for the tests."""
@@ -269,6 +277,7 @@ CITY_BUILDINGS = [
     building_row("Murcia", (37.7159, 38.1179), (-1.3855, -0.8509), catastro),   # the whole municipality's box (2026-10-25)
     building_row("Alicante", (38.2742, 38.5371), (-0.6567, -0.375), catastro),   # the whole municipality's box (2026-10-11)
     building_row("Córdoba", (37.6658, 38.0315), (-4.9986, -4.3514), catastro),   # the whole municipality's box (2026-10-25)
+    building_row("Granada", (37.1367, 37.2251), (-3.7004, -3.4963), boundary=boundary("granada"), fetch=catastro),   # whole (2026-12-16)
     building_row("Valladolid", (41.5231, 41.8156), (-4.9282, -4.6308), catastro),
     building_row("Vigo", (42.1324, 42.2647), (-8.9183, -8.627), boundary=boundary("vigo"), fetch=catastro),
     building_row("Gijón", (43.4415, 43.5868), (-5.8214, -5.5628), catastro),
@@ -878,6 +887,15 @@ CITY_BUILDINGS = [
     # municipality, Statistik Austria's Gemeinden 2026-01-01 (CC BY 4.0), simplified to 5 m ("-statistik": cities.json
     # holds OSM's).
     building_row("Graz", (47.0119, 47.1345), (15.3497, 15.5342), boundary=boundary("graz-statistik"), combine="metres", fetch=austria),
+    # 2026-12-16 (owner): Linz, Salzburg and Innsbruck, each tiled whole on Graz's BEV heights (the national composite
+    # covers all three), held to its municipality, Statistik Austria's Gemeinden 2026-01-01 (CC BY 4.0), simplified to 5 m.
+    building_row("Linz", (48.2113, 48.3787), (14.2457, 14.4093), boundary=boundary("linz"), combine="metres", fetch=austria),
+    building_row("Salzburg", (47.7512, 47.8544), (12.9856, 13.1276), boundary=boundary("salzburg"), combine="metres", fetch=austria),
+    building_row("Innsbruck", (47.2107, 47.3602), (11.3016, 11.456), boundary=boundary("innsbruck"), combine="metres", fetch=austria),
+    # Trieste (2026-12-16): Regione Friuli Venezia Giulia's CTRN 1:5000 buildings, 2nd edition (flown 2003; CC BY 4.0),
+    # sheet 110, which holds the whole comune: ALTEZZA, eaves above the foot, metres (Piazza Unità's palaces read up to
+    # 46 m). Held to the comune (ISTAT, Confini delle unità amministrative a fini statistici al 1° gennaio 2025, CC BY 4.0).
+    building_row("Trieste", (45.6068, 45.7462), (13.6683, 13.8984), boundary=boundary("trieste"), fetch=fvg_ctrn("110")),
     # Auckland (2026-12-07): LINZ's Auckland Part 1 and Part 2 LiDAR 1m DSM minus DEM (2024, CC BY 4.0), read by range
     # from the nz-elevation bucket's 1:10k COGs, on OSM's footprints; the Sky Tower reads 298.0 m (328 m to its tip),
     # the PwC Tower 157.4 m (180 m). Held to the tiled city (auckland.geojson, LINZ's NZ Suburbs and Localities).
@@ -1041,6 +1059,13 @@ CITY_BUILDINGS = [
     # Wollongong (2026-12-16, owner): 46 % of a 1 km box at its centre (Microsoft's), held to its built-up area (ABS Urban
     # Centre Wollongong in the City of Wollongong, ASGS 2021). Hobart's 21 % stays OSM's.
     estimated_row("Wollongong", (-34.553, -34.2513), (150.7439, 150.9739), boundary=boundary("wollongong")),
+    # 2026-12-16 (owner): Venice, Verona and Padua, each tiled whole, on Overture's estimates: the Regione del Veneto's
+    # buildings (Edifici del Veneto, the WFS of idt2-geoserver.regione.veneto.it) did not answer on 2026-12-16 (port 443
+    # closed). Venice is the whole comune, its lagoon included: a cell with no venue gets no building tile. Each held to
+    # its comune (ISTAT, Confini delle unità amministrative a fini statistici al 1° gennaio 2025, CC BY 4.0).
+    estimated_row("Venice", (45.2311, 45.578), (12.1668, 12.5967), boundary=boundary("venice")),
+    estimated_row("Verona", (45.3494, 45.5418), (10.8767, 11.1239), boundary=boundary("verona")),
+    estimated_row("Padua", (45.34, 45.4576), (11.8054, 11.9761), boundary=boundary("padua")),
     # Wired 2026-12-07: Google's Open Buildings 2.5D Temporal (google_row) for the grade-C cities where Overture gives no
     # height from a source other than OSM and Google's raster covers the city. Each reads a height for at least 40 % of
     # OSM's footprints in a 1 km box at its centre (2023 rasters): Panama City, San Luis Potosí, Toluca, Cancún 100 %;
