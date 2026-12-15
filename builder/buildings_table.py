@@ -1,23 +1,25 @@
 """CITY_BUILDINGS: one row per city height feed, and which feed a cell takes."""
 import re
 from builder.cells import boundary, in_feed, in_france
-from builder.shapes import combined, difference, footprints, from_floors, number
+from builder.shapes import combined, difference, footprints, from_floors, number, with_added
 from builder.formats import geopackage, shapefile
 from builder.extract import osm_buildings
 from builder.apis import arcgis, in_bbox, intersects, opendatasoft, socrata, wfs
 from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, estonia_lod1_buildings, gipuzkoa, hamburg, hessen_lod2, lod1_archive, plateau, swissbuildings3d
 from builder.buildings_vector import mississauga, PALERMO_CTC
-from builder.overture import overture_heights
-from builder.open_buildings import open_buildings
-from builder.buildings_measured import auckland, austria, beer_sheva, belfast, czechia, flanders, florence, gwr, lidar, naples, scotland, seattle, virginia_beach, wales, washington_dc, yarra
+from builder.overture import overture_footprints, overture_heights
+from builder.open_buildings import gob_height, open_buildings
+from builder.buildings_measured import on_osm, osm_footprints, auckland, austria, beer_sheva, belfast, czechia, flanders, florence, gwr, lidar, naples, scotland, seattle, virginia_beach, wales, washington_dc, yarra
 from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_BURNABY, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_QC_PARTIE_NO, NRCAN_QUEBEC, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
 
 SWISSBUILDINGS3D = ("https://data.geo.admin.ch/ch.swisstopo.swissbuildings3d_3_0/swissbuildings3d_3_0_{0}_{1}/"
                     "swissbuildings3d_3_0_{0}_{1}_2056_5728.citygml.zip")
 
-def building_row(name, lat, lon, fetch, osm_on_error=False, boundary=None, combine=None, credit=None):
-    """`credit`: the name sources/ gives the row's heights, when not the city's (a shared source such as Overture's)."""
-    return dict(city=name, lat=lat, lon=lon, fetch=fetch, osm_on_error=osm_on_error, boundary=boundary, combine=combine, credit=credit)
+def building_row(name, lat, lon, fetch, osm_on_error=False, boundary=None, combine=None, credit=None, footprints=None):
+    """`credit`: the name sources/ gives the row's heights, when not the city's (a shared source such as Overture's).
+    `footprints`: a combine row's footprints when not OSM's alone (osm_and_overture)."""
+    return dict(city=name, lat=lat, lon=lon, fetch=fetch, osm_on_error=osm_on_error, boundary=boundary, combine=combine, credit=credit,
+                footprints=footprints)
 
 # Santa Clara County's 2020 lidar footprints (county-wide, no licence stated): Building_H is feet above
 # ground (houses 10–30, San Jose City Hall 285.6).
@@ -80,6 +82,17 @@ def google_row(name, lat, lon, boundary=None):
     OSM's footprints, "floors" as estimated_row's: a mapper's `height` and `building:levels` stay, the raster fills
     only what OSM leaves to the 15 m guess. The tiles credit "GoogleOpenBuildings+OSM"."""
     return building_row(name, lat, lon, open_buildings, boundary=boundary, combine="floors", credit="GoogleOpenBuildings")
+
+def osm_and_overture(rect):
+    """OSM's footprints, and Overture's machine-learned ones where OSM draws none (with_added)."""
+    return with_added(osm_footprints(rect), overture_footprints(rect))
+
+def footprints_row(name, lat, lon, boundary=None):
+    """google_row's where OSM draws too few footprints (2026-12-15; the app offers the filter from 20 in a cell): the
+    raster read on OSM's footprints and on Overture's (osm_and_overture). A cell holding Overture's names
+    "OvertureFootprints" in sources/ (combined_name)."""
+    return building_row(name, lat, lon, on_osm(gob_height, osm_and_overture), boundary=boundary, combine="floors",
+                        credit="GoogleOpenBuildings", footprints=osm_and_overture)
 
 CITY_BUILDINGS = [
     building_row("Melbourne", (-37.8507, -37.7755), (144.897, 144.9913), boundary=boundary("melbourne"), fetch=lambda r: footprints(opendatasoft(
@@ -901,7 +914,12 @@ CITY_BUILDINGS = [
     # outline and named for its own credit; before Zapopan's row, whose box overlaps theirs. Checked by cells: every
     # ~200 m cell of both outlines lies in the raster's UTM 13N files, and 16 sampled 1 km chunks hold data throughout.
     google_row("Guadalajara", (20.6037, 20.7527), (-103.4047, -103.2638), boundary=boundary("guadalajara")),
-    google_row("San Pedro Tlaquepaque", (20.5385, 20.6468), (-103.4578, -103.2393), boundary=boundary("san-pedro-tlaquepaque")),
+    footprints_row("San Pedro Tlaquepaque", (20.5385, 20.6468), (-103.4578, -103.2393), boundary=boundary("san-pedro-tlaquepaque")),
+    # 2026-12-15: OSM's footprints and Overture's (footprints_row): each tiled whole, each held to its outline.
+    footprints_row("Tonalá", (20.534, 20.7056), (-103.2868, -103.137), boundary=boundary("tonala")),
+    footprints_row("Ciudad Nezahualcoyotl", (19.3662, 19.4988), (-99.068, -98.9658), boundary=boundary("nezahualcoyotl")),
+    footprints_row("Naucalpan de Juárez", (19.412, 19.5368), (-99.4141, -99.2068), boundary=boundary("naucalpan")),
+    footprints_row("Santiago de Querétaro", (20.5235, 20.9285), (-100.5966, -100.3288), boundary=boundary("queretaro")),
     google_row("Zapopan", (20.5847, 20.833), (-103.558, -103.3162), boundary=boundary("zapopan")),
     google_row("Guatemala City", (14.591, 14.6493), (-90.5202, -90.5058)),
     google_row("Managua", (12.1208, 12.1633), (-86.2788, -86.2595)),
@@ -919,16 +937,17 @@ def building_source(cell):
     city = next((b for b in CITY_BUILDINGS if in_feed(b, cell.lat, cell.lon)), None)
     return city["city"] if city else "IGN" if in_france(cell.lat, cell.lon) else "OSM"
 
-FETCH_BUILDINGS = dict({b["city"]: (lambda r, b=b: combined(osm_buildings(r, True), b["fetch"](r), b["combine"] == "metres"))
+FETCH_BUILDINGS = dict({b["city"]: (lambda r, b=b: combined((b["footprints"] or osm_footprints)(r), b["fetch"](r), b["combine"] == "metres"))
                         if b["combine"] else b["fetch"]
                         for b in CITY_BUILDINGS}, IGN=ign_buildings, OSM=osm_buildings)
 COMBINE = {b["city"] for b in CITY_BUILDINGS if b["combine"]}
 CREDIT = {b["city"]: b["credit"] or b["city"] for b in CITY_BUILDINGS}
 
-def combined_name(source):
-    """What sources/ names a combine row's cell its heights reached: "<city>+OSM", or "<credit>+OSM" ("Overture+OSM",
-    "GoogleOpenBuildings+OSM")."""
-    return f"{CREDIT[source]}+OSM"
+def combined_name(source, heights=True, added=False):
+    """What sources/ names a combine row's cell: "<city>+OSM", or "<credit>+OSM" ("Overture+OSM",
+    "GoogleOpenBuildings+OSM") where the row's heights reached it, "OvertureFootprints" first where Overture's footprints
+    are in it (osm_and_overture); "OSM" where neither."""
+    return "+".join(["OvertureFootprints"] * added + [CREDIT[source]] * heights + ["OSM"])
 
 # The sources whose word on a cell is a survey's: every row but the estimated-height ones (a `credit`: Overture's,
 # Google's), and IGN. OSM alone is not. The one place that says so: sources/ carries it to the app as "survey".

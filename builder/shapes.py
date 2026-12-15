@@ -136,7 +136,29 @@ def footprints(features, height, guess=True):
             out.append(building(ring, h if h and h > 0 else None))
     return out
 
-COMBINE_GRID = 2000  # the city footprints' index in combined(): 1/2000°, ~50 m
+COMBINE_GRID = 2000  # the city footprints' index in combined() and with_added(): 1/2000°, ~50 m
+
+def centre(b): return (sum(p["latitude"] for p in b["outline"]) / len(b["outline"]),
+                       sum(p["longitude"] for p in b["outline"]) / len(b["outline"]))
+
+def ring(b): return {"type": "Polygon", "coordinates": [[[p["longitude"], p["latitude"]] for p in b["outline"]]]}
+
+def grid_keys(b):
+    """The COMBINE_GRID squares a building's box covers."""
+    lats, lons = [p["latitude"] for p in b["outline"]], [p["longitude"] for p in b["outline"]]
+    return [(y, x) for y in range(math.floor(min(lats) * COMBINE_GRID), math.floor(max(lats) * COMBINE_GRID) + 1)
+            for x in range(math.floor(min(lons) * COMBINE_GRID), math.floor(max(lons) * COMBINE_GRID) + 1)]
+
+def with_added(osm, more):
+    """OSM's footprints, then those of `more` (Overture's machine-learned outlines) that overlap none of OSM's, marked
+    "added": True. Overlap as combined() reads a match, either way round: one holds the other's centre."""
+    grid = {}
+    for b in osm:
+        for k in grid_keys(b): grid.setdefault(k, []).append((ring(b), centre(b)))
+    def overlaps(b):
+        mine, (lat, lon) = ring(b), centre(b)
+        return any(contains(r, lat, lon) or contains(mine, *c) for k in grid_keys(b) for r, c in grid.get(k, ()))
+    return osm + [dict(b, added=True) for b in more if not overlaps(b)]
 
 def combined(osm, city, metres=False):
     """OpenStreetMap's footprints (osm_buildings(rect, tagged=True)), each taking the height of the city
@@ -150,17 +172,11 @@ def combined(osm, city, metres=False):
     City footprints OSM lacks are not added: the two outlines of one building rarely agree, and one added
     beside the other would double it. A city footprint identical to OSM's (London's lidar, measured on
     OSM's own outlines) matches it whatever its shape: a courtyard block's centre lies outside it."""
-    def centre(b): return (sum(p["latitude"] for p in b["outline"]) / len(b["outline"]),
-                           sum(p["longitude"] for p in b["outline"]) / len(b["outline"]))
-    def ring(b): return {"type": "Polygon", "coordinates": [[[p["longitude"], p["latitude"]] for p in b["outline"]]]}
     def key(b): return tuple((p["latitude"], p["longitude"]) for p in b["outline"])
     same = {key(b): b for b in city}
     grid = {}
     for b in city:
-        lats, lons = [p["latitude"] for p in b["outline"]], [p["longitude"] for p in b["outline"]]
-        for y in range(math.floor(min(lats) * COMBINE_GRID), math.floor(max(lats) * COMBINE_GRID) + 1):
-            for x in range(math.floor(min(lons) * COMBINE_GRID), math.floor(max(lons) * COMBINE_GRID) + 1):
-                grid.setdefault((y, x), []).append((ring(b), centre(b), b))
+        for k in grid_keys(b): grid.setdefault(k, []).append((ring(b), centre(b), b))
     out = []
     for b in osm:
         lat, lon = centre(b)

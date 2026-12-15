@@ -355,7 +355,8 @@ none, this says so rather than guessing.
   credited as if attribution were required).
 - Kinshasa, Cairo, Kolkata, Mumbai, Bangalore, Delhi, Lima, Manila, Singapore,
   Ho Chi Minh City, Mexico City, San Luis Potosí, Puebla, Zapopan, Guadalajara,
-  San Pedro Tlaquepaque, Toluca, Mérida, Cancún, Xalapa de Enríquez, Mazatlán, Tijuana, Panama City, Guatemala City,
+  San Pedro Tlaquepaque, Tonalá, Ciudad Nezahualcóyotl, Naucalpan de Juárez, Santiago de Querétaro, Toluca, Mérida,
+  Cancún, Xalapa de Enríquez, Mazatlán, Tijuana, Panama City, Guatemala City,
   Managua, Tegucigalpa, Santo Domingo (estimated heights): Google, Open Buildings 2.5D
   Temporal Dataset (2023 rasters), offered under "the Creative Commons Attribution (CC
   BY-4.0) license" or "the Open Data Commons Open Database License (ODbL) v1.0 license", the
@@ -364,6 +365,13 @@ none, this says so rather than guessing.
   Agency." W. Sirko et al., High-Resolution Building and Road Detection from Sentinel-2,
   arXiv:2310.11622 (2023). Machine-learned estimates; heights on OpenStreetMap's footprints,
   only those OpenStreetMap does not give.
+- San Pedro Tlaquepaque, Tonalá, Ciudad Nezahualcóyotl, Naucalpan de Juárez, Santiago de
+  Querétaro (building footprints where OpenStreetMap has none): Overture Maps Foundation,
+  overturemaps.org, Overture Maps buildings (ODbL, the buildings theme's licence as Overture
+  states it). The footprints come from Google, Open Buildings (offered under CC BY 4.0 or
+  ODbL v1.0, credited here under both), and from Global ML Building Footprints, "Licensed by
+  Microsoft under the Open Database License" (Microsoft's own repository now states CDLA
+  Permissive 2.0, credited here under the stricter ODbL). Machine-learned outlines.
 - Graz: Bundesamt für Eich- und Vermessungswesen (BEV), ALS-DOM and ALS-DGM
   Höhenraster 1 m (Stichtag 15.09.2025), CC BY 4.0; heights on OpenStreetMap's
   footprints.

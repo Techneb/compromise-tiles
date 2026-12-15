@@ -257,7 +257,7 @@ def do_buildings(cells, out, failures, published=None, tiles=True):
                 groups.setdefault(next_source(source, c), []).append(c); continue
             name = source
             if source in COMBINE:  # "<city>+OSM" (or "<credit>+OSM") where the row gave a height, else OSM's alone
-                name = combined_name(source) if any(b.get("city") for b in items) else "OSM"
+                name = combined_name(source, any(b.get("city") for b in items), any(b.get("added") for b in items))
                 items = [{k: b[k] for k in ("outline", "height", "guessed", "floors") if k in b} for b in items]
             items = estimated(items, answer)
             if tiles: write(path(out, "buildings", c), items)

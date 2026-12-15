@@ -102,9 +102,11 @@ def raster_height(outline, project, size, chunk, origin=(0, 0)):
     h = (heights[lo] + (heights[min(lo + 1, len(heights) - 1)] - heights[lo]) * (rank - lo)) / 10
     return h if h >= 2 else None
 
-def on_osm(height):
-    """A combine row's fetch: OpenStreetMap's footprints, each with `height(outline)` where it reads one."""
-    return lambda rect: [building(b["outline"], h) for b in osm_buildings(rect, True) if (h := height(b["outline"])) is not None]
+def on_osm(height, base=None):
+    """A combine row's fetch: OpenStreetMap's footprints (or the row's own, `base`), each with `height(outline)` where it reads one."""
+    return lambda rect: [building(b["outline"], h) for b in (base or osm_footprints)(rect) if (h := height(b["outline"])) is not None]
+
+def osm_footprints(rect): return osm_buildings(rect, True)   # a combine row's footprints, with the tag that gave each height
 
 # The same composite as files (2026-12-11): on 2026-12-11 the WCS answered HTTP 429 to every GetCoverage, one small
 # window included, while DEFRA's survey download, on the same host, served the 2022 composite's 5 km squares (a zip
