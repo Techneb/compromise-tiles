@@ -104,6 +104,26 @@
    "layers": "buildings,terraces-v2",
    "only": "San Pedro Tlaquepaque,Tonalá,Ciudad Nezahualcoyotl,Naucalpan de Juárez,Santiago de Querétaro",
    "rebuild_before": "2026-12-16"
+  },
+  {
+   "name": "japan-kanto",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Yokohama,Kawasaki,Saitama"
+  },
+  {
+   "name": "japan-nagoya-kyoto-kobe",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Nagoya,Kyoto,Kobe"
+  },
+  {
+   "name": "japan-west",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Hiroshima,Fukuoka,Kitakyushu"
+  },
+  {
+   "name": "japan-north",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Sendai,Sapporo"
   }
  ],
  "held": [
