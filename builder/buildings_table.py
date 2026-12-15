@@ -5,7 +5,7 @@ from builder.shapes import combined, difference, footprints, from_floors, number
 from builder.formats import geopackage, shapefile
 from builder.extract import osm_buildings
 from builder.apis import arcgis, in_bbox, intersects, ogc_features, opendatasoft, socrata, wfs
-from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, estonia_lod1_buildings, gipuzkoa, hamburg, hessen_lod2, lod1_archive, plateau, swissbuildings3d
+from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, estonia_lod1_buildings, gipuzkoa, hamburg, hessen_lod2, lod1_archive, plateau, sh_lod2_url, swissbuildings3d
 from builder.buildings_vector import mississauga, PALERMO_CTC
 from builder.overture import overture_footprints, overture_heights
 from builder.open_buildings import gob_height, open_buildings
@@ -39,6 +39,14 @@ queensland = lambda r: footprints(arcgis(QLD_OUTLINES, r, ["bsm_max", "dtm_centr
 # Bavaria's LoD2, 2 km tiles (Nuremberg, Augsburg, Munich): download2, as download1 served the same files at ~5 KB/s on
 # 2026-11-25 (Augsburg stopped by the 290-minute cap), download2 at ~7 MB/s.
 BAVARIA_LOD2 = "https://download2.bayernwolke.de/a/lod2/citygml/{e}_{n}.gml"
+# NRW's statewide LoD2, 1 km tiles, and Baden-Württemberg's (LGL), 2 km zips at odd eastings, for the rows of 2026-12-16.
+NRW_LOD2 = "https://www.opengeodata.nrw.de/produkte/geobasis/3dg/lod2_gml/lod2_gml/LoD2_32_{e}_{n}_1_NW.gml"
+BW_LOD2 = "https://opengeodata.lgl-bw.de/data/lod2/LoD2_32_{e}_{n}_2_bw.zip"
+# Rhineland-Palatinate's LoD2 (LVermGeo RP, dl-de/by-2-0; 2026-12-16), 2 km GML tiles, as the GeoShop's tile download.
+RLP_LOD2 = "https://geobasis-rlp.de/data/geb3dlo/current/gml/LoD2_32_{e}_{n}_2_RP.gml"
+# Mecklenburg-Western Pomerania's LoD2 (LAiV M-V, CC BY 4.0; 2026-12-16), 2 km zipped tiles in UTM 33N, its ATOM feed's.
+MV_LOD2 = ("https://www.geodaten-mv.de/dienste/gebaeude_download?index=0&dataset=8397b554-5cb9-4274-8be8-c20490d9a6e8"
+           "&file=lod2_33_{e}_{n}_2_gml.zip")
 # The canton of Geneva's Bâtiments hors-sol (SITG): HAUTEUR, metres. Canton-wide: Geneva's row and its communes'.
 sitg_buildings = lambda r: footprints(arcgis(
     "https://vector.sitg.ge.ch/arcgis/rest/services/CAD_BATIMENT_HORSOL/FeatureServer/0", r, ["HAUTEUR"]),
@@ -616,6 +624,22 @@ CITY_BUILDINGS = [
     # that outline's. The Commerzbank Tower reads 261.8 m, the Messeturm 256.2 m.
     building_row("Frankfurt", (50.0153, 50.2272), (8.4727, 8.8005), boundary=boundary("frankfurt-stadt"), fetch=hessen_lod2(
         "3D-Daten/3D-Gebäudemodelle/3D-Gebäudemodelle LoD2/Kreisfreie Stadt Frankfurt")),
+    # 2026-12-16 (owner): fourteen German cities, each tiled whole and held to its outline (BKG's VG25, CC BY 4.0), on its
+    # state's LoD2: NRW's, Baden-Württemberg's, Hesse's and Bavaria's as above, Rhineland-Palatinate's, Schleswig-Holstein's
+    # and Mecklenburg-Western Pomerania's. Erfurt and Jena have no row: Thuringia's download sits behind a bot check.
+    building_row("Münster", (51.8402, 52.06), (7.4738, 7.7743), boundary=boundary("munster"), fetch=citygml_tiles(NRW_LOD2, 1)),
+    building_row("Aachen", (50.6621, 50.8573), (5.9749, 6.2181), boundary=boundary("aachen"), fetch=citygml_tiles(NRW_LOD2, 1)),
+    building_row("Freiburg", (47.9036, 48.071), (7.662, 7.9308), boundary=boundary("freiburg"), fetch=citygml_tiles(BW_LOD2, 2, odd_e=True)),
+    building_row("Heidelberg", (49.3519, 49.4597), (8.5732, 8.794), boundary=boundary("heidelberg"), fetch=citygml_tiles(BW_LOD2, 2, odd_e=True)),
+    building_row("Karlsruhe", (48.9403, 49.0913), (8.2774, 8.5417), boundary=boundary("karlsruhe"), fetch=citygml_tiles(BW_LOD2, 2, odd_e=True)),
+    building_row("Mainz", (49.8955, 50.0353), (8.1433, 8.3432), boundary=boundary("mainz"), fetch=citygml_tiles(RLP_LOD2, 2)),
+    building_row("Wiesbaden", (49.9932, 50.1518), (8.1105, 8.3862), boundary=boundary("wiesbaden"), fetch=hessen_lod2(
+        "3D-Daten/3D-Gebäudemodelle/3D-Gebäudemodelle LoD2/Kreisfreie Stadt Wiesbaden")),
+    building_row("Kiel", (54.2507, 54.4333), (10.0328, 10.2186), boundary=boundary("kiel"), fetch=citygml_tiles(sh_lod2_url, 1)),
+    building_row("Lübeck", (53.768, 53.994), (10.5541, 10.9686), boundary=boundary("lubeck"), fetch=citygml_tiles(sh_lod2_url, 1)),
+    building_row("Rostock", (54.0505, 54.2446), (11.9984, 12.2956), boundary=boundary("rostock"), fetch=citygml_tiles(MV_LOD2, 2, zone=33)),
+    building_row("Regensburg", (48.9667, 49.0764), (12.0291, 12.1916), boundary=boundary("regensburg"), fetch=citygml_tiles(BAVARIA_LOD2, 2)),
+    building_row("Würzburg", (49.7105, 49.8456), (9.8716, 10.0144), boundary=boundary("wurzburg"), fetch=citygml_tiles(BAVARIA_LOD2, 2)),
     # Brno's Výška budov (data.brno.cz, CC BY): vyska_komp, metres (228 of 236 at náměstí Svobody).
     building_row("Brno", (49.1098, 49.2944), (16.4279, 16.7279), boundary=boundary("brno"), fetch=lambda r: footprints(arcgis(
         "https://services6.arcgis.com/fUWVlHWZNxUvTUh8/arcgis/rest/services/V%C3%BD%C5%A1ka_budov/FeatureServer/0", r,
