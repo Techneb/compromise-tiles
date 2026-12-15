@@ -1846,5 +1846,30 @@
  "buildings/Basel": {
   "key": "23779,3793",
   "picked": "2026-12-14"
+ },
+ "buildings/Bern": {
+  "key": "23474,3725",
+  "picked": "2026-12-16"
+ },
+ "buildings/Lausanne": {
+  "key": "23260,3316",
+  "picked": "2026-12-16",
+  "combine": true
+ },
+ "buildings/Lucerne": {
+  "key": "23525,4153",
+  "picked": "2026-12-16"
+ },
+ "buildings/Lugano": {
+  "key": "23002,4476",
+  "picked": "2026-12-16"
+ },
+ "buildings/Winterthur": {
+  "key": "23749,4364",
+  "picked": "2026-12-16"
+ },
+ "buildings/St. Gallen": {
+  "key": "23712,4685",
+  "picked": "2026-12-16"
  }
 }

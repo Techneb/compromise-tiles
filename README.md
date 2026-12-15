@@ -291,8 +291,10 @@ none, this says so rather than guessing.
 - Vancouver: City of Vancouver, Building footprints 2009. Contains
   information licensed under the Open Government Licence – Vancouver.
 - Zurich: Stadt Zürich, Blockmodell, CC0.
-- Basel: Federal Office of Topography swisstopo, swissBUILDINGS3D 3.0 Beta (terms of use for free
-  geodata and geoservices, OGD).
+- Basel, Bern, Lucerne, Lugano, Winterthur, St. Gallen: Federal Office of Topography swisstopo, swissBUILDINGS3D
+  3.0 Beta (terms of use for free geodata and geoservices, OGD).
+- Lausanne: Bundesamt für Statistik (BFS), Eidg. Gebäude- und Wohnungsregister (free use, source must be
+  stated), with © OpenStreetMap contributors, ODbL.
 - Austin: City of Austin, Building Footprints 2013 (licence not stated by
   the publisher).
 - Los Angeles: City of Los Angeles, LARIAC4 Building Footprints (licence not
@@ -532,6 +534,8 @@ none, this says so rather than guessing.
   (Licence Ouverte 2.0) when the geo API does not answer.
 
 **City boundaries (`boundaries/`)**
+- Bern, Lausanne, Lucerne, Lugano, Winterthur, St. Gallen: Federal Office of Topography swisstopo,
+  swissBOUNDARIES3D (terms of use for free geodata and geoservices, OGD).
 - Paris (the city, `paris.geojson`): Ville de Paris, Arrondissements,
   Open Database License (ODbL); its 20 arrondissements dissolved into one.
 - Rouen: Métropole Rouen Normandie, Cadastre – Communes (the DGFiP cadastre;
