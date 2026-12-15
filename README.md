@@ -880,9 +880,11 @@ none, this says so rather than guessing.
   Orlando, Houston, San Salvador:
   © OpenStreetMap contributors, ODbL (each municipality's
   administrative boundary).
-- Aarhus, Odense, Aalborg, Tampere, Turku, Oulu, Bergen, Trondheim, Tartu: © OpenStreetMap
+- Aarhus, Odense, Aalborg, Tampere, Turku, Bergen, Trondheim, Tartu: © OpenStreetMap
   contributors, ODbL (each municipality's administrative boundary, cut to land with the OSM land polygons from
   osmdata.openstreetmap.de, lakes of 1 km² or more left out).
+- Oulu (its built-up area): Tilastokeskus, Väestöruutuaineisto 1 km × 1 km 2025 (CC BY 4.0), the squares of 100
+  residents or more in clusters of 3 km² or more, within the municipality's OSM boundary cut to land as above.
 - Abu Gosh, Albireh, Azor, Bat Yam, Beit Sahur, Beitar Ilit, Bethlehem,
   Bnei Brak, Giv'at Ze'ev, Givat Shmuel, Givatayim, Har Adar, Kiryat Ono,
   Maale Adumim, Mevaseret Zion, Or Yehuda, Petah Tikva, Ramallah, Ramat

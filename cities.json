@@ -3679,12 +3679,12 @@
   {
     "city": "Oulu",
     "streets": true,
-    "district": "Oulu (whole municipality)",
+    "district": "Oulu (whole built-up area)",
     "box": [
-      64.8444,
-      24.9653,
-      65.5644,
-      26.7716
+      64.9244,
+      25.2836,
+      65.229,
+      25.8289
     ],
     "boundary": "boundaries/oulu.geojson"
   },

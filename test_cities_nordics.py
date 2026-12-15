@@ -32,7 +32,8 @@ for sibling in dict.fromkeys(s for *_, s, _, _ in NEW):
     assert names[first:first + len(group)] == group, names[first:first + len(group)]
 for city, _, slug, _, _, _ in NEW:
     e = entries[names.index(city)]
-    assert e == {"city": city, "streets": True, "district": f"{city} (whole municipality)", "box": e["box"],
+    whole = "whole built-up area" if city == "Oulu" else "whole municipality"   # Oulu: 3,006 km² of land, mostly forest
+    assert e == {"city": city, "streets": True, "district": f"{city} ({whole})", "box": e["box"],
                  "boundary": f"boundaries/{slug}.geojson"}, city
     assert shape(outline[city]).is_valid, city
     s, w, n, e_ = bounds(outline[city])
@@ -46,6 +47,9 @@ def holding(lat, lon):
             and e["box"][1] <= lon <= e["box"][3] and contains(outline[e["city"]], lat, lon)]
 for city, _, _, _, (lat, lon), _ in NEW:
     assert holding(lat, lon) == [city], (city, holding(lat, lon))
+import math
+oulu = shape(outline["Oulu"])
+assert 150 < oulu.area * 111.32 ** 2 * math.cos(math.radians(65.05)) < 250, "Oulu: its built-up area, not its 3,006 km² of land"
 print("ok (the Nordic entries and outlines)")
 
 counts = [json.loads(line.rstrip(",\n")) for line in open("counts-cities.json") if line.startswith("{")]
