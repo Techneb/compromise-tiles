@@ -363,7 +363,10 @@ jobs:
         timeout-minutes: 5
         run: |
           [ -d out ] || exit 0
-          python3 smoke.py "${{ github.run_id }}" $(find out -type f -name '*.json' | shuf -n 3)
+          # Fine cells only: a coarse tile (venues/, streets-main/, places/, boundaries/, transit/) is shared with the
+          # neighbours, each building it whole from its own extract, so the last upload wins and an earlier city's read
+          # differs (12 cities of the weekly run 49374711051, 2026-12-14: Strasbourg's, Tel Aviv's and Barcelona's rings).
+          python3 smoke.py "${{ github.run_id }}" $(find out -type f -name '*.json' | grep -vE '^out/(venues|streets-main|places|boundaries|transit)/' | shuf -n 3)
       # Red once what was built is up: more than 5 % of the city's cells failed (make_tiles.py exits 1),
       # or the time cap cut the build (124). A green job used to hide both (Gijón, Genoa, London, 2026-10-07).
       - name: Check the build is complete
