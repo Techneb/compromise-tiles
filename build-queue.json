@@ -67,6 +67,12 @@
    "name": "bangkok-estimated-heights",
    "layers": "buildings,terraces-v2",
    "only": "Bangkok"
+  },
+  {
+   "name": "rebuild-lidar-oakland-vegas-honolulu",
+   "layers": "buildings",
+   "only": "Oakland,Las Vegas,Honolulu",
+   "rebuild_before": "2026-12-15"
   }
  ],
  "held": [

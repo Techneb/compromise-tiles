@@ -81,6 +81,14 @@ def summary(entries, held, runs):
     return "\n".join(lines) + "\n"
 
 
+def dispatch_fields(entry):
+    """The dispatch's -f fields. `rebuild_before` (a date) re-cuts the stored buildings older than it: a source swap
+    (Oakland's lidar, 2026-12-15: 3,170 of 4,126 cells kept the old heights, skipped as already in the store)."""
+    fields = [f"inputs[layers]={entry['layers']}", f"inputs[only]={entry['only']}", f"inputs[label]={entry['name']}"]
+    if entry.get("rebuild_before"): fields.append(f"inputs[rebuild_before]={entry['rebuild_before']}")
+    return [x for f in fields for x in ("-f", f)]
+
+
 def gh(*args):
     return subprocess.check_output(["gh", "api", *args], text=True)
 
@@ -150,8 +158,7 @@ def step(dry_run, say, entries, held, runs):
         elif dry_run:
             say.append(f"Would dispatch {nxt['name']}: layers={nxt['layers']} only={nxt['only']}")
         else:
-            gh("-X", "POST", f"repos/{REPO}/actions/workflows/tiles.yml/dispatches", "-f", "ref=master",
-               "-f", f"inputs[layers]={nxt['layers']}", "-f", f"inputs[only]={nxt['only']}", "-f", f"inputs[label]={nxt['name']}")
+            gh("-X", "POST", f"repos/{REPO}/actions/workflows/tiles.yml/dispatches", "-f", "ref=master", *dispatch_fields(nxt))
             say.append(f"Dispatched {nxt['name']} (tiles/ {size} bytes).")
 
 
