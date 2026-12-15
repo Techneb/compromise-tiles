@@ -80,6 +80,13 @@
    "only": "Isola delle Femmine"
   },
   {
+   "name": "oakland-floors-fallback",
+   "layers": "buildings",
+   "only": "Oakland",
+   "rebuild_before": "2026-12-16",
+   "why": "The city's 2015 floors where the 3DEP lidar reads no height (tiles #318): 10 downtown districts had lost heights."
+  },
+  {
    "name": "nl-eight-north",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Groningen,Almere,Leiden,Arnhem"
