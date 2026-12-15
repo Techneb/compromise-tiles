@@ -340,4 +340,10 @@ PERMIT_CITIES = [
     row("Asheville", "", "gis.ashevillenc.gov/server/rest/services", "Permits/AccelaPermitsView/MapServer/2", "record_name", [],
         (35.4164, 35.6562), (-82.6705, -82.4603), shape="arcgis", oid="objectid", boundary=boundary("asheville"),
         filter="record_type = 'Outdoor Dining' AND record_status = 'Issued' AND date_opened >= DATE '2023-11-01'"),
+    # Victoria (2026-12-16): the City's Patio Area layer (its open-data MapServer; the City's Open Data Licence, credited
+    # under the stricter reading), the licensed patio, Build Back Victoria and parklet areas (107 polygons, each at its mean
+    # vertex; the three "Hub" areas left out). No venue name, so the door rule. The box is the city's.
+    row("Victoria", "", "maps.victoria.ca/server/rest/services", "OpenData/OpenData_City/MapServer/31", "", [],
+        (48.4029, 48.4505), (-123.3944, -123.3223), shape="arcgis", boundary=boundary("victoria-bc"),
+        filter="PatioAreaType IN ('Patio Licence', 'BBV Licence', 'Parklet')"),
 ]

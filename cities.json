@@ -11108,5 +11108,57 @@
       144.4483
     ],
     "boundary": "boundaries/geelong.geojson"
+  },
+  {
+    "city": "Victoria",
+    "streets": true,
+    "overture": true,
+    "district": "Victoria (whole city)",
+    "box": [
+      48.4029,
+      -123.3944,
+      48.4505,
+      -123.3223
+    ],
+    "boundary": "boundaries/victoria-bc.geojson"
+  },
+  {
+    "city": "Kitchener",
+    "streets": true,
+    "overture": true,
+    "district": "Kitchener (whole city)",
+    "box": [
+      43.3538,
+      -80.5741,
+      43.5068,
+      -80.3787
+    ],
+    "boundary": "boundaries/kitchener.geojson"
+  },
+  {
+    "city": "Athens (Georgia)",
+    "streets": true,
+    "overture": true,
+    "district": "Athens (Georgia) (whole city)",
+    "box": [
+      33.8479,
+      -83.5374,
+      34.0403,
+      -83.2408
+    ],
+    "boundary": "boundaries/athens-ga.geojson"
+  },
+  {
+    "city": "Ithaca",
+    "streets": true,
+    "overture": true,
+    "district": "Ithaca (whole city)",
+    "box": [
+      42.4183,
+      -76.527,
+      42.4649,
+      -76.4698
+    ],
+    "boundary": "boundaries/ithaca.geojson"
   }
 ]

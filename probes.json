@@ -2232,5 +2232,28 @@
   "key": "29190,13361",
   "picked": "2026-12-16",
   "skip": "wired 2026-12-16, before its permits run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Victoria": {
+  "key": "24214,-61682",
+  "picked": "2026-12-16"
+ },
+ "buildings/Kitchener": {
+  "key": "21725,-40246",
+  "picked": "2026-12-16"
+ },
+ "buildings/Athens (Georgia)": {
+  "key": "16979,-41687",
+  "picked": "2026-12-16",
+  "combine": true
+ },
+ "buildings/Ithaca": {
+  "key": "21219,-38248",
+  "picked": "2026-12-16",
+  "combine": true
+ },
+ "permits/Victoria": {
+  "key": "24212,-61683",
+  "picked": "2026-12-16",
+  "skip": "wired 2026-12-16, before its permits run: delete this entry and run check_data.py pick after it"
  }
 }

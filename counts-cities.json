@@ -980,5 +980,9 @@
 {"city": "Tauranga", "country": "New Zealand", "lat": -37.6845, "lon": 176.168},
 {"city": "Hobart", "country": "Australia", "lat": -42.8821, "lon": 147.3272},
 {"city": "Wollongong", "country": "Australia", "lat": -34.4248, "lon": 150.8931},
-{"city": "Geelong", "country": "Australia", "lat": -38.1499, "lon": 144.3617}
+{"city": "Geelong", "country": "Australia", "lat": -38.1499, "lon": 144.3617},
+{"city": "Victoria", "country": "Canada", "lat": 48.4284, "lon": -123.3656},
+{"city": "Kitchener", "country": "Canada", "lat": 43.4516, "lon": -80.4925},
+{"city": "Athens (Georgia)", "country": "United States", "lat": 33.9598, "lon": -83.3757},
+{"city": "Ithaca", "country": "United States", "lat": 42.439, "lon": -76.497}
 ]
