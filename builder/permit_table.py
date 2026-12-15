@@ -166,6 +166,11 @@ PERMIT_CITIES = [
     # holder's company, less its legal form, else the venue's at the permit's spot (match="trading"). The OID field is gid.
     row("Riga", "", "georiga.lv/server/rest/services", "Ara_kafejnicas_terases/MapServer/16", "nosaukums", [],
         (56.85, 57.09), (23.93, 24.33), shape="arcgis", oid="gid", clean="riga", match="trading"),
+    # Tartu (2026-12-16): Tartu Linnavalitsus's seasonal extensions (välikohvikud) fixed by contract, layer 1 of
+    # VA_valikohvik (CC BY 4.0, "viidata: Tartu Linnavalitsus"), polygons at their mean vertex, named; the ice-cream and
+    # kvass stalls (müügikoht) left out.
+    row("Tartu", "", "gis.tartulv.ee/arcgis/rest/services", "Linnavara/VA_valikohvik/FeatureServer/1", "Nimetus", [],
+        (58.332, 58.4587), (26.4571, 26.7981), shape="arcgis", filter="Nimetus NOT LIKE '%müügikoht%'"),
     # Opendatasoft (no licence stated): the latest permit's terrace drawing, at its centre point; the only
     # text is the drawing's file name (an address), so no name field — door rule only.
     # ArcGIS MapServer ext/URBANISMO/MapServer/34 on www.donostia.eus (© Donostiako Udala - Ayuntamiento de Donostia /

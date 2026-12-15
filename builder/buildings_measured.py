@@ -284,6 +284,25 @@ def czechia_height(outline):
 
 czechia = on_osm(czechia_height)
 
+# Norway (2026-12-16; Bergen, Trondheim): Kartverket's Nasjonal høydemodell, DOM (surface) less DTM (terrain)
+# at 1 m, from the national lidar, through its WCS 1.0.0 on UTM 32 (EPSG:25832, which holds both): no key, float32
+# GeoTIFF for any window. Geonorge's record: "Åpne data", no conditions; credited as CC BY 4.0 (its 10 m sibling's), the
+# stricter reading.
+NORWAY_WCS = ("https://wcs.geonorge.no/skwms1/wcs.hoyde-{0}-nhm-25832?service=WCS&version=1.0.0&request=GetCoverage"
+              "&coverage=nhm_{0}_topo_25832&crs=EPSG:25832&bbox={1},{2},{3},{4}&width={5}&height={6}&format=GeoTIFF")
+NORWAY_LAYERS = {"surface": "dom", "ground": "dtm"}
+NORWAY_CHUNK = 1000   # metres a side: 4 MB a layer
+_norway = {}
+
+def norway_tiff(kind, e0, n0, e1, n1):
+    return get(NORWAY_WCS.format(NORWAY_LAYERS[kind], e0, n0, e1, n1, e1 - e0, n1 - n0), parse=geotiff)
+
+def norway_height(outline):
+    chunk = surface_less_ground_chunk("Nasjonal høydemodell", norway_tiff, _norway, NORWAY_CHUNK, -9999)
+    return raster_height(outline, lambda lat, lon: wgs84_to_utm(lat, lon, 32), NORWAY_CHUNK, chunk)
+
+norway = on_osm(norway_height)
+
 # The Scottish Remote Sensing Portal's LiDAR for Scotland Phase V (2020–21, Open Government Licence v3): a DSM and a
 # DTM, 0.5 m, in 5 km GeoTIFFs on British National Grid (an OS 10 km square and its quarter, NT27SE), LZW in 256 px
 # tiles, on a public S3 bucket with no WCS: each chunk is read by HTTP range, one request a row of tiles. The grid

@@ -137,6 +137,7 @@ none, this says so rather than guessing.
   serveringstillstånd (outdoor serving), CC0 1.0.
 - Stockholm: Stockholms stad, Trafikkontoret, Markupplåtelse (uteservering),
   CC0 1.0.
+- Tartu: Tartu Linnavalitsus, hooajalised laiendused (välikohvikud), CC BY 4.0.
 - Washington DC: District Department of Transportation (DDOT), Annual Public
   Space Rental Permits, CC BY 4.0.
 - Boston: City of Boston, Outdoor Dining (Public, 2024) (licence not stated by
@@ -504,6 +505,12 @@ none, this says so rather than guessing.
   through GEO RĪGA (licence not stated by the publisher).
 - Espoo: City of Espoo, Espoon rakennukset (Helsinki Region Infoshare, CC BY 4.0).
 - Tallinn: Maa- ja Ruumiamet, Eesti 3D hoonete LoD1 (CC BY 4.0).
+- Tartu: Eesti topograafia andmekogu: Maa- ja Ruumiamet, ETAK buildings (CC BY 4.0).
+- Tampere: Tampereen kaupunki, rakennusten osat (CC BY 4.0).
+- Turku: Turun kaupunki, Rakennukset (licence not stated by the publisher).
+- Aarhus: Aarhus Kommune, geokodede BBR-bygninger (Open Data DK, CC BY 4.0).
+- Bergen, Trondheim: Kartverket, Nasjonal høydemodell (CC BY 4.0), with © OpenStreetMap
+  contributors, ODbL.
 - Christchurch: Christchurch City Council, Building (CC BY 4.0).
 - Wellington: Wellington City Council, Building Footprints (CC BY 4.0).
 - Catania, Bagheria, Carini, Misilmeri, Villabate, Ficarazzi, Capaci, Belmonte Mezzagno,
@@ -864,6 +871,9 @@ none, this says so rather than guessing.
   Orlando, Houston, San Salvador:
   © OpenStreetMap contributors, ODbL (each municipality's
   administrative boundary).
+- Aarhus, Odense, Aalborg, Tampere, Turku, Oulu, Bergen, Trondheim, Tartu: © OpenStreetMap
+  contributors, ODbL (each municipality's administrative boundary, cut to land with the OSM land polygons from
+  osmdata.openstreetmap.de, lakes of 1 km² or more left out).
 - Abu Gosh, Albireh, Azor, Bat Yam, Beit Sahur, Beitar Ilit, Bethlehem,
   Bnei Brak, Giv'at Ze'ev, Givat Shmuel, Givatayim, Har Adar, Kiryat Ono,
   Maale Adumim, Mevaseret Zion, Or Yehuda, Petah Tikva, Ramallah, Ramat

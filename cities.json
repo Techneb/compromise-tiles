@@ -421,6 +421,42 @@
     "boundary": "boundaries/gentofte.geojson"
   },
   {
+    "city": "Aarhus",
+    "streets": true,
+    "district": "Aarhus (whole municipality)",
+    "box": [
+      55.9957,
+      9.9485,
+      56.3305,
+      10.3891
+    ],
+    "boundary": "boundaries/aarhus.geojson"
+  },
+  {
+    "city": "Odense",
+    "streets": true,
+    "district": "Odense (whole municipality)",
+    "box": [
+      55.2881,
+      10.1758,
+      55.482,
+      10.5769
+    ],
+    "boundary": "boundaries/odense.geojson"
+  },
+  {
+    "city": "Aalborg",
+    "streets": true,
+    "district": "Aalborg (whole municipality)",
+    "box": [
+      56.811,
+      9.3907,
+      57.2306,
+      10.3894
+    ],
+    "boundary": "boundaries/aalborg.geojson"
+  },
+  {
     "city": "Geneva",
     "streets": true,
     "overture": true,
@@ -2049,6 +2085,30 @@
     "boundary": "boundaries/oslo.geojson"
   },
   {
+    "city": "Bergen",
+    "streets": true,
+    "district": "Bergen (whole municipality)",
+    "box": [
+      60.2035,
+      5.1705,
+      60.5269,
+      5.6868
+    ],
+    "boundary": "boundaries/bergen.geojson"
+  },
+  {
+    "city": "Trondheim",
+    "streets": true,
+    "district": "Trondheim (whole municipality)",
+    "box": [
+      63.1599,
+      10.0561,
+      63.4574,
+      10.7252
+    ],
+    "boundary": "boundaries/trondheim.geojson"
+  },
+  {
     "city": "Anglet",
     "streets": true,
     "district": "Anglet (whole commune)",
@@ -3471,6 +3531,42 @@
       25.1931
     ],
     "boundary": "boundaries/vantaa.geojson"
+  },
+  {
+    "city": "Tampere",
+    "streets": true,
+    "district": "Tampere (whole municipality)",
+    "box": [
+      61.4233,
+      23.5422,
+      61.8282,
+      24.1185
+    ],
+    "boundary": "boundaries/tampere.geojson"
+  },
+  {
+    "city": "Turku",
+    "streets": true,
+    "district": "Turku (whole municipality)",
+    "box": [
+      60.3349,
+      22.0716,
+      60.7373,
+      22.4582
+    ],
+    "boundary": "boundaries/turku.geojson"
+  },
+  {
+    "city": "Oulu",
+    "streets": true,
+    "district": "Oulu (whole municipality)",
+    "box": [
+      64.8444,
+      24.9653,
+      65.5644,
+      26.7716
+    ],
+    "boundary": "boundaries/oulu.geojson"
   },
   {
     "city": "Boston",
@@ -9146,6 +9242,18 @@
       24.9263
     ],
     "boundary": "boundaries/tallinn.geojson"
+  },
+  {
+    "city": "Tartu",
+    "streets": true,
+    "district": "Tartu (whole municipality)",
+    "box": [
+      58.332,
+      26.4571,
+      58.4587,
+      26.7981
+    ],
+    "boundary": "boundaries/tartu.geojson"
   },
   {
     "city": "Gda\u0144sk",
