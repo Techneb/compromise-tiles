@@ -1003,6 +1003,46 @@
   "key": "21531,70677",
   "picked": "2026-12-15"
  },
+ "buildings/Chiba": {
+  "key": "17803,70053",
+  "picked": "2026-12-16"
+ },
+ "buildings/Sagamihara": {
+  "key": "17785,69686",
+  "picked": "2026-12-16"
+ },
+ "buildings/Shizuoka": {
+  "key": "17487,69191",
+  "picked": "2026-12-16"
+ },
+ "buildings/Hamamatsu": {
+  "key": "17355,68863",
+  "picked": "2026-12-16"
+ },
+ "buildings/Niigata": {
+  "key": "18958,69518",
+  "picked": "2026-12-16"
+ },
+ "buildings/Kanazawa": {
+  "key": "18280,68328",
+  "picked": "2026-12-16"
+ },
+ "buildings/Okayama": {
+  "key": "17327,66959",
+  "picked": "2026-12-16"
+ },
+ "buildings/Matsuyama": {
+  "key": "16919,66382",
+  "picked": "2026-12-16"
+ },
+ "buildings/Utsunomiya": {
+  "key": "18277,69941",
+  "picked": "2026-12-16"
+ },
+ "buildings/Naha": {
+  "key": "13106,63839",
+  "picked": "2026-12-16"
+ },
  "buildings/Buenos Aires": {
   "key": "-17292,-29189",
   "picked": "2026-10-05",
