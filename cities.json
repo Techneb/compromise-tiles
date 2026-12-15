@@ -2632,24 +2632,24 @@
   {
     "city": "Shizuoka",
     "streets": true,
-    "district": "Shizuoka (whole municipality)",
+    "district": "Shizuoka (whole built-up area)",
     "box": [
-      34.8983,
-      138.0829,
-      35.646,
-      138.6359
+      34.9112,
+      138.3248,
+      35.1331,
+      138.6281
     ],
     "boundary": "boundaries/shizuoka.geojson"
   },
   {
     "city": "Hamamatsu",
     "streets": true,
-    "district": "Hamamatsu (whole municipality)",
+    "district": "Hamamatsu (whole built-up area)",
     "box": [
-      34.6466,
-      137.4869,
-      35.3045,
-      138.0588
+      34.6783,
+      137.5902,
+      34.8132,
+      137.8058
     ],
     "boundary": "boundaries/hamamatsu.geojson"
   },
