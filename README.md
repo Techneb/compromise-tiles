@@ -310,9 +310,6 @@ none, this says so rather than guessing.
 - Gold Coast, Logan City, Brisbane: © State of Queensland (Department of Natural
   Resources and Mines, Manufacturing, and Regional and Rural Development),
   Building outlines [generated], CC BY 4.0.
-- Bangkok: Bangkok Metropolitan Administration, City Planning and Urban
-  Development Department, CPUD Basemap 2568, buildings (อาคาร) (licence not stated
-  by the publisher).
 - Vaughan, Toronto, Montréal, Markham, Hamilton, London (Ontario), Winnipeg, Québec, Halifax, Ottawa, Burnaby, Laval: Natural Resources Canada, Automatically
   Extracted Buildings. Contains information licensed under the Open
   Government Licence – Canada.
@@ -345,7 +342,7 @@ none, this says so rather than guessing.
 - Dublin: Laefer, D. F., Abuwarda, S., Vo, A.-V., Truong-Hong, L., Gharibi, H.,
   Aerial Laser and Photogrammetry Survey of Dublin City, 2015, New York
   University (CC BY 4.0); heights on OpenStreetMap's footprints.
-- Canberra (estimated heights):
+- Canberra, Bangkok (estimated heights):
   Overture Maps Foundation, overturemaps.org, Overture Maps buildings (ODbL, the buildings
   theme's licence as Overture states it); heights on OpenStreetMap's footprints, only those
   OpenStreetMap does not give. The heights come from Global ML Building Footprints, "Licensed

@@ -808,12 +808,16 @@ CITY_BUILDINGS = [
     building_row("Logan City", (-27.8338, -27.5873), (152.9337, 153.2338), queensland, boundary=boundary("logan")),
     building_row("Brisbane", (-27.6603, -27.022), (152.6796, 153.4683), queensland, boundary=boundary("brisbane")),
     building_row("Gold Coast", (-28.1777, -27.7254), (153.1938, 153.552), queensland, boundary=boundary("gold-coast")),
-    # Bangkok (2026-12-08): the BMA's City Planning and Urban Development Department, CPUD Basemap 2568, อาคาร
-    # (buildings; no licence stated by the publisher, credited to it): its own footprints, BL_HEIGHT metres above
-    # ground. Only BL_HEIGHT is asked: the layer's other fields name residents and addresses. Mahanakhon 313.9 m (314 m).
-    building_row("Bangkok", (13.4933, 13.9552), (100.3278, 100.9386), boundary=boundary("bangkok"), fetch=lambda r: footprints(arcgis(
-        "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/5", r,
-        ["BL_HEIGHT"]), lambda p: number(p.get("BL_HEIGHT")))),
+    # Bangkok (2026-12-15): Overture's estimated heights (estimated_row, as Canberra's) while the BMA's server
+    # (cpudgiapp.bangkok.go.th) resets every connection, from GitHub and elsewhere, since 2026-12-08. Not Google's raster
+    # (owner, 2026-12-08: it reads Bangkok's towers low). The BMA's row returns when its server answers: the City Planning
+    # and Urban Development Department's CPUD Basemap 2568, อาคาร (buildings; no licence stated by the publisher, credited
+    # to it), its own footprints, BL_HEIGHT metres above ground, only BL_HEIGHT asked (the layer's other fields name
+    # residents and addresses), Mahanakhon 313.9 m (314 m):
+    #   building_row("Bangkok", (13.4933, 13.9552), (100.3278, 100.9386), boundary=boundary("bangkok"), fetch=lambda r: footprints(arcgis(
+    #       "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/5", r,
+    #       ["BL_HEIGHT"]), lambda p: number(p.get("BL_HEIGHT")))),
+    estimated_row("Bangkok", (13.4933, 13.9552), (100.3278, 100.9386), boundary=boundary("bangkok")),
     # Jakarta (2026-12-08, partial): Pemprov DKI Jakarta's Master Bangunan (no licence stated by the publisher, credited
     # to it), JMLLNT floors × 3 m on the ~11,000 of its 1.74 M buildings that have a count (Indonesia One: 58 floors,
     # 174 m). Only those, and only JMLLNT, are asked. "floors", as Oakland's: OSM's `height` and `building:levels` stay,
@@ -838,8 +842,8 @@ CITY_BUILDINGS = [
     # Bangalore 94 %; Managua 93 %; Tijuana 88 %; Delhi 87 %. The 45 grade-C cities still on OSM
     # lie outside Google's coverage (Europe, Israel and Palestine, Ukraine, Turkey, Dubai, Seoul, Taipei, Australia).
     # Jakarta, Bangkok and Kuala Lumpur are left out (owner, 2026-12-08): Google reads their towers 19-30 m low against
-    # OSM's tagged heights, worse than OSM's levels alone. Bangkok has the BMA's measured heights and Jakarta the DKI's
-    # floor counts since the same day (rows above, which win: the first row holding a cell takes it).
+    # OSM's tagged heights, worse than OSM's levels alone. Jakarta has the DKI's floor counts since the same day, and Bangkok
+    # Overture's estimates while the BMA's server is down (rows above, which win: the first row holding a cell takes it).
     # Each box is the city's tiled areas' (cities.json), held to its boundary where cities.json gives one; the ten
     # Mexican, Central American and Vietnamese rows whose city became its whole built-up area (2026-12-08) with it.
     google_row("Kinshasa", (-4.6489, -4.112), (15.1298, 15.7155), boundary=boundary("kinshasa")),

@@ -596,7 +596,7 @@ for city, lat, lon in (("Mexico City", 19.4199, -99.1600), ("Manila", 14.5995, 1
     assert mt.combined_name(city) == "GoogleOpenBuildings+OSM"
 assert at(28.4285, 76.8641) == "OSM"   # Haryana: in Delhi's box, past its boundary
 assert at(3.1478, 101.6953) == "OSM"   # Kuala Lumpur: left out (owner, 2026-12-08: Google reads their towers 19-30 m low)
-assert (at(-6.2078, 106.8163), at(13.7563, 100.5018)) == ("Jakarta", "Bangkok")   # left out of Google's too: the DKI's floors, the BMA's heights
+assert (at(-6.2078, 106.8163), at(13.7563, 100.5018)) == ("Jakarta", "Bangkok")   # left out of Google's too: the DKI's floors, Overture's estimates
 assert at(19.5500, -99.0000) == "OSM"   # Ecatepec: in Mexico City's box (its whole built-up area since 2026-12-08), past its boundary
 assert at(19.5000, -99.1600) == at(19.3000, -99.1000) == "Mexico City"   # Gustavo A. Madero, Xochimilco: off the old two boxes
 # On OSM's footprints, "floors": the tower's footprint with no tag takes the raster's 95.5 m; tagged with 44 levels, the
