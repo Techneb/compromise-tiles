@@ -210,6 +210,9 @@ NRCAN_QUEBEC = "https://ftp.maps.canada.ca/pub/nrcan_rncan/extraction/auto_build
 NRCAN_OTTAWA = "https://ftp.maps.canada.ca/pub/nrcan_rncan/extraction/auto_building/gpkg/Autobuilding_ON_Ottawa_Gatineau_2020_gpkg.zip"
 NRCAN_BURNABY = "https://ftp.maps.canada.ca/pub/nrcan_rncan/extraction/auto_building/gpkg/Autobuilding_BC_VILLE_BURNABY_gpkg.zip"
 NRCAN_QC_PARTIE_NO = "https://ftp.maps.canada.ca/pub/nrcan_rncan/extraction/auto_building/gpkg/Autobuilding_QC_600017-31_Partie_NO_gpkg.zip"
+NRCAN_VANCOUVER_ISLAND = "https://ftp.maps.canada.ca/pub/nrcan_rncan/extraction/auto_building/gpkg/Autobuilding_BC_Vancouver_Island_Sunshine_Coast_2018_gpkg.zip"
+NRCAN_LAKE_ERIE_2018 = "https://ftp.maps.canada.ca/pub/nrcan_rncan/extraction/auto_building/gpkg/Autobuilding_ON_Lake_Erie_2018_gpkg.zip"
+NRCAN_LAKE_ERIE_FALL_2017 = "https://ftp.maps.canada.ca/pub/nrcan_rncan/extraction/auto_building/gpkg/Autobuilding_ON_Lake_Erie_Fall_2017_gpkg.zip"
 
 # The Italian DBT's unità volumetriche (Milan's Comune, Regione Lazio): UN_VOL_AV is a volume's own height above its
 # base. For one al suolo (UN_VOL_POR 01) that is its height above ground. A raised one (02 overhang, 03 portico

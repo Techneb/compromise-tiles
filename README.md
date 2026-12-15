@@ -232,6 +232,7 @@ none, this says so rather than guessing.
   no point.
 - Asheville: City of Asheville, Accela Permits (Outdoor Dining), Open Data
   Commons Public Domain Dedication and License (PDDL).
+- Victoria: City of Victoria, Patio Area, City of Victoria Open Data Licence.
 
 **Municipal boundaries (`boundaries/`, a permit feed held to its own city)**
 - Toronto: City of Toronto, Regional Municipal Boundary. Contains
@@ -322,7 +323,7 @@ none, this says so rather than guessing.
 - Gold Coast, Logan City, Brisbane: © State of Queensland (Department of Natural
   Resources and Mines, Manufacturing, and Regional and Rural Development),
   Building outlines [generated], CC BY 4.0.
-- Vaughan, Toronto, Montréal, Markham, Hamilton, London (Ontario), Winnipeg, Québec, Halifax, Ottawa, Burnaby, Laval: Natural Resources Canada, Automatically
+- Vaughan, Toronto, Montréal, Markham, Hamilton, London (Ontario), Winnipeg, Québec, Halifax, Ottawa, Burnaby, Laval, Victoria, Kitchener: Natural Resources Canada, Automatically
   Extracted Buildings. Contains information licensed under the Open
   Government Licence – Canada.
 - Bogotá: Unidad Administrativa Especial de Catastro Distrital – UAECD
@@ -358,6 +359,8 @@ none, this says so rather than guessing.
 - Asheville, St. Petersburg, Charleston, Des Moines: U.S. Geological Survey, 3D
   Elevation Program, lidar point clouds (public domain); heights on
   OpenStreetMap's footprints.
+- Athens (Georgia), Ithaca: U.S. Geological Survey, 3D Elevation Program,
+  lidar point clouds (public domain); heights on OpenStreetMap's footprints.
 - Dublin: Laefer, D. F., Abuwarda, S., Vo, A.-V., Truong-Hong, L., Gharibi, H.,
   Aerial Laser and Photogrammetry Survey of Dublin City, 2015, New York
   University (CC BY 4.0); heights on OpenStreetMap's footprints.
@@ -825,7 +828,11 @@ none, this says so rather than guessing.
   Boise (each the whole city): U.S. Census Bureau, TIGER/Line places through
   TIGERweb, lakes, bays and sea of 1 km² or more left out with TIGER's areal
   hydrography (public domain).
-- Laval, Longueuil, Burnaby: Statistics Canada, 2026 Census cartographic
+- Athens (Georgia; the unified government's balance), Ithaca (each the whole
+  city): U.S. Census Bureau,
+  TIGER/Line places through TIGERweb, lakes, bays and sea of 1 km² or more left
+  out with TIGER's areal hydrography (public domain).
+- Laval, Longueuil, Burnaby, Victoria, Kitchener: Statistics Canada, 2026 Census cartographic
   boundary files, census subdivisions, Open Government Licence – Canada.
 - Ho Chi Minh City, Karachi, Mexico City, Dubai, Tijuana, Zapopan, Mérida,
   Cancún, San Luis Potosí, Mazatlán, Tegucigalpa, San Pedro Sula, Gold Coast,

@@ -10,7 +10,7 @@ from builder.buildings_vector import mississauga, PALERMO_CTC
 from builder.overture import overture_footprints, overture_heights
 from builder.open_buildings import gob_height, open_buildings
 from builder.buildings_measured import on_osm, osm_footprints, auckland, austria, dunedin, tauranga, beer_sheva, belfast, czechia, flanders, florence, gwr, kobe, lidar, naples, norway, scotland, seattle, virginia_beach, wales, washington_dc, yarra
-from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_BURNABY, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_QC_PARTIE_NO, NRCAN_QUEBEC, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
+from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_BURNABY, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_LAKE_ERIE_2018, NRCAN_LAKE_ERIE_FALL_2017, NRCAN_QC_PARTIE_NO, NRCAN_QUEBEC, NRCAN_VANCOUVER_ISLAND, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
 
 SWISSBUILDINGS3D = ("https://data.geo.admin.ch/ch.swisstopo.swissbuildings3d_3_0/swissbuildings3d_3_0_{0}_{1}/"
                     "swissbuildings3d_3_0_{0}_{1}_2056_5728.citygml.zip")
@@ -301,6 +301,15 @@ CITY_BUILDINGS = [
     # its census subdivision; before Vancouver's row, whose box reaches Burnaby's western edge.
     building_row("Burnaby", (49.1809, 49.2953), (-123.0236, -122.8924), boundary=boundary("burnaby"),
                  fetch=geopackage(NRCAN_BURNABY, "heightmax")),
+    # 2026-12-16 (owner): Victoria and Kitchener, each tiled whole on NRCan's Automatically Extracted Buildings (Open
+    # Government Licence – Canada), held to the census subdivision. Victoria: the Vancouver Island 2018 file (every 0.01°
+    # square of the city holds footprints, all with heights; downtown's to 60 m). Kitchener: two files that meet near
+    # 43.40° N without overlapping (24 of 32,886 footprints in both), Lake Erie 2018 north of it, Lake Erie Fall 2017
+    # south; read together.
+    building_row("Victoria", (48.4029, 48.4505), (-123.3944, -123.3223), boundary=boundary("victoria-bc"),
+                 fetch=geopackage(NRCAN_VANCOUVER_ISLAND, "heightmax")),
+    building_row("Kitchener", (43.3538, 43.5068), (-80.5741, -80.3787), boundary=boundary("kitchener"),
+                 fetch=lambda r: geopackage(NRCAN_LAKE_ERIE_2018, "heightmax")(r) + geopackage(NRCAN_LAKE_ERIE_FALL_2017, "heightmax")(r)),
     # The 2009 capture, height above ground in metres.
     building_row("Vancouver", (49.19, 49.32), (-123.23, -123.02), lambda r: footprints(opendatasoft(
         "opendata.vancouver.ca", "building-footprints-2009", in_bbox("geo_point_2d", r), "hgt_agl"),
@@ -501,6 +510,11 @@ CITY_BUILDINGS = [
                  fetch=point_cloud("usgs_3dep", "IA_NorthCentral_2_2020", 41.59)),
     building_row("Boise", (43.5021, 43.6923), (-116.3657, -116.0941), boundary=boundary("boise"), combine="metres",
                  fetch=usa_structures),
+    # Two college towns, each whole (2026-12-16, owner), as above: each project covers the whole city.
+    building_row("Athens (Georgia)", (33.8479, 34.0403), (-83.5374, -83.2408), boundary=boundary("athens-ga"), combine="metres",
+                 fetch=point_cloud("usgs_3dep", "GA_Statewide_B4_2018", 33.96)),
+    building_row("Ithaca", (42.4183, 42.4649), (-76.527, -76.4698), boundary=boundary("ithaca"), combine="metres",
+                 fetch=point_cloud("usgs_3dep", "NY_FingerLakes_1_2020", 42.44)),
     # Dublin: NYU's 2015 survey of the centre (buildings_points.dublin), the box its tiles' (the rest of the city OSM's
     # alone), held to the city's boundary.
     building_row("Dublin", (53.3298, 53.3622), (-6.2897, -6.2282), boundary=boundary("dublin"), combine="metres", fetch=point_cloud("dublin")),
