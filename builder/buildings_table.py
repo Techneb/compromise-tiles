@@ -881,6 +881,22 @@ CITY_BUILDINGS = [
     building_row("Kitakyushu", (33.7212, 34.0219), (130.6734, 131.0389), plateau(["40100"]), boundary=boundary("kitakyushu")),
     building_row("Sendai", (38.1743, 38.4547), (140.4689, 141.0466), plateau(["04100"]), boundary=boundary("sendai")),
     building_row("Sapporo", (42.7807, 43.19), (140.9904, 141.5055), plateau(["01100"]), boundary=boundary("sapporo")),
+    # 2026-12-16: eleven more, each tiled whole and held to its e-Stat outline, the same way, on PLATEAU's latest edition
+    # (Chiba 2024, Sagamihara 2024, Shizuoka 2023, Hamamatsu 2023, Niigata 2023, Kanazawa 2024, Okayama 2025, Kumamoto 2022,
+    # Matsuyama 2020, Utsunomiya 2023, Naha 2020). Chiba's 2024 edition covers Chūō-ku only (65 meshes, 29 % of the people):
+    # the other wards fall to OSM. No tiled neighbour borders any of them. Kagoshima is in no PLATEAU edition and has no
+    # other open heights: not tiled.
+    building_row("Chiba", (35.4935, 35.7141), (140.0182, 140.3032), plateau(["12100"]), boundary=boundary("chiba")),
+    building_row("Sagamihara", (35.4746, 35.6731), (139.066, 139.4585), plateau(["14150"]), boundary=boundary("sagamihara")),
+    building_row("Shizuoka", (34.8983, 35.646), (138.0829, 138.6359), plateau(["22100"]), boundary=boundary("shizuoka")),
+    building_row("Hamamatsu", (34.6466, 35.3045), (137.4869, 138.0588), plateau(["22130"]), boundary=boundary("hamamatsu")),
+    building_row("Niigata", (37.6785, 38.0016), (138.7843, 139.267), plateau(["15100"]), boundary=boundary("niigata")),
+    building_row("Kanazawa", (36.3381, 36.674), (136.557, 136.8173), plateau(["17201"]), boundary=boundary("kanazawa")),
+    building_row("Okayama", (34.5183, 34.949), (133.7395, 134.123), plateau(["33100"]), boundary=boundary("okayama")),
+    building_row("Kumamoto", (32.6603, 32.9799), (130.5712, 130.829), plateau(["43100"]), boundary=boundary("kumamoto")),
+    building_row("Matsuyama", (33.6873, 34.0738), (132.4909, 132.9268), plateau(["38201"]), boundary=boundary("matsuyama")),
+    building_row("Utsunomiya", (36.4639, 36.7301), (139.7421, 140.011), plateau(["09201"]), boundary=boundary("utsunomiya")),
+    building_row("Naha", (26.1763, 26.2462), (127.6365, 127.739), plateau(["47201"]), boundary=boundary("naha")),
     # Kobe (2026-12-15) is in no PLATEAU edition: Hyogo Prefecture's 2010–2018 laser survey (CC BY 4.0), DSM minus DEM at 1 m
     # on OSM's footprints (buildings_measured.kobe). City Hall's tower reads 131.3 m (132 m built), Port Tower 97.0 (108).
     building_row("Kobe", (34.6241, 34.8907), (134.9099, 135.3043), boundary=boundary("kobe"), combine="metres", fetch=kobe),

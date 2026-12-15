@@ -2534,6 +2534,138 @@
     "boundary": "boundaries/sapporo.geojson"
   },
   {
+    "city": "Chiba",
+    "streets": true,
+    "district": "Chiba (whole municipality)",
+    "box": [
+      35.4935,
+      140.0182,
+      35.7141,
+      140.3032
+    ],
+    "boundary": "boundaries/chiba.geojson"
+  },
+  {
+    "city": "Sagamihara",
+    "streets": true,
+    "district": "Sagamihara (whole municipality)",
+    "box": [
+      35.4746,
+      139.066,
+      35.6731,
+      139.4585
+    ],
+    "boundary": "boundaries/sagamihara.geojson"
+  },
+  {
+    "city": "Shizuoka",
+    "streets": true,
+    "district": "Shizuoka (whole municipality)",
+    "box": [
+      34.8983,
+      138.0829,
+      35.646,
+      138.6359
+    ],
+    "boundary": "boundaries/shizuoka.geojson"
+  },
+  {
+    "city": "Hamamatsu",
+    "streets": true,
+    "district": "Hamamatsu (whole municipality)",
+    "box": [
+      34.6466,
+      137.4869,
+      35.3045,
+      138.0588
+    ],
+    "boundary": "boundaries/hamamatsu.geojson"
+  },
+  {
+    "city": "Niigata",
+    "streets": true,
+    "district": "Niigata (whole municipality)",
+    "box": [
+      37.6785,
+      138.7843,
+      38.0016,
+      139.267
+    ],
+    "boundary": "boundaries/niigata.geojson"
+  },
+  {
+    "city": "Kanazawa",
+    "streets": true,
+    "district": "Kanazawa (whole municipality)",
+    "box": [
+      36.3381,
+      136.557,
+      36.674,
+      136.8173
+    ],
+    "boundary": "boundaries/kanazawa.geojson"
+  },
+  {
+    "city": "Okayama",
+    "streets": true,
+    "district": "Okayama (whole municipality)",
+    "box": [
+      34.5183,
+      133.7395,
+      34.949,
+      134.123
+    ],
+    "boundary": "boundaries/okayama.geojson"
+  },
+  {
+    "city": "Kumamoto",
+    "streets": true,
+    "district": "Kumamoto (whole municipality)",
+    "box": [
+      32.6603,
+      130.5712,
+      32.9799,
+      130.829
+    ],
+    "boundary": "boundaries/kumamoto.geojson"
+  },
+  {
+    "city": "Matsuyama",
+    "streets": true,
+    "district": "Matsuyama (whole municipality)",
+    "box": [
+      33.6873,
+      132.4909,
+      34.0738,
+      132.9268
+    ],
+    "boundary": "boundaries/matsuyama.geojson"
+  },
+  {
+    "city": "Utsunomiya",
+    "streets": true,
+    "district": "Utsunomiya (whole municipality)",
+    "box": [
+      36.4639,
+      139.7421,
+      36.7301,
+      140.011
+    ],
+    "boundary": "boundaries/utsunomiya.geojson"
+  },
+  {
+    "city": "Naha",
+    "streets": true,
+    "district": "Naha (whole municipality)",
+    "box": [
+      26.1763,
+      127.6365,
+      26.2462,
+      127.739
+    ],
+    "boundary": "boundaries/naha.geojson"
+  },
+  {
     "city": "Istanbul",
     "streets": true,
     "district": "Istanbul (whole city: its built-up area)",
