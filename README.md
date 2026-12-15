@@ -342,6 +342,9 @@ none, this says so rather than guessing.
 - Albuquerque, Mesa, Minneapolis, Saint Paul, Lexington, Sacramento, Fresno,
   Milwaukee, San Juan: U.S. Geological Survey, 3D Elevation Program, lidar point
   clouds (public domain); heights on OpenStreetMap's footprints.
+- Richmond, Madison, Tacoma, Providence, Spokane, Boulder, Ann Arbor, Santa
+  Barbara: U.S. Geological Survey, 3D Elevation Program, lidar point clouds
+  (public domain); heights on OpenStreetMap's footprints.
 - Dublin: Laefer, D. F., Abuwarda, S., Vo, A.-V., Truong-Hong, L., Gharibi, H.,
   Aerial Laser and Photogrammetry Survey of Dublin City, 2015, New York
   University (CC BY 4.0); heights on OpenStreetMap's footprints.
@@ -772,6 +775,10 @@ none, this says so rather than guessing.
   Bellevue, Alexandria and Decatur (each the whole city or village): U.S. Census
   Bureau, TIGER/Line places through TIGERweb, lakes, bays and sea of 1 km² or
   more left out with TIGER's areal hydrography (public domain).
+- Richmond (Virginia), Madison, Tacoma, Providence, Spokane, Boulder, Ann Arbor,
+  Santa Barbara (each the whole city): U.S. Census Bureau, TIGER/Line places
+  through TIGERweb, lakes, bays and sea of 1 km² or more left out with TIGER's
+  areal hydrography (public domain).
 - Laval, Longueuil, Burnaby: Statistics Canada, 2026 Census cartographic
   boundary files, census subdivisions, Open Government Licence – Canada.
 - Ho Chi Minh City, Karachi, Mexico City, Dubai, Tijuana, Zapopan, Mérida,

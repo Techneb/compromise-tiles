@@ -924,5 +924,13 @@
 {"city": "San Pedro Sula", "country": "Honduras", "lat": 15.5059, "lon": -88.0259},
 {"city": "Bonn", "country": "Germany", "lat": 50.7344, "lon": 7.0955},
 {"city": "San Juan", "country": "Puerto Rico", "lat": 18.4663, "lon": -66.1057},
-{"city": "London (Canada)", "country": "Canada", "lat": 42.9834, "lon": -81.233}
+{"city": "London (Canada)", "country": "Canada", "lat": 42.9834, "lon": -81.233},
+{"city": "Richmond", "country": "United States", "lat": 37.5404, "lon": -77.4337},
+{"city": "Madison", "country": "United States", "lat": 43.0727, "lon": -89.3838},
+{"city": "Tacoma", "country": "United States", "lat": 47.255, "lon": -122.4431},
+{"city": "Providence", "country": "United States", "lat": 41.824, "lon": -71.4128},
+{"city": "Spokane", "country": "United States", "lat": 47.6609, "lon": -117.4255},
+{"city": "Boulder", "country": "United States", "lat": 40.0137, "lon": -105.2809},
+{"city": "Ann Arbor", "country": "United States", "lat": 42.2817, "lon": -83.7449},
+{"city": "Santa Barbara", "country": "United States", "lat": 34.4204, "lon": -119.6984}
 ]
