@@ -10,6 +10,8 @@ replaces a queue a cloud session kept in its own container, whose restarts left 
 - The queue knows an entry was sent by that run name, or by the `run` id written beside the entries dispatched by hand
   before the workflow existed. A failed run still counts as sent: queue a retry as a new entry
   (`retry-<what>`, only the cities that failed), with a name not used before.
+- An entry may add `rebuild_before` (a date): the stored `buildings-v2/` tiles of its cities older than that date are
+  built again, for a new height source; a run cut by the time limit is retried with the same date and resumes.
 - It stops with an error, dispatching nothing, when `tiles/` in the store passes 8.5 GB (R2's free 10 GB).
 - Any error (that one, a refused request) opens the one issue titled "Build queue stalled", or comments on it while it
   lasts; the next clean run closes it.

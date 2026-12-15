@@ -58,7 +58,7 @@ def test_queue_file():
     assert len(names) == len(set(names)), "entry names must be unique: the run name finds them"
     cities = {c["city"] for c in json.load(open("cities.json", encoding="utf-8"))}
     for e in d["entries"] + d["held"]:
-        assert set(e) <= {"name", "layers", "only", "run", "why"} and e["layers"], e
+        assert set(e) <= {"name", "layers", "only", "run", "why", "rebuild_before"} and e["layers"], e
         unknown = [c for c in e["only"].split(",") if c and c not in cities]
         assert not unknown, (e["name"], unknown)
     assert all(h.get("why") for h in d["held"])
@@ -69,3 +69,8 @@ if __name__ == "__main__":
         if name.startswith("test_"):
             f()
     print("ok")
+
+
+def test_dispatch_fields_carry_rebuild_before_only_when_set():
+    assert "inputs[rebuild_before]=2026-12-15" in q.dispatch_fields({"name": "n", "layers": "buildings", "only": "X", "rebuild_before": "2026-12-15"})
+    assert not any("rebuild_before" in f for f in q.dispatch_fields(E[1]))
