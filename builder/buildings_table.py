@@ -968,12 +968,14 @@ CITY_BUILDINGS = [
     # 2026-12-16: ten more, each tiled whole and held to its e-Stat outline, the same way, on PLATEAU's latest edition
     # (Chiba 2024, Sagamihara 2024, Shizuoka 2023, Hamamatsu 2023, Niigata 2023, Kanazawa 2024, Okayama 2025,
     # Matsuyama 2020, Utsunomiya 2023, Naha 2020). Chiba's 2024 edition covers Chūō-ku only (65 meshes, 29 % of the people):
-    # the other wards fall to OSM. No tiled neighbour borders any of them. Kagoshima is in no PLATEAU edition and has no
+    # the other wards fall to OSM. Shizuoka and Hamamatsu (1,405 and 1,553 km², mostly mountains) are held to their built-up
+    # area instead: e-Stat's 2020 Densely Inhabited Districts with a 400 m disk around each going-out cell, inside the city
+    # (106 and 95 km²; Hamamatsu's 33 going-out cells outside its DIDs kept). No tiled neighbour borders any of them. Kagoshima is in no PLATEAU edition and has no
     # other open heights, Kumamoto has 49 going-out cells (the survey floor is 50): neither tiled.
     building_row("Chiba", (35.4935, 35.7141), (140.0182, 140.3032), plateau(["12100"]), boundary=boundary("chiba")),
     building_row("Sagamihara", (35.4746, 35.6731), (139.066, 139.4585), plateau(["14150"]), boundary=boundary("sagamihara")),
-    building_row("Shizuoka", (34.8983, 35.646), (138.0829, 138.6359), plateau(["22100"]), boundary=boundary("shizuoka")),
-    building_row("Hamamatsu", (34.6466, 35.3045), (137.4869, 138.0588), plateau(["22130"]), boundary=boundary("hamamatsu")),
+    building_row("Shizuoka", (34.9112, 35.1331), (138.3248, 138.6281), plateau(["22100"]), boundary=boundary("shizuoka")),
+    building_row("Hamamatsu", (34.6783, 34.8132), (137.5902, 137.8058), plateau(["22130"]), boundary=boundary("hamamatsu")),
     building_row("Niigata", (37.6785, 38.0016), (138.7843, 139.267), plateau(["15100"]), boundary=boundary("niigata")),
     building_row("Kanazawa", (36.3381, 36.674), (136.557, 136.8173), plateau(["17201"]), boundary=boundary("kanazawa")),
     building_row("Okayama", (34.5183, 34.949), (133.7395, 134.123), plateau(["33100"]), boundary=boundary("okayama")),

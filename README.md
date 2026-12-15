@@ -612,6 +612,10 @@ none, this says so rather than guessing.
   Matsuyama, Utsunomiya, Naha: 出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）, 2020
   census small areas, their water areas left out, dissolved into each city (e-Stat
   terms of use, compatible with CC BY 4.0).
+- Shizuoka, Hamamatsu (each its built-up area): 出典：政府統計の総合窓口(e-Stat)
+  （https://www.e-stat.go.jp/）, 2020 census Densely Inhabited Districts (人口集中地区)
+  and the busier streets around them, held to the city (e-Stat terms of use,
+  compatible with CC BY 4.0).
 - Paris (the city, `paris.geojson`): Ville de Paris, Arrondissements,
   Open Database License (ODbL); its 20 arrondissements dissolved into one.
 - Rouen: Métropole Rouen Normandie, Cadastre – Communes (the DGFiP cadastre;

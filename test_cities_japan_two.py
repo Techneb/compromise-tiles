@@ -22,6 +22,8 @@ NEW = [
     ("Naha", "naha", "47201", (26.2124, 127.6792)),
 ]
 CITIES = [c for c, _, _, _ in NEW]
+# Held to their built-up area (e-Stat's Densely Inhabited Districts and the going-out cells' disks), not their mountains.
+BUILT_UP = {"Shizuoka": 106.3, "Hamamatsu": 95.1}
 HALL = {c: hall for c, _, _, hall in NEW}
 
 # cities.json: right after Sapporo's entry, each whole and held to its outline, the box its outline's rounded outward to
@@ -33,7 +35,8 @@ first = names.index("Sapporo") + 1
 assert names[first:first + len(NEW)] == CITIES, names[first:first + len(NEW)]
 for city, slug, _, _ in NEW:
     e = entries[names.index(city)]
-    assert e == {"city": city, "streets": True, "district": f"{city} (whole municipality)", "box": e["box"],
+    whole = "whole built-up area" if city in BUILT_UP else "whole municipality"
+    assert e == {"city": city, "streets": True, "district": f"{city} ({whole})", "box": e["box"],
                  "boundary": f"boundaries/{slug}.geojson"}, city
     shape_ = outline[city]
     assert list(shape_) == ["type", "coordinates"] and shape_["type"] in ("Polygon", "MultiPolygon"), city
@@ -49,6 +52,10 @@ for city, slug, _, _ in NEW:
 for city, (lat, lon) in HALL.items():
     holding = [c for c in outline if contains(outline[c], lat, lon)]
     assert holding == [city], (city, holding)
+import math
+for city, km2 in BUILT_UP.items():
+    g = shape(outline[city])
+    assert abs(g.area * 111.32 * 110.57 * math.cos(math.radians(g.centroid.y)) - km2) < 1, city
 print("ok (the new entries and outlines)")
 
 # counts-cities.json: one line each, right after Sapporo's, at the city hall.
