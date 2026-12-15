@@ -255,6 +255,8 @@ none, this says so rather than guessing.
 - Wrocław: Gmina Wrocław, 2022 strategic noise map buildings (licence not
   stated by the publisher).
 - Melbourne: City of Melbourne, 2023 Building Footprints, CC BY 4.0.
+- Geelong: City of Greater Geelong, Roofprints (Geelong Data Exchange), CC BY 3.0
+  AU; heights on OpenStreetMap's footprints.
 - Yarra (Fitzroy, Collingwood, Richmond and the municipality's other suburbs): City of
   Yarra, 3D buildings by suburb (2015, CC BY 4.0), combined with OpenStreetMap's footprints.
 - New York: NYC Open Data (licence not stated by the publisher).
@@ -358,7 +360,7 @@ none, this says so rather than guessing.
 - Dublin: Laefer, D. F., Abuwarda, S., Vo, A.-V., Truong-Hong, L., Gharibi, H.,
   Aerial Laser and Photogrammetry Survey of Dublin City, 2015, New York
   University (CC BY 4.0); heights on OpenStreetMap's footprints.
-- Canberra (estimated heights):
+- Canberra, Wollongong (estimated heights):
   Overture Maps Foundation, overturemaps.org, Overture Maps buildings (ODbL, the buildings
   theme's licence as Overture states it); heights on OpenStreetMap's footprints, only those
   OpenStreetMap does not give. The heights come from Global ML Building Footprints, "Licensed
@@ -391,6 +393,13 @@ none, this says so rather than guessing.
 - Auckland: Toitū Te Whenua Land Information New Zealand, Auckland Part 1 and
   Part 2 LiDAR 1m DSM and DEM (2024), licensors Regional Software Holdings
   Limited and Auckland Council, CC BY 4.0 (nz-elevation); heights on
+  OpenStreetMap's footprints.
+- Dunedin: Toitū Te Whenua Land Information New Zealand, Otago - Dunedin and
+  Mosgiel LiDAR 1m DSM and DEM (2021) and Otago - Coastal Catchments LiDAR 1m
+  DSM and DEM (2021), CC BY 4.0 (nz-elevation); heights on OpenStreetMap's
+  footprints.
+- Tauranga: Toitū Te Whenua Land Information New Zealand, Bay of Plenty -
+  Tauranga LiDAR 1m DSM and DEM (2025), CC BY 4.0 (nz-elevation); heights on
   OpenStreetMap's footprints.
 - Antwerp, Ghent: Digitaal Vlaanderen, Digitaal Hoogtemodel Vlaanderen II, DSM
   and DTM, 1 m (Modellicentie voor gratis hergebruik; Bron: Digitaal Vlaanderen);
@@ -828,6 +837,11 @@ none, this says so rather than guessing.
   CC BY 4.0.
 - These 22 are cut to land with the OSM land polygons
   (osmdata.openstreetmap.de), © OpenStreetMap contributors, ODbL.
+- Hobart, Wollongong, Geelong (each its built-up area: the Urban Centre in the
+  municipality): Based on Australian Bureau of Statistics data, Urban Centres
+  and Localities and Local Government Areas (ASGS 2021), CC BY 4.0.
+- Dunedin, Tauranga (each its built-up area): Stats NZ, Urban Rural 2023, CC BY
+  4.0.
 - Buenos Aires: Gobierno de la Ciudad de Buenos Aires, Perímetro,
   CC BY 2.5 AR.
 - Milan: Comune di Milano, Confini amministrativi del Comune di Milano,

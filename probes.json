@@ -2092,5 +2092,25 @@
  "permits/Cambridge (UK)": {
   "key": "26102,59",
   "picked": "2026-12-16"
+ },
+ "buildings/Dunedin": {
+  "key": "-22937,85251",
+  "picked": "2026-12-16",
+  "combine": true
+ },
+ "buildings/Tauranga": {
+  "key": "-18842,88084",
+  "picked": "2026-12-16",
+  "combine": true
+ },
+ "buildings/Wollongong": {
+  "key": "-17212,75446",
+  "picked": "2026-12-16",
+  "combine": true
+ },
+ "buildings/Geelong": {
+  "key": "-19074,72180",
+  "picked": "2026-12-16",
+  "combine": true
  }
 }

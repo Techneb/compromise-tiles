@@ -1,5 +1,5 @@
 """Building heights measured from elevation: lidar and other heights grids (London, Washington DC, Naples, Florence, Belfast, Kobe,
-Flanders, Prague; COGs read by range for Wales, Austria and Auckland), USGS ground, Seattle, Virginia Beach, Yarra's
+Flanders, Prague; COGs read by range for Wales, Austria and New Zealand), USGS ground, Seattle, Virginia Beach, Yarra's
 meshes."""
 import array, csv, functools, io, json, math, os, struct, zipfile, zlib
 from builder.cells import contains, padded
@@ -458,20 +458,24 @@ def austria_height(outline): return raster_height(outline, austria_grid_point, A
 
 austria = on_osm(austria_height)
 
-# Auckland (2026-12-07): Toitū Te Whenua LINZ's Auckland Part 1 and Part 2 LiDAR 1m DSM and DEM (2024, CC BY 4.0;
-# licensors Regional Software Holdings Limited and Auckland Council) on the nz-elevation open bucket: COGs of LINZ's
-# 1:10k tiles (4.8 × 7.2 km, named by their Topo50 sheet, "BA32_10000_0401"), NZTM2000, 512 px LERC tiles (1 mm
-# error), -9999 where none. A tile is found by its name; each part's STAC collection lists its own, and the 19 tiles
-# both list are read from both, Part 1's pixels first. Chunks of 800 m laid from 400 m north fall in one tile each.
-NZ_ELEVATION = "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/auckland/auckland-{}_2024/{}_1m/2193/"
-AUCKLAND_PARTS = ("part-1", "part-2")
-AUCKLAND_HEAD = COG_HEAD
-AUCKLAND_CHUNK = 800
-AUCKLAND_ORIGIN = (0, 400)
+# New Zealand (Auckland 2026-12-07, Dunedin and Tauranga 2026-12-16): Toitū Te Whenua LINZ's LiDAR 1m DSM and DEM
+# (CC BY 4.0) on the nz-elevation open bucket, one or more surveys a city: COGs of LINZ's 1:10k tiles (4.8 × 7.2 km,
+# named by their Topo50 sheet, "BA32_10000_0401"), NZTM2000, 512 px LERC tiles (1 mm error), -9999 where none. A tile
+# is found by its name; each survey's STAC collection lists its own, and a tile two surveys list is read from both,
+# the first survey's pixels first. Chunks of 800 m laid from 400 m north fall in one tile each.
+# Auckland: its Part 1 and Part 2 (2024; licensors Regional Software Holdings Limited and Auckland Council). Dunedin:
+# Dunedin and Mosgiel (2021), the city's core, then Otago's Coastal Catchments (2021) round it. Tauranga: 2025's.
+NZ_ELEVATION = "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/{}/{}_1m/2193/"
+AUCKLAND_SURVEYS = ("auckland/auckland-part-1_2024", "auckland/auckland-part-2_2024")
+DUNEDIN_SURVEYS = ("otago/dunedin-and-mosgiel_2021", "otago/coastal-catchments_2021")
+TAURANGA_SURVEYS = ("bay-of-plenty/tauranga_2025",)
+NZ_HEAD = COG_HEAD
+NZ_CHUNK = 800
+NZ_ORIGIN = (0, 400)
 NZ_SHEET_ORIGIN = (988_000, 6_234_000)   # Topo50's west and north edges; its rows lettered from "AS"
 NZ_TILE = (4800, 7200)                   # a 1:10k tile, a fifth of a sheet each way
 NZ_LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ"  # no I, no O
-_auckland, _auckland_items = {}, {}
+_nz, _nz_items = {}, {}
 
 def nz_tile(east, north):
     """The 1:10k tile holding an NZTM point: its name and its north-west corner."""
@@ -480,38 +484,41 @@ def nz_tile(east, north):
     name = f"{NZ_LETTERS[letters // 24]}{NZ_LETTERS[letters % 24]}{column // 5:02d}_10000_{row % 5 + 1:02d}{column % 5 + 1:02d}"
     return name, (NZ_SHEET_ORIGIN[0] + column * NZ_TILE[0], NZ_SHEET_ORIGIN[1] - row * NZ_TILE[1])
 
-def auckland_items(part, kind):
-    """The tile names a part's collection lists for the DSM or the DEM, read once a run."""
-    if (part, kind) not in _auckland_items:
-        links = get(NZ_ELEVATION.format(part, kind) + "collection.json", parse=json.loads)["links"]
-        _auckland_items[(part, kind)] = {l["href"].rsplit("/", 1)[-1].removesuffix(".json") for l in links if l["rel"] == "item"}
-    return _auckland_items[(part, kind)]
+def nz_items(survey, kind):
+    """The tile names a survey's collection lists for the DSM or the DEM, read once a run."""
+    if (survey, kind) not in _nz_items:
+        links = get(NZ_ELEVATION.format(survey, kind) + "collection.json", parse=json.loads)["links"]
+        _nz_items[(survey, kind)] = {l["href"].rsplit("/", 1)[-1].removesuffix(".json") for l in links if l["rel"] == "item"}
+    return _nz_items[(survey, kind)]
 
-def auckland_range(url, start, end): return ranged(url, start, end)
+def nz_range(url, start, end): return ranged(url, start, end)
 
-def auckland_grid(kind, e0, n0):
+def nz_grid(surveys, kind, e0, n0):
     """One chunk of the DSM or the DEM (south-west corner e0, n0 in NZTM metres), as geotiff() answers, -9999 where
-    no part has it."""
-    c = AUCKLAND_CHUNK
+    no survey has it."""
+    c = NZ_CHUNK
     name, (west, north) = nz_tile(e0 + c / 2, n0 + c / 2)
     out = array.array("f", [-9999.0]) * (c * c)
-    for part in AUCKLAND_PARTS:
-        if name not in auckland_items(part, kind): continue
-        url = f"{NZ_ELEVATION.format(part, kind)}{name}.tiff"
-        if cog_corner(url, auckland_range, AUCKLAND_HEAD) != (west, north): raise SourceError(f"{url}: not on its tile")
-        window = cog_window(url, e0 - west, north - n0 - c, c, auckland_range, AUCKLAND_HEAD)
+    for survey in surveys:
+        if name not in nz_items(survey, kind): continue
+        url = f"{NZ_ELEVATION.format(survey, kind)}{name}.tiff"
+        if cog_corner(url, nz_range, NZ_HEAD) != (west, north): raise SourceError(f"{url}: not on its tile")
+        window = cog_window(url, e0 - west, north - n0 - c, c, nz_range, NZ_HEAD)
         for p, v in enumerate(window):
             if out[p] <= -9999 < v: out[p] = v
     return e0, n0 + c, c, c, out
 
-def auckland_chunk(e0, n0):
+def nz_chunk(surveys, e0, n0):
     def read():
-        return surface_less_ground(auckland_grid("dsm", e0, n0), auckland_grid("dem", e0, n0), nodata=-9999)
-    return kept(_auckland, (e0, n0), read, LIDAR_KEPT)
+        return surface_less_ground(nz_grid(surveys, "dsm", e0, n0), nz_grid(surveys, "dem", e0, n0), nodata=-9999)
+    return kept(_nz, (surveys, e0, n0), read, LIDAR_KEPT)
 
-def auckland_height(outline): return raster_height(outline, nztm, AUCKLAND_CHUNK, auckland_chunk, AUCKLAND_ORIGIN)
+def nz_height(surveys, outline):
+    return raster_height(outline, nztm, NZ_CHUNK, lambda e0, n0: nz_chunk(surveys, e0, n0), NZ_ORIGIN)
 
-auckland = on_osm(auckland_height)
+def nz_lidar(surveys): return on_osm(functools.partial(nz_height, surveys))
+
+auckland, dunedin, tauranga = (nz_lidar(s) for s in (AUCKLAND_SURVEYS, DUNEDIN_SURVEYS, TAURANGA_SURVEYS))
 
 # The Città Metropolitana di Napoli's 2009 LiDAR (its SIT; no licence stated): a DSM and a DTM, 1 m Esri ASCII grids
 # in WGS84 / UTM 33N, 500 m tiles laid from 327 E, 244 N over Naples (the province's other two grids lie off the

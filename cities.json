@@ -10647,5 +10647,70 @@
       -8.9547
     ],
     "boundary": "boundaries/galway.geojson"
+  },
+  {
+    "city": "Dunedin",
+    "streets": true,
+    "overture": true,
+    "district": "Dunedin (whole built-up area)",
+    "box": [
+      -45.933,
+      170.3778,
+      -45.8001,
+      170.665
+    ],
+    "boundary": "boundaries/dunedin.geojson"
+  },
+  {
+    "city": "Tauranga",
+    "streets": true,
+    "overture": true,
+    "district": "Tauranga (whole built-up area)",
+    "box": [
+      -37.7838,
+      176.0699,
+      -37.6251,
+      176.4149
+    ],
+    "boundary": "boundaries/tauranga.geojson"
+  },
+  {
+    "city": "Hobart",
+    "streets": true,
+    "overture": true,
+    "district": "Hobart (whole built-up area)",
+    "box": [
+      -42.9329,
+      147.2609,
+      -42.8446,
+      147.362
+    ],
+    "boundary": "boundaries/hobart.geojson"
+  },
+  {
+    "city": "Wollongong",
+    "streets": true,
+    "overture": true,
+    "district": "Wollongong (whole built-up area)",
+    "box": [
+      -34.553,
+      150.7439,
+      -34.2513,
+      150.9739
+    ],
+    "boundary": "boundaries/wollongong.geojson"
+  },
+  {
+    "city": "Geelong",
+    "streets": true,
+    "overture": true,
+    "district": "Geelong (whole built-up area)",
+    "box": [
+      -38.2595,
+      144.2772,
+      -38.048,
+      144.4483
+    ],
+    "boundary": "boundaries/geelong.geojson"
   }
 ]

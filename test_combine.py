@@ -297,11 +297,11 @@ def auckland_range(url, start, end):
     assert url.endswith("/BA32_10000_0401.tiff") and "part-1" in url, url
     asked.append((url, start, end))
     return akl_ranges["dsm" if "/dsm_1m/" in url else "dem"][(start, end)]
-patch(AUCKLAND_CHUNK=80, AUCKLAND_HEAD=4095, auckland_range=auckland_range,
-      auckland_items=lambda part, kind: {"BA32_10000_0401"} if part == "part-1" else {"BA32_10000_0402"})
+patch(NZ_CHUNK=80, NZ_HEAD=4095, nz_range=auckland_range,
+      nz_items=lambda survey, kind: {"BA32_10000_0401"} if survey.endswith("part-1_2024") else {"BA32_10000_0402"})
 asked.clear()
-assert mt.auckland_height(square_m(-36.84846, 174.76219, 6)) == 298.04
-assert len(asked) == 4 and mt.auckland_height(square_m(-36.84846, 174.76219, 5)) and len(asked) == 4
+assert mt.nz_height(mt.AUCKLAND_SURVEYS, square_m(-36.84846, 174.76219, 6)) == 298.04
+assert len(asked) == 4 and mt.nz_height(mt.AUCKLAND_SURVEYS, square_m(-36.84846, 174.76219, 5)) and len(asked) == 4
 assert at(-36.8485, 174.7633) == "Auckland" and at(-37.0000, 174.9500) == "OSM"   # farmland south-east of Manukau, inside the box
 row = next(b for b in mt.CITY_BUILDINGS if b["city"] == "Auckland")
 assert row["fetch"] is mt.auckland and row["combine"] == "metres" and "Auckland" in mt.COMBINE
