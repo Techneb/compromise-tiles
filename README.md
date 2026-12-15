@@ -315,8 +315,6 @@ none, this says so rather than guessing.
 - Bratislava: Magistrát hlavného mesta SR, Bratislava,
   Pocet_obyvatelov_budovy (licence not stated by the publisher); heights
   on OpenStreetMap's footprints.
-- Oakland: City of Oakland, BuildingFootprints (licence not stated by the
-  publisher); heights on OpenStreetMap's footprints.
 - Jakarta: Pemprov DKI Jakarta, Master Bangunan, Bangunan Jakarta (licence not
   stated by the publisher); floor counts on OpenStreetMap's footprints, only
   those OpenStreetMap does not give.
@@ -359,6 +357,8 @@ none, this says so rather than guessing.
 - Asheville, St. Petersburg, Charleston, Des Moines: U.S. Geological Survey, 3D
   Elevation Program, lidar point clouds (public domain); heights on
   OpenStreetMap's footprints.
+- Oakland, Las Vegas, Honolulu: U.S. Geological Survey, 3D Elevation Program,
+  lidar point clouds (public domain); heights on OpenStreetMap's footprints.
 - Athens (Georgia), Ithaca: U.S. Geological Survey, 3D Elevation Program,
   lidar point clouds (public domain); heights on OpenStreetMap's footprints.
 - Dublin: Laefer, D. F., Abuwarda, S., Vo, A.-V., Truong-Hong, L., Gharibi, H.,
@@ -474,10 +474,6 @@ none, this says so rather than guessing.
   (SEMCOG Copyright License Agreement). © SEMCOG.
 - Columbus: City of Columbus, Building Footprints (licence not stated by the publisher).
 - Anaheim: City of Anaheim, Building Footprint (CC BY 4.0, as quoted by the publisher).
-- Las Vegas: City of Las Vegas, Downtown Building Heights (licence not stated by the
-  publisher).
-- Honolulu: City and County of Honolulu, HoLIS Building Footprints (licence not stated
-  by the publisher).
 - Cincinnati: CAGIS, Hamilton County Building Footprints (licence not stated by the
   publisher).
 - Nashville: Metropolitan Government of Nashville and Davidson County, Building
