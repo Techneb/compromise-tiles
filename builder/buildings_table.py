@@ -458,6 +458,24 @@ CITY_BUILDINGS = [
                  fetch=point_cloud("usgs_3dep", "USGS_LPC_WI_SEWRPC_2017_LAS_2019", 43.05)),
     # San Juan: the 2018 survey, after Hurricane María, covers 99.7 % of the two districts (the rest OSM's alone).
     building_row("San Juan", (18.4494, 18.4755), (-66.1285, -66.0637), combine="metres", fetch=point_cloud("usgs_3dep", "USGS_LPC_PR_PRVI_E_2018", 18.46)),
+    # New whole cities (2026-12-15, owner): USGS 3DEP lidar on OSM's footprints, each on the newest project covering its
+    # municipality (Spokane's 99.5 %, the rest whole), the box the entry's, held to its outline. Combined, as above.
+    building_row("Richmond", (37.4475, 37.6029), (-77.6012, -77.3855), boundary=boundary("richmond-va"), combine="metres",
+                 fetch=point_cloud("usgs_3dep", "USGS_LPC_VA_Sandy_2014_LAS_2015", 37.54)),
+    building_row("Madison", (42.9982, 43.1721), (-89.5717, -89.2318), boundary=boundary("madison-wi"), combine="metres",
+                 fetch=point_cloud("usgs_3dep", "WI_DaneCo_2017", 43.07)),
+    building_row("Tacoma", (47.1668, 47.319), (-122.5616, -122.3483), boundary=boundary("tacoma"), combine="metres",
+                 fetch=point_cloud("usgs_3dep", "WA_PierceCounty_1_2020", 47.25)),
+    building_row("Providence", (41.7723, 41.8619), (-71.4725, -71.3696), boundary=boundary("providence"), combine="metres",
+                 fetch=point_cloud("usgs_3dep", "RI_Statewide_1_D22", 41.82)),
+    building_row("Spokane", (47.5867, 47.7588), (-117.6041, -117.3038), boundary=boundary("spokane"), combine="metres",
+                 fetch=point_cloud("usgs_3dep", "WA_NorthEast_2_B22", 47.66)),
+    building_row("Boulder", (39.9569, 40.0944), (-105.3015, -105.1783), boundary=boundary("boulder"), combine="metres",
+                 fetch=point_cloud("usgs_3dep", "CO_DRCOG_1_2020", 40.01)),
+    building_row("Ann Arbor", (42.2226, 42.324), (-83.7996, -83.6758), boundary=boundary("ann-arbor"), combine="metres",
+                 fetch=point_cloud("usgs_3dep", "USGS_LPC_MI_31Co_Washtenaw_2016_LAS_2019", 42.28)),
+    building_row("Santa Barbara", (34.3952, 34.4639), (-119.8598, -119.6399), boundary=boundary("santa-barbara"), combine="metres",
+                 fetch=point_cloud("usgs_3dep", "USGS_LPC_CA_SoCal_Wildfires_B4_2018_LAS_2019", 34.42)),
     # Dublin: NYU's 2015 survey of the centre (buildings_points.dublin), the box its tiles' (the rest of the city OSM's
     # alone), held to the city's boundary.
     building_row("Dublin", (53.3298, 53.3622), (-6.2897, -6.2282), boundary=boundary("dublin"), combine="metres", fetch=point_cloud("dublin")),

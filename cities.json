@@ -10418,5 +10418,109 @@
       88.459
     ],
     "boundary": "boundaries/kolkata.geojson"
+  },
+  {
+    "city": "Richmond",
+    "streets": true,
+    "overture": true,
+    "district": "Richmond (whole city)",
+    "box": [
+      37.4475,
+      -77.6012,
+      37.6029,
+      -77.3855
+    ],
+    "boundary": "boundaries/richmond-va.geojson"
+  },
+  {
+    "city": "Madison",
+    "streets": true,
+    "overture": true,
+    "district": "Madison (whole city)",
+    "box": [
+      42.9982,
+      -89.5717,
+      43.1721,
+      -89.2318
+    ],
+    "boundary": "boundaries/madison-wi.geojson"
+  },
+  {
+    "city": "Tacoma",
+    "streets": true,
+    "overture": true,
+    "district": "Tacoma (whole city)",
+    "box": [
+      47.1668,
+      -122.5616,
+      47.319,
+      -122.3483
+    ],
+    "boundary": "boundaries/tacoma.geojson"
+  },
+  {
+    "city": "Providence",
+    "streets": true,
+    "overture": true,
+    "district": "Providence (whole city)",
+    "box": [
+      41.7723,
+      -71.4725,
+      41.8619,
+      -71.3696
+    ],
+    "boundary": "boundaries/providence.geojson"
+  },
+  {
+    "city": "Spokane",
+    "streets": true,
+    "overture": true,
+    "district": "Spokane (whole city)",
+    "box": [
+      47.5867,
+      -117.6041,
+      47.7588,
+      -117.3038
+    ],
+    "boundary": "boundaries/spokane.geojson"
+  },
+  {
+    "city": "Boulder",
+    "streets": true,
+    "overture": true,
+    "district": "Boulder (whole city)",
+    "box": [
+      39.9569,
+      -105.3015,
+      40.0944,
+      -105.1783
+    ],
+    "boundary": "boundaries/boulder.geojson"
+  },
+  {
+    "city": "Ann Arbor",
+    "streets": true,
+    "overture": true,
+    "district": "Ann Arbor (whole city)",
+    "box": [
+      42.2226,
+      -83.7996,
+      42.324,
+      -83.6758
+    ],
+    "boundary": "boundaries/ann-arbor.geojson"
+  },
+  {
+    "city": "Santa Barbara",
+    "streets": true,
+    "overture": true,
+    "district": "Santa Barbara (whole city)",
+    "box": [
+      34.3952,
+      -119.8598,
+      34.4639,
+      -119.6399
+    ],
+    "boundary": "boundaries/santa-barbara.geojson"
   }
 ]

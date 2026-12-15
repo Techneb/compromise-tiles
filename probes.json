@@ -2004,5 +2004,45 @@
   "picked": "2026-12-15",
   "combine": true,
   "skip": "wired 2026-12-15, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Richmond": {
+  "key": "18770,-38716",
+  "picked": "2026-12-15",
+  "combine": true
+ },
+ "buildings/Madison": {
+  "key": "21536,-44691",
+  "picked": "2026-12-15",
+  "combine": true
+ },
+ "buildings/Tacoma": {
+  "key": "23627,-61221",
+  "picked": "2026-12-15",
+  "combine": true
+ },
+ "buildings/Providence": {
+  "key": "20912,-35706",
+  "picked": "2026-12-15",
+  "combine": true
+ },
+ "buildings/Spokane": {
+  "key": "23830,-58712",
+  "picked": "2026-12-15",
+  "combine": true
+ },
+ "buildings/Boulder": {
+  "key": "20006,-52640",
+  "picked": "2026-12-15",
+  "combine": true
+ },
+ "buildings/Ann Arbor": {
+  "key": "21140,-41872",
+  "picked": "2026-12-15",
+  "combine": true
+ },
+ "buildings/Santa Barbara": {
+  "key": "17210,-59849",
+  "picked": "2026-12-15",
+  "combine": true
  }
 }
