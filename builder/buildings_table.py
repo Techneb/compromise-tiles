@@ -6,7 +6,7 @@ from builder.formats import geopackage, shapefile
 from builder.extract import osm_buildings
 from builder.apis import arcgis, in_bbox, intersects, ogc_features, opendatasoft, socrata, wfs
 from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, estonia_lod1_buildings, gipuzkoa, hamburg, hessen_lod2, lod1_archive, plateau, sh_lod2_url, swissbuildings3d
-from builder.buildings_vector import mississauga, PALERMO_CTC
+from builder.buildings_vector import mississauga, oakland, PALERMO_CTC
 from builder.overture import overture_footprints, overture_heights
 from builder.open_buildings import gob_height, open_buildings
 from builder.buildings_measured import on_osm, osm_footprints, auckland, austria, dunedin, tauranga, beer_sheva, belfast, czechia, flanders, florence, gwr, kobe, lidar, naples, norway, scotland, seattle, virginia_beach, wales, washington_dc, yarra
@@ -85,6 +85,23 @@ def point_cloud(name, *args):
         return (reader(*args) if args else reader)(rect)
     fetch.source = (name, *args)
     return fetch
+def lidar_then_floors(lidar, floors):
+    """A combine row's fetch: `lidar`'s heights on OSM's footprints, and where it reads none, `floors`' footprints by
+    the floors combine (a mapper's `building:levels` stays, as combined(metres=False)). Oakland (2026-12-16): 3DEP's
+    2021 Alameda County survey leaves gaps downtown (Chinatown, Jack London Square, San Antonio), where the city's 2015
+    floor counts had given heights. Every building returned is on OSM's own outline, which the row's combine matches
+    first."""
+    def fetch(rect):
+        measured = lidar(rect)
+        outlines = {outline_key(b) for b in measured}
+        rest = [b for b in osm_buildings(rect, True) if outline_key(b) not in outlines]
+        return measured + [{k: b[k] for k in ("outline", "height", "floors") if k in b}
+                           for b in combined(rest, floors(rect)) if b.get("city")]
+    fetch.source = lidar.source
+    return fetch
+
+def outline_key(b): return tuple((p["latitude"], p["longitude"]) for p in b["outline"])
+
 def estimated_row(name, lat, lon, boundary=None):
     """A city with no official heights, on Overture's (owner, 2026-12-07: a grade below B, "estimated heights"): the
     heights Overture's buildings take from a source other than OSM, landed on OSM's footprints. "floors": a mapper's
@@ -766,10 +783,9 @@ CITY_BUILDINGS = [
         "https://services8.arcgis.com/pRlN1m0su5BYaFAS/arcgis/rest/services/Pocet_obyvatelov_budovy/FeatureServer/0", r,
         ["Vyska"]), lambda p: number(p.get("Vyska")), guess=False)),
     # Oakland (2026-12-14, coverage audit): USGS 3DEP lidar on OSM's footprints. The 2015 BuildingFootprints held
-    # 10,651 footprints (15 % of venue cells); oakland() stays in buildings_vector.py for test_combine.py's floors
-    # combine. The box also takes in the area's Emeryville and Berkeley cells.
+    # 10,651 footprints (15 % of venue cells); since 2026-12-16 their floors fill the lidar's gaps (lidar_then_floors). The box also takes in the area's Emeryville and Berkeley cells.
     building_row("Oakland", (37.6992, 37.8855), (-122.3427, -122.1144), combine="metres",
-                 fetch=point_cloud("usgs_3dep", "CA_AlamedaCo_2_2021", 37.8)),
+                 fetch=lidar_then_floors(point_cloud("usgs_3dep", "CA_AlamedaCo_2_2021", 37.8), oakland)),
     # Wired 2026-10-03. NRCan's Automatically Extracted Buildings, the GTA's 2023 lidar (Open Government Licence –
     # Canada): heightmax, metres above ground, on every footprint. One GeoPackage for the whole GTA, cut to Vaughan's
     # box and held to its boundary (York Region's Municipal Boundary, York Region Open Data Licence): Toronto,
