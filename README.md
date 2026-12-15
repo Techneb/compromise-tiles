@@ -225,6 +225,8 @@ none, this says so rather than guessing.
   Government Licence; placed once on the City of Winnipeg's Addresses
   (data.winnipeg.ca), Open Government Licence – Winnipeg, where the record has
   no point.
+- Asheville: City of Asheville, Accela Permits (Outdoor Dining), Open Data
+  Commons Public Domain Dedication and License (PDDL).
 
 **Municipal boundaries (`boundaries/`, a permit feed held to its own city)**
 - Toronto: City of Toronto, Regional Municipal Boundary. Contains
@@ -345,6 +347,9 @@ none, this says so rather than guessing.
 - Richmond, Madison, Tacoma, Providence, Spokane, Boulder, Ann Arbor, Santa
   Barbara: U.S. Geological Survey, 3D Elevation Program, lidar point clouds
   (public domain); heights on OpenStreetMap's footprints.
+- Asheville, St. Petersburg, Charleston, Des Moines: U.S. Geological Survey, 3D
+  Elevation Program, lidar point clouds (public domain); heights on
+  OpenStreetMap's footprints.
 - Dublin: Laefer, D. F., Abuwarda, S., Vo, A.-V., Truong-Hong, L., Gharibi, H.,
   Aerial Laser and Photogrammetry Survey of Dublin City, 2015, New York
   University (CC BY 4.0); heights on OpenStreetMap's footprints.
@@ -461,7 +466,7 @@ none, this says so rather than guessing.
 - Houston, Orlando, San Antonio, Dallas, Jacksonville, Fort Worth, Charlotte,
   Indianapolis, Oklahoma City, Atlanta, Raleigh, Kansas City, Miami, Tampa,
   Tulsa, Cleveland, New Orleans, Aurora, Colorado Springs, Decatur, Miami Beach,
-  Coral Gables: Oak Ridge National
+  Coral Gables, Boise: Oak Ridge National
   Laboratory (ORNL) and FEMA Geospatial Response
   Office, USA Structures (CC BY 4.0), combined with OpenStreetMap's footprints.
 - San Salvador: Ministerio de Turismo (MITUR), Altura de las edificaciones, made by
@@ -779,6 +784,10 @@ none, this says so rather than guessing.
   Santa Barbara (each the whole city): U.S. Census Bureau, TIGER/Line places
   through TIGERweb, lakes, bays and sea of 1 km² or more left out with TIGER's
   areal hydrography (public domain).
+- Asheville, St. Petersburg (Florida), Charleston (South Carolina), Des Moines,
+  Boise (each the whole city): U.S. Census Bureau, TIGER/Line places through
+  TIGERweb, lakes, bays and sea of 1 km² or more left out with TIGER's areal
+  hydrography (public domain).
 - Laval, Longueuil, Burnaby: Statistics Canada, 2026 Census cartographic
   boundary files, census subdivisions, Open Government Licence – Canada.
 - Ho Chi Minh City, Karachi, Mexico City, Dubai, Tijuana, Zapopan, Mérida,

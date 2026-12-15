@@ -2044,5 +2044,35 @@
   "key": "17210,-59849",
   "picked": "2026-12-15",
   "combine": true
+ },
+ "buildings/Asheville": {
+  "key": "17797,-41274",
+  "picked": "2026-12-15",
+  "combine": true
+ },
+ "buildings/St. Petersburg": {
+  "key": "13886,-41319",
+  "picked": "2026-12-15",
+  "combine": true
+ },
+ "buildings/Charleston": {
+  "key": "16388,-39965",
+  "picked": "2026-12-15",
+  "combine": true
+ },
+ "buildings/Des Moines": {
+  "key": "20792,-46806",
+  "picked": "2026-12-15",
+  "combine": true
+ },
+ "buildings/Boise": {
+  "key": "21807,-58101",
+  "picked": "2026-12-15",
+  "combine": true
+ },
+ "permits/Asheville": {
+  "key": "17797,-41277",
+  "picked": "2026-12-15",
+  "skip": "wired 2026-12-15, before its permits run: delete this entry and run check_data.py pick after it"
  }
 }
