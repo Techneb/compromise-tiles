@@ -10522,5 +10522,70 @@
       -119.6399
     ],
     "boundary": "boundaries/santa-barbara.geojson"
+  },
+  {
+    "city": "Asheville",
+    "streets": true,
+    "overture": true,
+    "district": "Asheville (whole city)",
+    "box": [
+      35.4164,
+      -82.6705,
+      35.6562,
+      -82.4603
+    ],
+    "boundary": "boundaries/asheville.geojson"
+  },
+  {
+    "city": "St. Petersburg",
+    "streets": true,
+    "overture": true,
+    "district": "St. Petersburg (whole city)",
+    "box": [
+      27.6447,
+      -82.7583,
+      27.9135,
+      -82.5861
+    ],
+    "boundary": "boundaries/st-petersburg-fl.geojson"
+  },
+  {
+    "city": "Charleston",
+    "streets": true,
+    "overture": true,
+    "district": "Charleston (whole city)",
+    "box": [
+      32.6699,
+      -80.1859,
+      32.9736,
+      -79.797
+    ],
+    "boundary": "boundaries/charleston-sc.geojson"
+  },
+  {
+    "city": "Des Moines",
+    "streets": true,
+    "overture": true,
+    "district": "Des Moines (whole city)",
+    "box": [
+      41.4796,
+      -93.7096,
+      41.6587,
+      -93.4937
+    ],
+    "boundary": "boundaries/des-moines.geojson"
+  },
+  {
+    "city": "Boise",
+    "streets": true,
+    "overture": true,
+    "district": "Boise (whole city)",
+    "box": [
+      43.5021,
+      -116.3657,
+      43.6923,
+      -116.0941
+    ],
+    "boundary": "boundaries/boise.geojson"
   }
 ]

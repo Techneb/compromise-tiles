@@ -476,6 +476,20 @@ CITY_BUILDINGS = [
                  fetch=point_cloud("usgs_3dep", "USGS_LPC_MI_31Co_Washtenaw_2016_LAS_2019", 42.28)),
     building_row("Santa Barbara", (34.3952, 34.4639), (-119.8598, -119.6399), boundary=boundary("santa-barbara"), combine="metres",
                  fetch=point_cloud("usgs_3dep", "USGS_LPC_CA_SoCal_Wildfires_B4_2018_LAS_2019", 34.42)),
+    # Five more whole cities (2026-12-15, owner), as above. Asheville's project covers 99.6 % of the city, Des Moines's
+    # 98.1 % (IA_FullState is sparse), Charleston's 86 %: not Daniel Island and Cainhoy, in Berkeley County, where a
+    # footprint keeps OSM's own height (a mapper's tag or levels, else the guess). Boise has no 3DEP project (3 %), so
+    # USA Structures, which has a HEIGHT for 89 % of downtown's footprints (2026-12-15).
+    building_row("Asheville", (35.4164, 35.6562), (-82.6705, -82.4603), boundary=boundary("asheville"), combine="metres",
+                 fetch=point_cloud("usgs_3dep", "NC_Phase5_Buncombe_2017", 35.6)),
+    building_row("St. Petersburg", (27.6447, 27.9135), (-82.7583, -82.5861), boundary=boundary("st-petersburg-fl"), combine="metres",
+                 fetch=point_cloud("usgs_3dep", "FL_Peninsular_Pinellas_2018", 27.77)),
+    building_row("Charleston", (32.6699, 32.9736), (-80.1859, -79.797), boundary=boundary("charleston-sc"), combine="metres",
+                 fetch=point_cloud("usgs_3dep", "USGS_LPC_SC_Charleston_2016_LAS_2019", 32.78)),
+    building_row("Des Moines", (41.4796, 41.6587), (-93.7096, -93.4937), boundary=boundary("des-moines"), combine="metres",
+                 fetch=point_cloud("usgs_3dep", "IA_NorthCentral_2_2020", 41.59)),
+    building_row("Boise", (43.5021, 43.6923), (-116.3657, -116.0941), boundary=boundary("boise"), combine="metres",
+                 fetch=usa_structures),
     # Dublin: NYU's 2015 survey of the centre (buildings_points.dublin), the box its tiles' (the rest of the city OSM's
     # alone), held to the city's boundary.
     building_row("Dublin", (53.3298, 53.3622), (-6.2897, -6.2282), boundary=boundary("dublin"), combine="metres", fetch=point_cloud("dublin")),

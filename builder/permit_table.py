@@ -324,4 +324,10 @@ PERMIT_CITIES = [
     # patios on 2026-12-07. Seasonal, so kept only where a venue of today stands under the name, as Houston's.
     row("Winnipeg", "", "raw.githubusercontent.com", "Techneb/compromise-tiles/master/permits/winnipeg.geojson",
         "name", [], (49.71, 50.02), (-97.35, -96.95), shape="geojson", match="venues", boundary=boundary("winnipeg")),
+    # Asheville (2026-12-15): the City's Accela permits (a MapServer, ODC PDDL on its ArcGIS Online item), the Outdoor
+    # Dining records Issued since the New Outdoor Dining Program began (the date of the City's own map): 32 named
+    # points downtown, renewals repeating a point (gather() drops the repeat). The box is the city's.
+    row("Asheville", "", "gis.ashevillenc.gov/server/rest/services", "Permits/AccelaPermitsView/MapServer/2", "record_name", [],
+        (35.4164, 35.6562), (-82.6705, -82.4603), shape="arcgis", oid="objectid", boundary=boundary("asheville"),
+        filter="record_type = 'Outdoor Dining' AND record_status = 'Issued' AND date_opened >= DATE '2023-11-01'"),
 ]

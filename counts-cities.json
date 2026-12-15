@@ -932,5 +932,10 @@
 {"city": "Spokane", "country": "United States", "lat": 47.6609, "lon": -117.4255},
 {"city": "Boulder", "country": "United States", "lat": 40.0137, "lon": -105.2809},
 {"city": "Ann Arbor", "country": "United States", "lat": 42.2817, "lon": -83.7449},
-{"city": "Santa Barbara", "country": "United States", "lat": 34.4204, "lon": -119.6984}
+{"city": "Santa Barbara", "country": "United States", "lat": 34.4204, "lon": -119.6984},
+{"city": "Asheville", "country": "United States", "lat": 35.5953, "lon": -82.5486},
+{"city": "St. Petersburg", "country": "United States", "lat": 27.772, "lon": -82.6383},
+{"city": "Charleston", "country": "United States", "lat": 32.7766, "lon": -79.9309},
+{"city": "Des Moines", "country": "United States", "lat": 41.5857, "lon": -93.6131},
+{"city": "Boise", "country": "United States", "lat": 43.6156, "lon": -116.2034}
 ]
