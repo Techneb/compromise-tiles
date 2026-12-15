@@ -164,6 +164,21 @@
    "name": "oceania-2",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Geelong"
+  },
+  {
+   "name": "nordics-dk-ee",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Aarhus,Odense,Aalborg,Tartu"
+  },
+  {
+   "name": "nordics-fi",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Tampere,Turku,Oulu"
+  },
+  {
+   "name": "nordics-no",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Bergen,Trondheim"
   }
  ],
  "held": [
