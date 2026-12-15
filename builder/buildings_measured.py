@@ -1,10 +1,10 @@
-"""Building heights measured from elevation: lidar and other heights grids (London, Washington DC, Naples, Florence, Belfast,
+"""Building heights measured from elevation: lidar and other heights grids (London, Washington DC, Naples, Florence, Belfast, Kobe,
 Flanders, Prague; COGs read by range for Wales, Austria and Auckland), USGS ground, Seattle, Virginia Beach, Yarra's
 meshes."""
-import array, csv, functools, io, json, math, os, struct, zipfile
+import array, csv, functools, io, json, math, os, struct, zipfile, zlib
 from builder.cells import contains, padded
-from builder.net import download, get, get_range, log, Ranged, SourceError, with_intermediate
-from builder.projections import bng, irish_grid, laea_europe, lcc, lv95_to_wgs84, nztm, wgs84_to_krovak, wgs84_to_lambert72, wgs84_to_tm, wgs84_to_utm
+from builder.net import download, get, get_json, get_range, log, Ranged, SourceError, with_intermediate
+from builder.projections import bng, irish_grid, laea_europe, lcc, lv95_to_wgs84, nztm, tm_constants, to_tm, wgs84_to_krovak, wgs84_to_lambert72, wgs84_to_tm, wgs84_to_utm
 from builder.shapes import building, from_floors, number, outer_rings
 from builder.formats import bigtiff_tags, esri_ascii, funzipped, geotiff, mesh_faces, multipart_part, tiff_block, tiff_tags
 from builder.extract import osm_buildings
@@ -655,6 +655,72 @@ def belfast_height(outline):
     return raster_height(outline, lambda lat, lon: tuple(2 * v for v in irish_grid(lat, lon)), BELFAST_TILE, belfast_chunk)
 
 belfast = on_osm(belfast_height)
+
+# Kobe (2026-12-15): Hyogo Prefecture's 2010–2018 airborne laser survey (CC BY 4.0, through G空間情報センター), the DSM and
+# the DEM as 1 m XYZ text in JGD2000's plane rectangular zone V (EPSG:2447; east first, rows from the south), one member
+# a 1:2500 sheet of the national base map (2 km × 1.5 km: DSM_05OF891_1g.txt), four in each 1:5000 sheet's zip (05of89.zip),
+# each zip a resource of the dataset's CKAN package. A member is fetched by range and inflated (plain Deflate); its
+# chunks are 500 m squares, twelve a sheet, on the same grid as the sheets. DSM minus DEM on OSM's footprints.
+HYOGO = {"dsm": "2010-2018-hyogo-geo-dsm-old", "dtm": "2010-2018-hyogo-geo-dem-old"}
+HYOGO_PACKAGE = "https://www.geospatial.jp/ckan/api/3/action/package_show?id={}"
+HYOGO_CHUNK = 500     # metres a chunk's side
+HYOGO_KEPT = 24       # sheets held (twelve 0.5 MB chunks each): a row of sheets across Kobe (40 km, 20 sheets)
+JGD2000_V = tm_constants(6_378_137.0, 1 / 298.257222101, 134 + 1 / 3, 0.9999, 36, 0, 0)
+_hyogo, _hyogo_zips, _hyogo_members = {}, {}, {}
+
+def hyogo_sheet(east, north):
+    """The 1:2500 sheet (05OF891) holding a zone V point, and its south-west corner: the 1:50,000 sheets are 30 km rows
+    lettered from 300 km north, 40 km columns from 160 km west; the 1:5000 ten by ten in each (row, column digits);
+    the 1:2500 four in each, 1 2 over 3 4."""
+    row, col = int((300_000 - north) // 30_000), int((east + 160_000) // 40_000)
+    top, left = 300_000 - row * 30_000, -160_000 + col * 40_000
+    r5, c5 = int((top - north) // 3000), int((east - left) // 4000)
+    top, left = top - r5 * 3000, left + c5 * 4000
+    low, right = north < top - 1500, east >= left + 2000
+    name = f"05{'ABCDEFGHIJKLMNOPQRST'[row]}{'ABCDEFGH'[col]}{r5}{c5}{1 + right + 2 * low}"
+    return name, left + 2000 * right, top - 1500 - 1500 * low
+
+def hyogo_member(kind, name):
+    """A sheet's member as text, None where the survey has no such sheet."""
+    if kind not in _hyogo_zips:
+        _hyogo_zips[kind] = {r["name"].upper(): r["url"] for r in get_json(HYOGO_PACKAGE.format(HYOGO[kind]))["result"]["resources"]}
+    url = _hyogo_zips[kind].get(name[:6])
+    if not url: return None
+    if url not in _hyogo_members: _hyogo_members[url] = {i.filename.upper(): i for i in zipfile.ZipFile(Ranged(url, {})).infolist()}
+    info = _hyogo_members[url].get(f"{kind.replace('dtm', 'dem').upper()}_{name}_1G.TXT")
+    if not info: return None
+    local = member_bytes(url, info)
+    names, extra = struct.unpack("<HH", local[26:30])
+    return zlib.decompress(local[30 + names + extra:], -15)
+
+def hyogo_grid(text, west, south):
+    """XYZ text on a sheet's 1 m grid as a 1500 × 2000 float32 array, row 0 north, NaN where no point."""
+    import numpy
+    out = numpy.full((1500, 2000), numpy.nan, dtype="float32")
+    if text is None: return out
+    xyz = numpy.array(text.split(), dtype="float64").reshape(-1, 3)
+    cols, rows = (xyz[:, 0] - west).astype(int), (south + 1500 - xyz[:, 1]).astype(int)
+    keep = (cols >= 0) & (cols < 2000) & (rows >= 0) & (rows < 1500)
+    out[rows[keep], cols[keep]] = xyz[keep, 2]
+    return out
+
+def hyogo_chunks(name, west, south):
+    """A sheet's twelve chunks, by south-west corner: DSM minus DEM in decimetres, VOID where either has no point or
+    the two are within 0.5 m."""
+    import numpy
+    h = hyogo_grid(hyogo_member("dsm", name), west, south) - hyogo_grid(hyogo_member("dtm", name), west, south)
+    dm = numpy.where(numpy.isnan(h) | (numpy.abs(h) < 0.5), VOID, numpy.clip(numpy.round(numpy.nan_to_num(h) * 10), -32767, 32767))
+    return {(west + x, south + 1500 - y - HYOGO_CHUNK): array.array("h", dm[y:y + HYOGO_CHUNK, x:x + HYOGO_CHUNK].astype("int16").tobytes())
+            for y in range(0, 1500, HYOGO_CHUNK) for x in range(0, 2000, HYOGO_CHUNK)}
+
+def hyogo_chunk(e0, n0):
+    name, west, south = hyogo_sheet(e0 + 1, n0 + 1)
+    return kept(_hyogo, name, lambda: hyogo_chunks(name, west, south), HYOGO_KEPT)[(e0, n0)]
+
+def kobe_height(outline):
+    return raster_height(outline, lambda lat, lon: to_tm(JGD2000_V, lat, lon), HYOGO_CHUNK, hyogo_chunk)
+
+kobe = on_osm(kobe_height)
 
 # Seattle's Building Outlines 2015 (roof outlines, BP99_APEX the roof apex's elevation in feet above NAVD88) and the
 # USGS 3DEP bare-earth elevation (public domain, NAVD88 metres), exported for a block as an uncompressed float32 GeoTIFF.

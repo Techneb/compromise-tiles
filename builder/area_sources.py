@@ -513,6 +513,18 @@ AREA_SOURCES = [
              "?where=1%3D1&outFields=name&outSR=4326&f=geojson"), "name", "δημοτική κοινότητα"),
     # Chōme merged into their machi, ward by ward.
     area_row("Tokyo", "Tokyo", estat_source("13", range(101, 124)), machi, "machi", dissolve=lambda p: (p["CITY"], machi(p))),
+    # 2026-12-15: the ten designated cities tiled whole that day and Kobe, the same way.
+    area_row("Yokohama", "Yokohama", estat_source("14", range(101, 119)), machi, "machi", dissolve=lambda p: (p["CITY"], machi(p))),
+    area_row("Kawasaki", "Kawasaki", estat_source("14", range(131, 138)), machi, "machi", dissolve=lambda p: (p["CITY"], machi(p))),
+    area_row("Saitama", "Saitama", estat_source("11", range(101, 111)), machi, "machi", dissolve=lambda p: (p["CITY"], machi(p))),
+    area_row("Nagoya", "Nagoya", estat_source("23", range(101, 117)), machi, "machi", dissolve=lambda p: (p["CITY"], machi(p))),
+    area_row("Kyoto", "Kyoto", estat_source("26", range(101, 112)), machi, "machi", dissolve=lambda p: (p["CITY"], machi(p))),
+    area_row("Kobe", "Kobe", estat_source("28", [101, 102, 105, 106, 107, 108, 109, 110, 111]), machi, "machi", dissolve=lambda p: (p["CITY"], machi(p))),
+    area_row("Hiroshima", "Hiroshima", estat_source("34", range(101, 109)), machi, "machi", dissolve=lambda p: (p["CITY"], machi(p))),
+    area_row("Fukuoka", "Fukuoka", estat_source("40", range(131, 138)), machi, "machi", dissolve=lambda p: (p["CITY"], machi(p))),
+    area_row("Kitakyushu", "Kitakyushu", estat_source("40", [101, 103, 105, 106, 107, 108, 109]), machi, "machi", dissolve=lambda p: (p["CITY"], machi(p))),
+    area_row("Sendai", "Sendai", estat_source("04", range(101, 106)), machi, "machi", dissolve=lambda p: (p["CITY"], machi(p))),
+    area_row("Sapporo", "Sapporo", estat_source("01", range(101, 111)), machi, "machi", dissolve=lambda p: (p["CITY"], machi(p))),
     area_row("Toronto", "Toronto", geojson_source("https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/fc443770-ef0a-4025-9c2c-2cb558bfab00"
              "/resource/0719053b-28b7-48ea-b863-068823a93aaa/download/neighbourhoods-4326.geojson"), "AREA_NAME", "neighbourhood"),
     # The Mairie's 38 comités d'intérêt local (Mourillon, Le Jonquet, Saint-Jean du Var), on the Métropole TPM's map server; no

@@ -2402,6 +2402,138 @@
     "boundary": "boundaries/osaka.geojson"
   },
   {
+    "city": "Yokohama",
+    "streets": true,
+    "district": "Yokohama (whole municipality)",
+    "box": [
+      35.3127,
+      139.4648,
+      35.593,
+      139.7254
+    ],
+    "boundary": "boundaries/yokohama.geojson"
+  },
+  {
+    "city": "Kawasaki",
+    "streets": true,
+    "district": "Kawasaki (whole municipality)",
+    "box": [
+      35.4692,
+      139.4489,
+      35.6429,
+      139.7965
+    ],
+    "boundary": "boundaries/kawasaki.geojson"
+  },
+  {
+    "city": "Saitama",
+    "streets": true,
+    "district": "Saitama (whole municipality)",
+    "box": [
+      35.8286,
+      139.5402,
+      36.0025,
+      139.7574
+    ],
+    "boundary": "boundaries/saitama.geojson"
+  },
+  {
+    "city": "Nagoya",
+    "streets": true,
+    "district": "Nagoya (whole municipality)",
+    "box": [
+      35.0339,
+      136.7918,
+      35.2605,
+      137.061
+    ],
+    "boundary": "boundaries/nagoya.geojson"
+  },
+  {
+    "city": "Kyoto",
+    "streets": true,
+    "district": "Kyoto (whole municipality)",
+    "box": [
+      34.8752,
+      135.5591,
+      35.3213,
+      135.8787
+    ],
+    "boundary": "boundaries/kyoto.geojson"
+  },
+  {
+    "city": "Kobe",
+    "streets": true,
+    "district": "Kobe (whole municipality)",
+    "box": [
+      34.6241,
+      134.9099,
+      34.8907,
+      135.3043
+    ],
+    "boundary": "boundaries/kobe.geojson"
+  },
+  {
+    "city": "Hiroshima",
+    "streets": true,
+    "district": "Hiroshima (whole municipality)",
+    "box": [
+      34.2967,
+      132.1785,
+      34.6147,
+      132.694
+    ],
+    "boundary": "boundaries/hiroshima.geojson"
+  },
+  {
+    "city": "Fukuoka",
+    "streets": true,
+    "district": "Fukuoka (whole municipality)",
+    "box": [
+      33.4257,
+      130.0329,
+      33.8742,
+      130.495
+    ],
+    "boundary": "boundaries/fukuoka.geojson"
+  },
+  {
+    "city": "Kitakyushu",
+    "streets": true,
+    "district": "Kitakyushu (whole municipality)",
+    "box": [
+      33.7212,
+      130.6734,
+      34.0219,
+      131.0389
+    ],
+    "boundary": "boundaries/kitakyushu.geojson"
+  },
+  {
+    "city": "Sendai",
+    "streets": true,
+    "district": "Sendai (whole municipality)",
+    "box": [
+      38.1743,
+      140.4689,
+      38.4547,
+      141.0466
+    ],
+    "boundary": "boundaries/sendai.geojson"
+  },
+  {
+    "city": "Sapporo",
+    "streets": true,
+    "district": "Sapporo (whole municipality)",
+    "box": [
+      42.7807,
+      140.9904,
+      43.19,
+      141.5055
+    ],
+    "boundary": "boundaries/sapporo.geojson"
+  },
+  {
     "city": "Istanbul",
     "streets": true,
     "district": "Istanbul (whole city: its built-up area)",
