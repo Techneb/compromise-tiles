@@ -4,12 +4,12 @@ from builder.cells import boundary, in_feed, in_france
 from builder.shapes import combined, difference, footprints, from_floors, number, with_added
 from builder.formats import geopackage, shapefile
 from builder.extract import osm_buildings
-from builder.apis import arcgis, in_bbox, intersects, opendatasoft, socrata, wfs
+from builder.apis import arcgis, in_bbox, intersects, ogc_features, opendatasoft, socrata, wfs
 from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, estonia_lod1_buildings, gipuzkoa, hamburg, hessen_lod2, lod1_archive, plateau, swissbuildings3d
 from builder.buildings_vector import mississauga, PALERMO_CTC
 from builder.overture import overture_footprints, overture_heights
 from builder.open_buildings import gob_height, open_buildings
-from builder.buildings_measured import on_osm, osm_footprints, auckland, austria, dunedin, tauranga, beer_sheva, belfast, czechia, flanders, florence, gwr, kobe, lidar, naples, scotland, seattle, virginia_beach, wales, washington_dc, yarra
+from builder.buildings_measured import on_osm, osm_footprints, auckland, austria, dunedin, tauranga, beer_sheva, belfast, czechia, flanders, florence, gwr, kobe, lidar, naples, norway, scotland, seattle, virginia_beach, wales, washington_dc, yarra
 from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_BURNABY, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_QC_PARTIE_NO, NRCAN_QUEBEC, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
 
 SWISSBUILDINGS3D = ("https://data.geo.admin.ch/ch.swisstopo.swissbuildings3d_3_0/swissbuildings3d_3_0_{0}_{1}/"
@@ -562,6 +562,15 @@ CITY_BUILDINGS = [
                  fetch=lambda r: footprints(wfs("https://wfs-kbhkort.kk.dk/k101/ows", {"TYPENAMES": "k101:bygning",
                  "OUTPUTFORMAT": "json", "SRSNAME": "EPSG:4326", "PROPERTYNAME": "wkb_geometry,tagrendehoejde_estimat,antaletager"}, r),
                  lambda p: number(p.get("tagrendehoejde_estimat")) or from_floors(number(p.get("antaletager"))), guess=False)),
+    # Aarhus (2026-12-16, tiled whole): Aarhus Kommune's geokodede BBR-bygninger (Open Data DK, CC BY 4.0), which hold no
+    # floor count: the building's total floor area over its built area, × 3 m (Rådhuset's box: 1 to 6 floors, 2 the
+    # most common). On OSM's footprints, as Copenhagen's. Odense and Aalborg publish no heights keyless (Datafordeler and
+    # Dataforsyningen ask a user for BBR and the height model): OSM's.
+    building_row("Aarhus", (55.9957, 56.3305), (9.9485, 10.3891), boundary=boundary("aarhus"), combine="metres",
+                 fetch=lambda r: footprints(wfs("https://webkort.aarhuskommune.dk/wfs/wfs", {
+                 "TYPENAMES": "spatialsuite:geokodede_bbr_bygninger", "OUTPUTFORMAT": "application/json", "SRSNAME": "EPSG:4326"}, r),
+                 lambda p: from_floors(round(p["Byg_Arl_Saml"] / p["Byg_Bebyg_Arl"])) if number(p.get("Byg_Arl_Saml"))
+                 and number(p.get("Byg_Bebyg_Arl")) else None, guess=False)),
     # The overnight run's LoD2 rows (2026-10-21), each the whole city, held to its OSM boundary: NRW's statewide
     # model (as Düsseldorf's) for seven cities, LGLN's 1 km tiles for Hannover, Bavaria's (as Nuremberg's) for Augsburg.
     building_row("Essen", (51.3475, 51.5343), (6.8943, 7.1377), boundary=boundary("essen"), fetch=citygml_tiles(
@@ -591,6 +600,11 @@ CITY_BUILDINGS = [
     # Prague (2026-12-07): ČÚZK's DMP 1G less its DMR 5G on OSM's footprints (buildings_measured.czechia), held to the
     # city's boundary (IPR Praha's městské části, merged). City Tower reads 116 m at its top pixel.
     building_row("Prague", (49.9418, 50.1775), (14.2244, 14.7068), boundary=boundary("prague"), combine="metres", fetch=czechia),
+    # Bergen and Trondheim (2026-12-16, each tiled whole): Kartverket's Nasjonal høydemodell, DOM less DTM at 1 m
+    # on OSM's footprints (buildings_measured.norway), held to each kommune's outline. Bergen's FKB-Bygning is restricted
+    # nationally (Geonorge): not used.
+    building_row("Bergen", (60.2035, 60.5269), (5.1705, 5.6868), boundary=boundary("bergen"), combine="metres", fetch=norway),
+    building_row("Trondheim", (63.1599, 63.4574), (10.0561, 10.7252), boundary=boundary("trondheim"), combine="metres", fetch=norway),
     # Offenbach am Main (2026-12-10, owner), tiled whole: HVBG's LoD2 as Frankfurt's, its one file (56,612 buildings, its
     # extent over every cell of the city), held to its outline (BKG's VG25 less Frankfurt's tiled area) and named for its
     # own credit; before Frankfurt's row, whose box holds part of it.
@@ -642,11 +656,25 @@ CITY_BUILDINGS = [
         lambda p: from_floors(number(p.get("surfacenumberoffloors"))))),
     # The City of Espoo's buildings (Espoon rakennukset, CC BY 4.0 through HRI): KERROSLUKU floors × 3 m, its own WFS.
     building_row("Espoo", (59.901, 60.364), (24.4992, 24.9424), boundary=boundary("espoo"), fetch=espoo),
+    # Tampere (2026-12-16, tiled whole): the City's building parts in use (KMTK's 3D parts on its GeoServer; CC BY 4.0, the
+    # City's buildings dataset's), roof elevation less base elevation, metres (Keskustori's box: 301 of 331 parts, median
+    # 19.7 m). Turku: the City's Rakennukset (Turku and Kaarina, its OGC API; licence not stated by the publisher, credited
+    # as such), Kerrosluku floors × 3 m (all 107 at the Cathedral). Oulu's servers did not answer: OSM's.
+    building_row("Tampere", (61.4233, 61.8282), (23.5422, 24.1185), boundary=boundary("tampere"), fetch=lambda r: footprints(wfs(
+        "https://geodata.tampere.fi/geoserver/wfs", {"TYPENAMES": "julkinen:mml_rakennusten_osat_3d_polygon_kaytossa",
+        "OUTPUTFORMAT": "application/json", "SRSNAME": "EPSG:4326"}, r), lambda p: difference(p, "kattokorkeus", "kivijalkakorkeus"))),
+    building_row("Turku", (60.3349, 60.7373), (22.0716, 22.4582), boundary=boundary("turku"), fetch=lambda r: footprints(ogc_features(
+        "https://turku.asiointi.fi/TrimbleOGCApi/collections/GIS:Rakennukset", r), lambda p: from_floors(number(p.get("Kerrosluku"))))),
     # Tallinn: Maa- ja Ruumiamet's Eesti 3D hoonete LoD1 (CC BY 4.0), the municipality's one CityGML file (733 MB,
     # streamed out of its 27 MB zip), each footprint drawn as triangles (estonia_lod1_buildings).
     building_row("Tallinn", (59.3518, 59.5916), (24.5501, 24.9263), boundary=boundary("tallinn"), fetch=lod1_archive(
         "https://geoportaal.maaamet.ee/index.php?lang_id=1&plugin_act=otsing&andmetyyp=hooned_lod1&dl=1"
         "&f=hooned_lod1-Tallinn-citygml.zip&page_id=833", reader=estonia_lod1_buildings)),
+    # Tartu (2026-12-16, tiled whole): Maa- ja Ruumiamet's Eesti topograafia andmekogu buildings (ETAK, its open WFS; the
+    # Board's open-data licence, CC BY 4.0), korgus_m, metres (154 of 157 at Raekoda).
+    building_row("Tartu", (58.332, 58.4587), (26.4571, 26.7981), boundary=boundary("tartu"), fetch=lambda r: footprints(wfs(
+        "https://gsavalik.envir.ee/geoserver/etak/wfs", {"TYPENAMES": "etak:e_401_hoone_ka", "OUTPUTFORMAT": "application/json",
+        "SRSNAME": "EPSG:4326"}, r), lambda p: number(p.get("korgus_m")))),
     # Christchurch City Council's Building layer (CC BY 4.0): drvLiDARHeight, metres, 2019 lidar (94 of 96 at Cathedral
     # Square); the tiled box is the urban area. Wellington City Council's footprints (CC BY 4.0): approx_hei, metres.
     building_row("Christchurch", (-43.6, -43.42), (172.5, 172.78), fetch=lambda r: footprints(arcgis(

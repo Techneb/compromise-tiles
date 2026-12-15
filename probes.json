@@ -2112,5 +2112,37 @@
   "key": "-19074,72180",
   "picked": "2026-12-16",
   "combine": true
+ },
+ "buildings/Aarhus": {
+  "key": "28076,5101",
+  "picked": "2026-12-16",
+  "combine": true
+ },
+ "buildings/Tampere": {
+  "key": "30748,11880",
+  "picked": "2026-12-16"
+ },
+ "buildings/Turku": {
+  "key": "30226,11139",
+  "picked": "2026-12-16"
+ },
+ "buildings/Tartu": {
+  "key": "29190,13361",
+  "picked": "2026-12-16"
+ },
+ "buildings/Bergen": {
+  "key": "30196,2662",
+  "picked": "2026-12-16",
+  "combine": true
+ },
+ "buildings/Trondheim": {
+  "key": "31715,5197",
+  "picked": "2026-12-16",
+  "combine": true
+ },
+ "permits/Tartu": {
+  "key": "29190,13361",
+  "picked": "2026-12-16",
+  "skip": "wired 2026-12-16, before its permits run: delete this entry and run check_data.py pick after it"
  }
 }
