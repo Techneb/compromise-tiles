@@ -1226,6 +1226,102 @@
     "boundary": "boundaries/utrecht.geojson"
   },
   {
+    "city": "Groningen",
+    "streets": true,
+    "district": "Groningen (whole municipality)",
+    "box": [
+      53.1062,
+      6.4627,
+      53.313,
+      6.7726
+    ],
+    "boundary": "boundaries/groningen.geojson"
+  },
+  {
+    "city": "Tilburg",
+    "streets": true,
+    "district": "Tilburg (whole municipality)",
+    "box": [
+      51.5295,
+      4.9478,
+      51.6417,
+      5.2108
+    ],
+    "boundary": "boundaries/tilburg.geojson"
+  },
+  {
+    "city": "Almere",
+    "streets": true,
+    "district": "Almere (whole municipality)",
+    "box": [
+      52.3031,
+      5.121,
+      52.4355,
+      5.3793
+    ],
+    "boundary": "boundaries/almere.geojson"
+  },
+  {
+    "city": "Breda",
+    "streets": true,
+    "district": "Breda (whole municipality)",
+    "box": [
+      51.4855,
+      4.6579,
+      51.6432,
+      4.8717
+    ],
+    "boundary": "boundaries/breda.geojson"
+  },
+  {
+    "city": "Nijmegen",
+    "streets": true,
+    "district": "Nijmegen (whole municipality)",
+    "box": [
+      51.7905,
+      5.7576,
+      51.8947,
+      5.9084
+    ],
+    "boundary": "boundaries/nijmegen.geojson"
+  },
+  {
+    "city": "Arnhem",
+    "streets": true,
+    "district": "Arnhem (whole municipality)",
+    "box": [
+      51.9334,
+      5.8029,
+      52.0779,
+      5.9904
+    ],
+    "boundary": "boundaries/arnhem.geojson"
+  },
+  {
+    "city": "Maastricht",
+    "streets": true,
+    "district": "Maastricht (whole municipality)",
+    "box": [
+      50.8038,
+      5.6388,
+      50.912,
+      5.763
+    ],
+    "boundary": "boundaries/maastricht.geojson"
+  },
+  {
+    "city": "Leiden",
+    "streets": true,
+    "district": "Leiden (whole municipality)",
+    "box": [
+      52.1189,
+      4.4388,
+      52.1847,
+      4.5241
+    ],
+    "boundary": "boundaries/leiden.geojson"
+  },
+  {
     "city": "Vienna",
     "streets": true,
     "overture": true,

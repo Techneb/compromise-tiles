@@ -256,6 +256,70 @@
    "url": "https://data.3dbag.nl/api/BAG3D/wfs?service=WFS&request=GetCapabilities"
   }
  },
+ "buildings/Groningen": {
+  "key": "26609,3283",
+  "picked": "2026-12-16",
+  "licence": {
+   "kind": "wfs",
+   "url": "https://data.3dbag.nl/api/BAG3D/wfs?service=WFS&request=GetCapabilities"
+  }
+ },
+ "buildings/Tilburg": {
+  "key": "25779,2542",
+  "picked": "2026-12-16",
+  "licence": {
+   "kind": "wfs",
+   "url": "https://data.3dbag.nl/api/BAG3D/wfs?service=WFS&request=GetCapabilities"
+  }
+ },
+ "buildings/Almere": {
+  "key": "26185,2609",
+  "picked": "2026-12-16",
+  "licence": {
+   "kind": "wfs",
+   "url": "https://data.3dbag.nl/api/BAG3D/wfs?service=WFS&request=GetCapabilities"
+  }
+ },
+ "buildings/Breda": {
+  "key": "25794,2387",
+  "picked": "2026-12-16",
+  "licence": {
+   "kind": "wfs",
+   "url": "https://data.3dbag.nl/api/BAG3D/wfs?service=WFS&request=GetCapabilities"
+  }
+ },
+ "buildings/Nijmegen": {
+  "key": "25923,2932",
+  "picked": "2026-12-16",
+  "licence": {
+   "kind": "wfs",
+   "url": "https://data.3dbag.nl/api/BAG3D/wfs?service=WFS&request=GetCapabilities"
+  }
+ },
+ "buildings/Arnhem": {
+  "key": "25990,2955",
+  "picked": "2026-12-16",
+  "licence": {
+   "kind": "wfs",
+   "url": "https://data.3dbag.nl/api/BAG3D/wfs?service=WFS&request=GetCapabilities"
+  }
+ },
+ "buildings/Maastricht": {
+  "key": "25425,2845",
+  "picked": "2026-12-16",
+  "licence": {
+   "kind": "wfs",
+   "url": "https://data.3dbag.nl/api/BAG3D/wfs?service=WFS&request=GetCapabilities"
+  }
+ },
+ "buildings/Leiden": {
+  "key": "26079,2246",
+  "picked": "2026-12-16",
+  "licence": {
+   "kind": "wfs",
+   "url": "https://data.3dbag.nl/api/BAG3D/wfs?service=WFS&request=GetCapabilities"
+  }
+ },
  "buildings/Berlin": {
   "key": "26209,6639",
   "picked": "2026-10-04",

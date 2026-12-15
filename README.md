@@ -237,8 +237,9 @@ none, this says so rather than guessing.
 
 **Building footprints and heights**
 - France: IGN BD TOPO, Licence Ouverte 2.0.
-- Amsterdam, Rotterdam, The Hague, Utrecht, Amstelveen, Haarlem, Schiedam, Delft, Rijswijk: © 3DBAG by tudelft3d and 3DGI
-  (https://docs.3dbag.nl/en/copyright/), CC BY 4.0.
+- Amsterdam, Rotterdam, The Hague, Utrecht, Amstelveen, Haarlem, Schiedam, Delft, Rijswijk, Groningen, Tilburg, Almere,
+  Breda, Nijmegen, Arnhem, Maastricht, Leiden: © 3DBAG by tudelft3d and 3DGI (https://docs.3dbag.nl/en/copyright/),
+  CC BY 4.0.
 - Berlin: Geoportal Berlin, Gebäudehöhen 2022, Datenlizenz Deutschland –
   Zero 2.0.
 - Geneva, Vernier, Lancy, Meyrin, Carouge, Onex, Thônex, Le Grand-Saconnex, Chêne-Bougeries: « Données SITG »,
@@ -629,6 +630,8 @@ none, this says so rather than guessing.
   CC BY 4.0.
 - Schiedam, Delft, Rijswijk: CBS, Wijken en buurten 2025 (gemeenten, through PDOK),
   CC BY 4.0 (Schiedam's less the cells Rotterdam's tiled area already holds).
+- Groningen, Tilburg, Almere, Breda, Nijmegen, Arnhem, Maastricht, Leiden: CBS, Wijken en buurten 2025 (gemeenten,
+  through PDOK), CC BY 4.0.
 - Santa Coloma de Gramenet, Cornellà de Llobregat, Esplugues de Llobregat, Sant Adrià de
   Besòs: Institut Cartogràfic i Geològic de Catalunya (ICGC), Divisions administratives,
   municipis 1:5 000, CC BY 4.0.

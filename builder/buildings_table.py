@@ -115,6 +115,16 @@ CITY_BUILDINGS = [
     building_row("Rotterdam", (51.8421, 52.002), (3.9614, 4.6019), bag3d),
     building_row("The Hague", (52.00, 52.13), (4.18, 4.42), bag3d),
     building_row("Utrecht", (52.03, 52.14), (4.97, 5.20), bag3d),
+    # 2026-12-16 (owner): eight more Dutch cities, each tiled whole on 3DBAG and held to its outline (CBS Wijken en
+    # buurten 2025, CC BY 4.0); no other row's box reaches them.
+    building_row("Groningen", (53.1062, 53.313), (6.4627, 6.7726), boundary=boundary("groningen"), fetch=bag3d),
+    building_row("Tilburg", (51.5295, 51.6417), (4.9478, 5.2108), boundary=boundary("tilburg"), fetch=bag3d),
+    building_row("Almere", (52.3031, 52.4355), (5.121, 5.3793), boundary=boundary("almere"), fetch=bag3d),
+    building_row("Breda", (51.4855, 51.6432), (4.6579, 4.8717), boundary=boundary("breda"), fetch=bag3d),
+    building_row("Nijmegen", (51.7905, 51.8947), (5.7576, 5.9084), boundary=boundary("nijmegen"), fetch=bag3d),
+    building_row("Arnhem", (51.9334, 52.0779), (5.8029, 5.9904), boundary=boundary("arnhem"), fetch=bag3d),
+    building_row("Maastricht", (50.8038, 50.912), (5.6388, 5.763), boundary=boundary("maastricht"), fetch=bag3d),
+    building_row("Leiden", (52.1189, 52.1847), (4.4388, 4.5241), boundary=boundary("leiden"), fetch=bag3d),
     building_row("Berlin", (52.33, 52.68), (13.08, 13.77), lambda r: footprints(wfs(
         "https://gdi.berlin.de/services/wfs/ua_gebaeudehoehen", {"TYPENAMES": "ua_gebaeudehoehen:gebaeudehoehen",
         "OUTPUTFORMAT": "application/json", "SRSNAME": "EPSG:4326", "PROPERTYNAME": "geom,hoehe"}, r), lambda p: p.get("hoehe"))),

@@ -80,6 +80,16 @@
    "only": "Isola delle Femmine"
   },
   {
+   "name": "nl-eight-north",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Groningen,Almere,Leiden,Arnhem"
+  },
+  {
+   "name": "nl-eight-south",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Tilburg,Breda,Nijmegen,Maastricht"
+  },
+  {
    "name": "mx-overture-footprints",
    "layers": "buildings,terraces-v2",
    "only": "San Pedro Tlaquepaque,Tonalá,Ciudad Nezahualcoyotl,Naucalpan de Juárez,Santiago de Querétaro",
