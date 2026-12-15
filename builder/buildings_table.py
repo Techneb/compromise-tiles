@@ -477,13 +477,18 @@ CITY_BUILDINGS = [
     building_row("Santa Barbara", (34.3952, 34.4639), (-119.8598, -119.6399), boundary=boundary("santa-barbara"), combine="metres",
                  fetch=point_cloud("usgs_3dep", "USGS_LPC_CA_SoCal_Wildfires_B4_2018_LAS_2019", 34.42)),
     # Five more whole cities (2026-12-15, owner), as above. Asheville's project covers 99.6 % of the city, Des Moines's
-    # 98.1 % (IA_FullState is sparse), Charleston's 86 %: not Daniel Island and Cainhoy, in Berkeley County, where a
-    # footprint keeps OSM's own height (a mapper's tag or levels, else the guess). Boise has no 3DEP project (3 %), so
-    # USA Structures, which has a HEIGHT for 89 % of downtown's footprints (2026-12-15).
+    # 98.1 % (IA_FullState is sparse), Charleston's 86 % (Daniel Island and Cainhoy on Berkeley County's project, the row
+    # before Charleston's). Boise has no 3DEP project (3 %), so USA Structures, which has a HEIGHT for 89 % of downtown's
+    # footprints (2026-12-15).
     building_row("Asheville", (35.4164, 35.6562), (-82.6705, -82.4603), boundary=boundary("asheville"), combine="metres",
                  fetch=point_cloud("usgs_3dep", "NC_Phase5_Buncombe_2017", 35.6)),
     building_row("St. Petersburg", (27.6447, 27.9135), (-82.7583, -82.5861), boundary=boundary("st-petersburg-fl"), combine="metres",
                  fetch=point_cloud("usgs_3dep", "FL_Peninsular_Pinellas_2018", 27.77)),
+    # Charleston's gap (2026-12-15): Daniel Island and Cainhoy, in Berkeley County, on that county's 2016 project, which
+    # covers all of it; the box the gap's, held to the city's outline, before the city's row so its cells ask this one.
+    # Credited as the city's row is (the same 3DEP).
+    building_row("Charleston (Berkeley County)", (32.8642, 32.9736), (-79.9303, -79.799), boundary=boundary("charleston-sc"),
+                 combine="metres", credit="Charleston", fetch=point_cloud("usgs_3dep", "SC_Berkeley_2016", 32.92)),
     building_row("Charleston", (32.6699, 32.9736), (-80.1859, -79.797), boundary=boundary("charleston-sc"), combine="metres",
                  fetch=point_cloud("usgs_3dep", "USGS_LPC_SC_Charleston_2016_LAS_2019", 32.78)),
     building_row("Des Moines", (41.4796, 41.6587), (-93.7096, -93.4937), boundary=boundary("des-moines"), combine="metres",
