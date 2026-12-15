@@ -1936,12 +1936,6 @@
   "combine": true,
   "skip": "wired 2026-12-08, before its buildings run: delete this entry and run check_data.py pick after it"
  },
- "buildings/Bangkok": {
-  "key": "6861,50264",
-  "picked": "2026-12-08",
-  "combine": true,
-  "skip": "on Overture's estimates since 2026-12-15, before its buildings run: delete this entry and run check_data.py pick after it"
- },
  "buildings/Jakarta": {
   "key": "-3095,53410",
   "picked": "2026-12-08",

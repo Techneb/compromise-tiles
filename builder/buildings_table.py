@@ -915,16 +915,15 @@ CITY_BUILDINGS = [
     building_row("Logan City", (-27.8338, -27.5873), (152.9337, 153.2338), queensland, boundary=boundary("logan")),
     building_row("Brisbane", (-27.6603, -27.022), (152.6796, 153.4683), queensland, boundary=boundary("brisbane")),
     building_row("Gold Coast", (-28.1777, -27.7254), (153.1938, 153.552), queensland, boundary=boundary("gold-coast")),
-    # Bangkok (2026-12-15): Overture's estimated heights (estimated_row, as Canberra's) while the BMA's server
-    # (cpudgiapp.bangkok.go.th) resets every connection, from GitHub and elsewhere, since 2026-12-08. Not Google's raster
-    # (owner, 2026-12-08: it reads Bangkok's towers low). The BMA's row returns when its server answers: the City Planning
+    # Bangkok: on OSM. The BMA's server (cpudgiapp.bangkok.go.th) resets every connection, from GitHub and elsewhere,
+    # since 2026-12-08; Overture's estimates gave no cell a height (run 49517644686, 2026-12-15, so its row went); not
+    # Google's raster (owner, 2026-12-08: it reads Bangkok's towers low). The BMA's row returns when its server answers: the City Planning
     # and Urban Development Department's CPUD Basemap 2568, อาคาร (buildings; no licence stated by the publisher, credited
     # to it), its own footprints, BL_HEIGHT metres above ground, only BL_HEIGHT asked (the layer's other fields name
     # residents and addresses), Mahanakhon 313.9 m (314 m):
     #   building_row("Bangkok", (13.4933, 13.9552), (100.3278, 100.9386), boundary=boundary("bangkok"), fetch=lambda r: footprints(arcgis(
     #       "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/5", r,
     #       ["BL_HEIGHT"]), lambda p: number(p.get("BL_HEIGHT")))),
-    estimated_row("Bangkok", (13.4933, 13.9552), (100.3278, 100.9386), boundary=boundary("bangkok")),
     # Jakarta (2026-12-08, partial): Pemprov DKI Jakarta's Master Bangunan (no licence stated by the publisher, credited
     # to it), JMLLNT floors × 3 m on the ~11,000 of its 1.74 M buildings that have a count (Indonesia One: 58 floors,
     # 174 m). Only those, and only JMLLNT, are asked. "floors", as Oakland's: OSM's `height` and `building:levels` stay,
