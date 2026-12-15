@@ -179,6 +179,21 @@
    "name": "nordics-no",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Bergen,Trondheim"
+  },
+  {
+   "name": "japan-kanto-2",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Chiba,Sagamihara,Utsunomiya"
+  },
+  {
+   "name": "japan-chubu",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Shizuoka,Hamamatsu,Niigata,Kanazawa"
+  },
+  {
+   "name": "japan-west-2",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Okayama,Matsuyama,Naha"
   }
  ],
  "held": [
