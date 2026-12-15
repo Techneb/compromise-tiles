@@ -51,6 +51,22 @@ assert laconia["height"] == 12.0 and laconia["city"], laconia
 ordway = by_place(oakland, 37.80995, -122.26414)
 assert ordway["height"] == 123.0 and "city" not in ordway
 assert by_place(oakland, 37.80538, -122.27259)["height"] == 98.0
+# Since 2026-12-16 Oakland's row reads the lidar first and the city's floors where it has none (lidar_then_floors):
+# the Laconia takes the lidar's 14.2 m; 9th Street's 3-floor building, no lidar, the city's 9 m; the levels-tagged
+# building keeps its levels, as the floors combine does; the Ordway keeps its height tag.
+import builder.buildings_table as bt
+patch(socrata=lambda *a, **k: data["city"])
+saved, bt.osm_buildings = bt.osm_buildings, lambda rect, tagged=False: data["osm"]
+lidar = lambda rect: [{"outline": laconia["outline"], "height": 14.2}]
+lidar.source = ("usgs_3dep", "x", 0)
+both = mt.combined(data["osm"], bt.lidar_then_floors(lidar, mt.oakland)((0, 0, 1, 1)), metres=True)
+assert by_place(both, 37.80493, -122.26610)["height"] == 14.2
+assert by_place(both, 37.805051, -122.265978)["height"] == 9.0
+levels_tagged = next(b for b in data["osm"] if b.get("tagged") == "levels")
+assert by_place(both, *centre(levels_tagged))["height"] == levels_tagged["height"]
+assert by_place(both, 37.80995, -122.26414)["height"] == 123.0
+bt.osm_buildings = saved
+assert next(b for b in mt.CITY_BUILDINGS if b["city"] == "Oakland")["fetch"].source == ("usgs_3dep", "CA_AlamedaCo_2_2021", 37.8)
 # The layer's 20-floor houses are left out; a footprint without a floor count is too (OSM's height stays).
 house = {"geometry": {"type": "Polygon", "coordinates": [[[0, 0], [0, 1], [1, 1], [0, 0]]]}}
 patch(socrata=lambda *a, **k: [dict(house, properties={"nostory": "20.0", "shape_area": "2182.48"}),

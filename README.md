@@ -357,8 +357,11 @@ none, this says so rather than guessing.
 - Asheville, St. Petersburg, Charleston, Des Moines: U.S. Geological Survey, 3D
   Elevation Program, lidar point clouds (public domain); heights on
   OpenStreetMap's footprints.
-- Oakland, Las Vegas, Honolulu: U.S. Geological Survey, 3D Elevation Program,
+- Las Vegas, Honolulu: U.S. Geological Survey, 3D Elevation Program,
   lidar point clouds (public domain); heights on OpenStreetMap's footprints.
+- Oakland: U.S. Geological Survey, 3D Elevation Program, lidar point clouds
+  (public domain), and where they read none, City of Oakland, BuildingFootprints
+  (licence not stated by the publisher); heights on OpenStreetMap's footprints.
 - Athens (Georgia), Ithaca: U.S. Geological Survey, 3D Elevation Program,
   lidar point clouds (public domain); heights on OpenStreetMap's footprints.
 - Dublin: Laefer, D. F., Abuwarda, S., Vo, A.-V., Truong-Hong, L., Gharibi, H.,
