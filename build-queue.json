@@ -73,6 +73,11 @@
    "layers": "buildings",
    "only": "Oakland,Las Vegas,Honolulu",
    "rebuild_before": "2026-12-15"
+  },
+  {
+   "name": "isola-missing-buildings",
+   "layers": "buildings",
+   "only": "Isola delle Femmine"
   }
  ],
  "held": [
