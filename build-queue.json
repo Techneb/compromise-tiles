@@ -88,6 +88,16 @@
    "name": "nl-eight-south",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Tilburg,Breda,Nijmegen,Maastricht"
+  },
+  {
+   "name": "switzerland-1",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Bern,Lausanne,Lucerne,Lugano"
+  },
+  {
+   "name": "switzerland-2",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Winterthur,St. Gallen"
   }
  ],
  "held": [
