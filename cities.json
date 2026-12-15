@@ -729,6 +729,18 @@
     "boundary": "boundaries/seville.geojson"
   },
   {
+    "city": "Granada",
+    "streets": true,
+    "district": "Granada (whole municipality)",
+    "box": [
+      37.1367,
+      -3.7004,
+      37.2251,
+      -3.4963
+    ],
+    "boundary": "boundaries/granada.geojson"
+  },
+  {
     "city": "Strasbourg",
     "streets": true,
     "overture": true,
@@ -4121,6 +4133,54 @@
       11.3389
     ],
     "boundary": "boundaries/florence.geojson"
+  },
+  {
+    "city": "Venice",
+    "streets": true,
+    "district": "Venice (whole municipality)",
+    "box": [
+      45.2311,
+      12.1668,
+      45.578,
+      12.5967
+    ],
+    "boundary": "boundaries/venice.geojson"
+  },
+  {
+    "city": "Verona",
+    "streets": true,
+    "district": "Verona (whole municipality)",
+    "box": [
+      45.3494,
+      10.8767,
+      45.5418,
+      11.1239
+    ],
+    "boundary": "boundaries/verona.geojson"
+  },
+  {
+    "city": "Padua",
+    "streets": true,
+    "district": "Padua (whole municipality)",
+    "box": [
+      45.34,
+      11.8054,
+      45.4576,
+      11.9761
+    ],
+    "boundary": "boundaries/padua.geojson"
+  },
+  {
+    "city": "Trieste",
+    "streets": true,
+    "district": "Trieste (whole municipality)",
+    "box": [
+      45.6068,
+      13.6683,
+      45.7462,
+      13.8984
+    ],
+    "boundary": "boundaries/trieste.geojson"
   },
   {
     "city": "Bristol",
@@ -9517,6 +9577,42 @@
       15.5342
     ],
     "boundary": "boundaries/graz.geojson"
+  },
+  {
+    "city": "Linz",
+    "streets": true,
+    "district": "Linz (whole municipality)",
+    "box": [
+      48.2113,
+      14.2457,
+      48.3787,
+      14.4093
+    ],
+    "boundary": "boundaries/linz.geojson"
+  },
+  {
+    "city": "Salzburg",
+    "streets": true,
+    "district": "Salzburg (whole municipality)",
+    "box": [
+      47.7512,
+      12.9856,
+      47.8544,
+      13.1276
+    ],
+    "boundary": "boundaries/salzburg.geojson"
+  },
+  {
+    "city": "Innsbruck",
+    "streets": true,
+    "district": "Innsbruck (whole municipality)",
+    "box": [
+      47.2107,
+      11.3016,
+      47.3602,
+      11.456
+    ],
+    "boundary": "boundaries/innsbruck.geojson"
   },
   {
     "city": "Tallinn",
