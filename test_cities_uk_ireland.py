@@ -1,6 +1,6 @@
 """python3 test_cities_uk_ireland.py — three English and two Irish cities tiled whole (2026-12-16, owner): ONS districts
 and Tailte Éireann's local authorities; the Environment Agency's lidar on OSM's footprints in England, OSM alone in
-Ireland; Oxford's and Cambridge's pavement licences. No network."""
+Ireland; Cambridge's pavement licences. No network."""
 import json
 from shapely.geometry import shape
 from builder.buildings_measured import lidar
@@ -69,10 +69,10 @@ for city, _, _, (lat, lon) in NEW:
     assert probes[f"buildings/{city}"] == {"key": cell.key, "picked": "2026-12-16", "combine": True}, city
 print("ok (the new heights rows)")
 
-# Permits: Oxford's and Cambridge's snapshots, points only, each held to its city, a probe at the town hall; Brighton's
+# Permits: Cambridge's snapshot, points only, each held to its city, a probe at the town hall; Brighton's
 # town hall asks no feed.
 spot = lambda lat, lon: mt.cells_in(lat, lon, lat, lon)[0]
-for city, slug, _, (lat, lon) in NEW[1:3]:
+for city, slug, _, (lat, lon) in NEW[2:3]:
     feed = next(c for c in PERMIT_CITIES if c["city"] == city)
     assert feed["shape"] == "geojson" and feed["dataset"] == f"Techneb/compromise-tiles/master/permits/{slug}.geojson", city
     assert feed["boundary"] == outline[city] and permit_city(spot(lat, lon), None) is feed, city
@@ -84,4 +84,4 @@ for city, slug, _, (lat, lon) in NEW[1:3]:
         assert contains(outline[city], lat_, lon_), city
     assert probes[f"permits/{city}"] == {"key": spot(lat, lon).key, "picked": "2026-12-16"}, city
 assert permit_city(spot(50.8207, -0.1401), None) is None
-print("ok (Oxford's and Cambridge's permits)")
+print("ok (Cambridge's permits)")

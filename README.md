@@ -149,11 +149,10 @@ none, this says so rather than guessing.
   and © London Borough of Redbridge, pavement licences (2026-11-07
   snapshots, licence not stated by the publishers; geocoded with
   OpenStreetMap Nominatim, ODbL, and ONS postcode centres, OGL).
-- Oxford, Cambridge: © Oxford City Council and © Cambridge City Council,
-  pavement licences (2026-12-15 snapshots, licence not stated by the
-  publishers; geocoded with OpenStreetMap Nominatim, ODbL, and ONS postcode
-  centres, OGL). Read by hand from each council's register: they change only
-  when refreshed by hand.
+- Cambridge: © Cambridge City Council, pavement licences (2026-12-15
+  snapshot, licence not stated by the publisher; geocoded with OpenStreetMap
+  Nominatim, ODbL, and ONS postcode centres, OGL). Read by hand from the
+  council's register: it changes only when refreshed by hand.
 - Southwark (London): © London Borough of Southwark, pavement licences
   (read from the council's public register at each build; licence not
   stated by the publisher).
