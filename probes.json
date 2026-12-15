@@ -1756,6 +1756,54 @@
   "picked": "2026-12-07",
   "skip": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it"
  },
+ "buildings/Münster": {
+  "key": "25980,3814",
+  "picked": "2026-12-16"
+ },
+ "buildings/Aachen": {
+  "key": "25388,3041",
+  "picked": "2026-12-16"
+ },
+ "buildings/Freiburg": {
+  "key": "23998,3924",
+  "picked": "2026-12-16"
+ },
+ "buildings/Heidelberg": {
+  "key": "24706,4355",
+  "picked": "2026-12-16"
+ },
+ "buildings/Karlsruhe": {
+  "key": "24504,4201",
+  "picked": "2026-12-16"
+ },
+ "buildings/Mainz": {
+  "key": "25000,4138",
+  "picked": "2026-12-16"
+ },
+ "buildings/Wiesbaden": {
+  "key": "25041,4120",
+  "picked": "2026-12-16"
+ },
+ "buildings/Kiel": {
+  "key": "27159,5067",
+  "picked": "2026-12-16"
+ },
+ "buildings/Lübeck": {
+  "key": "26933,5342",
+  "picked": "2026-12-16"
+ },
+ "buildings/Rostock": {
+  "key": "27044,6070",
+  "picked": "2026-12-16"
+ },
+ "buildings/Regensburg": {
+  "key": "24509,6047",
+  "picked": "2026-12-16"
+ },
+ "buildings/Würzburg": {
+  "key": "24896,4964",
+  "picked": "2026-12-16"
+ },
  "buildings/Florence": {
   "key": "21884,5627",
   "picked": "2026-12-07",

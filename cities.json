@@ -3628,6 +3628,174 @@
     "boundary": "boundaries/offenbach-am-main.geojson"
   },
   {
+    "city": "Münster",
+    "streets": true,
+    "district": "Münster (whole municipality)",
+    "box": [
+      51.8402,
+      7.4738,
+      52.06,
+      7.7743
+    ],
+    "boundary": "boundaries/munster.geojson"
+  },
+  {
+    "city": "Aachen",
+    "streets": true,
+    "district": "Aachen (whole municipality)",
+    "box": [
+      50.6621,
+      5.9749,
+      50.8573,
+      6.2181
+    ],
+    "boundary": "boundaries/aachen.geojson"
+  },
+  {
+    "city": "Freiburg",
+    "streets": true,
+    "district": "Freiburg (whole municipality)",
+    "box": [
+      47.9036,
+      7.662,
+      48.071,
+      7.9308
+    ],
+    "boundary": "boundaries/freiburg.geojson"
+  },
+  {
+    "city": "Heidelberg",
+    "streets": true,
+    "district": "Heidelberg (whole municipality)",
+    "box": [
+      49.3519,
+      8.5732,
+      49.4597,
+      8.794
+    ],
+    "boundary": "boundaries/heidelberg.geojson"
+  },
+  {
+    "city": "Karlsruhe",
+    "streets": true,
+    "district": "Karlsruhe (whole municipality)",
+    "box": [
+      48.9403,
+      8.2774,
+      49.0913,
+      8.5417
+    ],
+    "boundary": "boundaries/karlsruhe.geojson"
+  },
+  {
+    "city": "Mainz",
+    "streets": true,
+    "district": "Mainz (whole municipality)",
+    "box": [
+      49.8955,
+      8.1433,
+      50.0353,
+      8.3432
+    ],
+    "boundary": "boundaries/mainz.geojson"
+  },
+  {
+    "city": "Wiesbaden",
+    "streets": true,
+    "district": "Wiesbaden (whole municipality)",
+    "box": [
+      49.9932,
+      8.1105,
+      50.1518,
+      8.3862
+    ],
+    "boundary": "boundaries/wiesbaden.geojson"
+  },
+  {
+    "city": "Kiel",
+    "streets": true,
+    "district": "Kiel (whole municipality)",
+    "box": [
+      54.2507,
+      10.0328,
+      54.4333,
+      10.2186
+    ],
+    "boundary": "boundaries/kiel.geojson"
+  },
+  {
+    "city": "Lübeck",
+    "streets": true,
+    "district": "Lübeck (whole municipality)",
+    "box": [
+      53.768,
+      10.5541,
+      53.994,
+      10.9686
+    ],
+    "boundary": "boundaries/lubeck.geojson"
+  },
+  {
+    "city": "Rostock",
+    "streets": true,
+    "district": "Rostock (whole municipality)",
+    "box": [
+      54.0505,
+      11.9984,
+      54.2446,
+      12.2956
+    ],
+    "boundary": "boundaries/rostock.geojson"
+  },
+  {
+    "city": "Erfurt",
+    "streets": true,
+    "district": "Erfurt (whole municipality)",
+    "box": [
+      50.8909,
+      10.8553,
+      51.0799,
+      11.1754
+    ],
+    "boundary": "boundaries/erfurt.geojson"
+  },
+  {
+    "city": "Jena",
+    "streets": true,
+    "district": "Jena (whole municipality)",
+    "box": [
+      50.8561,
+      11.4987,
+      50.9892,
+      11.6732
+    ],
+    "boundary": "boundaries/jena.geojson"
+  },
+  {
+    "city": "Regensburg",
+    "streets": true,
+    "district": "Regensburg (whole municipality)",
+    "box": [
+      48.9667,
+      12.0291,
+      49.0764,
+      12.1916
+    ],
+    "boundary": "boundaries/regensburg.geojson"
+  },
+  {
+    "city": "Würzburg",
+    "streets": true,
+    "district": "Würzburg (whole municipality)",
+    "box": [
+      49.7105,
+      9.8716,
+      49.8456,
+      10.0144
+    ],
+    "boundary": "boundaries/wurzburg.geojson"
+  },
+  {
     "city": "Helsinki",
     "streets": true,
     "overture": true,

@@ -111,9 +111,10 @@ def citygml_tiles(url, km, zone=32, odd_e=False):
     """A fetch over LoD2 CityGML tiles of `km` km in UTM `zone`N, named by their south-west corner in km: each
     tile a box touches is downloaded and parsed once a run, then served from memory. A tile the publisher
     does not have (404: no building there) is empty. A .zip tile (Saxony's, Baden-Württemberg's) is read member
-    by member; `odd_e` for a grid whose eastings are odd kilometres (Baden-Württemberg's 2 km zips)."""
-    def parse(raw):
-        if not url.endswith(".zip"): return citygml_buildings(raw, zone)
+    by member; `odd_e` for a grid whose eastings are odd kilometres (Baden-Württemberg's 2 km zips). `url` may be a function
+    of the corner (Schleswig-Holstein's, sh_lod2_url), None for a tile the publisher does not have."""
+    def parse(raw, u):
+        if not u.endswith(".zip"): return citygml_buildings(raw, zone)
         with zipfile.ZipFile(io.BytesIO(raw)) as z:
             return [b for m in z.namelist() if m.lower().endswith((".gml", ".xml")) for b in citygml_buildings(z.read(m), zone)]
     def fetch(rect):
@@ -126,15 +127,36 @@ def citygml_tiles(url, km, zone=32, odd_e=False):
         out = []
         for x in span(0):
             for y in span(1):
-                u = url.format(e=x, n=y)
+                u = url(x, y) if callable(url) else url.format(e=x, n=y)
+                if u is None: continue
                 if u not in _citygml:
-                    try: _citygml[u] = parse(get(u))
+                    try: _citygml[u] = parse(get(u), u)
                     except SourceError as err:
                         if "HTTP 404" not in str(err): raise
                         _citygml[u] = []
                 out += [b for b in _citygml[u] if any(s <= p["latitude"] <= n and w <= p["longitude"] <= e for p in b["outline"])]
         return out
+    fetch.source = (url, km, zone)
     return fetch
+
+# LVermGeo SH's 3D-Gebäudemodell LoD2 (Schleswig-Holstein, 2026-12-16; CC BY 4.0): 1 km CityGML tiles in UTM 32N, each
+# URL read from the portal's mass-download index (its `live` and `km` parameters are the portal's, never written down).
+SH_LOD2_INDEX = "https://geodaten.schleswig-holstein.de/gaialight-sh/_apps/dladownload/single.php?file=LOD2_SH_Massendownload.geojson&id=4"
+_sh_links = {}
+
+def sh_lod2_links(index):
+    """{(easting km, northing km): the tile's download URL} from the index's GeoJSON."""
+    links = {}
+    for f in index["features"]:
+        link = f["properties"]["data_link"]
+        e, n = re.search(r"LoD2_32_(\d+)_(\d+)_1_SH", link).groups()
+        links[int(e), int(n)] = link
+    return links
+
+def sh_lod2_url(e, n):
+    """The URL of the 1 km tile at (e, n) km, the index read once a run; None where the index lists none."""
+    if not _sh_links: _sh_links.update(sh_lod2_links(get(SH_LOD2_INDEX, parse=json.loads)))
+    return _sh_links.get((e, n))
 
 def citygml_archive(url, name, km):
     """LoD2 CityGML tiles of `km` km in UTM 32N held in one archive (Bremen's: a zip holding a stored zip of
@@ -220,6 +242,7 @@ def hessen_lod2(folder):
             out += [b for b in hessen_buildings(file, member)
                     if any(s <= p["latitude"] <= n and w <= p["longitude"] <= e for p in b["outline"])]
         return out
+    fetch.source = ("hessen", folder)
     return fetch
 
 def lod1_buildings(raw, to_wgs84=cs92_to_wgs84):

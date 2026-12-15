@@ -448,16 +448,20 @@ none, this says so rather than guessing.
 - Mississauga: City of Mississauga, 3D Massing Model (LOD2), used under the
   City of Mississauga Terms of Use:
   https://mississauga.maps.arcgis.com/sharing/rest/content/items/961c790805c14d8da258ec91bf4117e3/data
-- Düsseldorf, Essen, Dortmund, Wuppertal, Duisburg, Bochum, Bielefeld, Bonn, Cologne: Geobasis
+- Düsseldorf, Essen, Dortmund, Wuppertal, Duisburg, Bochum, Bielefeld, Bonn, Cologne, Münster, Aachen: Geobasis
   NRW, 3D-Gebäudemodell LoD2 (Datenlizenz Deutschland –
   Zero – Version 2.0).
-- Nuremberg, Augsburg, Munich: Datenquelle: Bayerische Vermessungsverwaltung –
+- Nuremberg, Augsburg, Munich, Regensburg, Würzburg: Datenquelle: Bayerische Vermessungsverwaltung –
   www.geodaten.bayern.de, 3D-Gebäudemodelle LoD2 (CC BY 4.0).
 - Leipzig, Dresden: GeoSN, 3D-Gebäudemodell LoD2 (Datenlizenz Deutschland –
   Namensnennung – Version 2.0).
-- Mannheim, Stuttgart: LGL Baden-Württemberg, 3D-Gebäudemodell LoD2 (Datenlizenz
+- Mannheim, Stuttgart, Freiburg, Heidelberg, Karlsruhe: LGL Baden-Württemberg, 3D-Gebäudemodell LoD2 (Datenlizenz
   Deutschland – Namensnennung – Version 2.0).
-- Frankfurt, Offenbach am Main: Hessische Verwaltung für Bodenmanagement und Geoinformation
+- Mainz: ©GeoBasis-DE / LVermGeoRP 2026, dl-de/by-2-0, www.lvermgeo.rlp.de, 3D-Gebäudemodell LoD2 [Daten bearbeitet].
+- Kiel, Lübeck: Landesamt für Vermessung und Geoinformation Schleswig-Holstein (LVermGeo SH), 3D-Gebäudemodell
+  LOD2, CC BY 4.0 (http://creativecommons.org/licenses/by/4.0), data changed (processed into footprints and heights).
+- Rostock: © GeoBasis-DE/M-V 2026, 3D-Gebäudedaten LoD2 (CC BY 4.0).
+- Frankfurt, Offenbach am Main, Wiesbaden: Hessische Verwaltung für Bodenmanagement und Geoinformation
   (HVBG), 3D-Gebäudemodelle LoD2, bearbeitet (processed into footprints and
   heights). HVBG's terms allow any use without restriction or condition;
   credited as Datenlizenz Deutschland – Namensnennung – Version 2.0 asks.
@@ -720,6 +724,9 @@ none, this says so rather than guessing.
 - Offenbach am Main: © BKG (2026) CC BY 4.0, Verwaltungsgebiete 1:25 000 (VG25), Datenquellen:
   https://sg.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg25.pdf (less the
   cells Frankfurt's tiled area already holds).
+- Münster, Aachen, Freiburg, Heidelberg, Karlsruhe, Mainz, Wiesbaden, Kiel, Lübeck, Rostock, Erfurt, Jena,
+  Regensburg, Würzburg: © BKG (2026) CC BY 4.0, Verwaltungsgebiete 1:25 000 (VG25), Datenquellen:
+  https://sg.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg25.pdf (each municipality).
 - Vantaa: Helsingin seudun kunnat and HSY, Seutukartta (Helsinki Region Map), kuntarajat,
   version of 2023-12-09, through Helsinki's open data; Seudullinen avoimen tietoaineiston
   lisenssi 1.0 (less the cells Helsinki's tiled area already holds).
