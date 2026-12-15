@@ -942,5 +942,10 @@
 {"city": "Oxford", "country": "United Kingdom", "lat": 51.7513, "lon": -1.2577},
 {"city": "Cambridge (UK)", "country": "United Kingdom", "lat": 52.2049, "lon": 0.1191},
 {"city": "Cork", "country": "Ireland", "lat": 51.8967, "lon": -8.4659},
-{"city": "Galway", "country": "Ireland", "lat": 53.2761, "lon": -9.0434}
+{"city": "Galway", "country": "Ireland", "lat": 53.2761, "lon": -9.0434},
+{"city": "Dunedin", "country": "New Zealand", "lat": -45.8742, "lon": 170.5036},
+{"city": "Tauranga", "country": "New Zealand", "lat": -37.6845, "lon": 176.168},
+{"city": "Hobart", "country": "Australia", "lat": -42.8821, "lon": 147.3272},
+{"city": "Wollongong", "country": "Australia", "lat": -34.4248, "lon": 150.8931},
+{"city": "Geelong", "country": "Australia", "lat": -38.1499, "lon": 144.3617}
 ]

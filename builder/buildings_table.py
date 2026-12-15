@@ -9,7 +9,7 @@ from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, est
 from builder.buildings_vector import mississauga, PALERMO_CTC
 from builder.overture import overture_footprints, overture_heights
 from builder.open_buildings import gob_height, open_buildings
-from builder.buildings_measured import on_osm, osm_footprints, auckland, austria, beer_sheva, belfast, czechia, flanders, florence, gwr, kobe, lidar, naples, scotland, seattle, virginia_beach, wales, washington_dc, yarra
+from builder.buildings_measured import on_osm, osm_footprints, auckland, austria, dunedin, tauranga, beer_sheva, belfast, czechia, flanders, florence, gwr, kobe, lidar, naples, scotland, seattle, virginia_beach, wales, washington_dc, yarra
 from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_BURNABY, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_QC_PARTIE_NO, NRCAN_QUEBEC, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
 
 SWISSBUILDINGS3D = ("https://data.geo.admin.ch/ch.swisstopo.swissbuildings3d_3_0/swissbuildings3d_3_0_{0}_{1}/"
@@ -98,6 +98,12 @@ CITY_BUILDINGS = [
     building_row("Melbourne", (-37.8507, -37.7755), (144.897, 144.9913), boundary=boundary("melbourne"), fetch=lambda r: footprints(opendatasoft(
         "data.melbourne.vic.gov.au", "2023-building-footprints", in_bbox("geo_point_2d", r) + ' and footprint_type != "Tunnel"',
         "structure_extrusion"), lambda p: p.get("structure_extrusion"))),
+    # Geelong (2026-12-16, owner): the City of Greater Geelong's Roofprints (Geelong Data Exchange, CC BY 3.0 AU; lidar and
+    # photogrammetry, 2013): roof_ht, metres, on OSM's footprints, which are newer; held to the built-up area (ABS Urban
+    # Centre Geelong in the City of Greater Geelong, ASGS 2021).
+    building_row("Geelong", (-38.2595, -38.048), (144.2772, 144.4483), boundary=boundary("geelong"), combine="metres", fetch=lambda r: footprints(
+        opendatasoft("www.geelongdataexchange.com.au", "roofprints-city-of-greater-geelong", in_bbox("geo_point_2d", r), "roof_ht"),
+        lambda p: number(p.get("roof_ht")), guess=False)),
     # Wired 2026-11-10: the City of Yarra's 2015 meshes on OSM's footprints, held to its boundary (ABS ASGS 2021 LGA
     # 27350, CC BY 4.0): Fitzroy, Collingwood, Richmond, Abbotsford, Cremorne, Carlton North, Fitzroy North, Clifton Hill.
     building_row("Yarra", (-37.8346, -37.7753), (144.9614, 145.0453), boundary=boundary("yarra"), combine="metres", fetch=yarra),
@@ -810,6 +816,10 @@ CITY_BUILDINGS = [
     # from the nz-elevation bucket's 1:10k COGs, on OSM's footprints; the Sky Tower reads 298.0 m (328 m to its tip),
     # the PwC Tower 157.4 m (180 m). Held to the tiled city (auckland.geojson, LINZ's NZ Suburbs and Localities).
     building_row("Auckland", (-37.2674, -36.2729), (174.4236, 175.0988), boundary=boundary("auckland"), combine="metres", fetch=auckland),
+    # Dunedin and Tauranga (2026-12-16, owner): LINZ's lidar the same way (buildings_measured: Dunedin and Mosgiel 2021 with
+    # Otago's Coastal Catchments 2021; Tauranga 2025), each held to its built-up area (Stats NZ, Urban Rural 2023).
+    building_row("Dunedin", (-45.933, -45.8001), (170.3778, 170.665), boundary=boundary("dunedin"), combine="metres", fetch=dunedin),
+    building_row("Tauranga", (-37.7838, -37.6251), (176.0699, 176.4149), boundary=boundary("tauranga"), combine="metres", fetch=tauranga),
     # Wired 2026-10-05 (the heights survey of 2026-10-04). Toronto: Vaughan's GTA GeoPackage again (heightmax on all
     # 928,813 footprints; one download serves both rows), the box the City's boundary's and held to it (toronto.geojson,
     # the permit row's): York University is in, Mississauga, Markham and Pickering stay OSM. After Vaughan, whose box
@@ -947,6 +957,9 @@ CITY_BUILDINGS = [
     # USGS 3DEP's measured point clouds (point_cloud rows above), which a city's measured heights outrank; Logan City and
     # Brisbane the same day for Queensland's measured outlines (above).
     estimated_row("Canberra", (-35.4755, -35.1587), (148.992, 149.1921), boundary=boundary("canberra")),
+    # Wollongong (2026-12-16, owner): 46 % of a 1 km box at its centre (Microsoft's), held to its built-up area (ABS Urban
+    # Centre Wollongong in the City of Wollongong, ASGS 2021). Hobart's 21 % stays OSM's.
+    estimated_row("Wollongong", (-34.553, -34.2513), (150.7439, 150.9739), boundary=boundary("wollongong")),
     # Wired 2026-12-07: Google's Open Buildings 2.5D Temporal (google_row) for the grade-C cities where Overture gives no
     # height from a source other than OSM and Google's raster covers the city. Each reads a height for at least 40 % of
     # OSM's footprints in a 1 km box at its centre (2023 rasters): Panama City, San Luis Potosí, Toluca, Cancún 100 %;
