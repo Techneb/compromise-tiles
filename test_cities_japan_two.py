@@ -1,4 +1,4 @@
-"""python3 test_cities_japan_two.py — Chiba, Sagamihara, Shizuoka, Hamamatsu, Niigata, Kanazawa, Okayama, Kumamoto,
+"""python3 test_cities_japan_two.py — Chiba, Sagamihara, Shizuoka, Hamamatsu, Niigata, Kanazawa, Okayama,
 Matsuyama, Utsunomiya and Naha, each tiled whole (2026-12-16) as test_cities_japan.py's eleven: e-Stat's outline,
 PLATEAU's heights, e-Stat's towns; no network."""
 import json
@@ -17,7 +17,6 @@ NEW = [
     ("Niigata", "niigata", "15100", (37.9161, 139.0364)),
     ("Kanazawa", "kanazawa", "17201", (36.5613, 136.6562)),
     ("Okayama", "okayama", "33100", (34.6551, 133.9195)),
-    ("Kumamoto", "kumamoto", "43100", (32.8031, 130.7079)),
     ("Matsuyama", "matsuyama", "38201", (33.8392, 132.7657)),
     ("Utsunomiya", "utsunomiya", "09201", (36.5551, 139.8828)),
     ("Naha", "naha", "47201", (26.2124, 127.6792)),

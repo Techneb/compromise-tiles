@@ -525,7 +525,7 @@ AREA_SOURCES = [
     area_row("Kitakyushu", "Kitakyushu", estat_source("40", [101, 103, 105, 106, 107, 108, 109]), machi, "machi", dissolve=lambda p: (p["CITY"], machi(p))),
     area_row("Sendai", "Sendai", estat_source("04", range(101, 106)), machi, "machi", dissolve=lambda p: (p["CITY"], machi(p))),
     area_row("Sapporo", "Sapporo", estat_source("01", range(101, 111)), machi, "machi", dissolve=lambda p: (p["CITY"], machi(p))),
-    # 2026-12-16: eleven more, the same way (Hamamatsu's seven wards of the 2020 census, before its 2024 merger into three).
+    # 2026-12-16: ten more, the same way (Hamamatsu's seven wards of the 2020 census, before its 2024 merger into three).
     area_row("Chiba", "Chiba", estat_source("12", range(101, 107)), machi, "machi", dissolve=lambda p: (p["CITY"], machi(p))),
     area_row("Sagamihara", "Sagamihara", estat_source("14", [151, 152, 153]), machi, "machi", dissolve=lambda p: (p["CITY"], machi(p))),
     area_row("Shizuoka", "Shizuoka", estat_source("22", [101, 102, 103]), machi, "machi", dissolve=lambda p: (p["CITY"], machi(p))),
@@ -533,7 +533,6 @@ AREA_SOURCES = [
     area_row("Niigata", "Niigata", estat_source("15", range(101, 109)), machi, "machi", dissolve=lambda p: (p["CITY"], machi(p))),
     area_row("Kanazawa", "Kanazawa", estat_source("17", [201]), machi, "machi", dissolve=lambda p: (p["CITY"], machi(p))),
     area_row("Okayama", "Okayama", estat_source("33", range(101, 105)), machi, "machi", dissolve=lambda p: (p["CITY"], machi(p))),
-    area_row("Kumamoto", "Kumamoto", estat_source("43", range(101, 106)), machi, "machi", dissolve=lambda p: (p["CITY"], machi(p))),
     area_row("Matsuyama", "Matsuyama", estat_source("38", [201]), machi, "machi", dissolve=lambda p: (p["CITY"], machi(p))),
     area_row("Utsunomiya", "Utsunomiya", estat_source("09", [201]), machi, "machi", dissolve=lambda p: (p["CITY"], machi(p))),
     area_row("Naha", "Naha", estat_source("47", [201]), machi, "machi", dissolve=lambda p: (p["CITY"], machi(p))),

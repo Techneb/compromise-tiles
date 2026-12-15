@@ -2618,18 +2618,6 @@
     "boundary": "boundaries/okayama.geojson"
   },
   {
-    "city": "Kumamoto",
-    "streets": true,
-    "district": "Kumamoto (whole municipality)",
-    "box": [
-      32.6603,
-      130.5712,
-      32.9799,
-      130.829
-    ],
-    "boundary": "boundaries/kumamoto.geojson"
-  },
-  {
     "city": "Matsuyama",
     "streets": true,
     "district": "Matsuyama (whole municipality)",
