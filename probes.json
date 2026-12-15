@@ -2074,5 +2074,10 @@
   "key": "17797,-41277",
   "picked": "2026-12-15",
   "skip": "wired 2026-12-15, before its permits run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Charleston (Berkeley County)": {
+  "key": "16452,-39950",
+  "picked": "2026-12-15",
+  "combine": true
  }
 }

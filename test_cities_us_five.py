@@ -66,6 +66,19 @@ for city, _, project, lat0, (lat, lon) in NEW:
     assert probes[f"buildings/{city}"] == {"key": mt.cells_in(lat, lon, lat, lon)[0].key, "picked": "2026-12-15", "combine": True}, city
 print("ok (the new heights rows)")
 
+# Charleston's gap: Daniel Island (the probe) asks Berkeley County's 2016 project, credited as Charleston's row; the
+# peninsula and the city hall still ask the city's; Mount Pleasant, in the box but not the city, asks neither.
+berkeley = row["Charleston (Berkeley County)"]
+assert berkeley["fetch"].source == ("usgs_3dep", "SC_Berkeley_2016", 32.92) and berkeley["combine"] == "metres"
+assert berkeley["boundary"] == outline["Charleston"] and mt.CREDIT["Charleston (Berkeley County)"] == "Charleston"
+assert mt.combined_name("Charleston (Berkeley County)") == "Charleston+OSM"
+gap = mt.cells_in(32.9055, -79.9017, 32.9055, -79.9017)[0]
+assert mt.building_source(gap) == "Charleston (Berkeley County)"
+assert probes["buildings/Charleston (Berkeley County)"] == {"key": gap.key, "picked": "2026-12-15", "combine": True}
+assert mt.building_source(mt.cells_in(32.79, -79.94, 32.79, -79.94)[0]) == "Charleston"
+assert mt.building_source(mt.cells_in(32.87, -79.86, 32.87, -79.86)[0]) not in ("Charleston", "Charleston (Berkeley County)")
+print("ok (Charleston's Berkeley County row)")
+
 # Asheville's permits: the city hall's cell asks the feed, Tampa's does not; the query asks the program's issued
 # Outdoor Dining records by objectid, the venue's name only.
 asheville = next(c for c in PERMIT_CITIES if c["city"] == "Asheville")
