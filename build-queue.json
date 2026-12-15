@@ -124,6 +124,16 @@
    "name": "japan-north",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Sendai,Sapporo"
+  },
+  {
+   "name": "us-eight-1",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Richmond,Madison,Tacoma,Providence"
+  },
+  {
+   "name": "us-eight-2",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Spokane,Santa Barbara,Boulder,Ann Arbor"
   }
  ],
  "held": [
