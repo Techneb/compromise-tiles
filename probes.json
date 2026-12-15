@@ -2073,5 +2073,24 @@
   "key": "16452,-39950",
   "picked": "2026-12-15",
   "combine": true
+ },
+ "buildings/Brighton and Hove": {
+  "key": "25410,-70",
+  "picked": "2026-12-16",
+  "combine": true
+ },
+ "buildings/Oxford": {
+  "key": "25875,-628",
+  "picked": "2026-12-16",
+  "combine": true
+ },
+ "buildings/Cambridge (UK)": {
+  "key": "26102,59",
+  "picked": "2026-12-16",
+  "combine": true
+ },
+ "permits/Cambridge (UK)": {
+  "key": "26102,59",
+  "picked": "2026-12-16"
  }
 }

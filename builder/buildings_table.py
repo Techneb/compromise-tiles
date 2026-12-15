@@ -760,6 +760,13 @@ CITY_BUILDINGS = [
     building_row("Reading", (51.4097, 51.4931), (-1.053, -0.9285), boundary=boundary("reading"), combine="metres", fetch=lidar),
     building_row("Preston", (53.7482, 53.8962), (-2.826, -2.5954), boundary=boundary("preston"), combine="metres", fetch=lidar),
     building_row("Coventry", (52.3638, 52.4648), (-1.6145, -1.4239), boundary=boundary("coventry"), combine="metres", fetch=lidar),
+    # 2026-12-16 (owner): Brighton and Hove, Oxford and Cambridge (UK), each tiled whole on the same lidar, held to its ONS
+    # district (December 2025, 2 m) and named for its own credit; no other row's box reaches them.
+    building_row("Brighton and Hove", (50.799, 50.8924), (-0.2451, -0.016), boundary=boundary("brighton-and-hove"),
+                 combine="metres", fetch=lidar),
+    building_row("Oxford", (51.7109, 51.7963), (-1.3043, -1.1757), boundary=boundary("oxford"), combine="metres", fetch=lidar),
+    building_row("Cambridge (UK)", (52.1579, 52.2373), (0.0686, 0.1846), boundary=boundary("cambridge-uk"), combine="metres",
+                 fetch=lidar),
     # Wired 2026-11-24 (the heights survey of that day). Mississauga: the City's LoD2 3D Massing Model (30 tiles; City of
     # Mississauga Terms of Use, any lawful purpose, the Terms' URL passed on), its Existing solids as LoD1 prisms
     # (massing_prisms): Absolute World's towers read 179.3 and 162.1 m (published 176 and 158). NRCan's GTA file has
