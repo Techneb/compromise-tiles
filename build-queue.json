@@ -144,6 +144,16 @@
    "name": "us-five-2",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Boise"
+  },
+  {
+   "name": "uk-ie-england",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Brighton and Hove,Oxford,Cambridge (UK)"
+  },
+  {
+   "name": "uk-ie-ireland",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Cork,Galway"
   }
  ],
  "held": [
