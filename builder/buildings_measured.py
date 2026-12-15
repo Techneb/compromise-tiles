@@ -1,10 +1,10 @@
 """Building heights measured from elevation: lidar and other heights grids (London, Washington DC, Naples, Florence, Belfast,
 Flanders, Prague; COGs read by range for Wales, Austria and Auckland), USGS ground, Seattle, Virginia Beach, Yarra's
 meshes."""
-import array, functools, io, json, math, os, struct, zipfile
+import array, csv, functools, io, json, math, os, struct, zipfile
 from builder.cells import contains, padded
 from builder.net import download, get, get_range, log, Ranged, SourceError, with_intermediate
-from builder.projections import bng, irish_grid, laea_europe, lcc, nztm, wgs84_to_krovak, wgs84_to_lambert72, wgs84_to_tm, wgs84_to_utm
+from builder.projections import bng, irish_grid, laea_europe, lcc, lv95_to_wgs84, nztm, wgs84_to_krovak, wgs84_to_lambert72, wgs84_to_tm, wgs84_to_utm
 from builder.shapes import building, from_floors, number, outer_rings
 from builder.formats import bigtiff_tags, esri_ascii, funzipped, geotiff, mesh_faces, multipart_part, tiff_block, tiff_tags
 from builder.extract import osm_buildings
@@ -183,6 +183,27 @@ def beer_sheva_height():
     return floors_inside((number(r["lat"]), number(r["lon"]), number(r["floors"])) for r in rows if number(r["lat"]) and number(r["lon"]))
 
 beer_sheva = on_osm(lambda outline: beer_sheva_height()(outline))
+
+# Switzerland's federal buildings register (GWR; Bundesamt für Statistik, MADD public download, "Freie Nutzung.
+# Quellenangabe ist Pflicht."), 2026-12-16, for a city swissBUILDINGS3D 3.0 serves no CityGML (Lausanne): one zip per
+# canton, a tab-separated row per building with its point in LV95 (GKODE, GKODN), its commune (GGDENR) and its floors
+# above ground (GASTW); only standing buildings (GSTAT 1004). On OSM's footprints, as Be'er Sheva's.
+GWR = "https://public.madd.bfs.admin.ch/{}.zip"
+
+def gwr_points(rows, commune):
+    """(lat, lon, floors) for each standing building of the commune with a point and a floor count."""
+    return [(*lv95_to_wgs84(float(r["GKODE"]), float(r["GKODN"])), number(r["GASTW"])) for r in rows
+            if r["GGDENR"] == commune and r["GSTAT"] == "1004" and r["GKODE"] and r["GKODN"] and number(r["GASTW"])]
+
+@functools.cache
+def gwr_height(canton, commune):
+    with zipfile.ZipFile(download(GWR.format(canton), os.path.join("extracts", "gwr"), max_days=30)) as z:
+        rows = csv.DictReader(io.TextIOWrapper(z.open("gebaeude_batiment_edificio.csv"), "utf-8"), delimiter="\t")
+        return floors_inside(gwr_points(rows, commune))
+
+def gwr(canton, commune):
+    """A combine row's fetch: the commune's GWR floors (canton: the MADD file's code, "vd"; commune: its BFS number)."""
+    return on_osm(lambda outline: gwr_height(canton, commune)(outline))
 
 # DC GIS's 2024 LiDAR Normalized Digital Surface Model (CC0): height above ground, 1 m float32, on its own grid,
 # Maryland State Plane metres (NAD83 (HARN), EPSG:2804), read whole-pixel through exportImage (nearest neighbour,
