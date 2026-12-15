@@ -937,5 +937,10 @@
 {"city": "St. Petersburg", "country": "United States", "lat": 27.772, "lon": -82.6383},
 {"city": "Charleston", "country": "United States", "lat": 32.7766, "lon": -79.9309},
 {"city": "Des Moines", "country": "United States", "lat": 41.5857, "lon": -93.6131},
-{"city": "Boise", "country": "United States", "lat": 43.6156, "lon": -116.2034}
+{"city": "Boise", "country": "United States", "lat": 43.6156, "lon": -116.2034},
+{"city": "Brighton and Hove", "country": "United Kingdom", "lat": 50.8207, "lon": -0.1401},
+{"city": "Oxford", "country": "United Kingdom", "lat": 51.7513, "lon": -1.2577},
+{"city": "Cambridge (UK)", "country": "United Kingdom", "lat": 52.2049, "lon": 0.1191},
+{"city": "Cork", "country": "Ireland", "lat": 51.8967, "lon": -8.4659},
+{"city": "Galway", "country": "Ireland", "lat": 53.2761, "lon": -9.0434}
 ]

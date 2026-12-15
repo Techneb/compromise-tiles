@@ -149,6 +149,11 @@ none, this says so rather than guessing.
   and © London Borough of Redbridge, pavement licences (2026-11-07
   snapshots, licence not stated by the publishers; geocoded with
   OpenStreetMap Nominatim, ODbL, and ONS postcode centres, OGL).
+- Oxford, Cambridge: © Oxford City Council and © Cambridge City Council,
+  pavement licences (2026-12-15 snapshots, licence not stated by the
+  publishers; geocoded with OpenStreetMap Nominatim, ODbL, and ONS postcode
+  centres, OGL). Read by hand from each council's register: they change only
+  when refreshed by hand.
 - Southwark (London): © London Borough of Southwark, pavement licences
   (read from the council's public register at each build; licence not
   stated by the publisher).
@@ -326,7 +331,8 @@ none, this says so rather than guessing.
   licensed under the Open Government Licence – City of Edmonton.
 - London, Birmingham, Bristol, Leeds, Liverpool, Sheffield, Manchester,
   Bradford, Newcastle upon Tyne, Nottingham, Leicester, Kingston upon Hull,
-  Reading, Preston, Coventry, Salford, Trafford, Gateshead, Sefton, Wirral: Environment
+  Reading, Preston, Coventry, Salford, Trafford, Gateshead, Sefton, Wirral, Brighton and
+  Hove, Oxford, Cambridge: Environment
   Agency, LIDAR Composite DSM and DTM, 1 m. © Environment Agency copyright
   and/or database right 2022. All rights reserved. Open Government Licence;
   heights on OpenStreetMap's footprints.
@@ -675,6 +681,13 @@ none, this says so rather than guessing.
   cells Manchester's and Liverpool's tiled areas already hold). Source: Office for
   National Statistics licensed under the Open Government Licence v.3.0. Contains OS
   data © Crown copyright and database right 2025.
+- Brighton and Hove, Oxford, Cambridge (each the whole city): Office for National
+  Statistics, Local Authority Districts (December 2025) Boundaries UK BFC, simplified to
+  2 m. Source: Office for National Statistics licensed under the Open Government Licence
+  v.3.0. Contains OS data © Crown copyright and database right 2025.
+- Cork, Galway (each the whole city): © Tailte Éireann, Local Authorities – National
+  Statutory Boundaries – Ungeneralised 2026, CC BY 4.0, simplified to 2 m (Galway's
+  islets in the bay left out).
 - Dún Laoghaire–Rathdown, South Dublin, Fingal: © Tailte Éireann, Administrative Areas –
   OSi National Statutory Boundaries (2019), CC BY 4.0, simplified to 2 m (less the
   cells Dublin's tiled area already holds).

@@ -128,6 +128,13 @@ PERMIT_CITIES = [
     # and geocoded the same way, points only: a dated snapshot that only a refresh by hand updates. Held to the borough.
     row("Harrow", "", "raw.githubusercontent.com", "Techneb/compromise-tiles/master/permits/harrow.geojson",
         "", [], (51.55, 51.65), (-0.41, -0.26), shape="geojson", boundary=boundary("harrow"), part_of="London"),
+    # Oxford and Cambridge (UK), 2026-12-16: each council's register of pavement licences (Oxford's Idox, Cambridge's
+    # 3C Shared Services), read in Chrome and geocoded the same way, points only, dated snapshots (no licence stated:
+    # credited to each council). Each held to its city, the box its outline's.
+    row("Oxford", "", "raw.githubusercontent.com", "Techneb/compromise-tiles/master/permits/oxford.geojson",
+        "", [], (51.7109, 51.7963), (-1.3043, -1.1757), shape="geojson", boundary=boundary("oxford")),
+    row("Cambridge (UK)", "", "raw.githubusercontent.com", "Techneb/compromise-tiles/master/permits/cambridge-uk.geojson",
+        "", [], (52.1579, 52.2373), (0.0686, 0.1846), shape="geojson", boundary=boundary("cambridge-uk")),
     # City of London: the Corporation's Idox licensing register, current pavement licences (no licence stated on the
     # register: credited to the Corporation), geocoded once by permits/geocode_london.py, points only, a dated snapshot.
     # Held to the City (ONS Local Authority Districts December 2025, OGL): its box reaches five boroughs.

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""London boroughs' granted pavement licences → permits/<borough>.geojson, hand-refreshed snapshots.
+"""London boroughs' granted pavement licences (and Oxford's and Cambridge's, below) → permits/<borough>.geojson,
+hand-refreshed snapshots.
 
 A few boroughs publish their granted pavement licences with addresses only (no coordinates, no stated licence).
 Like Edinburgh's, each list is read and geocoded ONCE, here (geocode_edinburgh.py's place(): OpenStreetMap
@@ -16,6 +17,8 @@ reads whole through the `geojson` shape. Where they come from:
 - Islington and Lambeth publish applications under consultation, never the outcome; the owner counts an application
   as a terrace (2026-12-08). Islington: the consultations ended within six months, addresses geocoded, points only.
   Lambeth: the live consultations' own points, added to the snapshot at each read and kept two years.
+- Oxford and Cambridge (outside London, 2026-12-16): Oxford's Idox register read in Chrome as Harrow's, Cambridge's
+  licence register as Merton's; points only.
 - Hackney: the council's public sheet of pavement-licence applications, its approved rows of the last two years
   (business names kept, as the sheet shows them).
 
@@ -115,15 +118,16 @@ def hub(text, today=None):
 STREET = re.compile(r"\b(Road|Lane|Street|Way|Avenue|Drive|Parade|Broadway|Circle|Close|Hill)$", re.I)
 
 
-def harrow(text):
-    """Harrow's NEC register, saved as "licence|address" lines ("#" a comment), every one current on the day it was
-    read: the last part before the postcode is the town when it names no street ("…, Pinner, HA5 3HR"), else Harrow."""
+def harrow(text, default="Harrow"):
+    """Harrow's NEC register (or Oxford's), saved as "licence|address" lines ("#" a comment), every one current on the
+    day it was read: the last part before the postcode is the town when it names no street ("…, Pinner, HA5 3HR"),
+    else `town`."""
     out = []
     for line in text.splitlines():
         if not line.strip() or line.startswith("#"): continue
         address_line = line.split("|")[1].strip()
         parts = [p.strip() for p in geo.POSTCODE.sub("", address_line).split(",") if p.strip()]
-        town = parts[-1] if len(parts) > 1 and not STREET.search(parts[-1]) else "Harrow"
+        town = parts[-1] if len(parts) > 1 and not STREET.search(parts[-1]) else default
         out.append(("", address_line, town))
     return out
 
@@ -376,6 +380,19 @@ BOROUGHS = {
         page="https://assurepp.harrow.gov.uk/NECSWS/ES/Presentation/Public/OnlineLicence",
         kept="current pavement licences (licence type PVL, status Current Licence) on the day of the snapshot; "
              "points only"),
+    # Outside London (2026-12-16): Oxford's Idox register (no pavement category: the references ending PAVE, status
+    # Current Licence, read in Chrome into "licence|address" lines) and Cambridge's licence register (3C Shared
+    # Services, the Merton kind, behind an AWS WAF challenge: read in Chrome as Merton's).
+    "oxford": dict(
+        publisher="Oxford City Council", points_only=True, load=lambda args: harrow(open(args.text[0]).read(), "Oxford"),
+        page="https://public.oxford.gov.uk/online-applications/search.do?action=advanced&searchType=Licencing",
+        kept="current pavement licences (references ending PAVE, status Current Licence) on the day of the snapshot; "
+             "points only"),
+    "cambridge-uk": dict(
+        publisher="Cambridge City Council", points_only=True, load=lambda args: hub(open(args.text[0]).read()),
+        page="https://pp.3csharedservices.org/registers/index.html?fa=licence_register&council_id=1",
+        kept="granted pavement licences (council area Cambridge City Council) unexpired on the day of the snapshot; "
+             "points only"),
 }
 
 
@@ -410,7 +427,7 @@ def main():
     a = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     a.add_argument("borough", choices=sorted(BOROUGHS))
     a.add_argument("--html", nargs="+", help="the page (Westminster, City of London: the result pages; Hackney: the CSV), saved; downloaded when absent")
-    a.add_argument("--text", nargs=1, help="Merton, Richmond, Harrow: the register read in Chrome (licence|address[|expiry])")
+    a.add_argument("--text", nargs=1, help="Merton, Richmond, Harrow, Oxford, Cambridge (UK): the register read in Chrome (licence|address[|expiry])")
     a.add_argument("--out")
     a.add_argument("--cache", help="a JSON file of every answer, so a re-run asks nothing twice")
     args = a.parse_args()

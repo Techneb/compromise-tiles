@@ -10587,5 +10587,65 @@
       -116.0941
     ],
     "boundary": "boundaries/boise.geojson"
+  },
+  {
+    "city": "Brighton and Hove",
+    "streets": true,
+    "district": "Brighton and Hove (whole city)",
+    "box": [
+      50.799,
+      -0.2451,
+      50.8924,
+      -0.016
+    ],
+    "boundary": "boundaries/brighton-and-hove.geojson"
+  },
+  {
+    "city": "Oxford",
+    "streets": true,
+    "district": "Oxford (whole city)",
+    "box": [
+      51.7109,
+      -1.3043,
+      51.7963,
+      -1.1757
+    ],
+    "boundary": "boundaries/oxford.geojson"
+  },
+  {
+    "city": "Cambridge (UK)",
+    "streets": true,
+    "district": "Cambridge (UK) (whole city)",
+    "box": [
+      52.1579,
+      0.0686,
+      52.2373,
+      0.1846
+    ],
+    "boundary": "boundaries/cambridge-uk.geojson"
+  },
+  {
+    "city": "Cork",
+    "streets": true,
+    "district": "Cork (whole city)",
+    "box": [
+      51.8273,
+      -8.6379,
+      51.9702,
+      -8.3551
+    ],
+    "boundary": "boundaries/cork.geojson"
+  },
+  {
+    "city": "Galway",
+    "streets": true,
+    "district": "Galway (whole city)",
+    "box": [
+      53.2484,
+      -9.1427,
+      53.3194,
+      -8.9547
+    ],
+    "boundary": "boundaries/galway.geojson"
   }
 ]
