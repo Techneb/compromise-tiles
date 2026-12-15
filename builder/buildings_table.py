@@ -9,7 +9,7 @@ from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, est
 from builder.buildings_vector import mississauga, PALERMO_CTC
 from builder.overture import overture_footprints, overture_heights
 from builder.open_buildings import gob_height, open_buildings
-from builder.buildings_measured import on_osm, osm_footprints, auckland, austria, beer_sheva, belfast, czechia, flanders, florence, lidar, naples, scotland, seattle, virginia_beach, wales, washington_dc, yarra
+from builder.buildings_measured import on_osm, osm_footprints, auckland, austria, beer_sheva, belfast, czechia, flanders, florence, gwr, lidar, naples, scotland, seattle, virginia_beach, wales, washington_dc, yarra
 from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_BURNABY, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_QC_PARTIE_NO, NRCAN_QUEBEC, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
 
 SWISSBUILDINGS3D = ("https://data.geo.admin.ch/ch.swisstopo.swissbuildings3d_3_0/swissbuildings3d_3_0_{0}_{1}/"
@@ -312,6 +312,33 @@ CITY_BUILDINGS = [
         SWISSBUILDINGS3D.format(year, sheet) for year, sheet in (
             ("2024", "1047-34"), ("2024", "1047-43"), ("2024", "1067-12"), ("2024", "1067-21"),
             ("2021", "1047-32"), ("2021", "1047-41"))])),
+    # Bern, Lucerne, Lugano, Winterthur and St. Gallen (2026-12-16) as Basel: the sheet quarters meeting each outline, each
+    # the newest year with a CityGML file. Each held to its municipality (swissBOUNDARIES3D).
+    building_row("Bern", (46.919, 46.9902), (7.2943, 7.4956), boundary=boundary("bern"), fetch=swissbuildings3d([
+        SWISSBUILDINGS3D.format(year, sheet) for year, sheet in (
+            ("2021", "1166-14"), ("2021", "1166-22"), ("2021", "1166-23"), ("2021", "1166-24"), ("2021", "1166-31"),
+            ("2021", "1166-32"), ("2023", "1166-33"), ("2021", "1166-34"), ("2021", "1166-41"), ("2021", "1166-42"),
+            ("2021", "1166-43"), ("2021", "1167-13"), ("2021", "1167-31"))])),
+    building_row("Lucerne", (46.998, 47.0836), (8.2065, 8.428), boundary=boundary("lucerne"), fetch=swissbuildings3d([
+        SWISSBUILDINGS3D.format("2024", sheet) for sheet in (
+            "1150-12", "1150-13", "1150-14", "1150-23", "1150-24", "1150-32", "1150-41", "1150-42", "1150-43", "1150-44",
+            "1151-33", "1170-22", "1171-11")])),
+    building_row("Lugano", (45.9396, 46.1192), (8.8936, 9.0897), boundary=boundary("lugano"), fetch=swissbuildings3d([
+        SWISSBUILDINGS3D.format("2024", sheet) for sheet in (
+            "1333-22", "1333-24", "1333-41", "1333-42", "1333-43", "1333-44", "1334-11", "1334-13", "1334-31", "1353-12",
+            "1353-14", "1353-21", "1353-22", "1353-23", "1353-24", "1353-32", "1353-34", "1353-41")])),
+    building_row("Winterthur", (47.4497, 47.548), (8.6566, 8.81), boundary=boundary("winterthur"), fetch=swissbuildings3d([
+        SWISSBUILDINGS3D.format("2025", sheet) for sheet in (
+            "1052-34", "1052-43", "1072-11", "1072-12", "1072-13", "1072-14", "1072-21", "1072-23", "1072-24", "1072-31",
+            "1072-32", "1072-34", "1072-41", "1072-42")])),
+    building_row("St. Gallen", (47.3951, 47.4531), (9.2915, 9.4353), boundary=boundary("st-gallen"), fetch=swissbuildings3d([
+        SWISSBUILDINGS3D.format("2022", sheet) for sheet in (
+            "1074-44", "1075-31", "1075-32", "1075-33", "1075-34", "1094-22", "1095-11", "1095-12")])),
+    # Lausanne (2026-12-16): swissBUILDINGS3D 3.0 has no CityGML there (its quarters are DWG and FileGDB only), and the
+    # city publishes footprints without heights: the federal buildings register's floors (buildings_measured.gwr, Vaud's
+    # file, commune 5586) on OSM's footprints, held to the municipality.
+    building_row("Lausanne", (46.4548, 46.6026), (6.5838, 6.7209), boundary=boundary("lausanne"), combine="floors",
+                 fetch=gwr("vd", "5586")),
     # max_height is feet (2013 capture).
     building_row("Austin", (30.10, 30.52), (-97.94, -97.56), socrata_buildings(
         "data.austintexas.gov", "3qcc-8uhz", "the_geom", "max_height", lambda h: h * 0.3048 if h else None)),

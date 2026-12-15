@@ -248,6 +248,78 @@
     "boundary": "boundaries/basel.geojson"
   },
   {
+    "city": "Bern",
+    "streets": true,
+    "district": "Bern (whole municipality)",
+    "box": [
+      46.919,
+      7.2943,
+      46.9902,
+      7.4956
+    ],
+    "boundary": "boundaries/bern.geojson"
+  },
+  {
+    "city": "Lausanne",
+    "streets": true,
+    "district": "Lausanne (whole municipality)",
+    "box": [
+      46.4548,
+      6.5838,
+      46.6026,
+      6.7209
+    ],
+    "boundary": "boundaries/lausanne.geojson"
+  },
+  {
+    "city": "Lucerne",
+    "streets": true,
+    "district": "Lucerne (whole municipality)",
+    "box": [
+      46.998,
+      8.2065,
+      47.0836,
+      8.428
+    ],
+    "boundary": "boundaries/lucerne.geojson"
+  },
+  {
+    "city": "Lugano",
+    "streets": true,
+    "district": "Lugano (whole municipality)",
+    "box": [
+      45.9396,
+      8.8936,
+      46.1192,
+      9.0897
+    ],
+    "boundary": "boundaries/lugano.geojson"
+  },
+  {
+    "city": "Winterthur",
+    "streets": true,
+    "district": "Winterthur (whole municipality)",
+    "box": [
+      47.4497,
+      8.6566,
+      47.548,
+      8.81
+    ],
+    "boundary": "boundaries/winterthur.geojson"
+  },
+  {
+    "city": "St. Gallen",
+    "streets": true,
+    "district": "St. Gallen (whole municipality)",
+    "box": [
+      47.3951,
+      9.2915,
+      47.4531,
+      9.4353
+    ],
+    "boundary": "boundaries/st-gallen.geojson"
+  },
+  {
     "city": "Berlin",
     "streets": true,
     "overture": true,
