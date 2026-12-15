@@ -258,7 +258,7 @@ assert at(42.6967, 23.3215) == "Sofia" and at(48.1437, 17.1088) == "Bratislava" 
 assert at(37.8053, -122.2724) == "Oakland"   # its cells are credited "Oakland+OSM" or "OSM": test_combine.py
 # Queensland and Jakarta (2026-12-08), on the layers' real values: Q1's outline (bsm_max 307.09, dtm_centre 4.66
 # m AHD), Indonesia One's 58 floors. Each asks only the fields it reads: Jakarta's only the buildings with a floor count,
-# Queensland's only current outlines. Bangkok is on Overture's estimates while the BMA's server is down (2026-12-15).
+# Queensland's only current outlines. Bangkok is on OSM while the BMA's server is down.
 asked.clear()
 def fake_arcgis(url, r, fields, where="1=1", oid="OBJECTID"):
     asked.append((url.rsplit("/", 3)[-3], fields, where, oid))
@@ -273,10 +273,9 @@ assert asked[0] == ("BuildingsAndSettlements", ["bsm_max", "dtm_centre"], "statu
 assert ("Master_Bangunan_View", ["JMLLNT"], "JMLLNT>0", "OBJECTID") in asked
 patch(arcgis=real_arcgis)
 row = lambda city: next(b for b in CITY_BUILDINGS if b["city"] == city)
-assert [row(c)["combine"] for c in ("Gold Coast", "Brisbane", "Logan City", "Bangkok", "Jakarta")] == [None, None, None, "floors", "floors"]
-assert row("Bangkok")["credit"] == "Overture"   # estimated_row's, as Canberra's
+assert [row(c)["combine"] for c in ("Gold Coast", "Brisbane", "Logan City", "Jakarta")] == [None, None, None, "floors"]
 assert at(-28.0063, 153.4295) == "Gold Coast" and at(-27.4698, 153.0251) == "Brisbane" and at(-27.6390, 153.1080) == "Logan City"
-assert at(13.7234, 100.5283) == "Bangkok" and at(-6.1911, 106.8219) == "Jakarta"   # Q1, Brisbane's CBD, Logan Central, Mahanakhon, Indonesia One
+assert at(13.7234, 100.5283) == "OSM" and at(-6.1911, 106.8219) == "Jakarta"   # Q1, Brisbane's CBD, Logan Central, Mahanakhon, Indonesia One
 assert at(-28.1000, 153.2500) == at(13.8600, 100.5100) == at(-6.1800, 106.7000) == "OSM"   # Gold Coast's hinterland; Nonthaburi; Tangerang
 
 # sources/: each layer writes its own field and keeps the other's; a cell's building source is what answered.

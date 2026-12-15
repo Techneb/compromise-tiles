@@ -353,7 +353,7 @@ none, this says so rather than guessing.
 - Dublin: Laefer, D. F., Abuwarda, S., Vo, A.-V., Truong-Hong, L., Gharibi, H.,
   Aerial Laser and Photogrammetry Survey of Dublin City, 2015, New York
   University (CC BY 4.0); heights on OpenStreetMap's footprints.
-- Canberra, Bangkok (estimated heights):
+- Canberra (estimated heights):
   Overture Maps Foundation, overturemaps.org, Overture Maps buildings (ODbL, the buildings
   theme's licence as Overture states it); heights on OpenStreetMap's footprints, only those
   OpenStreetMap does not give. The heights come from Global ML Building Footprints, "Licensed
