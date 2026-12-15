@@ -9,7 +9,7 @@ from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, est
 from builder.buildings_vector import mississauga, PALERMO_CTC
 from builder.overture import overture_footprints, overture_heights
 from builder.open_buildings import gob_height, open_buildings
-from builder.buildings_measured import on_osm, osm_footprints, auckland, austria, beer_sheva, belfast, czechia, flanders, florence, gwr, lidar, naples, scotland, seattle, virginia_beach, wales, washington_dc, yarra
+from builder.buildings_measured import on_osm, osm_footprints, auckland, austria, beer_sheva, belfast, czechia, flanders, florence, gwr, kobe, lidar, naples, scotland, seattle, virginia_beach, wales, washington_dc, yarra
 from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_BURNABY, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_QC_PARTIE_NO, NRCAN_QUEBEC, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
 
 SWISSBUILDINGS3D = ("https://data.geo.admin.ch/ch.swisstopo.swissbuildings3d_3_0/swissbuildings3d_3_0_{0}_{1}/"
@@ -808,8 +808,28 @@ CITY_BUILDINGS = [
     # build). Tokyo: the 23 wards' files (688 meshes, 35.517–35.825 N, 139.5625–139.925 E), which cover the wards whole.
     # Osaka: 大阪市's (270 meshes, 34.583–34.775 N, 135.375–135.6 E); its land west of 135.375 E (about 1 km² of
     # Konohana-ku) and the old core's cells past the city line (Higashiōsaka, Moriguchi) have no file and fall to OSM.
+    # Yokohama and Kawasaki (2026-12-15, the rows below Osaka's) come before Tokyo's box, which reaches into both; each also
+    # reads its tiled neighbours' files, for a cell across the line (Ōta 13111, Setagaya 13112).
+    building_row("Yokohama", (35.3127, 35.593), (139.4648, 139.7254), plateau(["14100", "14130"]), boundary=boundary("yokohama")),
+    building_row("Kawasaki", (35.4692, 35.6429), (139.4489, 139.7965), plateau(["14130", "14100", "13111", "13112"]),
+                 boundary=boundary("kawasaki")),
     building_row("Tokyo", (35.5209, 35.8175), (139.5629, 139.9189), plateau([f"131{k:02d}" for k in range(1, 24)])),
     building_row("Osaka", (34.5861, 34.7689), (135.3434, 135.602), plateau(["27100"])),
+    # 2026-12-15: ten more cities, each tiled whole (Yokohama's and Kawasaki's rows above Tokyo's), on PLATEAU's latest
+    # edition of each designated city's code (Yokohama 2024, Kawasaki 2022, Saitama 2025, Nagoya 2022, Kyoto 2025,
+    # Hiroshima 2024, Fukuoka 2024, Kitakyushu 2020, Sendai 2024, Sapporo 2020), each held to its outline (e-Stat's 2020
+    # census small areas less their water areas, dissolved). Every file parsed, its city hall's mesh read heights for all.
+    building_row("Saitama", (35.8286, 36.0025), (139.5402, 139.7574), plateau(["11100"]), boundary=boundary("saitama")),
+    building_row("Nagoya", (35.0339, 35.2605), (136.7918, 137.061), plateau(["23100"]), boundary=boundary("nagoya")),
+    building_row("Kyoto", (34.8752, 35.3213), (135.5591, 135.8787), plateau(["26100"]), boundary=boundary("kyoto")),
+    building_row("Hiroshima", (34.2967, 34.6147), (132.1785, 132.694), plateau(["34100"]), boundary=boundary("hiroshima")),
+    building_row("Fukuoka", (33.4257, 33.8742), (130.0329, 130.495), plateau(["40130"]), boundary=boundary("fukuoka")),
+    building_row("Kitakyushu", (33.7212, 34.0219), (130.6734, 131.0389), plateau(["40100"]), boundary=boundary("kitakyushu")),
+    building_row("Sendai", (38.1743, 38.4547), (140.4689, 141.0466), plateau(["04100"]), boundary=boundary("sendai")),
+    building_row("Sapporo", (42.7807, 43.19), (140.9904, 141.5055), plateau(["01100"]), boundary=boundary("sapporo")),
+    # Kobe (2026-12-15) is in no PLATEAU edition: Hyogo Prefecture's 2010–2018 laser survey (CC BY 4.0), DSM minus DEM at 1 m
+    # on OSM's footprints (buildings_measured.kobe). City Hall's tower reads 131.3 m (132 m built), Port Tower 97.0 (108).
+    building_row("Kobe", (34.6241, 34.8907), (134.9099, 135.3043), boundary=boundary("kobe"), combine="metres", fetch=kobe),
     # Wired 2026-11-24 (the heights survey of that day). Palermo: the Comune's Carta Tecnica Comunale, Unità volumetriche
     # (CC BY 4.0; 2021; RDN2008 / UTM 33N), 100,432 volumes: ALTEZZA, metres from the volume's foot to its eaves (the
     # Teatro Massimo's 46.6, the Palazzo dei Normanni's tower 41.0). Three volumes of under 100 m² read 93, 127.5 and

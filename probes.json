@@ -958,6 +958,51 @@
   "key": "17352,67748",
   "picked": "2026-10-05"
  },
+ "buildings/Yokohama": {
+  "key": "17725,69815",
+  "picked": "2026-12-15"
+ },
+ "buildings/Kawasaki": {
+  "key": "17765,69851",
+  "picked": "2026-12-15"
+ },
+ "buildings/Saitama": {
+  "key": "17930,69822",
+  "picked": "2026-12-15"
+ },
+ "buildings/Nagoya": {
+  "key": "17590,68453",
+  "picked": "2026-12-15"
+ },
+ "buildings/Kyoto": {
+  "key": "17505,67884",
+  "picked": "2026-12-15"
+ },
+ "buildings/Kobe": {
+  "key": "17345,67597",
+  "picked": "2026-12-15",
+  "combine": true
+ },
+ "buildings/Hiroshima": {
+  "key": "17192,66227",
+  "picked": "2026-12-15"
+ },
+ "buildings/Fukuoka": {
+  "key": "16795,65200",
+  "picked": "2026-12-15"
+ },
+ "buildings/Kitakyushu": {
+  "key": "16941,65437",
+  "picked": "2026-12-15"
+ },
+ "buildings/Sendai": {
+  "key": "19134,70434",
+  "picked": "2026-12-15"
+ },
+ "buildings/Sapporo": {
+  "key": "21531,70677",
+  "picked": "2026-12-15"
+ },
  "buildings/Buenos Aires": {
   "key": "-17292,-29189",
   "picked": "2026-10-05",

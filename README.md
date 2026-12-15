@@ -397,6 +397,16 @@ none, this says so rather than guessing.
   Tourism (MLIT), processed into footprints and heights. Public Data
   License 1.0 (compatible with CC BY 4.0). 「3D都市モデル（Project
   PLATEAU）東京都23区・大阪市（2025年度）」（国土交通省）を加工して作成。
+- Yokohama, Kawasaki, Saitama, Nagoya, Kyoto, Hiroshima, Fukuoka, Kitakyushu,
+  Sendai, Sapporo: 3D City Model (Project PLATEAU), each city's latest edition
+  (2020 to 2025), Ministry of Land, Infrastructure, Transport and Tourism
+  (MLIT), processed into footprints and heights. Public Data License 1.0
+  (compatible with CC BY 4.0). 「3D都市モデル（Project PLATEAU）横浜市（2024年度）・
+  川崎市（2022年度）・さいたま市（2025年度）・名古屋市（2022年度）・京都市（2025年度）・
+  広島市（2024年度）・福岡市（2024年度）・北九州市（2020年度）・仙台市（2024年度）・
+  札幌市（2020年度）」（国土交通省）を加工して作成。
+- Kobe: Hyogo Prefecture, 兵庫県_全域DSM and 兵庫県_全域DEM (2010–2018), through
+  G空間情報センター, CC BY 4.0; heights on OpenStreetMap's footprints.
 - Buenos Aires: Gobierno de la Ciudad de Buenos Aires, Tejido Urbano
   (Subsecretaría de Planeamiento), CC BY 2.5 AR.
 - Milan: Comune di Milano, Database Topografico (DBT) 2020, CC BY 4.0.
@@ -545,6 +555,10 @@ none, this says so rather than guessing.
 **City boundaries (`boundaries/`)**
 - Bern, Lausanne, Lucerne, Lugano, Winterthur, St. Gallen: Federal Office of Topography swisstopo,
   swissBOUNDARIES3D (terms of use for free geodata and geoservices, OGD).
+- Yokohama, Kawasaki, Saitama, Nagoya, Kyoto, Kobe, Hiroshima, Fukuoka, Kitakyushu,
+  Sendai, Sapporo: 出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）, 2020
+  census small areas, their water areas left out, dissolved into each city (e-Stat
+  terms of use, compatible with CC BY 4.0).
 - Paris (the city, `paris.geojson`): Ville de Paris, Arrondissements,
   Open Database License (ODbL); its 20 arrondissements dissolved into one.
 - Rouen: Métropole Rouen Normandie, Cadastre – Communes (the DGFiP cadastre;
@@ -969,7 +983,8 @@ none, this says so rather than guessing.
   publisher).
 - Orléans: IGN, Contours... IRIS®, grouped into quartiers, Licence Ouverte / Open
   Licence version 2.0.
-- Osaka, Tokyo: 出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）,
+- Osaka, Tokyo, Yokohama, Kawasaki, Saitama, Nagoya, Kyoto, Kobe, Hiroshima, Fukuoka,
+  Kitakyushu, Sendai, Sapporo: 出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）,
   2020 census small areas, merged into towns (e-Stat terms of use, compatible
   with CC BY 4.0).
 - Oslo: Kartverket, grunnkretser (Geonorge), CC BY 4.0; grouped into delbydeler
