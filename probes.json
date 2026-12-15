@@ -1846,5 +1846,29 @@
  "buildings/Basel": {
   "key": "23779,3793",
   "picked": "2026-12-14"
+ },
+ "buildings/Tonalá": {
+  "key": "10320,-51638",
+  "picked": "2026-12-15",
+  "combine": true,
+  "skip": "wired 2026-12-15, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Ciudad Nezahualcoyotl": {
+  "key": "9700,-49498",
+  "picked": "2026-12-15",
+  "combine": true,
+  "skip": "wired 2026-12-15, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Naucalpan de Juárez": {
+  "key": "9754,-49617",
+  "picked": "2026-12-15",
+  "combine": true,
+  "skip": "wired 2026-12-15, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Santiago de Querétaro": {
+  "key": "10296,-50194",
+  "picked": "2026-12-15",
+  "combine": true,
+  "skip": "wired 2026-12-15, before its buildings run: delete this entry and run check_data.py pick after it"
  }
 }

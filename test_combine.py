@@ -587,7 +587,7 @@ assert manifest_files(manifest) == [("https://storage.googleapis.com/open-buildi
                                      954864, 4313936, 25000, 25000)]
 # The rows: every city Google's raster covers and Overture gives nothing to, each on its own row, credited apart.
 gob_cities = [b["city"] for b in mt.CITY_BUILDINGS if b["credit"] == "GoogleOpenBuildings"]
-assert len(gob_cities) == 27, gob_cities   # Guadalajara and San Pedro Tlaquepaque since 2026-12-10
+assert len(gob_cities) == 31, gob_cities   # Guadalajara and San Pedro Tlaquepaque since 2026-12-10; four on Overture's footprints too since 2026-12-15
 for city, lat, lon in (("Mexico City", 19.4199, -99.1600), ("Manila", 14.5995, 120.9842), ("Lima", -12.1060, -77.0306),
                        ("Kinshasa", -4.3449, 15.3043), ("Mumbai", 19.0559, 72.8331), ("Santo Domingo", 18.4752, -69.8834)):
     assert at(lat, lon) == city, (city, at(lat, lon))
@@ -606,4 +606,33 @@ patch(osm_buildings=lambda rect, tagged=False: [mt.building(latino), dict(mt.bui
                                                 mt.building(square_m(-6.2078, 106.8163, 6))])
 got = mt.FETCH_BUILDINGS["Mexico City"]((19.4, -99.2, 19.5, -99.1))
 assert [(b["height"], bool(b.get("city")), bool(b.get("guessed"))) for b in got] == [(95.5, True, False), (132.0, False, False), (15.0, False, True)], got
+# Overture's footprints where OSM has too few (2026-12-15): five Mexican cities whose own cells hold under 20 of OSM's
+# footprints take Overture's outlines from a source other than OSM (Google's and Microsoft's machine-learned ones), each
+# kept only where it overlaps none of OSM's (one holds the other's centre, either way round), with the raster's heights
+# on both, as google_row's. An outline with an Overture height (OVERTURE_HEIGHTS) keeps it; with none, the guess.
+from builder.shapes import with_added
+far = square_m(19.4100, -99.0000, 6)
+inside = square_m(19.43393 + 2 / 111_320, -99.14063, 4)       # its centre in the OSM tower's outline: the same building
+around = square_m(19.43393, -99.14063, 20)                    # it holds the tower's centre: the same building drawn larger
+got = with_added([mt.building(latino)], [mt.building(far), mt.building(inside), mt.building(around)])
+assert [bool(b.get("added")) for b in got] == [False, True] and got[1]["outline"] == far, got
+ml, gob_ds = [("", "Microsoft ML Buildings")], [("", "Google Open Buildings")]
+geo = lambda ring: json.dumps({"type": "Polygon", "coordinates": [[[p["longitude"], p["latitude"]] for p in ring + ring[:1]]]})
+patch(overture_buildings=lambda rect, footprints=False: [(geo(latino), None, None, gob_ds), (geo(far), 7.5, None, ml),
+                                                         (geo(square_m(19.4300, -99.1400, 4)), None, None, ml)] if footprints else [],
+      osm_buildings=lambda rect, tagged=False: [mt.building(square_m(19.4300, -99.1400, 6))])
+mexican = ("Ciudad Nezahualcoyotl", "Tonalá", "Santiago de Querétaro", "Naucalpan de Juárez", "San Pedro Tlaquepaque")
+got = mt.FETCH_BUILDINGS["Ciudad Nezahualcoyotl"]((19.40, -99.20, 19.50, -99.00))
+assert [(b["height"], bool(b.get("added")), bool(b.get("city")), bool(b.get("guessed"))) for b in got] == [
+    (15.0, False, False, True),    # OSM's, off every raster file: the guess
+    (95.5, True, True, False),     # Google's outline over the tower: the raster's height
+    (7.5, True, False, False)], got   # Microsoft's with its own estimate: kept; Microsoft's inside OSM's: left out
+assert mt.combined_name("Tonalá", added=True) == "OvertureFootprints+GoogleOpenBuildings+OSM"
+assert mt.combined_name("Tonalá", heights=False, added=True) == "OvertureFootprints+OSM"
+assert mt.combined_name("Tonalá", heights=False) == "OSM" and mt.combined_name("Tonalá") == "GoogleOpenBuildings+OSM"
+for city, lat, lon in zip(mexican, (19.4007, 20.6419, 20.5930, 19.5096, 20.6390), (-98.9970, -103.2776, -100.3896, -99.2342, -103.3130)):
+    assert at(lat, lon) == city, (city, at(lat, lon))
+    row = next(b for b in mt.CITY_BUILDINGS if b["city"] == city)
+    assert row["footprints"] is mt.osm_and_overture and row["credit"] == "GoogleOpenBuildings" and city in mt.COMBINE
+assert all(b["footprints"] is None for b in mt.CITY_BUILDINGS if b["city"] not in mexican)
 print("ok")

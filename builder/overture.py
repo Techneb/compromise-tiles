@@ -89,9 +89,13 @@ def overture_facts(osm, places):
 # The sources whose heights a row takes, each credited (README): a source Overture adds later gives nothing until it is.
 OVERTURE_HEIGHTS = {"Microsoft ML Buildings", "USGS Lidar"}   # Overture's dataset names; "OpenStreetMap" is the extract's
 
-def overture_buildings(rect):
+WITH_HEIGHT = "(height IS NOT NULL OR num_floors IS NOT NULL)"
+NOT_OSM = "NOT list_contains([x.dataset for x in sources if x.property = ''], 'OpenStreetMap')"
+
+def overture_buildings(rect, footprints=False):
     """Overture's buildings whose bbox corner lies in the rect: [(geometry as GeoJSON text, height, num_floors,
-    [(property, dataset), …])], each source's property "" for the footprint, "/properties/height" for its height."""
+    [(property, dataset), …])], each source's property "" for the footprint, "/properties/height" for its height.
+    Those with a height or floors; with footprints=True, those whose footprint is not OSM's, with or without."""
     import duckdb   # here, not at the top: the tests and every other city need no DuckDB (2.0 or later: ST_AsGeoJSON built in)
     s, w, n, e = rect
     try:
@@ -99,7 +103,7 @@ def overture_buildings(rect):
         con.execute("INSTALL httpfs; LOAD httpfs; SET s3_region='us-west-2'; SET enable_progress_bar=false;")
         rows = con.execute(f"""SELECT ST_AsGeoJSON(geometry), height, num_floors, [(x.property, x.dataset) for x in sources]
             FROM read_parquet('s3://overturemaps-us-west-2/release/{overture_release()}/theme=buildings/type=building/*', hive_partitioning=0)
-            WHERE bbox.xmin BETWEEN ? AND ? AND bbox.ymin BETWEEN ? AND ? AND (height IS NOT NULL OR num_floors IS NOT NULL)""",
+            WHERE bbox.xmin BETWEEN ? AND ? AND bbox.ymin BETWEEN ? AND ? AND {NOT_OSM if footprints else WITH_HEIGHT}""",
                            [w, e, s, n]).fetchall()
     except (duckdb.Error, OSError) as e:   # the bucket or its listing did not answer: the cell waits for the next run
         raise SourceError(f"Overture buildings: {e}") from e
@@ -120,3 +124,17 @@ def overture_heights(rect):
     """A combine row's fetch: Overture's buildings in the rect with a height OSM does not give (estimated_height)."""
     return footprints(({"geometry": json.loads(g), "properties": {"height": estimated_height(h, f, src)}}
                        for g, h, f, src in overture_buildings(rect)), lambda p: p["height"], guess=False)
+
+# Overture's footprints where OSM draws too few (2026-12-15: five Mexican cities whose own cells held under the app's 20):
+# the outlines Overture takes from a source other than OSM, Google's Open Buildings and Microsoft's ML footprints, which
+# Overture keeps only where its OSM copy has none (with_added checks again against the extract, which is newer).
+@functools.lru_cache(maxsize=2)   # a block asks twice: for the row's footprints, and for the heights read on them
+def overture_footprints(rect):
+    """Overture's footprints that are not OSM's, each with its height where one of OVERTURE_HEIGHTS gave it (marked
+    `tagged`, so that combined() keeps it as a mapper's), else the flagged guess."""
+    out = []
+    for g, h, f, src in overture_buildings(rect, footprints=True):
+        height = estimated_height(h, f, src)
+        out += [dict(b, tagged="height") if height else b
+                for b in footprints([{"geometry": json.loads(g)}], lambda p: height)]
+    return out
