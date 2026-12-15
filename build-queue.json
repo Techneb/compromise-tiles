@@ -194,6 +194,26 @@
    "name": "japan-west-2",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Okayama,Matsuyama,Naha"
+  },
+  {
+   "name": "de-nrw-bw",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Münster,Aachen,Freiburg,Heidelberg"
+  },
+  {
+   "name": "de-southwest",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Karlsruhe,Mainz,Wiesbaden,Würzburg"
+  },
+  {
+   "name": "de-north",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Kiel,Lübeck,Rostock,Regensburg"
+  },
+  {
+   "name": "de-thuringia",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Erfurt,Jena"
   }
  ],
  "held": [
