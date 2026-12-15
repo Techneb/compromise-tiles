@@ -154,6 +154,16 @@
    "name": "uk-ie-ireland",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Cork,Galway"
+  },
+  {
+   "name": "oceania-1",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Dunedin,Tauranga,Hobart,Wollongong"
+  },
+  {
+   "name": "oceania-2",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Geelong"
   }
  ],
  "held": [
