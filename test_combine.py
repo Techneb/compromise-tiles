@@ -652,3 +652,13 @@ for city, lat, lon in zip(mexican, (19.4007, 20.6419, 20.5930, 19.5096, 20.6390)
     assert row["footprints"] is mt.osm_and_overture and row["credit"] == "GoogleOpenBuildings" and city in mt.COMBINE
 assert all(b["footprints"] is None for b in mt.CITY_BUILDINGS if b["city"] not in mexican)
 print("ok")
+
+# A Socrata reply with no features list raises: Oakland's floors read 0 on every CI block (2026-12-16).
+import importlib, builder.apis
+apis = importlib.reload(builder.apis)   # the tests above patched its socrata
+apis.get_json = lambda *a, **k: {"code": "throttled", "message": "Too many requests"}
+try: apis.socrata("data.oaklandca.gov", "iqfp-6kz5", "1=1", "nostory"); raise AssertionError("no raise")
+except RuntimeError as e: assert "throttled" in str(e), e
+apis.get_json = lambda *a, **k: {"type": "FeatureCollection", "features": []}
+assert apis.socrata("data.oaklandca.gov", "iqfp-6kz5", "1=1", "nostory") == []
+print("ok (a Socrata error is not an empty area)")

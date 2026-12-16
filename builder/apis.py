@@ -62,7 +62,11 @@ def socrata(host, dataset, where, select):
     out, offset = [], 0
     while True:
         q = urllib.parse.urlencode({"$where": where, "$select": select, "$limit": "2000", "$offset": str(offset), "$order": ":id"})
-        page = get_json(f"https://{host}/resource/{dataset}.geojson?" + q).get("features") or []
+        doc = get_json(f"https://{host}/resource/{dataset}.geojson?" + q)
+        # A reply with no features list is an error, not an empty area: Oakland's floors read 0 on every CI block (2026-12-16).
+        if not isinstance(doc, dict) or not isinstance(doc.get("features"), list):
+            raise RuntimeError(f"Socrata {host}/{dataset}: {str(doc)[:300]}")
+        page = doc["features"]
         out += page
         if len(page) < 2000: return out
         offset += 2000
