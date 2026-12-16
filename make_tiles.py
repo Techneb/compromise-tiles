@@ -237,7 +237,10 @@ def do_buildings(cells, out, failures, published=None, tiles=True):
     survey answered for the cell with nothing. False for OSM alone, an estimated row's heights, and a cell a survey
     answered nothing for where OSM draws buildings."""
     published = published if published is not None else published_sources(out, cells)
-    if tiles: cells = [c for c in cells if not (isinstance(e := published.get(c.key), dict) and e.get("built") == built_stamp(c))]
+    # A dispatch's rebuild_before (REBUILD_BEFORE) re-cuts every cell asked: a row's fetch changed under the same stamp
+    # (Oakland's floors fallback, 2026-12-16, whose first run skipped all 956 cells).
+    if tiles and not os.environ.get("REBUILD_BEFORE"):
+        cells = [c for c in cells if not (isinstance(e := published.get(c.key), dict) and e.get("built") == built_stamp(c))]
     groups, surveyed_empty = {}, set()
     for c in cells: groups.setdefault(building_source(c), []).append(c)
     while groups:
