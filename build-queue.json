@@ -127,6 +127,13 @@
    "rebuild_before": "2026-12-16"
   },
   {
+   "name": "oakland-floors-fallback-4",
+   "layers": "buildings",
+   "only": "Oakland",
+   "rebuild_before": "2026-12-17",
+   "why": "Run 3 read 0 city footprints on all 120 blocks (a Mac reads 330 for one); tiles #322 now raises on a Socrata reply with no features, so this run's log quotes what CI is sent."
+  },
+  {
    "name": "japan-kanto",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Yokohama,Kawasaki,Saitama"
