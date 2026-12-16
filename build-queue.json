@@ -250,6 +250,12 @@
    "name": "at-it-es-2",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Venice,Verona,Padua,Granada"
+  },
+  {
+   "name": "uppsala-c",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Uppsala",
+   "why": "Uppsala's built-up area on OSM alone, grade C (tiles #321; owner via Main, 2026-12-16)."
   }
  ],
  "held": [
