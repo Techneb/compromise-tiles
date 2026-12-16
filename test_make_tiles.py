@@ -311,6 +311,11 @@ with tempfile.TemporaryDirectory() as out:
         do_buildings([cell], fresh + "/x", [], {cell.key: {"buildings": "Antwerp", "built": BUILDINGS_BUILD + " Antwerp"}})
         assert asked   # the stamp of another source: a city row added or moved since
         assert read(path(fresh, "sources", cell))[0]["built"] == built_stamp(cell) == BUILDINGS_BUILD + " OSM"
+        asked.clear()
+        os.environ["REBUILD_BEFORE"] = "2026-12-16"   # a rebuild re-cuts a cell whose stamp is today's
+        try: do_buildings([cell], fresh + "/y", [], kept)
+        finally: del os.environ["REBUILD_BEFORE"]
+        assert asked
     with tempfile.TemporaryDirectory() as fresh:
         do_buildings([cell], fresh, [], {cell.key: {"permits": None}}, tiles=False)
         assert read(path(fresh, "sources", cell)) == [{"permits": None, "buildings": "OSM", "survey": False}]
