@@ -1,5 +1,6 @@
 """CITY_BUILDINGS: one row per city height feed, and which feed a cell takes."""
 import re
+from builder.net import log
 from builder.cells import boundary, in_feed, in_france
 from builder.shapes import combined, difference, footprints, from_floors, number, with_added
 from builder.formats import geopackage, shapefile
@@ -95,8 +96,12 @@ def lidar_then_floors(lidar, floors):
         measured = lidar(rect)
         outlines = {outline_key(b) for b in measured}
         rest = [b for b in osm_buildings(rect, True) if outline_key(b) not in outlines]
-        return measured + [{k: b[k] for k in ("outline", "height", "floors") if k in b}
-                           for b in combined(rest, floors(rect)) if b.get("city")]
+        city = floors(rect)
+        filled = [{k: b[k] for k in ("outline", "height", "floors") if k in b} for b in combined(rest, city) if b.get("city")]
+        # The run's word on each block (2026-12-16: CI's rebuild filled far fewer than the same code on a Mac).
+        log(f"    floors fallback {tuple(round(v, 4) for v in rect)}: {len(measured)} measured, {len(rest)} not, "
+            f"{len(city)} city footprints, {len(filled)} filled")
+        return measured + filled
     fetch.source = lidar.source
     return fetch
 
