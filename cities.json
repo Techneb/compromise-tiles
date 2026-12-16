@@ -3225,6 +3225,18 @@
     "boundary": "boundaries/stockholm.geojson"
   },
   {
+    "city": "Uppsala",
+    "streets": true,
+    "district": "Uppsala (whole built-up area)",
+    "box": [
+      59.7817,
+      17.4913,
+      59.9693,
+      17.7347
+    ],
+    "boundary": "boundaries/uppsala.geojson"
+  },
+  {
     "city": "Sydney",
     "streets": true,
     "overture": true,

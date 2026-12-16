@@ -645,6 +645,7 @@
 {"city": "Seoul", "country": "South Korea", "lat": 37.5667, "lon": 126.9783},
 {"city": "Gothenburg", "country": "Sweden", "lat": 57.7072, "lon": 11.967},
 {"city": "Stockholm", "country": "Sweden", "lat": 59.3251, "lon": 18.0711},
+{"city": "Uppsala", "country": "Sweden", "lat": 59.8582, "lon": 17.6336},
 {"city": "Istanbul", "country": "Turkey", "lat": 41.0064, "lon": 28.9759},
 {"city": "Kyiv", "country": "Ukraine", "lat": 50.45, "lon": 30.5241},
 {"city": "Birmingham", "country": "United Kingdom", "lat": 52.4949, "lon": -1.8518},
