@@ -109,6 +109,13 @@
    "only": "Bern,Lausanne,Lucerne,Lugano"
   },
   {
+   "name": "oakland-floors-fallback-3",
+   "layers": "buildings",
+   "only": "Oakland",
+   "rebuild_before": "2026-12-17",
+   "why": "Run 49705511621 filled far fewer heights than the same code on a Mac; tiles #320 logs each block's fallback counts."
+  },
+  {
    "name": "switzerland-2",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Winterthur,St. Gallen"
