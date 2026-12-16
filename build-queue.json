@@ -92,6 +92,13 @@
    "only": "Groningen,Almere,Leiden,Arnhem"
   },
   {
+   "name": "oakland-floors-fallback-2",
+   "layers": "buildings",
+   "only": "Oakland",
+   "rebuild_before": "2026-12-16",
+   "why": "The first run skipped every cell on its unchanged built stamp; tiles #319 makes rebuild_before re-cut them."
+  },
+  {
    "name": "nl-eight-south",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Tilburg,Breda,Nijmegen,Maastricht"
