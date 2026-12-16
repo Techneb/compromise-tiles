@@ -905,7 +905,7 @@ none, this says so rather than guessing.
   Orlando, Houston, San Salvador:
   © OpenStreetMap contributors, ODbL (each municipality's
   administrative boundary).
-- Aarhus, Odense, Aalborg, Tampere, Turku, Bergen, Trondheim, Tartu: © OpenStreetMap
+- Aarhus, Odense, Aalborg, Tampere, Turku, Bergen, Trondheim, Tartu, Uppsala: © OpenStreetMap
   contributors, ODbL (each municipality's administrative boundary, cut to land with the OSM land polygons from
   osmdata.openstreetmap.de, lakes of 1 km² or more left out).
 - Oulu (its built-up area): Tilastokeskus, Väestöruutuaineisto 1 km × 1 km 2025 (CC BY 4.0), the squares of 100

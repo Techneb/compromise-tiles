@@ -1,4 +1,4 @@
-"""python3 test_cities_nordics.py — ten Nordic and Baltic cities tiled whole (2026-12-16, owner): OSM's municipality cut to
+"""python3 test_cities_nordics.py — eleven Nordic and Baltic cities tiled whole (2026-12-16, owner): OSM's municipality cut to
 land; heights from Aarhus's BBR floor areas, Tampere's and Turku's own layers, ETAK for Tartu and Kartverket's height
 model for the three Norwegian cities; Tartu's seasonal outdoor cafés. No network."""
 import json
@@ -20,6 +20,7 @@ NEW = [
     ("Turku", "Finland", "turku", "Vantaa", (60.4524, 22.2783), "own"),
     ("Oulu", "Finland", "oulu", "Vantaa", (65.0127, 25.47), None),
     ("Tartu", "Estonia", "tartu", "Tallinn", (58.3804, 26.7225), "own"),
+    ("Uppsala", "Sweden", "uppsala", "Stockholm", (59.8582, 17.6336), None),
 ]
 
 # cities.json: each group right after its sibling, whole and held to its outline, the box the outline's to 1e-4.
@@ -32,7 +33,7 @@ for sibling in dict.fromkeys(s for *_, s, _, _ in NEW):
     assert names[first:first + len(group)] == group, names[first:first + len(group)]
 for city, _, slug, _, _, _ in NEW:
     e = entries[names.index(city)]
-    whole = "whole built-up area" if city == "Oulu" else "whole municipality"   # Oulu: 3,006 km² of land, mostly forest
+    whole = "whole built-up area" if city in ("Oulu", "Uppsala") else "whole municipality"   # Oulu: 3,006 km² of land, Uppsala 2,203, mostly forest
     assert e == {"city": city, "streets": True, "district": f"{city} ({whole})", "box": e["box"],
                  "boundary": f"boundaries/{slug}.geojson"}, city
     assert shape(outline[city]).is_valid, city
@@ -50,6 +51,8 @@ for city, _, _, _, (lat, lon), _ in NEW:
 import math
 oulu = shape(outline["Oulu"])
 assert 150 < oulu.area * 111.32 ** 2 * math.cos(math.radians(65.05)) < 250, "Oulu: its built-up area, not its 3,006 km² of land"
+uppsala = shape(outline["Uppsala"])   # OSM's buildings buffered 100 m, clusters of 3 km² or more (2026-12-16)
+assert 40 < uppsala.area * 111.32 ** 2 * math.cos(math.radians(59.86)) < 100, "Uppsala: its built-up area, not its 2,203 km²"
 print("ok (the Nordic entries and outlines)")
 
 counts = [json.loads(line.rstrip(",\n")) for line in open("counts-cities.json") if line.startswith("{")]
