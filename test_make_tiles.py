@@ -2496,6 +2496,10 @@ assert osmium.mirror("https://download.geofabrik.de/north-america/canada/nova-sc
 assert osmium.mirror("https://download.geofabrik.de/europe/spain/pais-vasco/pais-vasco-latest.osm.pbf") \
     == osmium.MIRROR + "europe/spain/euskadi-latest.osm.pbf"   # openstreetmap.fr names it in Basque
 assert osmium.mirror(osmium.GEOFABRIK) is None   # the index: Geofabrik's own
+# US states sit under openstreetmap.fr's own regions, and most are not there at all (us-eight-1, 2026-12-17)
+assert osmium.mirror("https://download.geofabrik.de/north-america/us/virginia/virginia-latest.osm.pbf") \
+    == osmium.MIRROR + "north-america/us-south/virginia-latest.osm.pbf"
+assert osmium.mirror("https://download.geofabrik.de/north-america/us/washington/washington-latest.osm.pbf") is None
 def fetched_mirror(served):
     asked, real = [], (osmium.download, osmium.copy_age, osmium.previous_extract)
     def download(url, folder, max_days=6):

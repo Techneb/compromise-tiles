@@ -21,6 +21,10 @@ MIRROR_NAMES = {"europe/spain/cataluna": "catalunya", "europe/spain/islas_balear
                 "europe/spain/madrid": "comunidad_de_madrid", "europe/spain/murcia": "region_de_murcia",
                 "europe/spain/navarra": "comunidad_foral_de_navarra", "europe/spain/pais_vasco": "euskadi",
                 "europe/spain/valencia": "comunitat_valenciana"}
+# openstreetmap.fr files US states under its own regions and has only these (listing of 2026-12-17): without them a US
+# mirror path 404s, and a city new since the store's crop has no fallback while Geofabrik refuses (us-eight-1, 2026-12-17).
+US_MIRROR_REGIONS = {"illinois": "us-midwest", "michigan": "us-midwest", "florida": "us-south", "georgia": "us-south",
+                     "texas": "us-south", "virginia": "us-south", "california": "us-west", "colorado": "us-west"}
 
 def mirror(url):
     """openstreetmap.fr's copy of a Geofabrik extract: its path without the region's own folder, "_" for "-" below the
@@ -31,6 +35,9 @@ def mirror(url):
     continent, *rest = folders + [name.removesuffix("-latest.osm.pbf")]   # its continents keep the "-" (north-america/)
     parts = [continent] + [part.replace("-", "_") for part in rest]
     parts[-1] = MIRROR_NAMES.get("/".join(parts), parts[-1])
+    if parts[:2] == ["north-america", "us"]:
+        if parts[-1] not in US_MIRROR_REGIONS: return None
+        parts[1] = US_MIRROR_REGIONS[parts[-1]]
     return MIRROR + "/".join(parts) + "-latest.osm.pbf"
 
 def store_key(url): return "geofabrik/" + urllib.parse.urlsplit(url).path.lstrip("/")
