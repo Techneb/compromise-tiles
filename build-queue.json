@@ -159,11 +159,6 @@
    "only": "Richmond,Madison,Tacoma,Providence"
   },
   {
-   "name": "us-eight-1-retry",
-   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Richmond,Madison,Tacoma"
-  },
-  {
    "name": "us-eight-2",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Spokane,Santa Barbara,Boulder,Ann Arbor"
@@ -177,6 +172,11 @@
    "name": "us-five-2",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Boise"
+  },
+  {
+   "name": "us-eight-1-retry",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Richmond,Madison,Tacoma"
   },
   {
    "name": "uk-ie-england",
