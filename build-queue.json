@@ -189,6 +189,12 @@
    "only": "Cork,Aarhus,Bergen,Niigata,Freiburg,Lübeck,Athens (Georgia),Verona"
   },
   {
+   "name": "retry-us-five-1",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Charleston,St. Petersburg",
+   "why": "us-five-1 (2026-12-17): Geofabrik refused the runners 18:28-19:00 UTC and the store had no copy of the new states yet."
+  },
+  {
    "name": "mix-2",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Galway,Odense,Trondheim,Kanazawa,Heidelberg,Rostock,Ithaca,Padua"
