@@ -238,6 +238,16 @@
    "name": "mix-11",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Bolzano,Cagliari"
+  },
+  {
+   "name": "world-1",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Nicosia,Limassol,Larnaca,Cairns,Hamilton (New Zealand),Busan,Taichung,Incheon"
+  },
+  {
+   "name": "world-2",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Paphos,Napier–Hastings,Daegu,Kaohsiung,New Taipei"
   }
  ],
  "held": [
