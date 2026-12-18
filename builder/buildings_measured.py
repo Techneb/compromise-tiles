@@ -303,6 +303,27 @@ def norway_height(outline):
 
 norway = on_osm(norway_height)
 
+# Bolzano (2026-12-18): the Provincia autonoma di Bolzano's DSM and DTM at 0.5 m over the province's settled areas
+# (lidar, 2013; CC0 on data.civis.bz.it), through its WCS 2.0.1 on UTM 32 (EPSG:25832): float32 GeoTIFF for any
+# window, read here at 1 m (scale 0.5). Its pixels' edges lie a quarter metre off the metre (679999.75), so a window
+# comes back that far from the one asked: taken as the one asked. The Duomo's bell tower reads 66.9 m.
+BOLZANO_WCS = ("https://geoservices9.civis.bz.it/geoserver/ows?service=WCS&version=2.0.1&request=GetCoverage"
+               "&coverageId=p_bz-Elevation__Digital{}Model-0.5m&format=image/tiff&subset=E({},{})&subset=N({},{})&scaleFactor=0.5")
+BOLZANO_LAYERS = {"surface": "Elevation", "ground": "Terrain"}
+BOLZANO_CHUNK = 1000   # metres a side: 4 MB a layer at 1 m
+_bolzano = {}
+
+def bolzano_tiff(kind, e0, n0, e1, n1):
+    west, north, width, height, values = get(BOLZANO_WCS.format(BOLZANO_LAYERS[kind], e0, e1, n0, n1), parse=geotiff)
+    if abs(west - e0) > 0.5 or abs(north - n1) > 0.5: raise SourceError(f"Bolzano DSM: window {e0},{n0} came back at {west},{north}")
+    return e0, n1, width, height, values
+
+def bolzano_height(outline):
+    chunk = surface_less_ground_chunk("Bolzano DSM", bolzano_tiff, _bolzano, BOLZANO_CHUNK, -9999)
+    return raster_height(outline, lambda lat, lon: wgs84_to_utm(lat, lon, 32), BOLZANO_CHUNK, chunk)
+
+bolzano = on_osm(bolzano_height)
+
 # The Scottish Remote Sensing Portal's LiDAR for Scotland Phase V (2020–21, Open Government Licence v3): a DSM and a
 # DTM, 0.5 m, in 5 km GeoTIFFs on British National Grid (an OS 10 km square and its quarter, NT27SE), LZW in 256 px
 # tiles, on a public S3 bucket with no WCS: each chunk is read by HTTP range, one request a row of tiles. The grid

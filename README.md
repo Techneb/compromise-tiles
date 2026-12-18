@@ -369,7 +369,8 @@ none, this says so rather than guessing.
 - Dublin: Laefer, D. F., Abuwarda, S., Vo, A.-V., Truong-Hong, L., Gharibi, H.,
   Aerial Laser and Photogrammetry Survey of Dublin City, 2015, New York
   University (CC BY 4.0); heights on OpenStreetMap's footprints.
-- Canberra, Wollongong, Venice, Verona, Padua (estimated heights):
+- Canberra, Wollongong, Venice, Verona, Padua, Brescia, Modena, Pisa, Livorno, Trento, Cagliari
+  (estimated heights):
   Overture Maps Foundation, overturemaps.org, Overture Maps buildings (ODbL, the buildings
   theme's licence as Overture states it); heights on OpenStreetMap's footprints, only those
   OpenStreetMap does not give. The heights come from Global ML Building Footprints, "Licensed
@@ -546,6 +547,13 @@ none, this says so rather than guessing.
 - Genoa: Regione Liguria, DB Geotopografico NC5 3D (CC BY 4.0).
 - Trieste: Regione Autonoma Friuli Venezia Giulia, CTRN 1:5000, Edificato (2nd edition),
   CC BY 4.0.
+- Bergamo: Comune di Bergamo, Database Topografico, IODL 2.0.
+- Parma: Comune di Parma, Livello cartografico dei fabbricati e manufatti 2025, Creative
+  Commons Attribution.
+- Reggio Emilia: Comune di Reggio Emilia, Edifici del territorio (uso prevalente), CC BY 4.0.
+- Prato: Comune di Prato, Edifici, CC BY-SA.
+- Bolzano: Provincia autonoma di Bolzano - Alto Adige, Modello digitale della superficie (DSM)
+  0,5 m and Modello digitale del terreno (DTM) 0,5 m, CC0; heights on OpenStreetMap's footprints.
 - Sofia: Sofiaplan, Сгради 18.12.2009 (licence not stated by the publisher).
 - Spain (Madrid, Seville, Barcelona, Valencia, Zaragoza, Málaga, Palma,
   Las Palmas, Murcia, Alicante, Córdoba, Valladolid, Vigo, Gijón, L'Hospitalet de
@@ -607,7 +615,8 @@ none, this says so rather than guessing.
 **City boundaries (`boundaries/`)**
 - Linz, Salzburg, Innsbruck: Statistik Austria, Gliederung Österreichs in Gemeinden
   2026-01-01, CC BY 4.0.
-- Venice, Verona, Padua, Trieste: ISTAT, Confini delle unità amministrative a fini
+- Venice, Verona, Padua, Trieste, Bergamo, Brescia, Parma, Modena, Reggio Emilia, Pisa, Prato,
+  Livorno, Trento, Bolzano, Cagliari: ISTAT, Confini delle unità amministrative a fini
   statistici al 1° gennaio 2025, CC BY 4.0.
 - Granada: Instituto de Estadística y Cartografía de Andalucía, Datos Espaciales de
   Referencia de Andalucía (DERA), términos municipales, CC BY 4.0.

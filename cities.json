@@ -4375,6 +4375,138 @@
     "boundary": "boundaries/trieste.geojson"
   },
   {
+    "city": "Bergamo",
+    "streets": true,
+    "district": "Bergamo (whole municipality)",
+    "box": [
+      45.6551,
+      9.6192,
+      45.7321,
+      9.7138
+    ],
+    "boundary": "boundaries/bergamo.geojson"
+  },
+  {
+    "city": "Brescia",
+    "streets": true,
+    "district": "Brescia (whole municipality)",
+    "box": [
+      45.4814,
+      10.1473,
+      45.5901,
+      10.3
+    ],
+    "boundary": "boundaries/brescia.geojson"
+  },
+  {
+    "city": "Parma",
+    "streets": true,
+    "district": "Parma (whole municipality)",
+    "box": [
+      44.6625,
+      10.2135,
+      44.901,
+      10.4427
+    ],
+    "boundary": "boundaries/parma.geojson"
+  },
+  {
+    "city": "Modena",
+    "streets": true,
+    "district": "Modena (whole municipality)",
+    "box": [
+      44.5629,
+      10.7819,
+      44.7425,
+      11.011
+    ],
+    "boundary": "boundaries/modena.geojson"
+  },
+  {
+    "city": "Reggio Emilia",
+    "streets": true,
+    "district": "Reggio Emilia (whole municipality)",
+    "box": [
+      44.6242,
+      10.4908,
+      44.7741,
+      10.7734
+    ],
+    "boundary": "boundaries/reggio-emilia.geojson"
+  },
+  {
+    "city": "Pisa",
+    "streets": true,
+    "district": "Pisa (whole municipality)",
+    "box": [
+      43.5812,
+      10.2681,
+      43.7517,
+      10.4558
+    ],
+    "boundary": "boundaries/pisa.geojson"
+  },
+  {
+    "city": "Prato",
+    "streets": true,
+    "district": "Prato (whole municipality)",
+    "box": [
+      43.8158,
+      11.0131,
+      43.9495,
+      11.1694
+    ],
+    "boundary": "boundaries/prato.geojson"
+  },
+  {
+    "city": "Livorno",
+    "streets": true,
+    "district": "Livorno (whole municipality)",
+    "box": [
+      43.4465,
+      10.2904,
+      43.596,
+      10.4195
+    ],
+    "boundary": "boundaries/livorno.geojson"
+  },
+  {
+    "city": "Trento",
+    "streets": true,
+    "district": "Trento (whole municipality)",
+    "box": [
+      45.9757,
+      11.0214,
+      46.1522,
+      11.1939
+    ],
+    "boundary": "boundaries/trento.geojson"
+  },
+  {
+    "city": "Bolzano",
+    "streets": true,
+    "district": "Bolzano (whole municipality)",
+    "box": [
+      46.4449,
+      11.2753,
+      46.5304,
+      11.4328
+    ],
+    "boundary": "boundaries/bolzano.geojson"
+  },
+  {
+    "city": "Cagliari",
+    "streets": true,
+    "district": "Cagliari (whole municipality)",
+    "box": [
+      39.1571,
+      9.0107,
+      39.2829,
+      9.1821
+    ],
+    "boundary": "boundaries/cagliari.geojson"
+  },
+  {
     "city": "Bristol",
     "streets": true,
     "overture": true,

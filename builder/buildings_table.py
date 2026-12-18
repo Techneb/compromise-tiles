@@ -10,7 +10,7 @@ from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, est
 from builder.buildings_vector import mississauga, oakland, PALERMO_CTC
 from builder.overture import overture_footprints, overture_heights
 from builder.open_buildings import gob_height, open_buildings
-from builder.buildings_measured import on_osm, osm_footprints, auckland, austria, dunedin, tauranga, beer_sheva, belfast, czechia, flanders, florence, gwr, kobe, lidar, naples, norway, scotland, seattle, virginia_beach, wales, washington_dc, yarra
+from builder.buildings_measured import on_osm, osm_footprints, auckland, austria, bolzano, dunedin, tauranga, beer_sheva, belfast, czechia, flanders, florence, gwr, kobe, lidar, naples, norway, scotland, seattle, virginia_beach, wales, washington_dc, yarra
 from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_BURNABY, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_LAKE_ERIE_2018, NRCAN_LAKE_ERIE_FALL_2017, NRCAN_QC_PARTIE_NO, NRCAN_QUEBEC, NRCAN_VANCOUVER_ISLAND, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
 
 SWISSBUILDINGS3D = ("https://data.geo.admin.ch/ch.swisstopo.swissbuildings3d_3_0/swissbuildings3d_3_0_{0}_{1}/"
@@ -80,6 +80,16 @@ palermo_ring = sitr_dbtrs(45)   # the comuni beside Palermo (2026-12-12): over 4
 # Regione Friuli Venezia Giulia's CTRN 1:5000 buildings, 2nd edition (CC BY 4.0), one WFS layer per IGM 1:50,000 sheet:
 # ALTEZZA, eaves above the foot (QUOTA_GRONDA − QUOTA_PIEDE), metres; 0 the flagged guess.
 FVG_EDIFICI = "https://serviziogc.regione.fvg.it/geoserver/EDIFICI/wfs"
+
+# 2026-12-18: the Comune di Bergamo's DBT (ArcGIS), the Comune di Parma's and the Comune di Prato's buildings (zipped
+# Shapefiles), the Comune di Reggio Emilia's (WFS).
+BERGAMO_DBT = "https://territorio.comune.bergamo.it/arcgis/rest/services/AtlanteBG/DBT_2k/MapServer/43"
+PARMA_FABBRICATI = "https://opendata.comune.parma.it/sites/default/files/Fabbricati_PARMA_2025_RDN2008%20%28SHP%29.zip"
+PRATO_EDIFICI = ("https://odn.comune.prato.it/dataset/1295f18c-5a10-43fc-81ed-18e1a931cfab/resource/"
+                 "865f2dcc-159a-4636-bacb-a58f60c20fb6/download/edifici.zip")
+REGGIO_EDIFICI = "https://geoserver.comune.re.it/geoserver/geo_re/ows"
+WGS84_PRJ = ('GEOGCS["GCS_WGS_1984",DATUM["D_WGS_1984",SPHEROID["WGS_1984",6378137.0,298.257223563]],'
+             'PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]]')
 
 def fvg_ctrn(sheet):
     return lambda r: footprints(wfs(FVG_EDIFICI, {"TYPENAMES": f"EDIFICI:EDIFICATO_CTRN_ED2_{sheet}", "OUTPUTFORMAT": "application/json",
@@ -953,6 +963,27 @@ CITY_BUILDINGS = [
     # sheet 110, which holds the whole comune: ALTEZZA, eaves above the foot, metres (Piazza Unità's palaces read up to
     # 46 m). Held to the comune (ISTAT, Confini delle unità amministrative a fini statistici al 1° gennaio 2025, CC BY 4.0).
     building_row("Trieste", (45.6068, 45.7462), (13.6683, 13.8984), boundary=boundary("trieste"), fetch=fvg_ctrn("110")),
+    # 2026-12-18 (owner): Bergamo, Parma, Reggio Emilia, Prato and Bolzano, each tiled whole on its comune's or province's
+    # heights, held to the comune (ISTAT, Confini delle unità amministrative a fini statistici al 1° gennaio 2025, CC BY
+    # 4.0). Bergamo: the Comune di Bergamo's DBT 2007–2008 (IODL 2.0), Unità volumetrica, UN_VOL_AV, a volume's height
+    # above its base, metres (the Campanone's volume 55.7 m).
+    building_row("Bergamo", (45.6551, 45.7321), (9.6192, 9.7138), boundary=boundary("bergamo"), fetch=lambda r: footprints(arcgis(
+        BERGAMO_DBT, r, ["UN_VOL_AV"]), lambda p: number(p.get("UN_VOL_AV")))),
+    # Parma: the Comune di Parma's Fabbricati e manufatti 2025 (CC BY), H_METRI, metres; RDN2008 / UTM 32N.
+    building_row("Parma", (44.6625, 44.901), (10.2135, 10.4427), boundary=boundary("parma"),
+                 fetch=shapefile(PARMA_FABBRICATI, "Fabbricati_PARMA_2025_RDN2008", "parma", ("H_METRI",), lambda p, f: p["H_METRI"])),
+    # Reggio Emilia: the Comune's buildings by main use (GeoSmartCity, 2017; CC BY 4.0), HEIGHT_HEIGHT_VAL, metres, each
+    # flagged estimated by the Comune (coarse: 43 values in the centre's 283 buildings, the highest 21.4 m).
+    building_row("Reggio Emilia", (44.6242, 44.7741), (10.4908, 10.7734), boundary=boundary("reggio-emilia"), fetch=lambda r: footprints(wfs(
+        REGGIO_EDIFICI, {"TYPENAMES": "geo_re:GSC_P_EDIFICI_USO_PREVALENTE", "OUTPUTFORMAT": "application/json",
+                         "SRSNAME": "urn:ogc:def:crs:EPSG::4326"}, r), lambda p: number(p.get("HEIGHT_HEIGHT_VAL")))),
+    # Prato: the Comune di Prato's edifici (2022, mostly from the CTR 1:2000; CC BY-SA), altezza, eaves above ground,
+    # metres (the Duomo 45 m); longitude and latitude, the zip holding no .prj, and its server no range.
+    building_row("Prato", (43.8158, 43.9495), (11.0131, 11.1694), boundary=boundary("prato"),
+                 fetch=shapefile(PRATO_EDIFICI, "edifici", "prato", ("altezza",), lambda p, f: p["altezza"], prj=WGS84_PRJ)),
+    # Bolzano: the Provincia autonoma di Bolzano's DSM minus DTM, 0.5 m (lidar 2013, CC0), on OSM's footprints
+    # (buildings_measured.bolzano).
+    building_row("Bolzano", (46.4449, 46.5304), (11.2753, 11.4328), boundary=boundary("bolzano"), combine="metres", fetch=bolzano),
     # Auckland (2026-12-07): LINZ's Auckland Part 1 and Part 2 LiDAR 1m DSM minus DEM (2024, CC BY 4.0), read by range
     # from the nz-elevation bucket's 1:10k COGs, on OSM's footprints; the Sky Tower reads 298.0 m (328 m to its tip),
     # the PwC Tower 157.4 m (180 m). Held to the tiled city (auckland.geojson, LINZ's NZ Suburbs and Localities).
@@ -1125,6 +1156,18 @@ CITY_BUILDINGS = [
     estimated_row("Venice", (45.2311, 45.578), (12.1668, 12.5967), boundary=boundary("venice")),
     estimated_row("Verona", (45.3494, 45.5418), (10.8767, 11.1239), boundary=boundary("verona")),
     estimated_row("Padua", (45.34, 45.4576), (11.8054, 11.9761), boundary=boundary("padua")),
+    # 2026-12-18 (owner): Brescia, Modena, Pisa, Livorno, Trento and Cagliari, each tiled whole, on Overture's estimates
+    # until their official heights are wired: Regione Lombardia's DBTR withholds its outlines from queries (Brescia);
+    # Emilia-Romagna's DBTR answers no geometry and Modena's servers refuse the connection; Tuscany's 2008 lidar (Pisa)
+    # and Sardinia's 2008 coastal lidar (Cagliari) are zipped grids per sheet, Trento's 2014 lidar a queued download, not
+    # read yet; Livorno's DBT gives absolute eaves only. Each held to its comune (ISTAT 2025, as above; Livorno's
+    # mainland).
+    estimated_row("Brescia", (45.4814, 45.5901), (10.1473, 10.3), boundary=boundary("brescia")),
+    estimated_row("Modena", (44.5629, 44.7425), (10.7819, 11.011), boundary=boundary("modena")),
+    estimated_row("Pisa", (43.5812, 43.7517), (10.2681, 10.4558), boundary=boundary("pisa")),
+    estimated_row("Livorno", (43.4465, 43.596), (10.2904, 10.4195), boundary=boundary("livorno")),
+    estimated_row("Trento", (45.9757, 46.1522), (11.0214, 11.1939), boundary=boundary("trento")),
+    estimated_row("Cagliari", (39.1571, 39.2829), (9.0107, 9.1821), boundary=boundary("cagliari")),
     # Wired 2026-12-07: Google's Open Buildings 2.5D Temporal (google_row) for the grade-C cities where Overture gives no
     # height from a source other than OSM and Google's raster covers the city. Each reads a height for at least 40 % of
     # OSM's footprints in a 1 km box at its centre (2023 rasters): Panama City, San Luis Potosí, Toluca, Cancún 100 %;
