@@ -200,6 +200,12 @@
    "only": "Galway,Odense,Trondheim,Kanazawa,Heidelberg,Rostock,Ithaca,Padua"
   },
   {
+   "name": "dgt-braga-coimbra-faro",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Braga,Coimbra,Faro",
+   "why": "First build with the DGT lidar login (tiles #333, secrets set 2026-12-18): moved up from mix-17/18 to check the login early."
+  },
+  {
    "name": "mix-3",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Dunedin,Aalborg,Chiba,Okayama,Karlsruhe,Regensburg,Linz,Granada"
@@ -308,12 +314,12 @@
   {
    "name": "mix-17",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Girona,Castellón de la Plana,Cartagena,Klagenfurt,Villach,Wels,Braga,Coimbra"
+   "only": "Girona,Castellón de la Plana,Cartagena,Klagenfurt,Villach,Wels"
   },
   {
    "name": "mix-18",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Elche,Faro,Funchal"
+   "only": "Elche,Funchal"
   },
   {
    "name": "mix-19",
