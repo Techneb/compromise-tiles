@@ -308,6 +308,16 @@
    "name": "mix-18",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Elche,Faro,Funchal"
+  },
+  {
+   "name": "mix-19",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Zug,Biel/Bienne,Fribourg,Liège,Namur,Luxembourg,Esch-sur-Alzette,Ljubljana"
+  },
+  {
+   "name": "mix-20",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Neuchâtel,Maribor"
   }
  ],
  "held": [
