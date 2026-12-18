@@ -278,6 +278,21 @@
    "name": "world-4",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Curitiba,Belo Horizonte,Medellín,Mendoza,Tainan"
+  },
+  {
+   "name": "world-5",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Salt Lake City,St. Louis,Buffalo,Surrey,Regina,Porto Alegre,Rosario,Florianópolis"
+  },
+  {
+   "name": "world-6",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Rochester (New York),New Haven,El Paso,Saskatoon,Kelowna,Viña del Mar,Valparaíso,Cali"
+  },
+  {
+   "name": "world-7",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Santa Fe,Brasília"
   }
  ],
  "held": [
