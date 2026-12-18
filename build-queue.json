@@ -218,6 +218,21 @@
    "name": "mix-7",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Geelong,Oulu,Hamamatsu,Aachen,Kiel,Kitchener,Venice"
+  },
+  {
+   "name": "mix-8",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Gelsenkirchen,Oberhausen,Braunschweig,Halle (Saale),Kassel"
+  },
+  {
+   "name": "mix-9",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Mönchengladbach,Göttingen,Magdeburg,Darmstadt,Ulm"
+  },
+  {
+   "name": "mix-10",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Krefeld,Chemnitz,Potsdam,Saarbrücken,Konstanz"
   }
  ],
  "held": [
