@@ -196,6 +196,10 @@ CITY_BUILDINGS = [
     building_row("Amersfoort", (52.1083, 52.2192), (5.3064, 5.4844), boundary=boundary("amersfoort"), fetch=bag3d),
     building_row("Leeuwarden", (53.0458, 53.2948), (5.6319, 5.9497), boundary=boundary("leeuwarden"), fetch=bag3d),
     building_row("Alkmaar", (52.5191, 52.6825), (4.7082, 4.927), boundary=boundary("alkmaar"), fetch=bag3d),
+    # 2026-12-18 (owner): three more, the same way (3DBAG, held to its gemeente: CBS, Wijken en buurten 2025, CC BY 4.0).
+    building_row("Zwolle", (52.4405, 52.588), (6.0036, 6.2109), boundary=boundary("zwolle"), fetch=bag3d),
+    building_row("Enschede", (52.1612, 52.2856), (6.7558, 6.9811), boundary=boundary("enschede"), fetch=bag3d),
+    building_row("Dordrecht", (51.7173, 51.8234), (4.6212, 4.8847), boundary=boundary("dordrecht"), fetch=bag3d),
     building_row("Berlin", (52.33, 52.68), (13.08, 13.77), lambda r: footprints(wfs(
         "https://gdi.berlin.de/services/wfs/ua_gebaeudehoehen", {"TYPENAMES": "ua_gebaeudehoehen:gebaeudehoehen",
         "OUTPUTFORMAT": "application/json", "SRSNAME": "EPSG:4326", "PROPERTYNAME": "geom,hoehe"}, r), lambda p: p.get("hoehe"))),
@@ -332,6 +336,9 @@ CITY_BUILDINGS = [
     building_row("Palma", (39.5038, 39.6583), (2.5638, 2.847), catastro),   # the whole municipality's box (2026-10-11)
     building_row("Las Palmas", (28.0244, 28.1815), (-15.5273, -15.3949), boundary=boundary("las-palmas"), fetch=catastro),
     building_row("Murcia", (37.7159, 38.1179), (-1.3855, -0.8509), catastro),   # the whole municipality's box (2026-10-25)
+    # 2026-12-18 (owner): Elche, tiled whole on Catastro, held to its municipality (IGN, Unidades administrativas, CC BY 4.0);
+    # before Alicante's row, whose box reaches into it (their boxes share one Catastro load box, catastro_focus).
+    building_row("Elche", (38.1274, 38.3448), (-0.782, -0.5103), boundary=boundary("elche"), fetch=catastro),
     building_row("Alicante", (38.2742, 38.5371), (-0.6567, -0.375), catastro),   # the whole municipality's box (2026-10-11)
     building_row("Córdoba", (37.6658, 38.0315), (-4.9986, -4.3514), catastro),   # the whole municipality's box (2026-10-25)
     building_row("Granada", (37.1367, 37.2251), (-3.7004, -3.4963), boundary=boundary("granada"), fetch=catastro),   # whole (2026-12-16)
@@ -346,6 +353,13 @@ CITY_BUILDINGS = [
     building_row("Cádiz", (36.4359, 36.5488), (-6.3222, -6.224), boundary=boundary("cadiz"), fetch=catastro),
     building_row("Tarragona", (41.0786, 41.1669), (1.1868, 1.3753), boundary=boundary("tarragona"), fetch=catastro),
     building_row("Santa Cruz de Tenerife", (28.4097, 28.6053), (-16.3454, -16.1194), boundary=boundary("santa-cruz-de-tenerife"), fetch=catastro),
+    # 2026-12-18 (owner): more, the same way (Catastro, held to its municipality: IGN, Unidades administrativas, CC BY 4.0).
+    building_row("León", (42.5469, 42.6404), (-5.6313, -5.5336), boundary=boundary("leon"), fetch=catastro),
+    building_row("Almería", (36.7364, 37.0001), (-2.5445, -2.2022), boundary=boundary("almeria"), fetch=catastro),
+    building_row("Jerez de la Frontera", (36.5157, 36.8638), (-6.3062, -5.4555), boundary=boundary("jerez-de-la-frontera"), fetch=catastro),
+    building_row("Girona", (41.9382, 42.0298), (2.7827, 2.8979), boundary=boundary("girona"), fetch=catastro),
+    building_row("Castellón de la Plana", (39.9425, 40.0645), (-0.1642, 0.0393), boundary=boundary("castellon-de-la-plana"), fetch=catastro),
+    building_row("Cartagena", (37.5339, 37.7306), (-1.2257, -0.6881), boundary=boundary("cartagena"), fetch=catastro),
     building_row("Valladolid", (41.5231, 41.8156), (-4.9282, -4.6308), catastro),
     building_row("Vigo", (42.1324, 42.2647), (-8.9183, -8.627), boundary=boundary("vigo"), fetch=catastro),
     building_row("Gijón", (43.4415, 43.5868), (-5.8214, -5.5628), catastro),
@@ -741,6 +755,9 @@ CITY_BUILDINGS = [
     building_row("Plzeň", (49.6776, 49.8058), (13.2679, 13.4759), boundary=boundary("plzen"), combine="metres", fetch=czechia),
     building_row("Olomouc", (49.5347, 49.662), (17.1621, 17.3961), boundary=boundary("olomouc"), combine="metres", fetch=czechia),
     building_row("České Budějovice", (48.9334, 49.0199), (14.3869, 14.5952), boundary=boundary("ceske-budejovice"), combine="metres", fetch=czechia),
+    # 2026-12-18 (owner): two more, the same way (ČÚZK's heights, held to its obec: ČÚZK, RÚIAN, CC BY 4.0).
+    building_row("Liberec", (50.7079, 50.8244), (14.953, 15.1469), boundary=boundary("liberec"), combine="metres", fetch=czechia),
+    building_row("Hradec Králové", (50.1599, 50.2674), (15.7467, 15.9351), boundary=boundary("hradec-kralove"), combine="metres", fetch=czechia),
     # Bergen and Trondheim (2026-12-16, each tiled whole): Kartverket's Nasjonal høydemodell, DOM less DTM at 1 m
     # on OSM's footprints (buildings_measured.norway), held to each kommune's outline. Bergen's FKB-Bygning is restricted
     # nationally (Geonorge): not used.
@@ -1021,6 +1038,11 @@ CITY_BUILDINGS = [
     building_row("Linz", (48.2113, 48.3787), (14.2457, 14.4093), boundary=boundary("linz"), combine="metres", fetch=austria),
     building_row("Salzburg", (47.7512, 47.8544), (12.9856, 13.1276), boundary=boundary("salzburg"), combine="metres", fetch=austria),
     building_row("Innsbruck", (47.2107, 47.3602), (11.3016, 11.456), boundary=boundary("innsbruck"), combine="metres", fetch=austria),
+    # 2026-12-18 (owner): Klagenfurt, Villach and Wels, the same way (BEV's heights, held to its municipality: Statistik
+    # Austria's Gemeinden 2026-01-01, CC BY 4.0, simplified to 5 m).
+    building_row("Klagenfurt", (46.5743, 46.7088), (14.2102, 14.4163), boundary=boundary("klagenfurt"), combine="metres", fetch=austria),
+    building_row("Villach", (46.5585, 46.6684), (13.6937, 13.9793), boundary=boundary("villach"), combine="metres", fetch=austria),
+    building_row("Wels", (48.1258, 48.2114), (13.9635, 14.0908), boundary=boundary("wels"), combine="metres", fetch=austria),
     # 2026-12-18 (owner): two communes of La Réunion, each tiled whole on IGN's BD TOPO, which covers the island (in_france's box
     # does not reach it), held to its commune (Etalab geo API, IGN Admin Express, Licence Ouverte 2.0).
     building_row("Saint-Denis (La Réunion)", (-21.0151, -20.8718), (55.3756, 55.5132), boundary=boundary("saint-denis-la-reunion"), fetch=ign_buildings),

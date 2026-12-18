@@ -849,6 +849,78 @@
     "boundary": "boundaries/santa-cruz-de-tenerife.geojson"
   },
   {
+    "city": "Le\u00f3n",
+    "streets": true,
+    "district": "Le\u00f3n (whole municipality)",
+    "box": [
+      42.5469,
+      -5.6313,
+      42.6404,
+      -5.5336
+    ],
+    "boundary": "boundaries/leon.geojson"
+  },
+  {
+    "city": "Almer\u00eda",
+    "streets": true,
+    "district": "Almer\u00eda (whole municipality)",
+    "box": [
+      36.7364,
+      -2.5445,
+      37.0001,
+      -2.2022
+    ],
+    "boundary": "boundaries/almeria.geojson"
+  },
+  {
+    "city": "Jerez de la Frontera",
+    "streets": true,
+    "district": "Jerez de la Frontera (whole municipality)",
+    "box": [
+      36.5157,
+      -6.3062,
+      36.8638,
+      -5.4555
+    ],
+    "boundary": "boundaries/jerez-de-la-frontera.geojson"
+  },
+  {
+    "city": "Girona",
+    "streets": true,
+    "district": "Girona (whole municipality)",
+    "box": [
+      41.9382,
+      2.7827,
+      42.0298,
+      2.8979
+    ],
+    "boundary": "boundaries/girona.geojson"
+  },
+  {
+    "city": "Castell\u00f3n de la Plana",
+    "streets": true,
+    "district": "Castell\u00f3n de la Plana (whole municipality)",
+    "box": [
+      39.9425,
+      -0.1642,
+      40.0645,
+      0.0393
+    ],
+    "boundary": "boundaries/castellon-de-la-plana.geojson"
+  },
+  {
+    "city": "Cartagena",
+    "streets": true,
+    "district": "Cartagena (whole municipality)",
+    "box": [
+      37.5339,
+      -1.2257,
+      37.7306,
+      -0.6881
+    ],
+    "boundary": "boundaries/cartagena.geojson"
+  },
+  {
     "city": "Strasbourg",
     "streets": true,
     "overture": true,
@@ -1598,6 +1670,42 @@
     "boundary": "boundaries/alkmaar.geojson"
   },
   {
+    "city": "Zwolle",
+    "streets": true,
+    "district": "Zwolle (whole municipality)",
+    "box": [
+      52.4405,
+      6.0036,
+      52.588,
+      6.2109
+    ],
+    "boundary": "boundaries/zwolle.geojson"
+  },
+  {
+    "city": "Enschede",
+    "streets": true,
+    "district": "Enschede (whole municipality)",
+    "box": [
+      52.1612,
+      6.7558,
+      52.2856,
+      6.9811
+    ],
+    "boundary": "boundaries/enschede.geojson"
+  },
+  {
+    "city": "Dordrecht",
+    "streets": true,
+    "district": "Dordrecht (whole municipality)",
+    "box": [
+      51.7173,
+      4.6212,
+      51.8234,
+      4.8847
+    ],
+    "boundary": "boundaries/dordrecht.geojson"
+  },
+  {
     "city": "Vienna",
     "streets": true,
     "overture": true,
@@ -2135,6 +2243,18 @@
       -0.375
     ],
     "boundary": "boundaries/alicante.geojson"
+  },
+  {
+    "city": "Elche",
+    "streets": true,
+    "district": "Elche (whole municipality)",
+    "box": [
+      38.1274,
+      -0.782,
+      38.3448,
+      -0.5103
+    ],
+    "boundary": "boundaries/elche.geojson"
   },
   {
     "city": "C\u00f3rdoba",
@@ -2965,6 +3085,30 @@
       -9.2112
     ],
     "boundary": "boundaries/oeiras.geojson"
+  },
+  {
+    "city": "Faro",
+    "streets": true,
+    "district": "Faro (whole municipality)",
+    "box": [
+      36.9617,
+      -8.0065,
+      37.1458,
+      -7.8093
+    ],
+    "boundary": "boundaries/faro.geojson"
+  },
+  {
+    "city": "Funchal",
+    "streets": true,
+    "district": "Funchal (whole municipality)",
+    "box": [
+      32.6328,
+      -16.9697,
+      32.7357,
+      -16.8577
+    ],
+    "boundary": "boundaries/funchal.geojson"
   },
   {
     "city": "Rome",
@@ -9934,6 +10078,30 @@
     "boundary": "boundaries/ceske-budejovice.geojson"
   },
   {
+    "city": "Liberec",
+    "streets": true,
+    "district": "Liberec (whole municipality)",
+    "box": [
+      50.7079,
+      14.953,
+      50.8244,
+      15.1469
+    ],
+    "boundary": "boundaries/liberec.geojson"
+  },
+  {
+    "city": "Hradec Kr\u00e1lov\u00e9",
+    "streets": true,
+    "district": "Hradec Kr\u00e1lov\u00e9 (whole municipality)",
+    "box": [
+      50.1599,
+      15.7467,
+      50.2674,
+      15.9351
+    ],
+    "boundary": "boundaries/hradec-kralove.geojson"
+  },
+  {
     "city": "Leipzig",
     "streets": true,
     "overture": true,
@@ -10311,6 +10479,42 @@
     "boundary": "boundaries/innsbruck.geojson"
   },
   {
+    "city": "Klagenfurt",
+    "streets": true,
+    "district": "Klagenfurt (whole municipality)",
+    "box": [
+      46.5743,
+      14.2102,
+      46.7088,
+      14.4163
+    ],
+    "boundary": "boundaries/klagenfurt.geojson"
+  },
+  {
+    "city": "Villach",
+    "streets": true,
+    "district": "Villach (whole municipality)",
+    "box": [
+      46.5585,
+      13.6937,
+      46.6684,
+      13.9793
+    ],
+    "boundary": "boundaries/villach.geojson"
+  },
+  {
+    "city": "Wels",
+    "streets": true,
+    "district": "Wels (whole municipality)",
+    "box": [
+      48.1258,
+      13.9635,
+      48.2114,
+      14.0908
+    ],
+    "boundary": "boundaries/wels.geojson"
+  },
+  {
     "city": "Tallinn",
     "streets": true,
     "overture": true,
@@ -10461,6 +10665,30 @@
       -8.5954
     ],
     "boundary": "boundaries/matosinhos.geojson"
+  },
+  {
+    "city": "Braga",
+    "streets": true,
+    "district": "Braga (whole municipality)",
+    "box": [
+      41.4637,
+      -8.5261,
+      41.6172,
+      -8.2954
+    ],
+    "boundary": "boundaries/braga.geojson"
+  },
+  {
+    "city": "Coimbra",
+    "streets": true,
+    "district": "Coimbra (whole municipality)",
+    "box": [
+      40.0989,
+      -8.5917,
+      40.3521,
+      -8.3129
+    ],
+    "boundary": "boundaries/coimbra.geojson"
   },
   {
     "city": "Bucharest",
