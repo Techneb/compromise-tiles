@@ -233,6 +233,8 @@ none, this says so rather than guessing.
 - Asheville: City of Asheville, Accela Permits (Outdoor Dining), Open Data
   Commons Public Domain Dedication and License (PDDL).
 - Victoria: City of Victoria, Patio Area, City of Victoria Open Data Licence.
+- Providencia (Santiago): Municipalidad de Providencia, Terrazas en BNUP (licence not stated by
+  the publisher).
 
 **Municipal boundaries (`boundaries/`, a permit feed held to its own city)**
 - Toronto: City of Toronto, Regional Municipal Boundary. Contains
@@ -242,6 +244,9 @@ none, this says so rather than guessing.
   Districts (December 2025) Boundaries UK BFC. Source: Office for National
   Statistics licensed under the Open Government Licence v.3.0. Contains OS
   data © Crown copyright and database right 2025.
+- Providencia (Santiago): Biblioteca del Congreso Nacional de Chile, Mapas vectoriales, Comunas
+  ("Las personas o instituciones pueden usar libremente esta información, señalando como fuente a
+  la Biblioteca del Congreso Nacional de Chile").
 
 **Building footprints and heights**
 - France: IGN BD TOPO, Licence Ouverte 2.0.
@@ -394,6 +399,17 @@ none, this says so rather than guessing.
   ODbL v1.0, credited here under both), and from Global ML Building Footprints, "Licensed by
   Microsoft under the Open Database License" (Microsoft's own repository now states CDLA
   Permissive 2.0, credited here under the stricter ODbL). Machine-learned outlines.
+- Córdoba (Argentina): Municipalidad de Córdoba, Catastro, Edificaciones (licence not stated by
+  the publisher).
+- Mendoza: Ciudad de Mendoza, Catastro público, Edificaciones (licence not stated by the publisher).
+- Brasília: Secretaria de Desenvolvimento Urbano e Habitação do Distrito Federal (IDE-DF),
+  Edificação (licence not stated by the publisher).
+- Santiago, Valparaíso, Viña del Mar, Montevideo, Rosario, Medellín, Cali, Quito, Curitiba,
+  Porto Alegre, Florianópolis, Belo Horizonte (estimated heights): Google, Open Buildings 2.5D
+  Temporal Dataset, under CC BY 4.0, with the credits given above for Lima and the others.
+  Valparaíso, Viña del Mar, Montevideo, Rosario, Medellín, Cali, Curitiba, Belo Horizonte
+  (building footprints where OpenStreetMap has none): Overture Maps Foundation, Overture Maps
+  buildings, with the credits given above for San Pedro Tlaquepaque and the others.
 - Graz, Linz, Salzburg, Innsbruck: Bundesamt für Eich- und Vermessungswesen (BEV), ALS-DOM and ALS-DGM
   Höhenraster 1 m (Stichtag 15.09.2025), CC BY 4.0; heights on OpenStreetMap's
   footprints.
@@ -925,6 +941,25 @@ none, this says so rather than guessing.
   distribute, reproduce, hyperlink to and print the Data for both commercial
   and non-commercial purposes on a free-of-charge basis", with the source
   identified); its 18 districts dissolved into one.
+- Santiago (the communes of Santiago, Providencia, Las Condes and Ñuñoa, dissolved), Valparaíso,
+  Viña del Mar (each its populated area within its commune): Biblioteca del Congreso Nacional de
+  Chile, Mapas vectoriales, Comunas and Áreas Pobladas ("Las personas o instituciones pueden usar
+  libremente esta información, señalando como fuente a la Biblioteca del Congreso Nacional de Chile").
+- Montevideo (the department): Intendencia de Montevideo, Departamentos (its WFS; licence not
+  stated by the publisher).
+- Córdoba (Argentina), Rosario, Mendoza (each municipio): Instituto Geográfico Nacional
+  (Argentina), Municipios (its WFS: free reuse and redistribution under Article 2 of Law 27.275).
+- Curitiba, Porto Alegre, Florianópolis, Belo Horizonte (each município): Instituto Brasileiro de
+  Geografia e Estatística (IBGE), Malhas territoriais (licence not stated by the publisher).
+- Brasília (the Regiões Administrativas Plano Piloto, Sudoeste/Octogonal and Cruzeiro, within the
+  2023 urban footprint): IDE-DF, Regiões Administrativas and DF Mancha Urbana 2023 (licence not
+  stated by the publisher).
+- Medellín (its 16 comunas, dissolved): Alcaldía de Medellín, Departamento Administrativo de
+  Planeación, Comunas y Corregimientos (licence not stated by the publisher).
+- Cali (the urban perimeter): Alcaldía de Santiago de Cali, IDESC, POT 2014 Perímetro urbano
+  (licence not stated by the publisher).
+- Quito (its 32 urban parishes, dissolved): Municipio del Distrito Metropolitano de Quito,
+  Instituto de Investigación de la Ciudad, Límite Parroquial (licence not stated by the publisher).
 
 **Neighbourhood boundaries (`boundaries/`, by the `source` key)**
 - OSM (Barcelona, Belgrade, Budapest, Delhi, Istanbul, Jerusalem, Kraków,

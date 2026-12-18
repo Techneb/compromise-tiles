@@ -132,6 +132,10 @@ def footprints_row(name, lat, lon, boundary=None):
     return building_row(name, lat, lon, on_osm(gob_height, osm_and_overture), boundary=boundary, combine="floors",
                         credit="GoogleOpenBuildings", footprints=osm_and_overture)
 
+CORDOBA_AR_EDIFICACIONES = "https://gis.cordoba.gob.ar/server/rest/services/Catastro/Edificaciones_v2/FeatureServer/0"
+MENDOZA_EDIFICACIONES = "https://webgis.ciudaddemendoza.gob.ar/server/rest/services/Catastro_p%C3%BAblico/FeatureServer/6"
+BRASILIA_EDIFICACAO = "https://www.ide.df.gov.br/server/rest/services/Publico/edificacao/MapServer/0"
+
 CITY_BUILDINGS = [
     building_row("Melbourne", (-37.8507, -37.7755), (144.897, 144.9913), boundary=boundary("melbourne"), fetch=lambda r: footprints(opendatasoft(
         "data.melbourne.vic.gov.au", "2023-building-footprints", in_bbox("geo_point_2d", r) + ' and footprint_type != "Tunnel"',
@@ -1136,6 +1140,38 @@ CITY_BUILDINGS = [
     google_row("Cancún", (20.8495, 21.2131), (-87.2163, -86.738), boundary=boundary("cancun")),
     google_row("Xalapa de Enríquez", (19.5211, 19.5351), (-96.9306, -96.9158)),
     google_row("Mazatlán", (23.1829, 23.2913), (-106.4686, -106.1995), boundary=boundary("mazatlan")),
+    # 2026-12-18 (owner): fifteen Latin American cities, each tiled whole, each held to its outline. Three on their city's
+    # own buildings, every footprint replacing OSM's, as Bogotá's (no licence stated by any of the three publishers;
+    # credited under the stricter reading). Córdoba: the Municipalidad's Catastro, Edificaciones_v2 (1.1 M parts; the
+    # covered ones, tipo_sup CU), plantas × 3 m (Plaza San Martín: 1–24 floors). Mendoza: the Ciudad's Catastro público,
+    # Edificaciones (the standing covered ones), edi_plantas × 3 m. Brasília: IDE-DF's Edificação (SEDUH, 2016 survey),
+    # vlr_edif_alt_aprox in metres, else qtd_edif_pav × 3 m (Conjunto Nacional: 63–86 m towers).
+    building_row("Córdoba (Argentina)", (-31.5251, -31.3073), (-64.3102, -64.056), boundary=boundary("cordoba-ar"),
+                 fetch=lambda r: footprints(arcgis(CORDOBA_AR_EDIFICACIONES, r, ["plantas"], "tipo_sup = 'CU'", oid="objectid_1"),
+                                            lambda p: from_floors(number(p.get("plantas"))))),
+    building_row("Mendoza", (-32.9046, -32.8621), (-68.9583, -68.8173), boundary=boundary("mendoza"),
+                 fetch=lambda r: footprints(arcgis(MENDOZA_EDIFICACIONES, r, ["edi_plantas"], "edi_tipo = 'CU' AND edi_baja IS NULL",
+                                                   oid="objectid"), lambda p: from_floors(number(p.get("edi_plantas"))))),
+    building_row("Brasília", (-15.851, -15.6879), (-47.9533, -47.8185), boundary=boundary("brasilia"),
+                 fetch=lambda r: footprints(arcgis(BRASILIA_EDIFICACAO, r, ["vlr_edif_alt_aprox", "qtd_edif_pav"], oid="objectid"),
+                                            lambda p: number(p.get("vlr_edif_alt_aprox")) or from_floors(number(p.get("qtd_edif_pav"))))),
+    # The other twelve on Google's raster: each reads a height for 89–99 % of OSM's footprints in a 1 km box at its city
+    # hall. Where OSM draws under 600 footprints in that box (Valparaíso 437, Viña del Mar 413, Montevideo 281, Medellín
+    # 116, Cali 117, Rosario 557, Curitiba 221, Belo
+    # Horizonte 133), footprints_row adds Overture's. Medellín's Catastro (numero_pisos, altura)
+    # is left out: a sibling layer of the same Alcaldía says its data "no puede ser comercializada o transferida".
+    google_row("Santiago", (-33.4867, -33.3642), (-70.6919, -70.4281), boundary=boundary("santiago-cl")),
+    footprints_row("Valparaíso", (-33.0811, -33.0185), (-71.6583, -71.5571), boundary=boundary("valparaiso")),
+    footprints_row("Viña del Mar", (-33.0669, -32.9459), (-71.5868, -71.4737), boundary=boundary("vina-del-mar")),
+    footprints_row("Montevideo", (-34.9381, -34.7018), (-56.4316, -56.0164), boundary=boundary("montevideo")),
+    footprints_row("Rosario", (-33.039, -32.8699), (-60.7969, -60.6071), boundary=boundary("rosario")),
+    footprints_row("Medellín", (6.1757, 6.3129), (-75.6325, -75.5247), boundary=boundary("medellin")),
+    footprints_row("Cali", (3.3318, 3.5059), (-76.5908, -76.4612), boundary=boundary("cali")),
+    google_row("Quito", (-0.3663, -0.0493), (-78.6193, -78.4411), boundary=boundary("quito")),
+    footprints_row("Curitiba", (-25.6454, -25.3451), (-49.3893, -49.1852), boundary=boundary("curitiba")),
+    google_row("Porto Alegre", (-30.2692, -29.9323), (-51.3032, -51.0119), boundary=boundary("porto-alegre")),
+    google_row("Florianópolis", (-27.848, -27.2684), (-48.6135, -48.3279), boundary=boundary("florianopolis")),
+    footprints_row("Belo Horizonte", (-20.0597, -19.7765), (-44.0633, -43.8572), boundary=boundary("belo-horizonte")),
 ]
 
 def building_source(cell):

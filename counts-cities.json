@@ -993,5 +993,20 @@
 {"city": "Victoria", "country": "Canada", "lat": 48.4284, "lon": -123.3656},
 {"city": "Kitchener", "country": "Canada", "lat": 43.4516, "lon": -80.4925},
 {"city": "Athens (Georgia)", "country": "United States", "lat": 33.9598, "lon": -83.3757},
-{"city": "Ithaca", "country": "United States", "lat": 42.439, "lon": -76.497}
+{"city": "Ithaca", "country": "United States", "lat": 42.439, "lon": -76.497},
+{"city": "Santiago", "country": "Chile", "lat": -33.4378, "lon": -70.6505},
+{"city": "Valparaíso", "country": "Chile", "lat": -33.0393, "lon": -71.6276},
+{"city": "Viña del Mar", "country": "Chile", "lat": -33.0245, "lon": -71.5518},
+{"city": "Montevideo", "country": "Uruguay", "lat": -34.9056, "lon": -56.1855},
+{"city": "Córdoba (Argentina)", "country": "Argentina", "lat": -31.4166, "lon": -64.1834},
+{"city": "Rosario", "country": "Argentina", "lat": -32.9475, "lon": -60.6302},
+{"city": "Mendoza", "country": "Argentina", "lat": -32.8895, "lon": -68.8458},
+{"city": "Medellín", "country": "Colombia", "lat": 6.2442, "lon": -75.5737},
+{"city": "Cali", "country": "Colombia", "lat": 3.4526, "lon": -76.5338},
+{"city": "Quito", "country": "Ecuador", "lat": -0.2201, "lon": -78.5121},
+{"city": "Curitiba", "country": "Brazil", "lat": -25.4166, "lon": -49.2687},
+{"city": "Porto Alegre", "country": "Brazil", "lat": -30.0277, "lon": -51.2287},
+{"city": "Florianópolis", "country": "Brazil", "lat": -27.5966, "lon": -48.5491},
+{"city": "Belo Horizonte", "country": "Brazil", "lat": -19.9227, "lon": -43.9378},
+{"city": "Brasília", "country": "Brazil", "lat": -15.7836, "lon": -47.9124}
 ]
