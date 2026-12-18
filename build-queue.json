@@ -184,90 +184,40 @@
    "only": "Brighton and Hove,Oxford,Cambridge (UK)"
   },
   {
-   "name": "uk-ie-ireland",
+   "name": "mix-1",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Cork,Galway"
+   "only": "Cork,Aarhus,Bergen,Niigata,Freiburg,Lübeck,Athens (Georgia),Verona"
   },
   {
-   "name": "oceania-1",
+   "name": "mix-2",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Dunedin,Tauranga,Hobart,Wollongong"
+   "only": "Galway,Odense,Trondheim,Kanazawa,Heidelberg,Rostock,Ithaca,Padua"
   },
   {
-   "name": "oceania-2",
+   "name": "mix-3",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Geelong"
+   "only": "Dunedin,Aalborg,Chiba,Okayama,Karlsruhe,Regensburg,Linz,Granada"
   },
   {
-   "name": "nordics-dk-ee",
+   "name": "mix-4",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Aarhus,Odense,Aalborg,Tartu"
-  },
-  {
-   "name": "nordics-fi",
-   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Tampere,Turku,Oulu"
-  },
-  {
-   "name": "nordics-no",
-   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Bergen,Trondheim"
-  },
-  {
-   "name": "japan-kanto-2",
-   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Chiba,Sagamihara,Utsunomiya"
-  },
-  {
-   "name": "japan-chubu",
-   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Shizuoka,Hamamatsu,Niigata,Kanazawa"
-  },
-  {
-   "name": "japan-west-2",
-   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Okayama,Matsuyama,Naha"
-  },
-  {
-   "name": "de-nrw-bw",
-   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Münster,Aachen,Freiburg,Heidelberg"
-  },
-  {
-   "name": "de-southwest",
-   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Karlsruhe,Mainz,Wiesbaden,Würzburg"
-  },
-  {
-   "name": "de-north",
-   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Kiel,Lübeck,Rostock,Regensburg"
-  },
-  {
-   "name": "de-thuringia",
-   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Erfurt,Jena"
-  },
-  {
-   "name": "canada-us-3",
-   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Victoria,Kitchener,Athens (Georgia),Ithaca"
-  },
-  {
-   "name": "at-it-es-1",
-   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Linz,Salzburg,Innsbruck,Trieste"
-  },
-  {
-   "name": "at-it-es-2",
-   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Venice,Verona,Padua,Granada"
-  },
-  {
-   "name": "uppsala-c",
-   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Uppsala",
+   "only": "Tauranga,Tartu,Sagamihara,Matsuyama,Mainz,Erfurt,Salzburg,Uppsala",
    "why": "Uppsala's built-up area on OSM alone, grade C (tiles #321; owner via Main, 2026-12-16)."
+  },
+  {
+   "name": "mix-5",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Hobart,Tampere,Utsunomiya,Naha,Wiesbaden,Jena,Innsbruck"
+  },
+  {
+   "name": "mix-6",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Wollongong,Turku,Shizuoka,Münster,Würzburg,Victoria,Trieste"
+  },
+  {
+   "name": "mix-7",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Geelong,Oulu,Hamamatsu,Aachen,Kiel,Kitchener,Venice"
   }
  ],
  "held": [
