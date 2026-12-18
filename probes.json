@@ -2420,5 +2420,19 @@
  "buildings/Paphos": {
   "key": "17387,16211",
   "picked": "2026-12-18"
+ },
+ "buildings/Cairns": {
+  "key": "-8461,72885",
+  "picked": "2026-12-18"
+ },
+ "buildings/Hamilton (New Zealand)": {
+  "key": "-18893,87639",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Napier–Hastings": {
+  "key": "-19746,88456",
+  "picked": "2026-12-18",
+  "combine": true
  }
 }

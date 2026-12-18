@@ -509,6 +509,8 @@ NZ_ELEVATION = "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/{}/{}_1m/21
 AUCKLAND_SURVEYS = ("auckland/auckland-part-1_2024", "auckland/auckland-part-2_2024")
 DUNEDIN_SURVEYS = ("otago/dunedin-and-mosgiel_2021", "otago/coastal-catchments_2021")
 TAURANGA_SURVEYS = ("bay-of-plenty/tauranga_2025",)
+HAMILTON_NZ_SURVEYS = ("waikato/hamilton_2025",)
+NAPIER_HASTINGS_SURVEYS = ("hawkes-bay/hawkes-bay_2023",)
 NZ_HEAD = COG_HEAD
 NZ_CHUNK = 800
 NZ_ORIGIN = (0, 400)
@@ -558,7 +560,8 @@ def nz_height(surveys, outline):
 
 def nz_lidar(surveys): return on_osm(functools.partial(nz_height, surveys))
 
-auckland, dunedin, tauranga = (nz_lidar(s) for s in (AUCKLAND_SURVEYS, DUNEDIN_SURVEYS, TAURANGA_SURVEYS))
+auckland, dunedin, tauranga, hamilton_nz, napier_hastings = (nz_lidar(s) for s in (
+    AUCKLAND_SURVEYS, DUNEDIN_SURVEYS, TAURANGA_SURVEYS, HAMILTON_NZ_SURVEYS, NAPIER_HASTINGS_SURVEYS))
 
 # The Città Metropolitana di Napoli's 2009 LiDAR (its SIT; no licence stated): a DSM and a DTM, 1 m Esri ASCII grids
 # in WGS84 / UTM 33N, 500 m tiles laid from 327 E, 244 N over Naples (the province's other two grids lie off the

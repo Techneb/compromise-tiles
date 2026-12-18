@@ -10,7 +10,7 @@ from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, est
 from builder.buildings_vector import mississauga, oakland, PALERMO_CTC
 from builder.overture import overture_footprints, overture_heights
 from builder.open_buildings import gob_height, open_buildings
-from builder.buildings_measured import on_osm, osm_footprints, auckland, austria, bolzano, dunedin, tauranga, beer_sheva, belfast, czechia, flanders, florence, gwr, kobe, lidar, naples, norway, scotland, seattle, virginia_beach, wales, washington_dc, yarra
+from builder.buildings_measured import on_osm, osm_footprints, auckland, austria, bolzano, dunedin, tauranga, hamilton_nz, napier_hastings, beer_sheva, belfast, czechia, flanders, florence, gwr, kobe, lidar, naples, norway, scotland, seattle, virginia_beach, wales, washington_dc, yarra
 from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_BURNABY, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_LAKE_ERIE_2018, NRCAN_LAKE_ERIE_FALL_2017, NRCAN_QC_PARTIE_NO, NRCAN_QUEBEC, NRCAN_VANCOUVER_ISLAND, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
 
 SWISSBUILDINGS3D = ("https://data.geo.admin.ch/ch.swisstopo.swissbuildings3d_3_0/swissbuildings3d_3_0_{0}_{1}/"
@@ -992,6 +992,12 @@ CITY_BUILDINGS = [
     # Otago's Coastal Catchments 2021; Tauranga 2025), each held to its built-up area (Stats NZ, Urban Rural 2023).
     building_row("Dunedin", (-45.933, -45.8001), (170.3778, 170.665), boundary=boundary("dunedin"), combine="metres", fetch=dunedin),
     building_row("Tauranga", (-37.7838, -37.6251), (176.0699, 176.4149), boundary=boundary("tauranga"), combine="metres", fetch=tauranga),
+    # Hamilton (New Zealand) and Napier–Hastings (2026-12-18, owner): LINZ's lidar the same way (Waikato - Hamilton 2025;
+    # Hawke's Bay 2023), each held to its built-up area (Stats NZ, Urban Rural 2023; Napier's and Hastings' together).
+    building_row("Hamilton (New Zealand)", (-37.8461, -37.6993), (175.1843, 175.3449), boundary=boundary("hamilton-nz"), combine="metres",
+                 fetch=hamilton_nz),
+    building_row("Napier–Hastings", (-39.6611, -39.3879), (176.7651, 176.9265), boundary=boundary("napier-hastings"), combine="metres",
+                 fetch=napier_hastings),
     # Wired 2026-10-05 (the heights survey of 2026-10-04). Toronto: Vaughan's GTA GeoPackage again (heightmax on all
     # 928,813 footprints; one download serves both rows), the box the City's boundary's and held to it (toronto.geojson,
     # the permit row's): York University is in, Mississauga, Markham and Pickering stay OSM. After Vaughan, whose box
@@ -1121,6 +1127,9 @@ CITY_BUILDINGS = [
     building_row("Logan City", (-27.8338, -27.5873), (152.9337, 153.2338), queensland, boundary=boundary("logan")),
     building_row("Brisbane", (-27.6603, -27.022), (152.6796, 153.4683), queensland, boundary=boundary("brisbane")),
     building_row("Gold Coast", (-28.1777, -27.7254), (153.1938, 153.552), queensland, boundary=boundary("gold-coast")),
+    # Cairns (2026-12-18, owner): the same outlines (the Cairns 2024 project), held to its built-up area (ABS Urban Centre
+    # Cairns in the Cairns LGA, ASGS 2021).
+    building_row("Cairns", (-17.0387, -16.7223), (145.6504, 145.7835), queensland, boundary=boundary("cairns")),
     # Bangkok: on OSM. The BMA's server (cpudgiapp.bangkok.go.th) resets every connection, from GitHub and elsewhere,
     # since 2026-12-08; Overture's estimates gave no cell a height (run 49517644686, 2026-12-15, so its row went); not
     # Google's raster (owner, 2026-12-08: it reads Bangkok's towers low). The BMA's row returns when its server answers: the City Planning
