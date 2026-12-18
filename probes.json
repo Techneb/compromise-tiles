@@ -2293,5 +2293,66 @@
  "buildings/Granada": {
   "key": "18588,-1799",
   "picked": "2026-12-16"
+ },
+ "buildings/Saskatoon": {
+  "key": "26065,-53330",
+  "picked": "2026-12-18"
+ },
+ "buildings/Regina": {
+  "key": "25223,-52307",
+  "picked": "2026-12-18"
+ },
+ "buildings/Surrey": {
+  "key": "24594,-61424",
+  "picked": "2026-12-18"
+ },
+ "buildings/Kelowna": {
+  "key": "24943,-59747",
+  "picked": "2026-12-18"
+ },
+ "buildings/Salt Lake City": {
+  "key": "20379,-55943",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/St. Louis": {
+  "key": "19313,-45099",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Buffalo": {
+  "key": "21443,-39439",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/New Haven": {
+  "key": "20653,-36462",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Rochester (New York)": {
+  "key": "21578,-38806",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/El Paso": {
+  "key": "15879,-53244",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Santa Fe": {
+  "key": "17842,-52970",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "permits/Buffalo": {
+  "key": "21443,-39439",
+  "picked": "2026-12-18",
+  "skip": "wired 2026-12-18, before its permits run: delete this entry and run check_data.py pick after it"
+ },
+ "permits/St. Louis": {
+  "key": "19313,-45099",
+  "picked": "2026-12-18",
+  "skip": "wired 2026-12-18, before its permits run: delete this entry and run check_data.py pick after it"
  }
 }

@@ -993,5 +993,16 @@
 {"city": "Victoria", "country": "Canada", "lat": 48.4284, "lon": -123.3656},
 {"city": "Kitchener", "country": "Canada", "lat": 43.4516, "lon": -80.4925},
 {"city": "Athens (Georgia)", "country": "United States", "lat": 33.9598, "lon": -83.3757},
-{"city": "Ithaca", "country": "United States", "lat": 42.439, "lon": -76.497}
+{"city": "Ithaca", "country": "United States", "lat": 42.439, "lon": -76.497},
+{"city": "Saskatoon", "country": "Canada", "lat": 52.1306, "lon": -106.6608},
+{"city": "Regina", "country": "Canada", "lat": 50.4478, "lon": -104.6145},
+{"city": "Surrey", "country": "Canada", "lat": 49.1893, "lon": -122.8489},
+{"city": "Kelowna", "country": "Canada", "lat": 49.8879, "lon": -119.4958},
+{"city": "Salt Lake City", "country": "United States", "lat": 40.7593, "lon": -111.8863},
+{"city": "St. Louis", "country": "United States", "lat": 38.6274, "lon": -90.1999},
+{"city": "Buffalo", "country": "United States", "lat": 42.8865, "lon": -78.8785},
+{"city": "New Haven", "country": "United States", "lat": 41.307, "lon": -72.9253},
+{"city": "Rochester (New York)", "country": "United States", "lat": 43.1567, "lon": -77.6125},
+{"city": "El Paso", "country": "United States", "lat": 31.759, "lon": -106.488},
+{"city": "Santa Fe", "country": "United States", "lat": 35.6858, "lon": -105.94}
 ]

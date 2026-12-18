@@ -11,7 +11,7 @@ from builder.buildings_vector import mississauga, oakland, PALERMO_CTC
 from builder.overture import overture_footprints, overture_heights
 from builder.open_buildings import gob_height, open_buildings
 from builder.buildings_measured import on_osm, osm_footprints, auckland, austria, dunedin, tauranga, beer_sheva, belfast, czechia, flanders, florence, gwr, kobe, lidar, naples, norway, scotland, seattle, virginia_beach, wales, washington_dc, yarra
-from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_BURNABY, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_LAKE_ERIE_2018, NRCAN_LAKE_ERIE_FALL_2017, NRCAN_QC_PARTIE_NO, NRCAN_QUEBEC, NRCAN_VANCOUVER_ISLAND, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
+from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_BURNABY, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_LAKE_ERIE_2018, NRCAN_LAKE_ERIE_FALL_2017, NRCAN_REGINA, NRCAN_SASKATOON, NRCAN_SASKATCHEWAN_RIVER, NRCAN_SURREY, NRCAN_OKANAGAN, NRCAN_QC_PARTIE_NO, NRCAN_QUEBEC, NRCAN_VANCOUVER_ISLAND, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
 
 SWISSBUILDINGS3D = ("https://data.geo.admin.ch/ch.swisstopo.swissbuildings3d_3_0/swissbuildings3d_3_0_{0}_{1}/"
                     "swissbuildings3d_3_0_{0}_{1}_2056_5728.citygml.zip")
@@ -349,6 +349,19 @@ CITY_BUILDINGS = [
                  fetch=geopackage(NRCAN_VANCOUVER_ISLAND, "heightmax")),
     building_row("Kitchener", (43.3538, 43.5068), (-80.5741, -80.3787), boundary=boundary("kitchener"),
                  fetch=lambda r: geopackage(NRCAN_LAKE_ERIE_2018, "heightmax")(r) + geopackage(NRCAN_LAKE_ERIE_FALL_2017, "heightmax")(r)),
+    # 2026-12-18 (owner): four more Canadian cities, each tiled whole on NRCan's Automatically Extracted Buildings (Open
+    # Government Licence – Canada), held to the census subdivision; every footprint inside each outline has a height.
+    # Saskatoon: the South Saskatchewan River Valley 2021 file covers the city but reads no roof above 46 m, so the
+    # Saskatchewan River 2021 file (downtown and the riverbanks, towers to 91 m) comes first and the valley file adds
+    # only the footprints it does not overlap (with_added; its "added" flag is read by combine rows only).
+    building_row("Regina", (50.3963, 50.5217), (-104.7784, -104.4923), boundary=boundary("regina"),
+                 fetch=geopackage(NRCAN_REGINA, "heightmax")),
+    building_row("Saskatoon", (52.0695, 52.2313), (-106.8244, -106.5037), boundary=boundary("saskatoon"),
+                 fetch=lambda r: with_added(geopackage(NRCAN_SASKATCHEWAN_RIVER, "heightmax")(r), geopackage(NRCAN_SASKATOON, "heightmax")(r))),
+    building_row("Surrey", (49.0021, 49.2212), (-122.9234, -122.678), boundary=boundary("surrey-bc"),
+                 fetch=geopackage(NRCAN_SURREY, "heightmax")),
+    building_row("Kelowna", (49.7734, 50.026), (-119.5898, -119.3199), boundary=boundary("kelowna"),
+                 fetch=geopackage(NRCAN_OKANAGAN, "heightmax")),
     # The 2009 capture, height above ground in metres.
     building_row("Vancouver", (49.19, 49.32), (-123.23, -123.02), lambda r: footprints(opendatasoft(
         "opendata.vancouver.ca", "building-footprints-2009", in_bbox("geo_point_2d", r), "hgt_agl"),
@@ -554,6 +567,22 @@ CITY_BUILDINGS = [
                  fetch=point_cloud("usgs_3dep", "GA_Statewide_B4_2018", 33.96)),
     building_row("Ithaca", (42.4183, 42.4649), (-76.527, -76.4698), boundary=boundary("ithaca"), combine="metres",
                  fetch=point_cloud("usgs_3dep", "NY_FingerLakes_1_2020", 42.44)),
+    # 2026-12-18 (owner): seven more US cities, each whole, as above. Each 3DEP project covers 98 % or more of its city
+    # (resources.geojson); Santa Fe has none, so USA Structures, which has a HEIGHT for every footprint downtown.
+    building_row("Salt Lake City", (40.6998, 40.854), (-112.1014, -111.7405), boundary=boundary("salt-lake-city"),
+                 combine="metres", fetch=point_cloud("usgs_3dep", "USGS_LPC_UT_Wasatch_L4_2013_LAS_2016", 40.76)),
+    building_row("St. Louis", (38.533, 38.7743), (-90.3205, -90.1753), boundary=boundary("st-louis"),
+                 combine="metres", fetch=point_cloud("usgs_3dep", "USGS_LPC_MO_StLouis_2017_LAS_2018", 38.63)),
+    building_row("Buffalo", (42.826, 42.9665), (-78.9125, -78.7951), boundary=boundary("buffalo-ny"),
+                 combine="metres", fetch=point_cloud("usgs_3dep", "NY_3County_2019", 42.89)),
+    building_row("New Haven", (41.2464, 41.3504), (-72.9981, -72.8603), boundary=boundary("new-haven"),
+                 combine="metres", fetch=point_cloud("usgs_3dep", "CT_Statewide_B1_2016", 41.31)),
+    building_row("Rochester (New York)", (43.1033, 43.2678), (-77.7017, -77.5311), boundary=boundary("rochester-ny"),
+                 combine="metres", fetch=point_cloud("usgs_3dep", "NY_FEMAR2_Central_3_2018", 43.16)),
+    building_row("El Paso", (31.6224, 32.0017), (-106.636, -106.1992), boundary=boundary("el-paso"),
+                 combine="metres", fetch=point_cloud("usgs_3dep", "USGS_LPC_TX_RioGrand_FTWhit_2014_LAS_2016", 31.76)),
+    building_row("Santa Fe", (35.5879, 35.7547), (-106.1122, -105.8942), boundary=boundary("santa-fe"),
+                 combine="metres", fetch=usa_structures),
     # Dublin: NYU's 2015 survey of the centre (buildings_points.dublin), the box its tiles' (the rest of the city OSM's
     # alone), held to the city's boundary.
     building_row("Dublin", (53.3298, 53.3622), (-6.2897, -6.2282), boundary=boundary("dublin"), combine="metres", fetch=point_cloud("dublin")),
