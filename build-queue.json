@@ -211,6 +211,12 @@
    "why": "mix-1: Geofabrik refused and the mirror path 404'd (Cork, Verona); Bergen's upload was cancelled by the runner"
   },
   {
+   "name": "retry-mix-2",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Ithaca,Galway,Rostock",
+   "why": "mix-2 (2026-12-18): Geofabrik refused 11:47-12:31 UTC and the run was dispatched before the mirror fix (#334)."
+  },
+  {
    "name": "dgt-braga-coimbra-faro",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Braga,Coimbra,Faro",
