@@ -191,6 +191,11 @@ CITY_BUILDINGS = [
     building_row("Arnhem", (51.9334, 52.0779), (5.8029, 5.9904), boundary=boundary("arnhem"), fetch=bag3d),
     building_row("Maastricht", (50.8038, 50.912), (5.6388, 5.763), boundary=boundary("maastricht"), fetch=bag3d),
     building_row("Leiden", (52.1189, 52.1847), (4.4388, 4.5241), boundary=boundary("leiden"), fetch=bag3d),
+    # 2026-12-18 (owner): each tiled whole on 3DBAG, held to its gemeente (CBS, Wijken en buurten 2025, through PDOK, CC BY 4.0).
+    building_row("'s-Hertogenbosch", (51.664, 51.7651), (5.2064, 5.4997), boundary=boundary("s-hertogenbosch"), fetch=bag3d),
+    building_row("Amersfoort", (52.1083, 52.2192), (5.3064, 5.4844), boundary=boundary("amersfoort"), fetch=bag3d),
+    building_row("Leeuwarden", (53.0458, 53.2948), (5.6319, 5.9497), boundary=boundary("leeuwarden"), fetch=bag3d),
+    building_row("Alkmaar", (52.5191, 52.6825), (4.7082, 4.927), boundary=boundary("alkmaar"), fetch=bag3d),
     building_row("Berlin", (52.33, 52.68), (13.08, 13.77), lambda r: footprints(wfs(
         "https://gdi.berlin.de/services/wfs/ua_gebaeudehoehen", {"TYPENAMES": "ua_gebaeudehoehen:gebaeudehoehen",
         "OUTPUTFORMAT": "application/json", "SRSNAME": "EPSG:4326", "PROPERTYNAME": "geom,hoehe"}, r), lambda p: p.get("hoehe"))),
@@ -330,6 +335,17 @@ CITY_BUILDINGS = [
     building_row("Alicante", (38.2742, 38.5371), (-0.6567, -0.375), catastro),   # the whole municipality's box (2026-10-11)
     building_row("Córdoba", (37.6658, 38.0315), (-4.9986, -4.3514), catastro),   # the whole municipality's box (2026-10-25)
     building_row("Granada", (37.1367, 37.2251), (-3.7004, -3.4963), boundary=boundary("granada"), fetch=catastro),   # whole (2026-12-16)
+    # 2026-12-18 (owner): each tiled whole on Catastro, held to its municipality (Instituto Geográfico Nacional, Unidades
+    # administrativas, INSPIRE, CC BY 4.0; offshore islets left out).
+    building_row("A Coruña", (43.3012, 43.39), (-8.4691, -8.3743), boundary=boundary("a-coruna"), fetch=catastro),
+    building_row("Santiago de Compostela", (42.8241, 42.9897), (-8.6321, -8.3896), boundary=boundary("santiago-de-compostela"), fetch=catastro),
+    building_row("Santander", (43.4341, 43.495), (-3.8889, -3.7546), boundary=boundary("santander"), fetch=catastro),
+    building_row("Oviedo", (43.2791, 43.4275), (-6.0179, -5.7422), boundary=boundary("oviedo"), fetch=catastro),
+    building_row("Salamanca", (40.9145, 40.9942), (-5.7359, -5.6226), boundary=boundary("salamanca"), fetch=catastro),
+    building_row("Burgos", (42.2852, 42.4043), (-3.7944, -3.5853), boundary=boundary("burgos"), fetch=catastro),
+    building_row("Cádiz", (36.4359, 36.5488), (-6.3222, -6.224), boundary=boundary("cadiz"), fetch=catastro),
+    building_row("Tarragona", (41.0786, 41.1669), (1.1868, 1.3753), boundary=boundary("tarragona"), fetch=catastro),
+    building_row("Santa Cruz de Tenerife", (28.4097, 28.6053), (-16.3454, -16.1194), boundary=boundary("santa-cruz-de-tenerife"), fetch=catastro),
     building_row("Valladolid", (41.5231, 41.8156), (-4.9282, -4.6308), catastro),
     building_row("Vigo", (42.1324, 42.2647), (-8.9183, -8.627), boundary=boundary("vigo"), fetch=catastro),
     building_row("Gijón", (43.4415, 43.5868), (-5.8214, -5.5628), catastro),
@@ -605,6 +621,13 @@ CITY_BUILDINGS = [
     # Ghent's Belfry 93.7 m.
     building_row("Antwerp", (51.1432, 51.3777), (4.2175, 4.5091), boundary=boundary("antwerp"), combine="metres", fetch=flanders),
     building_row("Ghent", (50.9795, 51.1889), (3.5797, 3.8494), boundary=boundary("ghent"), combine="metres", fetch=flanders),
+    # 2026-12-18 (owner): each tiled whole on Antwerp's and Ghent's DHMV II heights, held to its gemeente (Digitaal Vlaanderen,
+    # VRBG, the reference municipal boundaries, Modellicentie Gratis Hergebruik).
+    building_row("Leuven", (50.8242, 50.9441), (4.6403, 4.7705), boundary=boundary("leuven"), combine="metres", fetch=flanders),
+    building_row("Mechelen", (50.9909, 51.0786), (4.37, 4.5491), boundary=boundary("mechelen"), combine="metres", fetch=flanders),
+    building_row("Ostend", (51.1845, 51.2459), (2.8384, 3.0044), boundary=boundary("ostend"), combine="metres", fetch=flanders),
+    building_row("Hasselt", (50.8077, 50.9816), (5.2121, 5.4502), boundary=boundary("hasselt"), combine="metres", fetch=flanders),
+    building_row("Kortrijk", (50.731, 50.8747), (3.2007, 3.3591), boundary=boundary("kortrijk"), combine="metres", fetch=flanders),
     # Brussels: UrbIS-Buildings3D's LoD2 solids (CC0), the city's own footprints; the Town Hall's tower reads 93 m.
     # Seattle: Building Outlines 2015's roof apex less the 3DEP ground (licence not stated: credited to the City),
     # combined with OSM's footprints: the outlines are 2015's, OSM's are newer.
@@ -683,6 +706,12 @@ CITY_BUILDINGS = [
     # Prague (2026-12-07): ČÚZK's DMP 1G less its DMR 5G on OSM's footprints (buildings_measured.czechia), held to the
     # city's boundary (IPR Praha's městské části, merged). City Tower reads 116 m at its top pixel.
     building_row("Prague", (49.9418, 50.1775), (14.2244, 14.7068), boundary=boundary("prague"), combine="metres", fetch=czechia),
+    # 2026-12-18 (owner): each tiled whole on Prague's ČÚZK heights (DMP 1G less DMR 5G, national), held to its obec
+    # (ČÚZK, RÚIAN, CC BY 4.0).
+    building_row("Ostrava", (49.7257, 49.9138), (18.0984, 18.3763), boundary=boundary("ostrava"), combine="metres", fetch=czechia),
+    building_row("Plzeň", (49.6776, 49.8058), (13.2679, 13.4759), boundary=boundary("plzen"), combine="metres", fetch=czechia),
+    building_row("Olomouc", (49.5347, 49.662), (17.1621, 17.3961), boundary=boundary("olomouc"), combine="metres", fetch=czechia),
+    building_row("České Budějovice", (48.9334, 49.0199), (14.3869, 14.5952), boundary=boundary("ceske-budejovice"), combine="metres", fetch=czechia),
     # Bergen and Trondheim (2026-12-16, each tiled whole): Kartverket's Nasjonal høydemodell, DOM less DTM at 1 m
     # on OSM's footprints (buildings_measured.norway), held to each kommune's outline. Bergen's FKB-Bygning is restricted
     # nationally (Geonorge): not used.
@@ -963,6 +992,10 @@ CITY_BUILDINGS = [
     building_row("Linz", (48.2113, 48.3787), (14.2457, 14.4093), boundary=boundary("linz"), combine="metres", fetch=austria),
     building_row("Salzburg", (47.7512, 47.8544), (12.9856, 13.1276), boundary=boundary("salzburg"), combine="metres", fetch=austria),
     building_row("Innsbruck", (47.2107, 47.3602), (11.3016, 11.456), boundary=boundary("innsbruck"), combine="metres", fetch=austria),
+    # 2026-12-18 (owner): two communes of La Réunion, each tiled whole on IGN's BD TOPO, which covers the island (in_france's box
+    # does not reach it), held to its commune (Etalab geo API, IGN Admin Express, Licence Ouverte 2.0).
+    building_row("Saint-Denis (La Réunion)", (-21.0151, -20.8718), (55.3756, 55.5132), boundary=boundary("saint-denis-la-reunion"), fetch=ign_buildings),
+    building_row("Saint-Pierre (La Réunion)", (-21.3635, -21.2545), (55.404, 55.6048), boundary=boundary("saint-pierre-la-reunion"), fetch=ign_buildings),
     # Trieste (2026-12-16): Regione Friuli Venezia Giulia's CTRN 1:5000 buildings, 2nd edition (flown 2003; CC BY 4.0),
     # sheet 110, which holds the whole comune: ALTEZZA, eaves above the foot, metres (Piazza Unità's palaces read up to
     # 46 m). Held to the comune (ISTAT, Confini delle unità amministrative a fini statistici al 1° gennaio 2025, CC BY 4.0).

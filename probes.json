@@ -2435,6 +2435,111 @@
   "picked": "2026-12-18",
   "combine": true
  },
+ "buildings/Saint-Denis (La Réunion)": {
+  "key": "-10439,27723",
+  "picked": "2026-12-18"
+ },
+ "buildings/Saint-Pierre (La Réunion)": {
+  "key": "-10670,27738",
+  "picked": "2026-12-18"
+ },
+ "buildings/'s-Hertogenbosch": {
+  "key": "25844,2651",
+  "picked": "2026-12-18"
+ },
+ "buildings/Amersfoort": {
+  "key": "26078,2693",
+  "picked": "2026-12-18"
+ },
+ "buildings/Leeuwarden": {
+  "key": "26600,2899",
+  "picked": "2026-12-18"
+ },
+ "buildings/Alkmaar": {
+  "key": "26316,2376",
+  "picked": "2026-12-18"
+ },
+ "buildings/Leuven": {
+  "key": "25439,2350",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Mechelen": {
+  "key": "25513,2240",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Ostend": {
+  "key": "25615,1460",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Hasselt": {
+  "key": "25465,2668",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Kortrijk": {
+  "key": "25414,1632",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/A Coruña": {
+  "key": "21685,-4198",
+  "picked": "2026-12-18"
+ },
+ "buildings/Santiago de Compostela": {
+  "key": "21440,-4272",
+  "picked": "2026-12-18"
+ },
+ "buildings/Santander": {
+  "key": "21731,-1905",
+  "picked": "2026-12-18"
+ },
+ "buildings/Oviedo": {
+  "key": "21680,-2924",
+  "picked": "2026-12-18"
+ },
+ "buildings/Salamanca": {
+  "key": "20482,-2832",
+  "picked": "2026-12-18"
+ },
+ "buildings/Burgos": {
+  "key": "21170,-1849",
+  "picked": "2026-12-18"
+ },
+ "buildings/Cádiz": {
+  "key": "18264,-3146",
+  "picked": "2026-12-18"
+ },
+ "buildings/Tarragona": {
+  "key": "20558,627",
+  "picked": "2026-12-18"
+ },
+ "buildings/Santa Cruz de Tenerife": {
+  "key": "14234,-8127",
+  "picked": "2026-12-18"
+ },
+ "buildings/Ostrava": {
+  "key": "24917,9146",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Plzeň": {
+  "key": "24873,6688",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Olomouc": {
+  "key": "24796,8625",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/České Budějovice": {
+  "key": "24487,7237",
+  "picked": "2026-12-18",
+  "combine": true
+ },
  "buildings/Santiago": {
   "key": "-16718,-35325",
   "picked": "2026-12-18",

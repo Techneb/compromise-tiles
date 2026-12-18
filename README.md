@@ -251,7 +251,7 @@ none, this says so rather than guessing.
 **Building footprints and heights**
 - France: IGN BD TOPO, Licence Ouverte 2.0.
 - Amsterdam, Rotterdam, The Hague, Utrecht, Amstelveen, Haarlem, Schiedam, Delft, Rijswijk, Groningen, Tilburg, Almere,
-  Breda, Nijmegen, Arnhem, Maastricht, Leiden: © 3DBAG by tudelft3d and 3DGI (https://docs.3dbag.nl/en/copyright/),
+  Breda, Nijmegen, Arnhem, Maastricht, Leiden, 's-Hertogenbosch, Amersfoort, Leeuwarden, Alkmaar: © 3DBAG by tudelft3d and 3DGI (https://docs.3dbag.nl/en/copyright/),
   CC BY 4.0.
 - Berlin: Geoportal Berlin, Gebäudehöhen 2022, Datenlizenz Deutschland –
   Zero 2.0.
@@ -433,10 +433,10 @@ none, this says so rather than guessing.
 - Napier–Hastings: Toitū Te Whenua Land Information New Zealand, Hawke's Bay
   LiDAR 1m DSM and DEM (2023), CC BY 4.0 (nz-elevation); heights on
   OpenStreetMap's footprints.
-- Antwerp, Ghent: Digitaal Vlaanderen, Digitaal Hoogtemodel Vlaanderen II, DSM
+- Antwerp, Ghent, Leuven, Mechelen, Ostend, Hasselt, Kortrijk: Digitaal Vlaanderen, Digitaal Hoogtemodel Vlaanderen II, DSM
   and DTM, 1 m (Modellicentie voor gratis hergebruik; Bron: Digitaal Vlaanderen);
   heights on OpenStreetMap's footprints.
-- Prague: © ČÚZK, Digitální model povrchu České republiky 1. generace (DMP 1G) and
+- Prague, Ostrava, Plzeň, Olomouc, České Budějovice: © ČÚZK, Digitální model povrchu České republiky 1. generace (DMP 1G) and
   Digitální model reliefu České republiky 5. generace (DMR 5G) (CC BY 4.0); heights
   on OpenStreetMap's footprints.
 - Florence: Comune di Firenze, DSM Lidar 2023 and DTM Lidar 2023, CC BY 4.0;
@@ -584,7 +584,8 @@ none, this says so rather than guessing.
   de Llobregat, Viladecans, Castelldefels, Gavà, Sant Feliu de Llobregat, Sant Joan Despí,
   Sant Just Desvern, Molins de Rei, Sant Cugat del Vallès, Cerdanyola del Vallès, Ripollet,
   Montcada i Reixac, Sabadell, Terrassa, Mataró, Utebo, Cuarte de Huerva, La Puebla
-  de Alfindén, Cadrete, María de Huerva, Villanueva de Gállego, Zuera, Alagón, La Muela, Tauste, Granada):
+  de Alfindén, Cadrete, María de Huerva, Villanueva de Gállego, Zuera, Alagón, La Muela, Tauste, Granada,
+  A Coruña, Santiago de Compostela, Santander, Oviedo, Salamanca, Burgos, Cádiz, Tarragona, Santa Cruz de Tenerife):
   outlines and heights derived from the Dirección General del Catastro's
   INSPIRE Buildings service (INSPIRE access and use licence). A derived
   dataset, not cadastral information; the cadastre's own files are not
@@ -635,6 +636,13 @@ none, this says so rather than guessing.
   (Licence Ouverte 2.0) when the geo API does not answer.
 
 **City boundaries (`boundaries/`)**
+- Poitiers, Dunkerque, Quimper, Saint-Nazaire, Chambéry, Vannes, Valenciennes, Saint-Denis (La Réunion), Saint-Pierre (La Réunion): Etalab geo API (IGN Admin Express), Licence Ouverte 2.0.
+- 's-Hertogenbosch, Amersfoort, Leeuwarden, Alkmaar: CBS, Wijken en buurten 2025 (gemeenten, through PDOK), CC BY 4.0.
+- Leuven, Mechelen, Ostend, Hasselt, Kortrijk: Digitaal Vlaanderen, Voorlopig referentiebestand gemeentegrenzen (VRBG),
+  Modellicentie Gratis Hergebruik.
+- A Coruña, Santiago de Compostela, Santander, Oviedo, Salamanca, Burgos, Cádiz, Tarragona, Santa Cruz de Tenerife: Instituto Geográfico Nacional,
+  Unidades administrativas (INSPIRE), CC BY 4.0.
+- Ostrava, Plzeň, Olomouc, České Budějovice: © ČÚZK, RÚIAN, obce (CC BY 4.0).
 - Linz, Salzburg, Innsbruck: Statistik Austria, Gliederung Österreichs in Gemeinden
   2026-01-01, CC BY 4.0.
 - Venice, Verona, Padua, Trieste, Bergamo, Brescia, Parma, Modena, Reggio Emilia, Pisa, Prato,

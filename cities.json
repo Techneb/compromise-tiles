@@ -741,6 +741,114 @@
     "boundary": "boundaries/granada.geojson"
   },
   {
+    "city": "A Coru\u00f1a",
+    "streets": true,
+    "district": "A Coru\u00f1a (whole municipality)",
+    "box": [
+      43.3012,
+      -8.4691,
+      43.39,
+      -8.3743
+    ],
+    "boundary": "boundaries/a-coruna.geojson"
+  },
+  {
+    "city": "Santiago de Compostela",
+    "streets": true,
+    "district": "Santiago de Compostela (whole municipality)",
+    "box": [
+      42.8241,
+      -8.6321,
+      42.9897,
+      -8.3896
+    ],
+    "boundary": "boundaries/santiago-de-compostela.geojson"
+  },
+  {
+    "city": "Santander",
+    "streets": true,
+    "district": "Santander (whole municipality)",
+    "box": [
+      43.4341,
+      -3.8889,
+      43.495,
+      -3.7546
+    ],
+    "boundary": "boundaries/santander.geojson"
+  },
+  {
+    "city": "Oviedo",
+    "streets": true,
+    "district": "Oviedo (whole municipality)",
+    "box": [
+      43.2791,
+      -6.0179,
+      43.4275,
+      -5.7422
+    ],
+    "boundary": "boundaries/oviedo.geojson"
+  },
+  {
+    "city": "Salamanca",
+    "streets": true,
+    "district": "Salamanca (whole municipality)",
+    "box": [
+      40.9145,
+      -5.7359,
+      40.9942,
+      -5.6226
+    ],
+    "boundary": "boundaries/salamanca.geojson"
+  },
+  {
+    "city": "Burgos",
+    "streets": true,
+    "district": "Burgos (whole municipality)",
+    "box": [
+      42.2852,
+      -3.7944,
+      42.4043,
+      -3.5853
+    ],
+    "boundary": "boundaries/burgos.geojson"
+  },
+  {
+    "city": "C\u00e1diz",
+    "streets": true,
+    "district": "C\u00e1diz (whole municipality)",
+    "box": [
+      36.4359,
+      -6.3222,
+      36.5488,
+      -6.224
+    ],
+    "boundary": "boundaries/cadiz.geojson"
+  },
+  {
+    "city": "Tarragona",
+    "streets": true,
+    "district": "Tarragona (whole municipality)",
+    "box": [
+      41.0786,
+      1.1868,
+      41.1669,
+      1.3753
+    ],
+    "boundary": "boundaries/tarragona.geojson"
+  },
+  {
+    "city": "Santa Cruz de Tenerife",
+    "streets": true,
+    "district": "Santa Cruz de Tenerife (whole municipality)",
+    "box": [
+      28.4097,
+      -16.3454,
+      28.6053,
+      -16.1194
+    ],
+    "boundary": "boundaries/santa-cruz-de-tenerife.geojson"
+  },
+  {
     "city": "Strasbourg",
     "streets": true,
     "overture": true,
@@ -1440,6 +1548,54 @@
       4.5241
     ],
     "boundary": "boundaries/leiden.geojson"
+  },
+  {
+    "city": "'s-Hertogenbosch",
+    "streets": true,
+    "district": "'s-Hertogenbosch (whole municipality)",
+    "box": [
+      51.664,
+      5.2064,
+      51.7651,
+      5.4997
+    ],
+    "boundary": "boundaries/s-hertogenbosch.geojson"
+  },
+  {
+    "city": "Amersfoort",
+    "streets": true,
+    "district": "Amersfoort (whole municipality)",
+    "box": [
+      52.1083,
+      5.3064,
+      52.2192,
+      5.4844
+    ],
+    "boundary": "boundaries/amersfoort.geojson"
+  },
+  {
+    "city": "Leeuwarden",
+    "streets": true,
+    "district": "Leeuwarden (whole municipality)",
+    "box": [
+      53.0458,
+      5.6319,
+      53.2948,
+      5.9497
+    ],
+    "boundary": "boundaries/leeuwarden.geojson"
+  },
+  {
+    "city": "Alkmaar",
+    "streets": true,
+    "district": "Alkmaar (whole municipality)",
+    "box": [
+      52.5191,
+      4.7082,
+      52.6825,
+      4.927
+    ],
+    "boundary": "boundaries/alkmaar.geojson"
   },
   {
     "city": "Vienna",
@@ -4618,6 +4774,66 @@
       3.8494
     ],
     "boundary": "boundaries/ghent.geojson"
+  },
+  {
+    "city": "Leuven",
+    "streets": true,
+    "district": "Leuven (whole municipality)",
+    "box": [
+      50.8242,
+      4.6403,
+      50.9441,
+      4.7705
+    ],
+    "boundary": "boundaries/leuven.geojson"
+  },
+  {
+    "city": "Mechelen",
+    "streets": true,
+    "district": "Mechelen (whole municipality)",
+    "box": [
+      50.9909,
+      4.37,
+      51.0786,
+      4.5491
+    ],
+    "boundary": "boundaries/mechelen.geojson"
+  },
+  {
+    "city": "Ostend",
+    "streets": true,
+    "district": "Ostend (whole municipality)",
+    "box": [
+      51.1845,
+      2.8384,
+      51.2459,
+      3.0044
+    ],
+    "boundary": "boundaries/ostend.geojson"
+  },
+  {
+    "city": "Hasselt",
+    "streets": true,
+    "district": "Hasselt (whole municipality)",
+    "box": [
+      50.8077,
+      5.2121,
+      50.9816,
+      5.4502
+    ],
+    "boundary": "boundaries/hasselt.geojson"
+  },
+  {
+    "city": "Kortrijk",
+    "streets": true,
+    "district": "Kortrijk (whole municipality)",
+    "box": [
+      50.731,
+      3.2007,
+      50.8747,
+      3.3591
+    ],
+    "boundary": "boundaries/kortrijk.geojson"
   },
   {
     "city": "Bordeaux",
@@ -9045,6 +9261,114 @@
     "boundary": "boundaries/saint-martin-de-crau.geojson"
   },
   {
+    "city": "Poitiers",
+    "streets": true,
+    "district": "Poitiers (whole commune)",
+    "box": [
+      46.5422,
+      0.291,
+      46.6271,
+      0.4519
+    ],
+    "boundary": "boundaries/poitiers.geojson"
+  },
+  {
+    "city": "Dunkerque",
+    "streets": true,
+    "district": "Dunkerque (whole commune)",
+    "box": [
+      50.9759,
+      2.2397,
+      51.0607,
+      2.4465
+    ],
+    "boundary": "boundaries/dunkerque.geojson"
+  },
+  {
+    "city": "Quimper",
+    "streets": true,
+    "district": "Quimper (whole commune)",
+    "box": [
+      47.9302,
+      -4.1821,
+      48.0661,
+      -4.0122
+    ],
+    "boundary": "boundaries/quimper.geojson"
+  },
+  {
+    "city": "Saint-Nazaire",
+    "streets": true,
+    "district": "Saint-Nazaire (whole commune)",
+    "box": [
+      47.2332,
+      -2.3106,
+      47.3205,
+      -2.1677
+    ],
+    "boundary": "boundaries/saint-nazaire.geojson"
+  },
+  {
+    "city": "Chamb\u00e9ry",
+    "streets": true,
+    "district": "Chamb\u00e9ry (whole commune)",
+    "box": [
+      45.548,
+      5.8712,
+      45.6165,
+      5.9415
+    ],
+    "boundary": "boundaries/chambery.geojson"
+  },
+  {
+    "city": "Vannes",
+    "streets": true,
+    "district": "Vannes (whole commune)",
+    "box": [
+      47.6208,
+      -2.8152,
+      47.6946,
+      -2.6817
+    ],
+    "boundary": "boundaries/vannes.geojson"
+  },
+  {
+    "city": "Valenciennes",
+    "streets": true,
+    "district": "Valenciennes (whole commune)",
+    "box": [
+      50.3365,
+      3.4761,
+      50.3876,
+      3.5523
+    ],
+    "boundary": "boundaries/valenciennes.geojson"
+  },
+  {
+    "city": "Saint-Denis (La R\u00e9union)",
+    "streets": true,
+    "district": "Saint-Denis (La R\u00e9union) (whole commune)",
+    "box": [
+      -21.0151,
+      55.3756,
+      -20.8718,
+      55.5132
+    ],
+    "boundary": "boundaries/saint-denis-la-reunion.geojson"
+  },
+  {
+    "city": "Saint-Pierre (La R\u00e9union)",
+    "streets": true,
+    "district": "Saint-Pierre (La R\u00e9union) (whole commune)",
+    "box": [
+      -21.3635,
+      55.404,
+      -21.2545,
+      55.6048
+    ],
+    "boundary": "boundaries/saint-pierre-la-reunion.geojson"
+  },
+  {
     "city": "San Diego",
     "streets": true,
     "overture": true,
@@ -9560,6 +9884,54 @@
       16.7279
     ],
     "boundary": "boundaries/brno.geojson"
+  },
+  {
+    "city": "Ostrava",
+    "streets": true,
+    "district": "Ostrava (whole municipality)",
+    "box": [
+      49.7257,
+      18.0984,
+      49.9138,
+      18.3763
+    ],
+    "boundary": "boundaries/ostrava.geojson"
+  },
+  {
+    "city": "Plze\u0148",
+    "streets": true,
+    "district": "Plze\u0148 (whole municipality)",
+    "box": [
+      49.6776,
+      13.2679,
+      49.8058,
+      13.4759
+    ],
+    "boundary": "boundaries/plzen.geojson"
+  },
+  {
+    "city": "Olomouc",
+    "streets": true,
+    "district": "Olomouc (whole municipality)",
+    "box": [
+      49.5347,
+      17.1621,
+      49.662,
+      17.3961
+    ],
+    "boundary": "boundaries/olomouc.geojson"
+  },
+  {
+    "city": "\u010cesk\u00e9 Bud\u011bjovice",
+    "streets": true,
+    "district": "\u010cesk\u00e9 Bud\u011bjovice (whole municipality)",
+    "box": [
+      48.9334,
+      14.3869,
+      49.0199,
+      14.5952
+    ],
+    "boundary": "boundaries/ceske-budejovice.geojson"
   },
   {
     "city": "Leipzig",
