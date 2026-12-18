@@ -82,9 +82,10 @@ SHAPE_BUCKET = 250      # metres (or 1/400°) a side of a Shapefile's in-memory 
 MIN_RING = 1            # m²: a Shapefile ring under this is a sliver, left out
 _shapefiles = {}        # (url, layer) → its Shapefile, opened once a run
 
-def zip_layer(url, layer, folder, headers=None):
+def zip_layer(url, layer, folder, headers=None, prj=None):
     """The path (without extension) of one Shapefile layer of a remote zip, its members fetched by range once a year:
-    the members named `layer` (any folder inside the zip) with extension .shp, .shx, .dbf, .prj or .cpg."""
+    the members named `layer` (any folder inside the zip) with extension .shp, .shx, .dbf, .prj or .cpg. `prj`: the
+    layer's coordinates as a .prj's text, for a zip that holds none (Prato's)."""
     folder = os.path.join("extracts", "shapefile", folder)
     base = os.path.join(folder, layer)
     if all(os.path.exists(base + x) and time.time() - os.path.getmtime(base + x) < 365 * 86_400 for x in (".shp", ".shx", ".dbf", ".prj")):
@@ -92,14 +93,22 @@ def zip_layer(url, layer, folder, headers=None):
     import zipfile
     os.makedirs(folder, exist_ok=True)
     log(f"  fetching {layer} from {url}")
-    with zipfile.ZipFile(io.BufferedReader(Ranged(url, headers() if callable(headers) else headers or {}), RANGE_CHUNK)) as z:
+    headers = headers() if callable(headers) else headers or {}
+    try: source = io.BufferedReader(Ranged(url, headers), RANGE_CHUNK)
+    except SourceError as e:   # a server that answers no range (Prato's CKAN): the whole zip, kept beside the layer
+        if "no range support" not in str(e): raise
+        source = download(url, folder, 365, headers)
+    with zipfile.ZipFile(source) as z:
         members = [m for m in z.namelist() if os.path.splitext(m.rsplit("/", 1)[-1]) in
                    ((layer, x) for x in (".shp", ".shx", ".dbf", ".prj", ".cpg"))]
-        if len({os.path.splitext(m)[1] for m in members} - {".cpg"}) < 4: raise SourceError(f"{url}: no complete layer {layer}")
+        if len({os.path.splitext(m)[1] for m in members} - {".cpg"} | ({".prj"} if prj else set())) < 4:
+            raise SourceError(f"{url}: no complete layer {layer}")
         for m in members:
             file = base + os.path.splitext(m)[1]
             with z.open(m) as src, open(file + ".tmp", "wb") as dst: shutil.copyfileobj(src, dst, 1 << 20)
             os.replace(file + ".tmp", file)
+    if prj and not os.path.exists(base + ".prj"):
+        with open(base + ".prj", "w") as f: f.write(prj)
     return base
 
 class Dbf:
@@ -191,12 +200,12 @@ class Shapefile(Dbf):
             p = self.attributes(k, names)
             if p is not None: yield p, self.rings(k)
 
-def shapefile(url, layer, folder, names, height, headers=None):
+def shapefile(url, layer, folder, names, height, headers=None, prj=None):
     """A fetch over one zipped Shapefile layer (zip_layer(), opened once a run): each record whose box meets the rect,
     `height(attributes, shapefile)` as its height (None: the flagged 15 m guess; False: left out), one building
     per outer ring."""
     def fetch(rect):
-        if (url, layer) not in _shapefiles: _shapefiles[(url, layer)] = Shapefile(zip_layer(url, layer, folder, headers))
+        if (url, layer) not in _shapefiles: _shapefiles[(url, layer)] = Shapefile(zip_layer(url, layer, folder, headers, prj))
         f = _shapefiles[(url, layer)]
         out = []
         for p, rings in f.records(rect, names):

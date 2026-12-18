@@ -285,6 +285,8 @@ none, this says so rather than guessing.
   the publisher).
 - Petah Tikva: Petah Tikva Municipality, buildings by floors (licence not
   stated by the publisher).
+- Nicosia, Limassol, Larnaca, Paphos: Department of Lands and Surveys (Cyprus),
+  Buildings (INSPIRE), CC BY 4.0.
 - Hamburg: Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und
   Vermessung (LGV), 3D-Gebäudemodell LoD2-DE, Datenlizenz Deutschland –
   Namensnennung – 2.0.
@@ -323,7 +325,7 @@ none, this says so rather than guessing.
 - Jakarta: Pemprov DKI Jakarta, Master Bangunan, Bangunan Jakarta (licence not
   stated by the publisher); floor counts on OpenStreetMap's footprints, only
   those OpenStreetMap does not give.
-- Gold Coast, Logan City, Brisbane: © State of Queensland (Department of Natural
+- Gold Coast, Logan City, Brisbane, Cairns: © State of Queensland (Department of Natural
   Resources and Mines, Manufacturing, and Regional and Rural Development),
   Building outlines [generated], CC BY 4.0.
 - Vaughan, Toronto, Montréal, Markham, Hamilton, London (Ontario), Winnipeg, Québec, Halifax, Ottawa, Burnaby, Laval, Victoria, Kitchener: Natural Resources Canada, Automatically
@@ -372,7 +374,8 @@ none, this says so rather than guessing.
 - Dublin: Laefer, D. F., Abuwarda, S., Vo, A.-V., Truong-Hong, L., Gharibi, H.,
   Aerial Laser and Photogrammetry Survey of Dublin City, 2015, New York
   University (CC BY 4.0); heights on OpenStreetMap's footprints.
-- Canberra, Wollongong, Venice, Verona, Padua (estimated heights):
+- Canberra, Wollongong, Venice, Verona, Padua, Brescia, Modena, Pisa, Livorno, Trento, Cagliari
+  (estimated heights):
   Overture Maps Foundation, overturemaps.org, Overture Maps buildings (ODbL, the buildings
   theme's licence as Overture states it); heights on OpenStreetMap's footprints, only those
   OpenStreetMap does not give. The heights come from Global ML Building Footprints, "Licensed
@@ -424,6 +427,12 @@ none, this says so rather than guessing.
 - Tauranga: Toitū Te Whenua Land Information New Zealand, Bay of Plenty -
   Tauranga LiDAR 1m DSM and DEM (2025), CC BY 4.0 (nz-elevation); heights on
   OpenStreetMap's footprints.
+- Hamilton (New Zealand): Toitū Te Whenua Land Information New Zealand, Waikato -
+  Hamilton LiDAR 1m DSM and DEM (2025), CC BY 4.0 (nz-elevation); heights on
+  OpenStreetMap's footprints.
+- Napier–Hastings: Toitū Te Whenua Land Information New Zealand, Hawke's Bay
+  LiDAR 1m DSM and DEM (2023), CC BY 4.0 (nz-elevation); heights on
+  OpenStreetMap's footprints.
 - Antwerp, Ghent: Digitaal Vlaanderen, Digitaal Hoogtemodel Vlaanderen II, DSM
   and DTM, 1 m (Modellicentie voor gratis hergebruik; Bron: Digitaal Vlaanderen);
   heights on OpenStreetMap's footprints.
@@ -470,20 +479,25 @@ none, this says so rather than guessing.
 - Mississauga: City of Mississauga, 3D Massing Model (LOD2), used under the
   City of Mississauga Terms of Use:
   https://mississauga.maps.arcgis.com/sharing/rest/content/items/961c790805c14d8da258ec91bf4117e3/data
-- Düsseldorf, Essen, Dortmund, Wuppertal, Duisburg, Bochum, Bielefeld, Bonn, Cologne, Münster, Aachen: Geobasis
+- Düsseldorf, Essen, Dortmund, Wuppertal, Duisburg, Bochum, Bielefeld, Bonn, Cologne, Münster, Aachen, Gelsenkirchen,
+  Oberhausen, Mönchengladbach, Krefeld: Geobasis
   NRW, 3D-Gebäudemodell LoD2 (Datenlizenz Deutschland –
   Zero – Version 2.0).
 - Nuremberg, Augsburg, Munich, Regensburg, Würzburg: Datenquelle: Bayerische Vermessungsverwaltung –
   www.geodaten.bayern.de, 3D-Gebäudemodelle LoD2 (CC BY 4.0).
-- Leipzig, Dresden: GeoSN, 3D-Gebäudemodell LoD2 (Datenlizenz Deutschland –
+- Leipzig, Dresden, Chemnitz: GeoSN, 3D-Gebäudemodell LoD2 (Datenlizenz Deutschland –
   Namensnennung – Version 2.0).
-- Mannheim, Stuttgart, Freiburg, Heidelberg, Karlsruhe: LGL Baden-Württemberg, 3D-Gebäudemodell LoD2 (Datenlizenz
-  Deutschland – Namensnennung – Version 2.0).
+- Mannheim, Stuttgart, Freiburg, Heidelberg, Karlsruhe, Ulm, Konstanz: LGL Baden-Württemberg, 3D-Gebäudemodell LoD2
+  (Datenlizenz Deutschland – Namensnennung – Version 2.0).
 - Mainz: ©GeoBasis-DE / LVermGeoRP 2026, dl-de/by-2-0, www.lvermgeo.rlp.de, 3D-Gebäudemodell LoD2 [Daten bearbeitet].
 - Kiel, Lübeck: Landesamt für Vermessung und Geoinformation Schleswig-Holstein (LVermGeo SH), 3D-Gebäudemodell
   LOD2, CC BY 4.0 (http://creativecommons.org/licenses/by/4.0), data changed (processed into footprints and heights).
 - Rostock: © GeoBasis-DE/M-V 2026, 3D-Gebäudedaten LoD2 (CC BY 4.0).
-- Frankfurt, Offenbach am Main, Wiesbaden: Hessische Verwaltung für Bodenmanagement und Geoinformation
+- Halle (Saale), Magdeburg: © GeoBasis-DE / LVermGeo ST 2026, dl-de/by-2-0, 3D-Gebäudemodell LoD2 [Daten bearbeitet].
+- Potsdam: GeoBasis-DE / LGB 2026, 3D-Gebäudemodell LoD2 (Datenlizenz Deutschland – Namensnennung – Version 2.0),
+  data changed (processed into footprints and heights).
+- Saarbrücken: © GeoBasis DE/LVGL-SL 2026, dl-de/by-2-0, www.lvgl.saarland.de, Gebäude 3D LoD2 [Daten bearbeitet].
+- Frankfurt, Offenbach am Main, Wiesbaden, Kassel, Darmstadt: Hessische Verwaltung für Bodenmanagement und Geoinformation
   (HVBG), 3D-Gebäudemodelle LoD2, bearbeitet (processed into footprints and
   heights). HVBG's terms allow any use without restriction or condition;
   credited as Datenlizenz Deutschland – Namensnennung – Version 2.0 asks.
@@ -526,7 +540,7 @@ none, this says so rather than guessing.
   Elevation Program (public domain).
 - Portland: City of Portland, Bureau of Planning and Sustainability, Building Footprints
   (licence not stated by the publisher).
-- Hannover: LGLN, 3D-Gebäudemodell LoD2 (Datenlizenz Deutschland – Namensnennung
+- Hannover, Braunschweig, Göttingen: LGLN, 3D-Gebäudemodell LoD2 (Datenlizenz Deutschland – Namensnennung
   – Version 2.0).
 - Brno: Statutární město Brno (data.brno.cz), Výška budov (CC BY).
 - Lublin, Bydgoszcz, Gdańsk, Szczecin, Warsaw, Kraków, Łódź, Poznań, Radom, Białystok, Katowice, Gdynia,
@@ -555,6 +569,13 @@ none, this says so rather than guessing.
 - Genoa: Regione Liguria, DB Geotopografico NC5 3D (CC BY 4.0).
 - Trieste: Regione Autonoma Friuli Venezia Giulia, CTRN 1:5000, Edificato (2nd edition),
   CC BY 4.0.
+- Bergamo: Comune di Bergamo, Database Topografico, IODL 2.0.
+- Parma: Comune di Parma, Livello cartografico dei fabbricati e manufatti 2025, Creative
+  Commons Attribution.
+- Reggio Emilia: Comune di Reggio Emilia, Edifici del territorio (uso prevalente), CC BY 4.0.
+- Prato: Comune di Prato, Edifici, CC BY-SA.
+- Bolzano: Provincia autonoma di Bolzano - Alto Adige, Modello digitale della superficie (DSM)
+  0,5 m and Modello digitale del terreno (DTM) 0,5 m, CC0; heights on OpenStreetMap's footprints.
 - Sofia: Sofiaplan, Сгради 18.12.2009 (licence not stated by the publisher).
 - Spain (Madrid, Seville, Barcelona, Valencia, Zaragoza, Málaga, Palma,
   Las Palmas, Murcia, Alicante, Córdoba, Valladolid, Vigo, Gijón, L'Hospitalet de
@@ -616,7 +637,8 @@ none, this says so rather than guessing.
 **City boundaries (`boundaries/`)**
 - Linz, Salzburg, Innsbruck: Statistik Austria, Gliederung Österreichs in Gemeinden
   2026-01-01, CC BY 4.0.
-- Venice, Verona, Padua, Trieste: ISTAT, Confini delle unità amministrative a fini
+- Venice, Verona, Padua, Trieste, Bergamo, Brescia, Parma, Modena, Reggio Emilia, Pisa, Prato,
+  Livorno, Trento, Bolzano, Cagliari: ISTAT, Confini delle unità amministrative a fini
   statistici al 1° gennaio 2025, CC BY 4.0.
 - Granada: Instituto de Estadística y Cartografía de Andalucía, Datos Espaciales de
   Referencia de Andalucía (DERA), términos municipales, CC BY 4.0.
@@ -757,6 +779,9 @@ none, this says so rather than guessing.
 - Münster, Aachen, Freiburg, Heidelberg, Karlsruhe, Mainz, Wiesbaden, Kiel, Lübeck, Rostock, Erfurt, Jena,
   Regensburg, Würzburg: © BKG (2026) CC BY 4.0, Verwaltungsgebiete 1:25 000 (VG25), Datenquellen:
   https://sg.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg25.pdf (each municipality).
+- Braunschweig, Göttingen, Chemnitz, Halle (Saale), Magdeburg, Potsdam, Kassel, Darmstadt, Saarbrücken, Ulm, Konstanz,
+  Gelsenkirchen, Oberhausen, Mönchengladbach, Krefeld: © BKG (2026) CC BY 4.0, Verwaltungsgebiete 1:25 000 (VG25),
+  Datenquellen: https://sg.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg25.pdf (each municipality).
 - Vantaa: Helsingin seudun kunnat and HSY, Seutukartta (Helsinki Region Map), kuntarajat,
   version of 2023-12-09, through Helsinki's open data; Seudullinen avoimen tietoaineiston
   lisenssi 1.0 (less the cells Helsinki's tiled area already holds).
@@ -866,6 +891,10 @@ none, this says so rather than guessing.
   city): U.S. Census Bureau,
   TIGER/Line places through TIGERweb, lakes, bays and sea of 1 km² or more left
   out with TIGER's areal hydrography (public domain).
+- Nicosia, Limassol, Larnaca, Paphos (each the whole municipality; Nicosia's south of the
+  buffer zone): Department of Lands and Surveys (Cyprus), Administrative Boundaries of
+  Municipalities and Communities (August 2024), CC BY 4.0; the buffer zone and the areas
+  north of it, and the coastline: © OpenStreetMap contributors, ODbL.
 - Laval, Longueuil, Burnaby, Victoria, Kitchener: Statistics Canada, 2026 Census cartographic
   boundary files, census subdivisions, Open Government Licence – Canada.
 - Ho Chi Minh City, Karachi, Mexico City, Dubai, Tijuana, Zapopan, Mérida,
@@ -894,11 +923,16 @@ none, this says so rather than guessing.
   CC BY 4.0.
 - These 22 are cut to land with the OSM land polygons
   (osmdata.openstreetmap.de), © OpenStreetMap contributors, ODbL.
-- Hobart, Wollongong, Geelong (each its built-up area: the Urban Centre in the
+- Hobart, Wollongong, Geelong, Cairns (each its built-up area: the Urban Centre in the
   municipality): Based on Australian Bureau of Statistics data, Urban Centres
   and Localities and Local Government Areas (ASGS 2021), CC BY 4.0.
-- Dunedin, Tauranga (each its built-up area): Stats NZ, Urban Rural 2023, CC BY
-  4.0.
+- Dunedin, Tauranga, Hamilton (New Zealand), Napier–Hastings (each its built-up area):
+  Stats NZ, Urban Rural 2023, CC BY 4.0.
+- Busan, Incheon, Daegu, Daejeon (each city's districts, its counties left out), Taichung,
+  Kaohsiung, Tainan, New Taipei (each the districts of the city before the 2010 mergers; New
+  Taipei's ten former county-administered cities): © OpenStreetMap contributors, ODbL (the
+  districts' administrative boundaries, cut to land with the OSM land polygons from
+  osmdata.openstreetmap.de).
 - Buenos Aires: Gobierno de la Ciudad de Buenos Aires, Perímetro,
   CC BY 2.5 AR.
 - Milan: Comune di Milano, Confini amministrativi del Comune di Milano,
