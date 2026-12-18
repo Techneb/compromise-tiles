@@ -237,7 +237,7 @@
   {
    "name": "mix-11",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Bolzano,Cagliari"
+   "only": "Bolzano,Cagliari,Poitiers,Dunkerque,Quimper,A Coruña,Santander,Oviedo"
   },
   {
    "name": "world-1",
@@ -248,6 +248,26 @@
    "name": "world-2",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Paphos,Napier–Hastings,Daegu,Kaohsiung,New Taipei"
+  },
+  {
+   "name": "mix-12",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Saint-Nazaire,Chambéry,Vannes,Salamanca,Burgos,Cádiz,'s-Hertogenbosch,Amersfoort"
+  },
+  {
+   "name": "mix-13",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Valenciennes,Saint-Denis (La Réunion),Saint-Pierre (La Réunion),Santiago de Compostela,Tarragona,Santa Cruz de Tenerife,Leeuwarden,Alkmaar"
+  },
+  {
+   "name": "mix-14",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Leuven,Mechelen,Ostend,Ostrava,Plzeň,Olomouc"
+  },
+  {
+   "name": "mix-15",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Hasselt,Kortrijk,České Budějovice"
   }
  ],
  "held": [
