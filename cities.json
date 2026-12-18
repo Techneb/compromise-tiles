@@ -11458,5 +11458,57 @@
       40.024,
       116.4867
     ]
+  },
+  {
+    "city": "Nicosia",
+    "streets": true,
+    "overture": true,
+    "district": "Nicosia (whole city)",
+    "box": [
+      35.1207,
+      33.295,
+      35.1962,
+      33.428
+    ],
+    "boundary": "boundaries/nicosia.geojson"
+  },
+  {
+    "city": "Limassol",
+    "streets": true,
+    "overture": true,
+    "district": "Limassol (whole city)",
+    "box": [
+      34.6222,
+      32.9678,
+      34.7402,
+      33.0708
+    ],
+    "boundary": "boundaries/limassol.geojson"
+  },
+  {
+    "city": "Larnaca",
+    "streets": true,
+    "overture": true,
+    "district": "Larnaca (whole city)",
+    "box": [
+      34.8455,
+      33.5835,
+      35.0109,
+      33.6781
+    ],
+    "boundary": "boundaries/larnaca.geojson"
+  },
+  {
+    "city": "Paphos",
+    "streets": true,
+    "overture": true,
+    "district": "Paphos (whole city)",
+    "box": [
+      34.7432,
+      32.3998,
+      34.8018,
+      32.4659
+    ],
+    "boundary": "boundaries/paphos.geojson"
   }
 ]

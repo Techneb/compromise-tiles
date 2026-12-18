@@ -280,6 +280,8 @@ none, this says so rather than guessing.
   the publisher).
 - Petah Tikva: Petah Tikva Municipality, buildings by floors (licence not
   stated by the publisher).
+- Nicosia, Limassol, Larnaca, Paphos: Department of Lands and Surveys (Cyprus),
+  Buildings (INSPIRE), CC BY 4.0.
 - Hamburg: Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und
   Vermessung (LGV), 3D-Gebäudemodell LoD2-DE, Datenlizenz Deutschland –
   Namensnennung – 2.0.
@@ -858,6 +860,10 @@ none, this says so rather than guessing.
   city): U.S. Census Bureau,
   TIGER/Line places through TIGERweb, lakes, bays and sea of 1 km² or more left
   out with TIGER's areal hydrography (public domain).
+- Nicosia, Limassol, Larnaca, Paphos (each the whole municipality; Nicosia's south of the
+  buffer zone): Department of Lands and Surveys (Cyprus), Administrative Boundaries of
+  Municipalities and Communities (August 2024), CC BY 4.0; the buffer zone and the areas
+  north of it, and the coastline: © OpenStreetMap contributors, ODbL.
 - Laval, Longueuil, Burnaby, Victoria, Kitchener: Statistics Canada, 2026 Census cartographic
   boundary files, census subdivisions, Open Government Licence – Canada.
 - Ho Chi Minh City, Karachi, Mexico City, Dubai, Tijuana, Zapopan, Mérida,
