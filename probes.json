@@ -2293,5 +2293,19 @@
  "buildings/Granada": {
   "key": "18588,-1799",
   "picked": "2026-12-16"
+ },
+ "buildings/Cairns": {
+  "key": "-8461,72885",
+  "picked": "2026-12-18"
+ },
+ "buildings/Hamilton (New Zealand)": {
+  "key": "-18893,87639",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Napier–Hastings": {
+  "key": "-19746,88456",
+  "picked": "2026-12-18",
+  "combine": true
  }
 }

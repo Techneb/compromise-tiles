@@ -318,7 +318,7 @@ none, this says so rather than guessing.
 - Jakarta: Pemprov DKI Jakarta, Master Bangunan, Bangunan Jakarta (licence not
   stated by the publisher); floor counts on OpenStreetMap's footprints, only
   those OpenStreetMap does not give.
-- Gold Coast, Logan City, Brisbane: © State of Queensland (Department of Natural
+- Gold Coast, Logan City, Brisbane, Cairns: © State of Queensland (Department of Natural
   Resources and Mines, Manufacturing, and Regional and Rural Development),
   Building outlines [generated], CC BY 4.0.
 - Vaughan, Toronto, Montréal, Markham, Hamilton, London (Ontario), Winnipeg, Québec, Halifax, Ottawa, Burnaby, Laval, Victoria, Kitchener: Natural Resources Canada, Automatically
@@ -407,6 +407,12 @@ none, this says so rather than guessing.
   footprints.
 - Tauranga: Toitū Te Whenua Land Information New Zealand, Bay of Plenty -
   Tauranga LiDAR 1m DSM and DEM (2025), CC BY 4.0 (nz-elevation); heights on
+  OpenStreetMap's footprints.
+- Hamilton (New Zealand): Toitū Te Whenua Land Information New Zealand, Waikato -
+  Hamilton LiDAR 1m DSM and DEM (2025), CC BY 4.0 (nz-elevation); heights on
+  OpenStreetMap's footprints.
+- Napier–Hastings: Toitū Te Whenua Land Information New Zealand, Hawke's Bay
+  LiDAR 1m DSM and DEM (2023), CC BY 4.0 (nz-elevation); heights on
   OpenStreetMap's footprints.
 - Antwerp, Ghent: Digitaal Vlaanderen, Digitaal Hoogtemodel Vlaanderen II, DSM
   and DTM, 1 m (Modellicentie voor gratis hergebruik; Bron: Digitaal Vlaanderen);
@@ -878,11 +884,16 @@ none, this says so rather than guessing.
   CC BY 4.0.
 - These 22 are cut to land with the OSM land polygons
   (osmdata.openstreetmap.de), © OpenStreetMap contributors, ODbL.
-- Hobart, Wollongong, Geelong (each its built-up area: the Urban Centre in the
+- Hobart, Wollongong, Geelong, Cairns (each its built-up area: the Urban Centre in the
   municipality): Based on Australian Bureau of Statistics data, Urban Centres
   and Localities and Local Government Areas (ASGS 2021), CC BY 4.0.
-- Dunedin, Tauranga (each its built-up area): Stats NZ, Urban Rural 2023, CC BY
-  4.0.
+- Dunedin, Tauranga, Hamilton (New Zealand), Napier–Hastings (each its built-up area):
+  Stats NZ, Urban Rural 2023, CC BY 4.0.
+- Busan, Incheon, Daegu, Daejeon (each city's districts, its counties left out), Taichung,
+  Kaohsiung, Tainan, New Taipei (each the districts of the city before the 2010 mergers; New
+  Taipei's ten former county-administered cities): © OpenStreetMap contributors, ODbL (the
+  districts' administrative boundaries, cut to land with the OSM land polygons from
+  osmdata.openstreetmap.de).
 - Buenos Aires: Gobierno de la Ciudad de Buenos Aires, Perímetro,
   CC BY 2.5 AR.
 - Milan: Comune di Milano, Confini amministrativi del Comune di Milano,

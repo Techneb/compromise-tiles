@@ -11278,5 +11278,148 @@
       40.024,
       116.4867
     ]
+  },
+  {
+    "city": "Cairns",
+    "streets": true,
+    "overture": true,
+    "district": "Cairns (whole built-up area)",
+    "box": [
+      -17.0387,
+      145.6504,
+      -16.7223,
+      145.7835
+    ],
+    "boundary": "boundaries/cairns.geojson"
+  },
+  {
+    "city": "Hamilton (New Zealand)",
+    "streets": true,
+    "overture": true,
+    "district": "Hamilton (New Zealand) (whole built-up area)",
+    "box": [
+      -37.8461,
+      175.1843,
+      -37.6993,
+      175.3449
+    ],
+    "boundary": "boundaries/hamilton-nz.geojson"
+  },
+  {
+    "city": "Napier\u2013Hastings",
+    "streets": true,
+    "overture": true,
+    "district": "Napier\u2013Hastings (whole built-up area)",
+    "box": [
+      -39.6611,
+      176.7651,
+      -39.3879,
+      176.9265
+    ],
+    "boundary": "boundaries/napier-hastings.geojson"
+  },
+  {
+    "city": "Busan",
+    "streets": true,
+    "overture": true,
+    "district": "Busan (whole city without its counties)",
+    "box": [
+      34.9782,
+      128.7654,
+      35.3067,
+      129.2077
+    ],
+    "boundary": "boundaries/busan.geojson"
+  },
+  {
+    "city": "Incheon",
+    "streets": true,
+    "overture": true,
+    "district": "Incheon (whole city without its counties)",
+    "box": [
+      37.3418,
+      126.3553,
+      37.6391,
+      126.7937
+    ],
+    "boundary": "boundaries/incheon.geojson"
+  },
+  {
+    "city": "Daegu",
+    "streets": true,
+    "overture": true,
+    "district": "Daegu (whole city without its counties)",
+    "box": [
+      35.7723,
+      128.4685,
+      36.0165,
+      128.7625
+    ],
+    "boundary": "boundaries/daegu.geojson"
+  },
+  {
+    "city": "Daejeon",
+    "streets": true,
+    "overture": true,
+    "district": "Daejeon (whole city without its counties)",
+    "box": [
+      36.1833,
+      127.2463,
+      36.5003,
+      127.5409
+    ],
+    "boundary": "boundaries/daejeon.geojson"
+  },
+  {
+    "city": "Taichung",
+    "streets": true,
+    "overture": true,
+    "district": "Taichung (the former city's districts)",
+    "box": [
+      24.1044,
+      120.5743,
+      24.2193,
+      120.8027
+    ],
+    "boundary": "boundaries/taichung.geojson"
+  },
+  {
+    "city": "Kaohsiung",
+    "streets": true,
+    "overture": true,
+    "district": "Kaohsiung (the former city's districts)",
+    "box": [
+      22.5066,
+      120.2501,
+      22.7562,
+      120.3989
+    ],
+    "boundary": "boundaries/kaohsiung.geojson"
+  },
+  {
+    "city": "Tainan",
+    "streets": true,
+    "overture": true,
+    "district": "Tainan (the former city's districts)",
+    "box": [
+      22.9118,
+      120.0652,
+      23.0914,
+      120.2495
+    ],
+    "boundary": "boundaries/tainan.geojson"
+  },
+  {
+    "city": "New Taipei",
+    "streets": true,
+    "overture": true,
+    "district": "New Taipei (the former city's districts)",
+    "box": [
+      24.8617,
+      121.3614,
+      25.1398,
+      121.7301
+    ],
+    "boundary": "boundaries/new-taipei.geojson"
   }
 ]
