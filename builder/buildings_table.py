@@ -80,6 +80,9 @@ CYPRUS_DLS = "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/BU_
 cyprus_dls = lambda r: footprints(arcgis(CYPRUS_DLS, r, ["H_ROOF_A_1", "FLOOR_QTY"]),
                                   lambda p: number(p.get("H_ROOF_A_1")) or from_floors(number(p.get("FLOOR_QTY"))))
 USA_STRUCTURES ="https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/USA_Structures_View/FeatureServer/0"
+# Maa- ja Ruumiamet's ETAK buildings (CC BY 4.0, its open WFS): korgus_m, metres (Tartu, Pärnu).
+etak = lambda r: footprints(wfs("https://gsavalik.envir.ee/geoserver/etak/wfs", {"TYPENAMES": "etak:e_401_hoone_ka",
+    "OUTPUTFORMAT": "application/json", "SRSNAME": "EPSG:4326"}, r), lambda p: number(p.get("korgus_m")))
 # A combine row's fetch on USA Structures (Houston's, Orlando's and the 2026-12-06 cities'): HEIGHT in metres, no guess.
 usa_structures = lambda r: footprints(arcgis(USA_STRUCTURES, r, ["HEIGHT"]), lambda p: number(p.get("HEIGHT")), guess=False)
 # Regione Siciliana's 1:2000 DBTRS volumetric units (SITR, CART 2000; CC BY 4.0 on the CART 2000 download page, credited
@@ -799,6 +802,10 @@ CITY_BUILDINGS = [
     # 2026-12-18 (owner): two more, the same way (ČÚZK's heights, held to its obec: ČÚZK, RÚIAN, CC BY 4.0).
     building_row("Liberec", (50.7079, 50.8244), (14.953, 15.1469), boundary=boundary("liberec"), combine="metres", fetch=czechia),
     building_row("Hradec Králové", (50.1599, 50.2674), (15.7467, 15.9351), boundary=boundary("hradec-kralove"), combine="metres", fetch=czechia),
+    # 2026-12-18 (owner): each tiled whole on Prague's ČÚZK heights, held to its obec (ČÚZK, RÚIAN, CC BY 4.0).
+    building_row("Pardubice", (49.9924, 50.0775), (15.625, 15.8918), boundary=boundary("pardubice"), combine="metres", fetch=czechia),
+    building_row("Zlín", (49.1642, 49.2998), (17.5598, 17.7867), boundary=boundary("zlin"), combine="metres", fetch=czechia),
+    building_row("Karlovy Vary", (50.1669, 50.2668), (12.7848, 12.944), boundary=boundary("karlovy-vary"), combine="metres", fetch=czechia),
     # Bergen and Trondheim (2026-12-16, each tiled whole): Kartverket's Nasjonal høydemodell, DOM less DTM at 1 m
     # on OSM's footprints (buildings_measured.norway), held to each kommune's outline. Bergen's FKB-Bygning is restricted
     # nationally (Geonorge): not used.
@@ -884,6 +891,20 @@ CITY_BUILDINGS = [
                  fetch=lod1_archive("https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD1/2024/22/2262.zip")),
     building_row("Częstochowa", (50.7347, 50.8846), (19.0112, 19.2332), boundary=boundary("czestochowa"),
                  fetch=lod1_archive("https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD1/2024/24/2464.zip")),
+    # 2026-12-18 (owner): Kołobrzeg (its powiat's zip, held to the town), Kielce, Rzeszów, Gorzów Wielkopolski, Sopot and
+    # Gliwice, each held to its outline: GUGiK's Państwowy Rejestr Granic (Sopot less Gdańsk's and Gdynia's outlines).
+    building_row("Kołobrzeg", (54.1499, 54.2017), (15.5078, 15.6862), boundary=boundary("kolobrzeg"),
+                 fetch=lod1_archive("https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD1/2024/32/3208.zip")),
+    building_row("Kielce", (50.7933, 50.9151), (20.5105, 20.7207), boundary=boundary("kielce"),
+                 fetch=lod1_archive("https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD1/2024/26/2661.zip")),
+    building_row("Rzeszów", (49.9325, 50.0942), (21.8586, 22.0942), boundary=boundary("rzeszow"),
+                 fetch=lod1_archive("https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD1/2024/18/1863.zip")),
+    building_row("Gorzów Wielkopolski", (52.6841, 52.777), (15.1233, 15.311), boundary=boundary("gorzow-wielkopolski"),
+                 fetch=lod1_archive("https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD1/2024/08/0861.zip")),
+    building_row("Sopot", (54.4197, 54.4664), (18.5044, 18.6166), boundary=boundary("sopot"),
+                 fetch=lod1_archive("https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD1/2024/22/2264.zip")),
+    building_row("Gliwice", (50.2272, 50.3752), (18.5429, 18.7564), boundary=boundary("gliwice"),
+                 fetch=lod1_archive("https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD1/2024/24/2466.zip")),
     # Riga (2026-10-25): the State Land Service's cadastre buildings through GEO RĪGA (licence not stated by the
     # publisher), surfacenumberoffloors × 3 m (69 of 83 in the Old Town), held to the city's boundary.
     building_row("Riga", (56.8573, 57.0862), (23.9325, 24.3245), boundary=boundary("riga"), fetch=lambda r: footprints(arcgis(
@@ -907,9 +928,9 @@ CITY_BUILDINGS = [
         "&f=hooned_lod1-Tallinn-citygml.zip&page_id=833", reader=estonia_lod1_buildings)),
     # Tartu (2026-12-16, tiled whole): Maa- ja Ruumiamet's Eesti topograafia andmekogu buildings (ETAK, its open WFS; the
     # Board's open-data licence, CC BY 4.0), korgus_m, metres (154 of 157 at Raekoda).
-    building_row("Tartu", (58.332, 58.4587), (26.4571, 26.7981), boundary=boundary("tartu"), fetch=lambda r: footprints(wfs(
-        "https://gsavalik.envir.ee/geoserver/etak/wfs", {"TYPENAMES": "etak:e_401_hoone_ka", "OUTPUTFORMAT": "application/json",
-        "SRSNAME": "EPSG:4326"}, r), lambda p: number(p.get("korgus_m")))),
+    building_row("Tartu", (58.332, 58.4587), (26.4571, 26.7981), boundary=boundary("tartu"), fetch=etak),
+    # Pärnu (2026-12-18): the town (Pärnu linn, OSM's boundary), ETAK as Tartu (84 of 85 at the centre's cell).
+    building_row("Pärnu", (58.3416, 58.4164), (24.4512, 24.6045), boundary=boundary("parnu"), fetch=etak),
     # Christchurch City Council's Building layer (CC BY 4.0): drvLiDARHeight, metres, 2019 lidar (94 of 96 at Cathedral
     # Square); the tiled box is the urban area. Wellington City Council's footprints (CC BY 4.0): approx_hei, metres.
     building_row("Christchurch", (-43.6, -43.42), (172.5, 172.78), fetch=lambda r: footprints(arcgis(

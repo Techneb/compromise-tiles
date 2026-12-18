@@ -138,6 +138,8 @@ none, this says so rather than guessing.
 - Stockholm: Stockholms stad, Trafikkontoret, Markupplåtelse (uteservering),
   CC0 1.0.
 - Tartu: Tartu Linnavalitsus, hooajalised laiendused (välikohvikud), CC BY 4.0.
+- Žilina: Mesto Žilina, terasy (licence not stated by the publisher).
+- Nitra: Mesto Nitra, evidencia terás (licence not stated by the publisher).
 - Washington DC: District Department of Transportation (DDOT), Annual Public
   Space Rental Permits, CC BY 4.0.
 - Boston: City of Boston, Outdoor Dining (Public, 2024) (licence not stated by
@@ -445,7 +447,7 @@ none, this says so rather than guessing.
 - Antwerp, Ghent, Leuven, Mechelen, Ostend, Hasselt, Kortrijk: Digitaal Vlaanderen, Digitaal Hoogtemodel Vlaanderen II, DSM
   and DTM, 1 m (Modellicentie voor gratis hergebruik; Bron: Digitaal Vlaanderen);
   heights on OpenStreetMap's footprints.
-- Prague, Ostrava, Plzeň, Olomouc, České Budějovice, Liberec, Hradec Králové: © ČÚZK, Digitální model povrchu České republiky 1. generace (DMP 1G) and
+- Prague, Ostrava, Plzeň, Olomouc, České Budějovice, Liberec, Hradec Králové, Pardubice, Zlín, Karlovy Vary: © ČÚZK, Digitální model povrchu České republiky 1. generace (DMP 1G) and
   Digitální model reliefu České republiky 5. generace (DMR 5G) (CC BY 4.0); heights
   on OpenStreetMap's footprints.
 - Florence: Comune di Firenze, DSM Lidar 2023 and DTM Lidar 2023, CC BY 4.0;
@@ -553,12 +555,12 @@ none, this says so rather than guessing.
   – Version 2.0).
 - Brno: Statutární město Brno (data.brno.cz), Výška budov (CC BY).
 - Lublin, Bydgoszcz, Gdańsk, Szczecin, Warsaw, Kraków, Łódź, Poznań, Radom, Białystok, Katowice, Gdynia,
-  Częstochowa: Główny Urząd Geodezji i Kartografii (GUGiK), Modele 3D budynków LoD1 (CC BY 4.0).
+  Częstochowa, Kołobrzeg, Kielce, Rzeszów, Gorzów Wielkopolski, Sopot, Gliwice: Główny Urząd Geodezji i Kartografii (GUGiK), Modele 3D budynków LoD1 (CC BY 4.0).
 - Riga: Valsts zemes dienests (State Land Service of Latvia), cadastre buildings,
   through GEO RĪGA (licence not stated by the publisher).
 - Espoo: City of Espoo, Espoon rakennukset (Helsinki Region Infoshare, CC BY 4.0).
 - Tallinn: Maa- ja Ruumiamet, Eesti 3D hoonete LoD1 (CC BY 4.0).
-- Tartu: Eesti topograafia andmekogu: Maa- ja Ruumiamet, ETAK buildings (CC BY 4.0).
+- Tartu, Pärnu: Eesti topograafia andmekogu: Maa- ja Ruumiamet, ETAK buildings (CC BY 4.0).
 - Tampere: Tampereen kaupunki, rakennusten osat (CC BY 4.0).
 - Turku: Turun kaupunki, Rakennukset (licence not stated by the publisher).
 - Aarhus: Aarhus Kommune, geokodede BBR-bygninger (Open Data DK, CC BY 4.0).
@@ -663,7 +665,10 @@ none, this says so rather than guessing.
 - A Coruña, Santiago de Compostela, Santander, Oviedo, Salamanca, Burgos, Cádiz, Tarragona, Santa Cruz de Tenerife,
   León, Almería, Jerez de la Frontera, Girona, Castellón de la Plana, Cartagena, Elche: Instituto Geográfico Nacional,
   Unidades administrativas (INSPIRE), CC BY 4.0.
-- Ostrava, Plzeň, Olomouc, České Budějovice, Liberec, Hradec Králové: © ČÚZK, RÚIAN, obce (CC BY 4.0).
+- Ostrava, Plzeň, Olomouc, České Budějovice, Liberec, Hradec Králové, Pardubice, Zlín, Karlovy Vary: © ČÚZK, RÚIAN, obce
+  (CC BY 4.0).
+- Kołobrzeg, Kielce, Rzeszów, Gorzów Wielkopolski, Sopot, Gliwice: Główny Urząd Geodezji i Kartografii (GUGiK),
+  Państwowy Rejestr Granic (Sopot less Gdańsk's and Gdynia's tiled areas).
 - Linz, Salzburg, Innsbruck, Klagenfurt, Villach, Wels: Statistik Austria, Gliederung Österreichs in Gemeinden
   2026-01-01, CC BY 4.0.
 - Venice, Verona, Padua, Trieste, Bergamo, Brescia, Parma, Modena, Reggio Emilia, Pisa, Prato,
@@ -988,6 +993,9 @@ none, this says so rather than guessing.
   Orlando, Houston, San Salvador:
   © OpenStreetMap contributors, ODbL (each municipality's
   administrative boundary).
+- Pärnu, Žilina, Nitra, Košice, Prešov, Split, Rijeka, Dubrovnik, Novi Sad, Piraeus, Cluj-Napoca, Timișoara, Brașov,
+  Banja Luka, Mostar, Podgorica, Valletta (the Port and Eastern regions), Durrës, Shkodër, Kaunas: © OpenStreetMap
+  contributors, ODbL (each one's administrative boundary).
 - Aarhus, Odense, Aalborg, Tampere, Turku, Bergen, Trondheim, Tartu, Uppsala: © OpenStreetMap
   contributors, ODbL (each municipality's administrative boundary, cut to land with the OSM land polygons from
   osmdata.openstreetmap.de, lakes of 1 km² or more left out).

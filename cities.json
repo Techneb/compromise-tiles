@@ -235,6 +235,18 @@
     "boundary": "boundaries/galatsi.geojson"
   },
   {
+    "city": "Piraeus",
+    "streets": true,
+    "district": "Piraeus (whole municipality)",
+    "box": [
+      37.9263,
+      23.6209,
+      37.9658,
+      23.6737
+    ],
+    "boundary": "boundaries/piraeus.geojson"
+  },
+  {
     "city": "Basel",
     "streets": true,
     "overture": true,
@@ -2406,6 +2418,18 @@
       25.4815
     ],
     "boundary": "boundaries/vilnius.geojson"
+  },
+  {
+    "city": "Kaunas",
+    "streets": true,
+    "district": "Kaunas (whole municipality)",
+    "box": [
+      54.8207,
+      23.7535,
+      54.9596,
+      24.1003
+    ],
+    "boundary": "boundaries/kaunas.geojson"
   },
   {
     "city": "Oslo",
@@ -5634,6 +5658,42 @@
     "boundary": "boundaries/maribor.geojson"
   },
   {
+    "city": "Split",
+    "streets": true,
+    "district": "Split (whole municipality)",
+    "box": [
+      43.4722,
+      16.3021,
+      43.5519,
+      16.6406
+    ],
+    "boundary": "boundaries/split.geojson"
+  },
+  {
+    "city": "Rijeka",
+    "streets": true,
+    "district": "Rijeka (whole municipality)",
+    "box": [
+      45.3074,
+      14.3319,
+      45.3841,
+      14.531
+    ],
+    "boundary": "boundaries/rijeka.geojson"
+  },
+  {
+    "city": "Dubrovnik",
+    "streets": true,
+    "district": "Dubrovnik (the town, its naselje)",
+    "box": [
+      42.6208,
+      18.0462,
+      42.6706,
+      18.1419
+    ],
+    "boundary": "boundaries/dubrovnik.geojson"
+  },
+  {
     "city": "Belgrade",
     "streets": true,
     "district": "Belgrade (whole city proper + the old core)",
@@ -5644,6 +5704,18 @@
       20.6233
     ],
     "boundary": "boundaries/belgrade.geojson"
+  },
+  {
+    "city": "Novi Sad",
+    "streets": true,
+    "district": "Novi Sad (the city, its naselje)",
+    "box": [
+      45.2212,
+      19.7639,
+      45.3219,
+      19.9317
+    ],
+    "boundary": "boundaries/novi-sad.geojson"
   },
   {
     "city": "San Jos\u00e9",
@@ -5777,6 +5849,54 @@
       17.2846
     ],
     "boundary": "boundaries/bratislava.geojson"
+  },
+  {
+    "city": "\u017dilina",
+    "streets": true,
+    "district": "\u017dilina (whole municipality)",
+    "box": [
+      49.163,
+      18.6615,
+      49.278,
+      18.8365
+    ],
+    "boundary": "boundaries/zilina.geojson"
+  },
+  {
+    "city": "Nitra",
+    "streets": true,
+    "district": "Nitra (whole municipality)",
+    "box": [
+      48.2377,
+      18.0006,
+      48.3851,
+      18.1759
+    ],
+    "boundary": "boundaries/nitra.geojson"
+  },
+  {
+    "city": "Ko\u0161ice",
+    "streets": true,
+    "district": "Ko\u0161ice (whole municipality)",
+    "box": [
+      48.57,
+      21.1199,
+      48.8246,
+      21.3583
+    ],
+    "boundary": "boundaries/kosice.geojson"
+  },
+  {
+    "city": "Pre\u0161ov",
+    "streets": true,
+    "district": "Pre\u0161ov (whole municipality)",
+    "box": [
+      48.945,
+      21.1569,
+      49.0469,
+      21.3355
+    ],
+    "boundary": "boundaries/presov.geojson"
   },
   {
     "city": "Oakland",
@@ -10222,6 +10342,42 @@
     "boundary": "boundaries/hradec-kralove.geojson"
   },
   {
+    "city": "Pardubice",
+    "streets": true,
+    "district": "Pardubice (whole municipality)",
+    "box": [
+      49.9924,
+      15.625,
+      50.0775,
+      15.8918
+    ],
+    "boundary": "boundaries/pardubice.geojson"
+  },
+  {
+    "city": "Zl\u00edn",
+    "streets": true,
+    "district": "Zl\u00edn (whole municipality)",
+    "box": [
+      49.1642,
+      17.5598,
+      49.2998,
+      17.7867
+    ],
+    "boundary": "boundaries/zlin.geojson"
+  },
+  {
+    "city": "Karlovy Vary",
+    "streets": true,
+    "district": "Karlovy Vary (whole municipality)",
+    "box": [
+      50.1669,
+      12.7848,
+      50.2668,
+      12.944
+    ],
+    "boundary": "boundaries/karlovy-vary.geojson"
+  },
+  {
     "city": "Leipzig",
     "streets": true,
     "overture": true,
@@ -10538,6 +10694,78 @@
     "boundary": "boundaries/czestochowa.geojson"
   },
   {
+    "city": "Ko\u0142obrzeg",
+    "streets": true,
+    "district": "Ko\u0142obrzeg (whole gmina miejska)",
+    "box": [
+      54.1499,
+      15.5078,
+      54.2017,
+      15.6862
+    ],
+    "boundary": "boundaries/kolobrzeg.geojson"
+  },
+  {
+    "city": "Kielce",
+    "streets": true,
+    "district": "Kielce (whole municipality)",
+    "box": [
+      50.7933,
+      20.5105,
+      50.9151,
+      20.7207
+    ],
+    "boundary": "boundaries/kielce.geojson"
+  },
+  {
+    "city": "Rzesz\u00f3w",
+    "streets": true,
+    "district": "Rzesz\u00f3w (whole municipality)",
+    "box": [
+      49.9325,
+      21.8586,
+      50.0942,
+      22.0942
+    ],
+    "boundary": "boundaries/rzeszow.geojson"
+  },
+  {
+    "city": "Gorz\u00f3w Wielkopolski",
+    "streets": true,
+    "district": "Gorz\u00f3w Wielkopolski (whole municipality)",
+    "box": [
+      52.6841,
+      15.1233,
+      52.777,
+      15.311
+    ],
+    "boundary": "boundaries/gorzow-wielkopolski.geojson"
+  },
+  {
+    "city": "Sopot",
+    "streets": true,
+    "district": "Sopot (whole municipality)",
+    "box": [
+      54.4197,
+      18.5044,
+      54.4664,
+      18.6166
+    ],
+    "boundary": "boundaries/sopot.geojson"
+  },
+  {
+    "city": "Gliwice",
+    "streets": true,
+    "district": "Gliwice (whole municipality)",
+    "box": [
+      50.2272,
+      18.5429,
+      50.3752,
+      18.7564
+    ],
+    "boundary": "boundaries/gliwice.geojson"
+  },
+  {
     "city": "Espoo",
     "streets": true,
     "district": "Espoo (whole municipality)",
@@ -10658,6 +10886,18 @@
       26.7981
     ],
     "boundary": "boundaries/tartu.geojson"
+  },
+  {
+    "city": "P\u00e4rnu",
+    "streets": true,
+    "district": "P\u00e4rnu (the town, P\u00e4rnu linn)",
+    "box": [
+      58.3416,
+      24.4512,
+      58.4164,
+      24.6045
+    ],
+    "boundary": "boundaries/parnu.geojson"
   },
   {
     "city": "Gda\u0144sk",
@@ -10930,6 +11170,30 @@
     "boundary": "boundaries/tirana.geojson"
   },
   {
+    "city": "Durr\u00ebs",
+    "streets": true,
+    "district": "Durr\u00ebs (the city)",
+    "box": [
+      41.2853,
+      19.4092,
+      41.3775,
+      19.5137
+    ],
+    "boundary": "boundaries/durres.geojson"
+  },
+  {
+    "city": "Shkod\u00ebr",
+    "streets": true,
+    "district": "Shkod\u00ebr (the city)",
+    "box": [
+      42.0333,
+      19.3767,
+      42.094,
+      19.538
+    ],
+    "boundary": "boundaries/shkoder.geojson"
+  },
+  {
     "city": "Chisinau",
     "streets": true,
     "district": "Chisinau (whole municipality)",
@@ -11169,6 +11433,54 @@
       18.5173
     ],
     "boundary": "boundaries/sarajevo.geojson"
+  },
+  {
+    "city": "Banja Luka",
+    "streets": true,
+    "district": "Banja Luka (the city, its naselje)",
+    "box": [
+      44.7171,
+      17.109,
+      44.8402,
+      17.3031
+    ],
+    "boundary": "boundaries/banja-luka.geojson"
+  },
+  {
+    "city": "Mostar",
+    "streets": true,
+    "district": "Mostar (the city, its naselje)",
+    "box": [
+      43.3111,
+      17.7789,
+      43.3678,
+      17.838
+    ],
+    "boundary": "boundaries/mostar.geojson"
+  },
+  {
+    "city": "Podgorica",
+    "streets": true,
+    "district": "Podgorica (the city, its naselje)",
+    "box": [
+      42.3771,
+      19.1817,
+      42.4961,
+      19.3316
+    ],
+    "boundary": "boundaries/podgorica.geojson"
+  },
+  {
+    "city": "Valletta",
+    "streets": true,
+    "district": "Valletta (the harbour towns: the Port and Eastern regions)",
+    "box": [
+      35.8614,
+      14.434,
+      35.938,
+      14.5647
+    ],
+    "boundary": "boundaries/valletta.geojson"
   },
   {
     "city": "Guatemala City",
@@ -11625,6 +11937,42 @@
       27.6921
     ],
     "boundary": "boundaries/iasi.geojson"
+  },
+  {
+    "city": "Cluj-Napoca",
+    "streets": true,
+    "district": "Cluj-Napoca (whole municipality)",
+    "box": [
+      46.6899,
+      23.4992,
+      46.8619,
+      23.7184
+    ],
+    "boundary": "boundaries/cluj-napoca.geojson"
+  },
+  {
+    "city": "Timi\u0219oara",
+    "streets": true,
+    "district": "Timi\u0219oara (whole municipality)",
+    "box": [
+      45.6838,
+      21.1116,
+      45.8342,
+      21.3273
+    ],
+    "boundary": "boundaries/timisoara.geojson"
+  },
+  {
+    "city": "Bra\u0219ov",
+    "streets": true,
+    "district": "Bra\u0219ov (whole municipality)",
+    "box": [
+      45.4996,
+      25.5035,
+      45.7524,
+      25.689
+    ],
+    "boundary": "boundaries/brasov.geojson"
   },
   {
     "city": "Ciudad Nezahualcoyotl",
