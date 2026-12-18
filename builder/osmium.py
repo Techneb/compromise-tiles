@@ -13,32 +13,59 @@ _regions = None
 STORE_COPY = "https://tiles.alephb.uk/"
 STALE_COPY_DAYS = 30   # the oldest copy taken when Geofabrik refuses: a week-old extract beats a city with no tiles
 
-# openstreetmap.fr's extracts: the same ODbL OSM data, cut by its own region polygons, renewed every 1 to 4 days, and
-# about half our cities by name (2026-11-21: 74 of 191 extracts, 171 of 358 cities; no US state, Berlin, Baltics, Balkans).
+# openstreetmap.fr's extracts: the same ODbL OSM data, cut by its own region polygons, renewed every 1 to 4 days. Its
+# listing (MIRROR_LISTING, walked 2026-12-18) says what it holds: a Geofabrik region it lacks is taken from the smallest
+# region above it that it has (Bavaria's from Germany's, a US state's from its census region's), a superset the store's
+# crop then cuts to the cities; with none (Ireland and Northern Ireland, Greece, Hawaii…) there is no mirror. A guessed
+# path 404'd (mix-1, 2026-12-18: Cork, Verona).
 MIRROR = "https://download.openstreetmap.fr/extracts/"
-# The regions openstreetmap.fr names in their own language (its europe/spain/ listing, 2026-11-23), by Geofabrik's path.
-MIRROR_NAMES = {"europe/spain/cataluna": "catalunya", "europe/spain/islas_baleares": "illes_balears",
-                "europe/spain/madrid": "comunidad_de_madrid", "europe/spain/murcia": "region_de_murcia",
-                "europe/spain/navarra": "comunidad_foral_de_navarra", "europe/spain/pais_vasco": "euskadi",
-                "europe/spain/valencia": "comunitat_valenciana"}
-# openstreetmap.fr files US states under its own regions and has only these (listing of 2026-12-17): without them a US
-# mirror path 404s, and a city new since the store's crop has no fallback while Geofabrik refuses (us-eight-1, 2026-12-17).
-US_MIRROR_REGIONS = {"illinois": "us-midwest", "michigan": "us-midwest", "florida": "us-south", "georgia": "us-south",
-                     "texas": "us-south", "virginia": "us-south", "california": "us-west", "colorado": "us-west"}
+MIRROR_LISTING = os.path.join(os.path.dirname(__file__), "mirror-listing.txt")
+# Its own names, by the path mirror() derives from Geofabrik's: the regions it files elsewhere or names otherwise.
+MIRROR_NAMES = {"europe/spain/cataluna": "europe/spain/catalunya", "europe/spain/islas_baleares": "europe/spain/illes_balears",
+                "europe/spain/madrid": "europe/spain/comunidad_de_madrid", "europe/spain/murcia": "europe/spain/region_de_murcia",
+                "europe/spain/navarra": "europe/spain/comunidad_foral_de_navarra", "europe/spain/pais_vasco": "europe/spain/euskadi",
+                "europe/spain/valencia": "europe/spain/comunitat_valenciana", "africa/canary_islands": "africa/spain/canarias",
+                "europe/france/reunion": "africa/reunion", "europe/czech_republic/moravskoslezky": "europe/czech_republic/moravskoslezsky",
+                "europe/norway/trondelag": "europe/norway/troendelag",
+                **{f"europe/germany/nordrhein_westfalen/{g}_regbez": f"europe/germany/nordrhein_westfalen/{m}" for g, m in
+                   (("arnsberg", "arnsberg"), ("detmold", "detmold"), ("duesseldorf", "dusseldorf"), ("koeln", "koln"), ("muenster", "munster"))},
+                "oceania/australia/act": "oceania/australia/australian_capital_territory",
+                "south-america/brazil/centro_oeste": "south-america/brazil/central-west", "south-america/brazil/sudeste": "south-america/brazil/southeast",
+                "south-america/brazil/sul": "south-america/brazil/south", "north-america/us/puerto_rico": "central-america/puerto_rico"}
+# US states sit under their census region, named with Geofabrik's "-" (us-south/north-carolina); the region's own file
+# holds those it lacks (checked against its polygon, 2026-12-18; Hawaii is in none).
+US_REGIONS = {"us-west": "arizona california colorado idaho nevada new-mexico oregon utah washington",
+              "us-south": "district-of-columbia florida georgia kentucky louisiana maryland north-carolina oklahoma south-carolina tennessee texas virginia",
+              "us-midwest": "illinois indiana iowa michigan minnesota missouri nebraska ohio wisconsin",
+              "us-northeast": "connecticut massachusetts new-jersey new-york pennsylvania rhode-island"}
+US_REGION = {state: region for region, states in US_REGIONS.items() for state in states.split()}
+_mirror_files = None
 
-def mirror(url):
-    """openstreetmap.fr's copy of a Geofabrik extract: its path without the region's own folder, "_" for "-" below the
-    continent (europe/netherlands/zuid-holland/zuid-holland-latest → europe/netherlands/zuid_holland-latest); None for the index."""
+def mirror_path(url, listing):
+    """The listing's file holding a Geofabrik extract's region (europe/italy/nord-est/nord-est-latest → europe/italy):
+    its path without the region's own folder, "_" for "-" below the continent, MIRROR_NAMES, then up the folders to the
+    first one listed; None for the index or a region it has no file over."""
     *folders, name = urllib.parse.urlsplit(url).path.strip("/").split("/")
     if not name.endswith("-latest.osm.pbf"): return None
     if folders and name == folders[-1] + "-latest.osm.pbf": folders.pop()
     continent, *rest = folders + [name.removesuffix("-latest.osm.pbf")]   # its continents keep the "-" (north-america/)
-    parts = [continent] + [part.replace("-", "_") for part in rest]
-    parts[-1] = MIRROR_NAMES.get("/".join(parts), parts[-1])
-    if parts[:2] == ["north-america", "us"]:
-        if parts[-1] not in US_MIRROR_REGIONS: return None
-        parts[1] = US_MIRROR_REGIONS[parts[-1]]
-    return MIRROR + "/".join(parts) + "-latest.osm.pbf"
+    parts = ["oceania" if continent == "australia-oceania" else continent] + [part.replace("-", "_") for part in rest]
+    if parts[:2] == ["north-america", "us"] and rest[1:] and rest[1] in US_REGION:   # us/california/socal → us-west/california/socal
+        parts = ["north-america", US_REGION[rest[1]], rest[1]] + parts[3:]
+    parts = MIRROR_NAMES.get("/".join(parts), "/".join(parts)).split("/")
+    while len(parts) > 1:   # never a continent's file
+        if "/".join(parts) in listing: return "/".join(parts) + "-latest.osm.pbf"
+        parts.pop()
+    return None
+
+def mirror(url):
+    """openstreetmap.fr's copy of a Geofabrik extract, or of a region holding it (mirror_path); None when it has none."""
+    global _mirror_files
+    if _mirror_files is None:
+        with open(MIRROR_LISTING) as f:
+            _mirror_files = {line.split()[0].removesuffix("-latest.osm.pbf") for line in f if line.strip() and not line.startswith("#")}
+    path = mirror_path(url, _mirror_files)
+    return path and MIRROR + path
 
 def store_key(url): return "geofabrik/" + urllib.parse.urlsplit(url).path.lstrip("/")
 

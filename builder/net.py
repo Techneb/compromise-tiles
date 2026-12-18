@@ -135,7 +135,8 @@ def download(url, folder, max_days=6, headers=None):
                 if expected and f.tell() != int(expected): raise IOError(f"{f.tell()} of {expected} bytes")
             break
         except Exception as e:  # noqa: BLE001 — the area's OSM layers fail, not the run
-            if wait is None: raise SourceError(f"{url}: {type(e).__name__}: {e}") from e
+            missing = isinstance(e, urllib.error.HTTPError) and e.code in (404, 410)   # never there: the next fallback now
+            if wait is None or missing: raise SourceError(f"{url}: {type(e).__name__}: {e}") from e
             wait *= random.uniform(0.75, 1.25)
             log(f"  {url.rsplit('/', 1)[1]}: {type(e).__name__}: {e}; retry in {wait:.0f} s")
             time.sleep(wait)

@@ -2366,7 +2366,7 @@ def fetched(age, refused, on_disk=False):
             return open(file).read(), source, asked
     finally: osmium.download, osmium.copy_age, osmium.previous_extract = *real, real_previous
 COPY = osmium.STORE_COPY + osmium.store_key(URL)
-MIRROR = "https://download.openstreetmap.fr/extracts/asia/indonesia/java-latest.osm.pbf"
+MIRROR = "https://download.openstreetmap.fr/extracts/asia/indonesia-latest.osm.pbf"
 assert fetched(0.2, refused=False) == (COPY, "store", [COPY])         # another job fetched it today: Geofabrik not asked
 assert fetched(3, refused=False) == (URL, "geofabrik", [URL])         # an older copy: Geofabrik first
 assert fetched(None, refused=False) == (URL, "geofabrik", [URL])
@@ -2485,21 +2485,42 @@ assert shapes[0]["type"] == "Feature" and shapes[0]["geometry"]["type"] == "Mult
 print("ok (crop's shape is a Feature)")
 
 # Geofabrik refusing a runner's connections (2026-11-21, 8 cities with no copy in the store yet): after the day before's,
-# openstreetmap.fr's copy of the same region, at Geofabrik's path without the region's own folder and with "_" for "-".
-assert osmium.mirror(URL) == MIRROR
-assert osmium.mirror("https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-latest.osm.pbf") \
+# openstreetmap.fr's copy, at the path its listing holds: Geofabrik's without the region's own folder and with "_" for
+# "-", its own names, else the smallest region above it (mix-1, 2026-12-18: Cork's and Verona's guessed paths 404'd).
+G = "https://download.geofabrik.de/"
+assert osmium.mirror(URL) == MIRROR   # no Java of its own: Indonesia's
+assert osmium.mirror(G + "europe/united-kingdom/england/greater-london/greater-london-latest.osm.pbf") \
     == "https://download.openstreetmap.fr/extracts/europe/united_kingdom/england/greater_london-latest.osm.pbf"
-assert osmium.mirror("https://download.geofabrik.de/europe/turkey/turkey-latest.osm.pbf") \
-    == "https://download.openstreetmap.fr/extracts/europe/turkey-latest.osm.pbf"
-assert osmium.mirror("https://download.geofabrik.de/north-america/canada/nova-scotia/nova-scotia-latest.osm.pbf") \
-    == "https://download.openstreetmap.fr/extracts/north-america/canada/nova_scotia-latest.osm.pbf"
-assert osmium.mirror("https://download.geofabrik.de/europe/spain/pais-vasco/pais-vasco-latest.osm.pbf") \
-    == osmium.MIRROR + "europe/spain/euskadi-latest.osm.pbf"   # openstreetmap.fr names it in Basque
+assert osmium.mirror(G + "europe/turkey/turkey-latest.osm.pbf") == osmium.MIRROR + "europe/turkey-latest.osm.pbf"
+assert osmium.mirror(G + "north-america/canada/nova-scotia/nova-scotia-latest.osm.pbf") \
+    == osmium.MIRROR + "north-america/canada/nova_scotia-latest.osm.pbf"
+assert osmium.mirror(G + "europe/spain/pais-vasco/pais-vasco-latest.osm.pbf") == osmium.MIRROR + "europe/spain/euskadi-latest.osm.pbf"
+assert osmium.mirror(G + "europe/italy/nord-est/nord-est-latest.osm.pbf") == osmium.MIRROR + "europe/italy-latest.osm.pbf"
+assert osmium.mirror(G + "australia-oceania/australia/act/act-latest.osm.pbf") \
+    == osmium.MIRROR + "oceania/australia/australian_capital_territory-latest.osm.pbf"
 assert osmium.mirror(osmium.GEOFABRIK) is None   # the index: Geofabrik's own
-# US states sit under openstreetmap.fr's own regions, and most are not there at all (us-eight-1, 2026-12-17)
-assert osmium.mirror("https://download.geofabrik.de/north-america/us/virginia/virginia-latest.osm.pbf") \
-    == osmium.MIRROR + "north-america/us-south/virginia-latest.osm.pbf"
-assert osmium.mirror("https://download.geofabrik.de/north-america/us/washington/washington-latest.osm.pbf") is None
+assert osmium.mirror(G + "europe/ireland-and-northern-ireland/ireland-and-northern-ireland-latest.osm.pbf") is None   # only part of it
+# US states sit under openstreetmap.fr's census regions, kept with their "-"; the region holds those it has no file for
+assert osmium.mirror(G + "north-america/us/virginia/virginia-latest.osm.pbf") == osmium.MIRROR + "north-america/us-south/virginia-latest.osm.pbf"
+assert osmium.mirror(G + "north-america/us/north-carolina/north-carolina-latest.osm.pbf") \
+    == osmium.MIRROR + "north-america/us-south/north-carolina-latest.osm.pbf"
+assert osmium.mirror(G + "north-america/us/washington/washington-latest.osm.pbf") == osmium.MIRROR + "north-america/us-west-latest.osm.pbf"
+assert osmium.mirror(G + "north-america/us/california/socal/socal-latest.osm.pbf") == osmium.MIRROR + "north-america/us-west/california-latest.osm.pbf"
+assert osmium.mirror(G + "north-america/us/hawaii/hawaii-latest.osm.pbf") is None
+# Every extract cities.json uses (the fixture) has a file in the listing's snapshot, or is one of these: a new city's
+# extract that fails here needs its row in MIRROR_NAMES, or its place below.
+NO_MIRROR = {"africa/congo-democratic-republic", "asia/bangladesh", "asia/gcc-states", "asia/iran", "asia/malaysia-singapore-brunei",
+             "asia/pakistan", "asia/south-korea", "asia/taiwan", "asia/thailand", "asia/vietnam", "australia-oceania/new-zealand",
+             "central-america/cuba", "central-america/guatemala", "central-america/haiti-and-domrep", "europe/albania",
+             "europe/bosnia-herzegovina", "europe/bulgaria", "europe/croatia", "europe/cyprus", "europe/estonia", "europe/greece",
+             "europe/hungary", "europe/ireland-and-northern-ireland", "europe/kosovo", "europe/latvia", "europe/lithuania",
+             "europe/macedonia", "europe/moldova", "europe/romania", "europe/serbia", "europe/slovenia", "europe/ukraine", "north-america/us/hawaii",
+             "south-america/colombia", "south-america/ecuador", "south-america/peru", "south-america/uruguay"}
+listed = {line.split()[0] for line in open(osmium.MIRROR_LISTING) if line.strip() and not line.startswith("#")}
+in_use = [line.strip() for line in open("fixtures/extracts-in-use.txt") if line.startswith("https://")]
+unmirrored = {url.removeprefix(G).rsplit("/", 1)[0] for url in in_use if osmium.mirror(url) is None}
+assert unmirrored == NO_MIRROR, (unmirrored - NO_MIRROR, NO_MIRROR - unmirrored)
+assert all(osmium.mirror(url).removeprefix(osmium.MIRROR) in listed for url in in_use if osmium.mirror(url))
 def fetched_mirror(served):
     asked, real = [], (osmium.download, osmium.copy_age, osmium.previous_extract)
     def download(url, folder, max_days=6):
@@ -2530,6 +2551,23 @@ try:
 finally: urllib.request.urlopen, net.time.sleep = real_urlopen, real_sleep
 assert 8 * 60 < sum(slept) < 12 * 60 and len(set(slept)) == len(slept), slept
 print("ok (download: about ten minutes of jittered retries)")
+
+# A missing file (404, 410) fails at once, no backoff: the next fallback is asked straight away (Cork's mirror path, mix-1,
+# 2026-12-18: four waits, ten minutes, for a file that was never there). A 5xx is still retried.
+import urllib.error
+for code, tries in ((404, 1), (410, 1), (503, 5)):
+    slept, asked = [], []
+    def missing(request, timeout, code=code):
+        asked.append(request.full_url)
+        raise urllib.error.HTTPError(request.full_url, code, "x", {}, None)
+    urllib.request.urlopen, net.time.sleep = missing, slept.append
+    try:
+        with tempfile.TemporaryDirectory() as folder:
+            try: net.download("https://download.openstreetmap.fr/extracts/x-latest.osm.pbf", folder); raise AssertionError("served")
+            except SourceError as e: assert f"HTTP Error {code}" in str(e), e
+    finally: urllib.request.urlopen, net.time.sleep = real_urlopen, real_sleep
+    assert len(asked) == tries and len(slept) == tries - 1, (code, asked, slept)
+print("ok (download: a missing file fails at once)")
 
 # A closed venue is left out of venues/ (owner, 2026-11-19, the Athens audit): opening_hours off or closed, disused or
 # abandoned yes, or a lifecycle prefix (disused:, was:, abandoned:…) on its own amenity or its own name. A lifecycle
