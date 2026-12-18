@@ -2,15 +2,15 @@
 import re
 from builder.net import log
 from builder.cells import boundary, in_feed, in_france
-from builder.shapes import combined, difference, footprints, from_floors, number, with_added
+from builder.shapes import combined, difference, footprints, from_floors, number, plan_area, with_added
 from builder.formats import geopackage, shapefile
 from builder.extract import osm_buildings
 from builder.apis import arcgis, in_bbox, intersects, ogc_features, opendatasoft, socrata, wfs
-from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, estonia_lod1_buildings, gipuzkoa, hamburg, hessen_lod2, lod1_archive, plateau, saarland, sh_lod2_url, st_lod2_url, swissbuildings3d
+from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, estonia_lod1_buildings, gipuzkoa, hamburg, hessen_lod2, lod1_archive, plateau, saarland, sh_lod2_url, st_lod2_url, swissbuildings3d, act_buildings
 from builder.buildings_vector import mississauga, oakland, PALERMO_CTC
 from builder.overture import overture_footprints, overture_heights
 from builder.open_buildings import gob_height, open_buildings
-from builder.buildings_measured import on_osm, osm_footprints, auckland, austria, bolzano, dunedin, tauranga, hamilton_nz, napier_hastings, beer_sheva, belfast, czechia, flanders, florence, gwr, kobe, lidar, naples, norway, scotland, seattle, virginia_beach, wales, washington_dc, yarra
+from builder.buildings_measured import on_osm, osm_footprints, auckland, austria, bolzano, clss, dunedin, tauranga, hamilton_nz, napier_hastings, beer_sheva, belfast, czechia, flanders, florence, gwr, kobe, lidar, naples, norway, scotland, seattle, virginia_beach, wales, washington_dc, yarra
 from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_BURNABY, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_LAKE_ERIE_2018, NRCAN_LAKE_ERIE_FALL_2017, NRCAN_REGINA, NRCAN_SASKATOON, NRCAN_SASKATCHEWAN_RIVER, NRCAN_SURREY, NRCAN_OKANAGAN, NRCAN_QC_PARTIE_NO, NRCAN_QUEBEC, NRCAN_VANCOUVER_ISLAND, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
 
 SWISSBUILDINGS3D = ("https://data.geo.admin.ch/ch.swisstopo.swissbuildings3d_3_0/swissbuildings3d_3_0_{0}_{1}/"
@@ -57,6 +57,24 @@ BB_LOD2 = "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/lod2_
 sitg_buildings = lambda r: footprints(arcgis(
     "https://vector.sitg.ge.ch/arcgis/rest/services/CAD_BATIMENT_HORSOL/FeatureServer/0", r, ["HAUTEUR"]),
     lambda p: p.get("HAUTEUR"))
+# Wallonia (2026-12-18): the SPW's Bâtiments 3D 2013-2014 (LoD1 from the 2013–2014 lidar on the PICC's footprints;
+# CC BY 4.0, "Service public de Wallonie (SPW)"), through its INSPIRE OGC API, a GeoServer, paged by startIndex: the
+# value in heightaboveground, metres, ground to roof. Each solid comes as a MultiPolygon of its faces flattened (its walls
+# with no area, its floor and roof alike): its largest face is the footprint.
+WALLONIA_LOD1 = "https://geoservices.wallonie.be/geoserver/inspire_bu/ogc/features/v1/collections/BU.Building_building_lod1"
+
+def lod1_value(p):
+    m = re.search(r"value : ([0-9.]+)", p.get("heightaboveground") or "")
+    return float(m.group(1)) if m else None
+
+def lod1_footprint(f):
+    g = f.get("geometry") or {}
+    if g.get("type") != "MultiPolygon": return f
+    return dict(f, geometry={"type": "Polygon", "coordinates": max(g["coordinates"], key=lambda p: plan_area(p[0]))})
+
+wallonia = lambda r: footprints(map(lod1_footprint, ogc_features(WALLONIA_LOD1, r, start="startIndex")), lod1_value, guess=False)
+# ACT's Bâtiments 3D 2023, one zip a commune (buildings_citygml.act_buildings).
+ACT_BATI3D = "https://download.data.public.lu/resources/base-de-donnees-nationale-des-batiments-3d-2023/{}/act2023v2-bati3d-{}.zip"
 CYPRUS_DLS = "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/BU_Buildings/MapServer/6"
 cyprus_dls = lambda r: footprints(arcgis(CYPRUS_DLS, r, ["H_ROOF_A_1", "FLOOR_QTY"]),
                                   lambda p: number(p.get("H_ROOF_A_1")) or from_floors(number(p.get("FLOOR_QTY"))))
@@ -466,6 +484,18 @@ CITY_BUILDINGS = [
     # file, commune 5586) on OSM's footprints, held to the municipality.
     building_row("Lausanne", (46.4548, 46.6026), (6.5838, 6.7209), boundary=boundary("lausanne"), combine="floors",
                  fetch=gwr("vd", "5586")),
+    # Zug, Biel/Bienne, Fribourg and Neuchâtel (2026-12-18) as Bern: the sheet quarters meeting each outline, each the newest
+    # year with a CityGML file, held to its municipality (swissBOUNDARIES3D).
+    building_row("Zug", (47.081, 47.1899), (8.4738, 8.5776), boundary=boundary("zug"), fetch=swissbuildings3d([
+        SWISSBUILDINGS3D.format("2025", sheet) for sheet in (
+            "1131-12", "1131-14", "1131-23", "1131-32", "1131-34", "1131-41", "1131-43", "1151-21", "1151-22")])),
+    building_row("Biel/Bienne", (47.1221, 47.1771), (7.2011, 7.3128), boundary=boundary("biel"), fetch=swissbuildings3d([
+        SWISSBUILDINGS3D.format("2021", sheet) for sheet in ("1125-42", "1125-44", "1126-13", "1126-31", "1126-32", "1126-33")])),
+    building_row("Fribourg", (46.7848, 46.8216), (7.1356, 7.184), boundary=boundary("fribourg"), fetch=swissbuildings3d([
+        SWISSBUILDINGS3D.format("2023", sheet) for sheet in ("1185-41", "1185-43", "1205-21")])),
+    building_row("Neuchâtel", (46.9778, 47.0639), (6.8451, 6.9918), boundary=boundary("neuchatel"), fetch=swissbuildings3d([
+        SWISSBUILDINGS3D.format("2023", sheet) for sheet in (
+            "1144-24", "1144-34", "1144-41", "1144-42", "1144-43", "1144-44", "1164-12", "1164-21", "1164-22")])),
     # max_height is feet (2013 capture).
     building_row("Austin", (30.10, 30.52), (-97.94, -97.56), socrata_buildings(
         "data.austintexas.gov", "3qcc-8uhz", "the_geom", "max_height", lambda h: h * 0.3048 if h else None)),
@@ -671,6 +701,16 @@ CITY_BUILDINGS = [
     building_row("Ostend", (51.1845, 51.2459), (2.8384, 3.0044), boundary=boundary("ostend"), combine="metres", fetch=flanders),
     building_row("Hasselt", (50.8077, 50.9816), (5.2121, 5.4502), boundary=boundary("hasselt"), combine="metres", fetch=flanders),
     building_row("Kortrijk", (50.731, 50.8747), (3.2007, 3.3591), boundary=boundary("kortrijk"), combine="metres", fetch=flanders),
+    # Liège and Namur (2026-12-18): Wallonia's LoD1 heights (wallonia) on OSM's footprints, which are newer, each
+    # held to its commune (AGDP's Limites administratives, through the SPW, CC BY 4.0).
+    building_row("Liège", (50.561, 50.6882), (5.5232, 5.6753), boundary=boundary("liege"), combine="metres", fetch=wallonia),
+    building_row("Namur", (50.3873, 50.5312), (4.7229, 4.9844), boundary=boundary("namur"), combine="metres", fetch=wallonia),
+    # Luxembourg and Esch-sur-Alzette (2026-12-18): ACT's Bâtiments 3D 2023, the commune's own file, its own footprints, held
+    # to the commune (ACT's Limites administratives, CC0).
+    building_row("Luxembourg", (49.5609, 49.6549), (6.0692, 6.2037), boundary=boundary("luxembourg"),
+                 fetch=act_buildings(ACT_BATI3D.format("20260325-131430", "luxembourg"))),
+    building_row("Esch-sur-Alzette", (49.4609, 49.5187), (5.9432, 6.0052), boundary=boundary("esch-sur-alzette"),
+                 fetch=act_buildings(ACT_BATI3D.format("20260325-134753", "esch-sur-alzette"))),
     # Brussels: UrbIS-Buildings3D's LoD2 solids (CC0), the city's own footprints; the Town Hall's tower reads 93 m.
     # Seattle: Building Outlines 2015's roof apex less the 3DEP ground (licence not stated: credited to the City),
     # combined with OSM's footprints: the outlines are 2015's, OSM's are newer.
@@ -884,6 +924,20 @@ CITY_BUILDINGS = [
     building_row("Zagreb", (45.622, 45.969), (15.771, 16.229), lambda r: footprints(arcgis(
         "https://services8.arcgis.com/Usi0jGQwMmBUpFjr/arcgis/rest/services/ZG3D_2022_3d_model_GZ/FeatureServer/0", r,
         ["Z_Delta"]), lambda p: p.get("Z_Delta"))),
+    # Ljubljana and Maribor (2026-12-18): GURS's CLSS 2023–2025 nDMP (height above terrain, 0.5 m, CC BY 4.0) on OSM's
+    # footprints, each held to its občina (GURS RPE). A sheet in another survey block's folder is named there.
+    building_row("Ljubljana", (45.9739, 46.146), (14.4086, 14.7553), boundary=boundary("ljubljana"), combine="metres",
+                 fetch=clss("05-ljubljana", {"07-novomesto": (
+                     "478_95 478_96 478_97 478_98 478_99 479_94 479_95 479_96 479_97 479_98 479_99 480_94 "
+                     "480_95 480_96 480_97 480_98 480_99 481_96 481_97 481_98 481_99")})),
+    building_row("Maribor", (46.4994, 46.6343), (15.517, 15.7722), boundary=boundary("maribor"), combine="metres",
+                 fetch=clss("11-maribor", {"12-velenje": (
+                     "539_161 539_162 539_163 539_164 539_165 540_161 540_162 540_163 540_164 540_165 540_166 541_152 "
+                     "541_153 541_154 541_155 541_158 541_159 541_160 541_161 541_162 541_163 541_164 541_165 541_166 "
+                     "542_151 542_152 542_153 542_154 542_155 542_156 542_157 542_158 542_159 542_160 542_161 542_162 "
+                     "542_163 542_164 542_165 542_166 543_151 543_152 543_153 543_154 543_155 543_156 543_157 543_158 "
+                     "543_159 543_160 543_161 543_162 543_163 543_164 543_165 543_166 544_152 544_153 544_154 544_155 "
+                     "544_156 544_157 544_158 544_159 544_160 544_161 544_162 544_163 544_164 544_165 544_166")})),
     # Beoland's central-Belgrade model (no licence stated; Beograđanka 99.8 m). The box is the layer's.
     building_row("Belgrade", (44.797, 44.824), (20.438, 20.485), beoland),
     # One polygon per floor slab: the ground floor's, CantPisos × 3.5 m (each slab's ALTURA). The box is the layer's.

@@ -2754,5 +2754,49 @@
   "key": "24078,7014",
   "picked": "2026-12-18",
   "combine": true
+ },
+ "buildings/Zug": {
+  "key": "23583,4257",
+  "picked": "2026-12-18"
+ },
+ "buildings/Biel/Bienne": {
+  "key": "23568,3623",
+  "picked": "2026-12-18"
+ },
+ "buildings/Fribourg": {
+  "key": "23403,3581",
+  "picked": "2026-12-18"
+ },
+ "buildings/Neuchâtel": {
+  "key": "23496,3465",
+  "picked": "2026-12-18"
+ },
+ "buildings/Liège": {
+  "key": "25322,2787",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Namur": {
+  "key": "25231,2433",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Luxembourg": {
+  "key": "24805,3065",
+  "picked": "2026-12-18"
+ },
+ "buildings/Esch-sur-Alzette": {
+  "key": "24747,2990",
+  "picked": "2026-12-18"
+ },
+ "buildings/Ljubljana": {
+  "key": "23025,7253",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Maribor": {
+  "key": "23278,7822",
+  "picked": "2026-12-18",
+  "combine": true
  }
 }

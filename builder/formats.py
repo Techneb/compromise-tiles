@@ -215,9 +215,10 @@ def shapefile(url, layer, folder, names, height, headers=None, prj=None):
         return out
     return fetch
 
-def tiff_tags(raw, bands=1):
+def tiff_tags(raw, bands=1, check=None):
     """A classic TIFF's byte order and its first image's tags (the numbers ones, their values in `raw`, which may be
-    the file's head only), checked as a float32 image of `bands` bands without predictor (one_band_float32)."""
+    the file's head only), checked as a float32 image of `bands` bands without predictor (one_band_float32), or by
+    `check(tags)` for another layout."""
     order = {b"II": "<", b"MM": ">"}.get(raw[:2])
     if not order or struct.unpack_from(order + "H", raw, 2)[0] != 42: raise SourceError("not a classic TIFF")
     at, = struct.unpack_from(order + "I", raw, 4)
@@ -230,7 +231,7 @@ def tiff_tags(raw, bands=1):
         data = value if n * size <= 4 else raw[struct.unpack(order + "I", value)[0]:][:n * size]
         if len(data) < n * size: raise SourceError(f"TIFF tag {tag} lies past the bytes read")
         tags[tag] = struct.unpack(order + code * n, data[:n * size])
-    return order, one_band_float32(tags, bands)
+    return order, check(tags) if check else one_band_float32(tags, bands)
 
 def one_band_float32(tags, bands=1):
     """The tags, checked as a one-band float32 image with no predictor or the floating-point one (3), compressed in a
