@@ -52,6 +52,9 @@ MV_LOD2 = ("https://www.geodaten-mv.de/dienste/gebaeude_download?index=0&dataset
 sitg_buildings = lambda r: footprints(arcgis(
     "https://vector.sitg.ge.ch/arcgis/rest/services/CAD_BATIMENT_HORSOL/FeatureServer/0", r, ["HAUTEUR"]),
     lambda p: p.get("HAUTEUR"))
+CYPRUS_DLS = "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/BU_Buildings/MapServer/6"
+cyprus_dls = lambda r: footprints(arcgis(CYPRUS_DLS, r, ["H_ROOF_A_1", "FLOOR_QTY"]),
+                                  lambda p: number(p.get("H_ROOF_A_1")) or from_floors(number(p.get("FLOOR_QTY"))))
 USA_STRUCTURES ="https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/USA_Structures_View/FeatureServer/0"
 # A combine row's fetch on USA Structures (Houston's, Orlando's and the 2026-12-06 cities'): HEIGHT in metres, no guess.
 usa_structures = lambda r: footprints(arcgis(USA_STRUCTURES, r, ["HEIGHT"]), lambda p: number(p.get("HEIGHT")), guess=False)
@@ -234,6 +237,14 @@ CITY_BUILDINGS = [
     building_row("Jerusalem", (31.70, 31.89), (35.085, 35.27), lambda r: footprints(arcgis(
         "https://services3.arcgis.com/jeqc1A7OfE9m4EPO/arcgis/rest/services/bldg2020/FeatureServer/0", r,
         ["realHeight", "height"]), lambda p: p["realHeight"] if (p.get("realHeight") or 0) > 0 else p.get("height"))),
+    # Nicosia, Limassol, Larnaca, Paphos (2026-12-18): the Department of Lands and Surveys' INSPIRE buildings
+    # (data.gov.cy, CC BY 4.0), every footprint of the four with H_ROOF_A_1, the roof above the ground in metres, else
+    # FLOOR_QTY × 3 m. Each held to its municipality: Nicosia's stops at the buffer zone.
+    *[building_row(city, lat, lon, boundary=boundary(slug), fetch=cyprus_dls) for city, slug, lat, lon in (
+        ("Nicosia", "nicosia", (35.1207, 35.1962), (33.295, 33.428)),
+        ("Limassol", "limassol", (34.6222, 34.7402), (32.9678, 33.0708)),
+        ("Larnaca", "larnaca", (34.8455, 35.0109), (33.5835, 33.6781)),
+        ("Paphos", "paphos", (34.7432, 34.8018), (32.3998, 32.4659)))],
     # Spain's cadastre (owner's decision, 2026-09-25): tiles hold derived footprints and heights, never
     # Catastro's GML, which its licence forbids spreading untransformed. A cell Catastro fails gets no tile
     # (the next run retries), never an OSM tile.

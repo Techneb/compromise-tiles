@@ -2293,5 +2293,21 @@
  "buildings/Granada": {
   "key": "18588,-1799",
   "picked": "2026-12-16"
+ },
+ "buildings/Nicosia": {
+  "key": "17586,16682",
+  "picked": "2026-12-18"
+ },
+ "buildings/Limassol": {
+  "key": "17337,16521",
+  "picked": "2026-12-18"
+ },
+ "buildings/Larnaca": {
+  "key": "17456,16818",
+  "picked": "2026-12-18"
+ },
+ "buildings/Paphos": {
+  "key": "17387,16211",
+  "picked": "2026-12-18"
  }
 }

@@ -993,5 +993,9 @@
 {"city": "Victoria", "country": "Canada", "lat": 48.4284, "lon": -123.3656},
 {"city": "Kitchener", "country": "Canada", "lat": 43.4516, "lon": -80.4925},
 {"city": "Athens (Georgia)", "country": "United States", "lat": 33.9598, "lon": -83.3757},
-{"city": "Ithaca", "country": "United States", "lat": 42.439, "lon": -76.497}
+{"city": "Ithaca", "country": "United States", "lat": 42.439, "lon": -76.497},
+{"city": "Nicosia", "country": "Cyprus", "lat": 35.1735, "lon": 33.3657},
+{"city": "Limassol", "country": "Cyprus", "lat": 34.6748, "lon": 33.0439},
+{"city": "Larnaca", "country": "Cyprus", "lat": 34.913, "lon": 33.6375},
+{"city": "Paphos", "country": "Cyprus", "lat": 34.774, "lon": 32.4229}
 ]
