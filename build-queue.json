@@ -356,6 +356,31 @@
    "name": "mix-24",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Rijeka,Dubrovnik,Kaunas,Valletta,Podgorica"
+  },
+  {
+   "name": "mix-25",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Chalon-sur-Saône,Belfort,Albacete,Lleida,Alcalá de Henares,Bournemouth,Portsmouth,Southampton"
+  },
+  {
+   "name": "mix-26",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Lugo,Torrevieja,Marbella,Wakefield,York,Norwich,Bruges (Belgium),Mons"
+  },
+  {
+   "name": "mix-27",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Jaén,Logroño,Derby,Plymouth,Milton Keynes,Osnabrück,Oldenburg,Wolfsburg"
+  },
+  {
+   "name": "mix-28",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Exeter,Hagen,Erlangen,Heilbronn,Koblenz,Udine"
+  },
+  {
+   "name": "oxford-terraces",
+   "layers": "terraces-v2,sources",
+   "only": "Oxford"
   }
  ],
  "held": [
