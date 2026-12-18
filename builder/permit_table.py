@@ -133,6 +133,11 @@ PERMIT_CITIES = [
     # city, the box its outline's.
     row("Cambridge (UK)", "", "raw.githubusercontent.com", "Techneb/compromise-tiles/master/permits/cambridge-uk.geojson",
         "", [], (52.1579, 52.2373), (0.0686, 0.1846), shape="geojson", boundary=boundary("cambridge-uk")),
+    # Oxford, 2026-12-18: the City Council's Idox licensing register, current pavement licences (the references ending
+    # PAVE), read in Chrome on 2026-12-15 and geocoded the same way, points only, a dated snapshot (no licence stated:
+    # credited to the council). Held to the city, the box its outline's.
+    row("Oxford", "", "raw.githubusercontent.com", "Techneb/compromise-tiles/master/permits/oxford.geojson",
+        "", [], (51.7109, 51.7963), (-1.3043, -1.1757), shape="geojson", boundary=boundary("oxford")),
     # City of London: the Corporation's Idox licensing register, current pavement licences (no licence stated on the
     # register: credited to the Corporation), geocoded once by permits/geocode_london.py, points only, a dated snapshot.
     # Held to the City (ONS Local Authority Districts December 2025, OGL): its box reaches five boroughs.

@@ -156,6 +156,10 @@ none, this says so rather than guessing.
   snapshot, licence not stated by the publisher; geocoded with OpenStreetMap
   Nominatim, ODbL, and ONS postcode centres, OGL). Read by hand from the
   council's register: it changes only when refreshed by hand.
+- Oxford: © Oxford City Council, pavement licences (2026-12-15 snapshot,
+  licence not stated by the publisher; geocoded with OpenStreetMap Nominatim,
+  ODbL, and ONS postcode centres, OGL). Read by hand from the council's
+  register: it changes only when refreshed by hand.
 - Southwark (London): © London Borough of Southwark, pavement licences
   (read from the council's public register at each build; licence not
   stated by the publisher).
