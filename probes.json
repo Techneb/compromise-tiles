@@ -2350,6 +2350,57 @@
   "key": "22825,6884",
   "picked": "2026-12-16"
  },
+ "buildings/Bergamo": {
+  "key": "22851,4831",
+  "picked": "2026-12-18"
+ },
+ "buildings/Brescia": {
+  "key": "22770,5109",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Parma": {
+  "key": "22400,5163",
+  "picked": "2026-12-18"
+ },
+ "buildings/Modena": {
+  "key": "22323,5462",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Reggio Emilia": {
+  "key": "22348,5315",
+  "picked": "2026-12-18"
+ },
+ "buildings/Pisa": {
+  "key": "21861,5198",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Prato": {
+  "key": "21940,5548",
+  "picked": "2026-12-18"
+ },
+ "buildings/Livorno": {
+  "key": "21775,5154",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Trento": {
+  "key": "23033,5560",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Bolzano": {
+  "key": "23249,5677",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Cagliari": {
+  "key": "19608,4557",
+  "picked": "2026-12-18",
+  "combine": true
+ },
  "buildings/Granada": {
   "key": "18588,-1799",
   "picked": "2026-12-16"
