@@ -2689,5 +2689,70 @@
   "key": "19313,-45099",
   "picked": "2026-12-18",
   "skip": "wired 2026-12-18, before its permits run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Zwolle": {
+  "key": "26256,3047",
+  "picked": "2026-12-18"
+ },
+ "buildings/Enschede": {
+  "key": "26110,3446",
+  "picked": "2026-12-18"
+ },
+ "buildings/Dordrecht": {
+  "key": "25905,2330",
+  "picked": "2026-12-18"
+ },
+ "buildings/León": {
+  "key": "21299,-2783",
+  "picked": "2026-12-18"
+ },
+ "buildings/Almería": {
+  "key": "18420,-1234",
+  "picked": "2026-12-18"
+ },
+ "buildings/Jerez de la Frontera": {
+  "key": "18343,-3068",
+  "picked": "2026-12-18"
+ },
+ "buildings/Girona": {
+  "key": "20991,1412",
+  "picked": "2026-12-18"
+ },
+ "buildings/Castellón de la Plana": {
+  "key": "19993,-25",
+  "picked": "2026-12-18"
+ },
+ "buildings/Cartagena": {
+  "key": "18800,-490",
+  "picked": "2026-12-18"
+ },
+ "buildings/Elche": {
+  "key": "19133,-349",
+  "picked": "2026-12-18"
+ },
+ "buildings/Liberec": {
+  "key": "25384,7529",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Hradec Králové": {
+  "key": "25104,7916",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Klagenfurt": {
+  "key": "23312,7152",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Villach": {
+  "key": "23307,6923",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Wels": {
+  "key": "24078,7014",
+  "picked": "2026-12-18",
+  "combine": true
  }
 }
