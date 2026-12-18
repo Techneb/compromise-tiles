@@ -5,7 +5,7 @@
 # numbers/ (house-number ranges) is written beside streets/ by the same build and uploaded with it. French builds compute communes (out/communes/) to pick a permit feed by INSEE code and
 # to name the feed's areas; they are never uploaded (2026-10-03: the app credits from sources/).
 # boundaries/ (neighbourhood outlines, 2026-10-10) needs shapely, pyproj and pyshp (requirements.txt), installed only when asked.
-# Secrets: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET; STOCKHOLM_API_KEY and LINZ_API_KEY (the build step only). Public repo, standard
+# Secrets: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET; STOCKHOLM_API_KEY, LINZ_API_KEY, DGT_USERNAME and DGT_PASSWORD (the build step only). Public repo, standard
 # runners: no minutes are billed. Only the tiles whose bytes differ from the store's (by ETag) are
 # uploaded; a numbers/ or boundaries/ tile the store holds for a cell the run left with none is deleted (only those two
 # layers, only in the city's own cells); dry_run builds and prints that plan without writing anything. Buildings are built
@@ -276,6 +276,8 @@ jobs:
           REBUILD_BEFORE: ${{ inputs.rebuild_before }}   # re-cut every cell asked, whatever its built stamp
           STOCKHOLM_API_KEY: ${{ secrets.STOCKHOLM_API_KEY }}   # Stockholm's permit WFS; unset, the row is skipped
           LINZ_API_KEY: ${{ secrets.LINZ_API_KEY }}             # Auckland's suburbs (boundaries/); unset, Auckland gets none
+          DGT_USERNAME: ${{ secrets.DGT_USERNAME }}             # DGT's lidar (Braga, Coimbra, Faro); unset, OSM heights
+          DGT_PASSWORD: ${{ secrets.DGT_PASSWORD }}
         run: |
           python3 -c 'import json,os; cities=json.load(open("cities.json")); json.dump([c for c in cities if c["city"]==os.environ["CITY"]], open("cities-run.json","w"))'
           timeout 290m python3 make_tiles.py --cities cities-run.json --out out --layers "$LAYERS" --block 5 --unshaded unshaded.txt \

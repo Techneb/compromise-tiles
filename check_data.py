@@ -33,6 +33,7 @@ footprints (London's lidar).
 import argparse, datetime, gzip, json, os, random, re, signal, sys, time, urllib.error, urllib.parse, urllib.request
 
 import make_tiles as mt
+from builder.buildings_table import login_unset
 from builder import patch
 
 STORE = "https://tiles.alephb.uk/tiles/"
@@ -248,6 +249,8 @@ def probe_rows(probes, ids, only=None):
             record.update(status="skipped", error=p["skip"])
         elif row.get("key") and mt.keyed_host(row) is None:  # a keyed row without its secret (a fork, a local run)
             record.update(status="skipped", error=f"{row['key']} is not set")
+        elif row.get("login") and login_unset(row):  # a row behind an account without its login (DGT's)
+            record.update(status="skipped", error=f"{' and '.join(login_unset(row))} not set")
         else:
             ky, kx = map(int, p["key"].split(","))
             record.update(probe(layer, row, mt.Cell(ky, kx)))

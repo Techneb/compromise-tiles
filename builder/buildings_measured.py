@@ -1,10 +1,10 @@
 """Building heights measured from elevation: lidar and other heights grids (London, Washington DC, Naples, Florence, Belfast, Kobe,
 Flanders, Prague; COGs read by range for Wales, Austria and New Zealand), USGS ground, Seattle, Virginia Beach, Yarra's
 meshes."""
-import array, csv, functools, io, json, math, os, struct, sys, zipfile, zlib
+import array, csv, functools, html, http.cookiejar, io, json, math, os, re, struct, sys, urllib.error, urllib.parse, urllib.request, zipfile, zlib
 from builder.cells import contains, padded
-from builder.net import download, get, get_json, get_range, log, Ranged, SourceError, with_intermediate
-from builder.projections import bng, irish_grid, laea_europe, lcc, lv95_to_wgs84, nztm, tm_constants, to_tm, wgs84_to_krovak, wgs84_to_lambert72, wgs84_to_tm, wgs84_to_utm
+from builder.net import download, get, get_json, get_range, log, Ranged, redact, SECRET_ENVS, SourceError, with_intermediate
+from builder.projections import bng, from_tm, irish_grid, laea_europe, lcc, lv95_to_wgs84, nztm, tm_constants, to_tm, wgs84_to_krovak, wgs84_to_lambert72, wgs84_to_tm, wgs84_to_utm
 from builder.shapes import building, from_floors, number, outer_rings
 from builder.formats import bigtiff_tags, esri_ascii, funzipped, geotiff, mesh_faces, multipart_part, tiff_block, tiff_tags
 from builder.extract import osm_buildings
@@ -375,6 +375,92 @@ def clss(block, elsewhere=None):
     fetch = on_osm(height)
     fetch.source = ("clss", block)
     return fetch
+
+# Portugal (2026-12-18; Braga, Coimbra, Faro): DGT's LiDAR 2024–2025 Modelos Digitais de Superfície and do Terreno
+# (MDS-50cm, MDT-50cm; CC BY 4.0), one float32 GeoTIFF a 1 km sheet on PT-TM06 (EPSG:3763), 0.5 m, -999 for none, mainland
+# only (no Madeira: Funchal stays on OSM). The STAC search is public and names each sheet's download; the download wants
+# a session on DGT's Centro de Dados, opened by its Keycloak login form with the owner's free account (DGT_USERNAME,
+# DGT_PASSWORD: never logged, never in a URL; a row without them is passed over, buildings_table.usable). The grid counts
+# half metres, as CLSS's.
+DGT = "https://cdd.dgterritorio.gov.pt"
+DGT_LOGIN = ("DGT_USERNAME", "DGT_PASSWORD")
+SECRET_ENVS.extend(DGT_LOGIN)
+DGT_SHEET = 2000     # half metres a sheet's side
+DGT_NONE = -999
+PT_TM06 = tm_constants(6_378_137.0, 1 / 298.257222101, -8.133108333333, 1.0, 39.668258333333, 0, 0)
+_portugal, _dgt = {}, {}   # sheets held; the run's session ({"opener"})
+
+def pt_tm06(lat, lon): return to_tm(PT_TM06, lat, lon)
+
+def dgt_sheet(e0, n0):
+    """The number DGT's items give the 1 km sheet whose south-west corner is (e0, n0) metres (MDS-50cm-176510-07-2025):
+    its column from 200 km west of the origin, its row from 301 km south."""
+    return f"{e0 // 1000 + 200:03d}{n0 // 1000 + 301:03d}"
+
+class _NoLoginPage(urllib.request.HTTPRedirectHandler):
+    """A download sent to the login page (the session ended) fails as HTTP 401 instead of following it there."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if "/auth/login" in newurl or urllib.parse.urlsplit(newurl).hostname.startswith("auth."):
+            raise urllib.error.HTTPError(req.full_url, 401, "login needed", headers, None)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+def dgt_login():
+    """A new session: the data centre's /auth/login leads to Keycloak's form, the form is posted with the login once (its
+    code is single-use), and Keycloak's redirect back sets the session cookie. Nothing raised or logged holds the login."""
+    user, password = (os.environ.get(k, "").strip() for k in DGT_LOGIN)
+    jar = http.cookiejar.CookieJar()
+    follow = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+    try:
+        page = get(DGT + "/auth/login", opener=follow).decode("utf-8", "replace")
+        form = re.search(r'<form[^>]*id="kc-form-login"[^>]*action="([^"]+)"', page)
+        if not form: raise SourceError("DGT login: no login form on the login page")
+        body = urllib.parse.urlencode({"username": user, "password": password, "credentialId": ""}).encode()
+        answer = get(html.unescape(form[1]), data=body, opener=follow, waits=())
+    except SourceError as e:
+        raise SourceError(redact(str(e))) from None
+    if b'id="kc-' in answer: raise SourceError("DGT login refused or unfinished (Keycloak answered with its own page)")
+    _dgt["opener"] = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar), _NoLoginPage)
+
+def dgt_get(url, parse):
+    """A download in the run's session, logged in first, and once more when the session has ended."""
+    for attempt in (1, 2):
+        if "opener" not in _dgt: dgt_login()
+        try: return get(url, parse=parse, opener=_dgt["opener"])
+        except SourceError as e:
+            if "HTTP 401" not in str(e) or attempt == 2: raise SourceError(redact(str(e))) from None
+            del _dgt["opener"]
+
+def dgt_downloads(e0, n0):
+    """{"MDS-50cm": url, "MDT-50cm": url} for the sheet at (e0, n0) metres, from the public STAC search at its centre (only
+    that sheet's items); the latest of each where flights overlap. Empty where the lidar has none."""
+    lat, lon = from_tm(PT_TM06, e0 + 500, n0 + 500)
+    query = {"filter-lang": "cql2-json", "limit": 50, "filter": {"op": "and", "args": [
+        {"op": "intersects", "args": [{"property": "geometry"}, {"type": "Point", "coordinates": [lon, lat]}]},
+        {"op": "in", "args": [{"property": "collection"}, ["MDS-50cm", "MDT-50cm"]]}]}}
+    items = get(DGT + "/dgt-be/v1/search", data=json.dumps(query).encode(), parse=json.loads,
+                headers={"Content-Type": "application/json"})["features"]
+    sheet = dgt_sheet(e0, n0)
+    return {f["collection"]: f["assets"]["data"]["href"] for f in sorted(items, key=lambda f: f["properties"].get("datetime") or "")
+            if f["id"].split("-")[2] == sheet}
+
+def half_metres(grid):
+    west, north, width, height, values = grid
+    return 2 * west, 2 * north, width, height, values
+
+def portugal_chunk(e0, n0):
+    """Heights above ground in one sheet (corner in half metres), decimetres: MDS less MDT, both placed on the sheet."""
+    def read():
+        urls = dgt_downloads(e0 // 2, n0 // 2)
+        if len(urls) < 2: return array.array("h", [VOID]) * (DGT_SHEET * DGT_SHEET)
+        surface, ground = (placed("DGT LiDAR", dgt_get(urls[k], lambda raw: half_metres(geotiff(raw))), e0, n0, DGT_SHEET)
+                           for k in ("MDS-50cm", "MDT-50cm"))
+        return surface_less_ground(surface, ground, DGT_NONE)
+    return kept(_portugal, (e0, n0), read, LIDAR_KEPT)
+
+def portugal_height(outline):
+    return raster_height(outline, lambda lat, lon: tuple(2 * v for v in pt_tm06(lat, lon)), DGT_SHEET, portugal_chunk)
+
+portugal = on_osm(portugal_height)
 
 # The Scottish Remote Sensing Portal's LiDAR for Scotland Phase V (2020–21, Open Government Licence v3): a DSM and a
 # DTM, 0.5 m, in 5 km GeoTIFFs on British National Grid (an OS 10 km square and its quarter, NT27SE), LZW in 256 px

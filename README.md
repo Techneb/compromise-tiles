@@ -590,6 +590,8 @@ none, this says so rather than guessing.
 - Prato: Comune di Prato, Edifici, CC BY-SA.
 - Bolzano: Provincia autonoma di Bolzano - Alto Adige, Modello digitale della superficie (DSM)
   0,5 m and Modello digitale del terreno (DTM) 0,5 m, CC0; heights on OpenStreetMap's footprints.
+- Braga, Coimbra, Faro: Direção-Geral do Território, LiDAR Modelos Digitais de Superfície and do
+  Terreno 50 cm (CC BY 4.0); heights on OpenStreetMap's footprints.
 - Sofia: Sofiaplan, Сгради 18.12.2009 (licence not stated by the publisher).
 - Spain (Madrid, Seville, Barcelona, Valencia, Zaragoza, Málaga, Palma,
   Las Palmas, Murcia, Alicante, Córdoba, Valladolid, Vigo, Gijón, L'Hospitalet de
