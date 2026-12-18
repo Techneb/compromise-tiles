@@ -3820,6 +3820,186 @@
     "boundary": "boundaries/wurzburg.geojson"
   },
   {
+    "city": "Braunschweig",
+    "streets": true,
+    "district": "Braunschweig (whole municipality)",
+    "box": [
+      52.1868,
+      10.4124,
+      52.3576,
+      10.6434
+    ],
+    "boundary": "boundaries/braunschweig.geojson"
+  },
+  {
+    "city": "G\u00f6ttingen",
+    "streets": true,
+    "district": "G\u00f6ttingen (whole municipality)",
+    "box": [
+      51.4829,
+      9.8001,
+      51.5909,
+      10.0536
+    ],
+    "boundary": "boundaries/gottingen.geojson"
+  },
+  {
+    "city": "Chemnitz",
+    "streets": true,
+    "district": "Chemnitz (whole municipality)",
+    "box": [
+      50.7414,
+      12.7274,
+      50.9039,
+      13.054
+    ],
+    "boundary": "boundaries/chemnitz.geojson"
+  },
+  {
+    "city": "Halle (Saale)",
+    "streets": true,
+    "district": "Halle (Saale) (whole municipality)",
+    "box": [
+      51.4021,
+      11.8552,
+      51.5435,
+      12.0892
+    ],
+    "boundary": "boundaries/halle-saale.geojson"
+  },
+  {
+    "city": "Magdeburg",
+    "streets": true,
+    "district": "Magdeburg (whole municipality)",
+    "box": [
+      52.0238,
+      11.5173,
+      52.2284,
+      11.764
+    ],
+    "boundary": "boundaries/magdeburg.geojson"
+  },
+  {
+    "city": "Potsdam",
+    "streets": true,
+    "district": "Potsdam (whole municipality)",
+    "box": [
+      52.342,
+      12.8867,
+      52.5147,
+      13.1682
+    ],
+    "boundary": "boundaries/potsdam.geojson"
+  },
+  {
+    "city": "Kassel",
+    "streets": true,
+    "district": "Kassel (whole municipality)",
+    "box": [
+      51.2603,
+      9.3511,
+      51.3694,
+      9.5701
+    ],
+    "boundary": "boundaries/kassel.geojson"
+  },
+  {
+    "city": "Darmstadt",
+    "streets": true,
+    "district": "Darmstadt (whole municipality)",
+    "box": [
+      49.7956,
+      8.5581,
+      49.9539,
+      8.7498
+    ],
+    "boundary": "boundaries/darmstadt.geojson"
+  },
+  {
+    "city": "Saarbr\u00fccken",
+    "streets": true,
+    "district": "Saarbr\u00fccken (whole municipality)",
+    "box": [
+      49.1721,
+      6.827,
+      49.3222,
+      7.138
+    ],
+    "boundary": "boundaries/saarbrucken.geojson"
+  },
+  {
+    "city": "Ulm",
+    "streets": true,
+    "district": "Ulm (whole municipality)",
+    "box": [
+      48.3067,
+      9.8421,
+      48.4685,
+      10.0428
+    ],
+    "boundary": "boundaries/ulm.geojson"
+  },
+  {
+    "city": "Konstanz",
+    "streets": true,
+    "district": "Konstanz (whole municipality)",
+    "box": [
+      47.654,
+      9.0854,
+      47.7627,
+      9.218
+    ],
+    "boundary": "boundaries/konstanz.geojson"
+  },
+  {
+    "city": "Gelsenkirchen",
+    "streets": true,
+    "district": "Gelsenkirchen (whole municipality)",
+    "box": [
+      51.4808,
+      6.9875,
+      51.6316,
+      7.1523
+    ],
+    "boundary": "boundaries/gelsenkirchen.geojson"
+  },
+  {
+    "city": "Oberhausen",
+    "streets": true,
+    "district": "Oberhausen (whole municipality)",
+    "box": [
+      51.4487,
+      6.7773,
+      51.58,
+      6.9305
+    ],
+    "boundary": "boundaries/oberhausen.geojson"
+  },
+  {
+    "city": "M\u00f6nchengladbach",
+    "streets": true,
+    "district": "M\u00f6nchengladbach (whole municipality)",
+    "box": [
+      51.0858,
+      6.2911,
+      51.2479,
+      6.5365
+    ],
+    "boundary": "boundaries/monchengladbach.geojson"
+  },
+  {
+    "city": "Krefeld",
+    "streets": true,
+    "district": "Krefeld (whole municipality)",
+    "box": [
+      51.2858,
+      6.4779,
+      51.4056,
+      6.7062
+    ],
+    "boundary": "boundaries/krefeld.geojson"
+  },
+  {
     "city": "Helsinki",
     "streets": true,
     "overture": true,

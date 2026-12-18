@@ -6,7 +6,7 @@ from builder.shapes import combined, difference, footprints, from_floors, number
 from builder.formats import geopackage, shapefile
 from builder.extract import osm_buildings
 from builder.apis import arcgis, in_bbox, intersects, ogc_features, opendatasoft, socrata, wfs
-from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, estonia_lod1_buildings, gipuzkoa, hamburg, hessen_lod2, lod1_archive, plateau, sh_lod2_url, swissbuildings3d
+from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, estonia_lod1_buildings, gipuzkoa, hamburg, hessen_lod2, lod1_archive, plateau, saarland, sh_lod2_url, st_lod2_url, swissbuildings3d
 from builder.buildings_vector import mississauga, oakland, PALERMO_CTC
 from builder.overture import overture_footprints, overture_heights
 from builder.open_buildings import gob_height, open_buildings
@@ -48,6 +48,11 @@ RLP_LOD2 = "https://geobasis-rlp.de/data/geb3dlo/current/gml/LoD2_32_{e}_{n}_2_R
 # Mecklenburg-Western Pomerania's LoD2 (LAiV M-V, CC BY 4.0; 2026-12-16), 2 km zipped tiles in UTM 33N, its ATOM feed's.
 MV_LOD2 = ("https://www.geodaten-mv.de/dienste/gebaeude_download?index=0&dataset=8397b554-5cb9-4274-8be8-c20490d9a6e8"
            "&file=lod2_33_{e}_{n}_2_gml.zip")
+# Lower Saxony's (LGLN, 1 km tiles, as Hannover's), Saxony's (GeoSN, 2 km zips in UTM 33N, as Leipzig's) and
+# Brandenburg's LoD2 (LGB, dl-de/by-2-0, 1 km zips in UTM 33N; 2026-12-18), for the rows of 2026-12-18.
+LGLN_LOD2 = "https://lod2.opengeodata.lgln.niedersachsen.de/LoD2_32_{e}_{n}_1_ni.gml"
+SN_LOD2 = "https://geocloud.landesvermessung.sachsen.de/public.php/dav/files/AyJqXpJAZJXomCb/lod2_33{e}_{n}_2_sn_citygml.zip"
+BB_LOD2 = "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/lod2_33{e}-{n}.zip"
 # The canton of Geneva's Bâtiments hors-sol (SITG): HAUTEUR, metres. Canton-wide: Geneva's row and its communes'.
 sitg_buildings = lambda r: footprints(arcgis(
     "https://vector.sitg.ge.ch/arcgis/rest/services/CAD_BATIMENT_HORSOL/FeatureServer/0", r, ["HAUTEUR"]),
@@ -696,6 +701,26 @@ CITY_BUILDINGS = [
     building_row("Rostock", (54.0505, 54.2446), (11.9984, 12.2956), boundary=boundary("rostock"), fetch=citygml_tiles(MV_LOD2, 2, zone=33)),
     building_row("Regensburg", (48.9667, 49.0764), (12.0291, 12.1916), boundary=boundary("regensburg"), fetch=citygml_tiles(BAVARIA_LOD2, 2)),
     building_row("Würzburg", (49.7105, 49.8456), (9.8716, 10.0144), boundary=boundary("wurzburg"), fetch=citygml_tiles(BAVARIA_LOD2, 2)),
+    # 2026-12-18 (owner): fifteen more German cities, each tiled whole and held to its outline (BKG's VG25, CC BY 4.0), on
+    # its state's LoD2: Lower Saxony's, Saxony's, Hesse's, Baden-Württemberg's and NRW's as above, and three new ones:
+    # Saxony-Anhalt's (LVermGeo ST, the map downloader's tiles), Brandenburg's (LGB) and Saarland's (LVGL's INSPIRE WFS).
+    building_row("Braunschweig", (52.1868, 52.3576), (10.4124, 10.6434), boundary=boundary("braunschweig"), fetch=citygml_tiles(LGLN_LOD2, 1)),
+    building_row("Göttingen", (51.4829, 51.5909), (9.8001, 10.0536), boundary=boundary("gottingen"), fetch=citygml_tiles(LGLN_LOD2, 1)),
+    building_row("Chemnitz", (50.7414, 50.9039), (12.7274, 13.054), boundary=boundary("chemnitz"), fetch=citygml_tiles(SN_LOD2, 2, zone=33)),
+    building_row("Halle (Saale)", (51.4021, 51.5435), (11.8552, 12.0892), boundary=boundary("halle-saale"), fetch=citygml_tiles(st_lod2_url, 2)),
+    building_row("Magdeburg", (52.0238, 52.2284), (11.5173, 11.764), boundary=boundary("magdeburg"), fetch=citygml_tiles(st_lod2_url, 2)),
+    building_row("Potsdam", (52.342, 52.5147), (12.8867, 13.1682), boundary=boundary("potsdam"), fetch=citygml_tiles(BB_LOD2, 1, zone=33)),
+    building_row("Kassel", (51.2603, 51.3694), (9.3511, 9.5701), boundary=boundary("kassel"), fetch=hessen_lod2(
+        "3D-Daten/3D-Gebäudemodelle/3D-Gebäudemodelle LoD2/Kreisfreie Stadt Kassel")),
+    building_row("Darmstadt", (49.7956, 49.9539), (8.5581, 8.7498), boundary=boundary("darmstadt"), fetch=hessen_lod2(
+        "3D-Daten/3D-Gebäudemodelle/3D-Gebäudemodelle LoD2/Kreisfreie Stadt Darmstadt")),
+    building_row("Saarbrücken", (49.1721, 49.3222), (6.827, 7.138), boundary=boundary("saarbrucken"), fetch=saarland),
+    building_row("Ulm", (48.3067, 48.4685), (9.8421, 10.0428), boundary=boundary("ulm"), fetch=citygml_tiles(BW_LOD2, 2, odd_e=True)),
+    building_row("Konstanz", (47.654, 47.7627), (9.0854, 9.218), boundary=boundary("konstanz"), fetch=citygml_tiles(BW_LOD2, 2, odd_e=True)),
+    building_row("Gelsenkirchen", (51.4808, 51.6316), (6.9875, 7.1523), boundary=boundary("gelsenkirchen"), fetch=citygml_tiles(NRW_LOD2, 1)),
+    building_row("Oberhausen", (51.4487, 51.58), (6.7773, 6.9305), boundary=boundary("oberhausen"), fetch=citygml_tiles(NRW_LOD2, 1)),
+    building_row("Mönchengladbach", (51.0858, 51.2479), (6.2911, 6.5365), boundary=boundary("monchengladbach"), fetch=citygml_tiles(NRW_LOD2, 1)),
+    building_row("Krefeld", (51.2858, 51.4056), (6.4779, 6.7062), boundary=boundary("krefeld"), fetch=citygml_tiles(NRW_LOD2, 1)),
     # Brno's Výška budov (data.brno.cz, CC BY): vyska_komp, metres (228 of 236 at náměstí Svobody).
     building_row("Brno", (49.1098, 49.2944), (16.4279, 16.7279), boundary=boundary("brno"), fetch=lambda r: footprints(arcgis(
         "https://services6.arcgis.com/fUWVlHWZNxUvTUh8/arcgis/rest/services/V%C3%BD%C5%A1ka_budov/FeatureServer/0", r,

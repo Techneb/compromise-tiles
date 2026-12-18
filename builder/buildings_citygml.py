@@ -46,6 +46,32 @@ def gipuzkoa_buildings(raw):
             if len(v) >= 6: out.append(building([vertex(v[i], v[i + 1]) for i in range(0, len(v) - 1, 2)], h))
     return out
 
+SAARLAND_NS = dict(GIPUZKOA_NS, **{"bu-core3d": "http://inspire.ec.europa.eu/schemas/bu-core3d/4.0"})
+
+def saarland_buildings(raw):
+    """INSPIRE BU 3D GML 3.2, lat lon: the LoD2 terrain intersection (a closed ring) as the outline, heightAboveGround
+    (measured) as the height. A building with no terrain intersection is left to OSM."""
+    out = []
+    for b in ET.fromstring(raw).iterfind("wfs:member/*", SAARLAND_NS):
+        h = number(b.findtext("bu-base:heightAboveGround/bu-base:HeightAboveGround/bu-base:value", namespaces=SAARLAND_NS))
+        for ring in b.iterfind(".//bu-core3d:terrainIntersection//gml:posList", SAARLAND_NS):
+            v = [float(x) for x in ring.text.split()]
+            if len(v) >= 6: out.append(building([vertex(v[i], v[i + 1]) for i in range(0, len(v) - 1, 2)], h))
+    return out
+
+def saarland(rect, cap=1000):
+    """LVGL Saarland's INSPIRE 3D buildings WFS (LoD2, dl-de/by-2-0; ~12 KB a building, the roofs ride along); a full
+    page is split in four."""
+    s, w, n, e = rect
+    q = urllib.parse.urlencode({"SERVICE": "WFS", "VERSION": "2.0.0", "REQUEST": "GetFeature", "TYPENAMES": "bu-core3d:Building",
+                                "COUNT": str(cap), "SRSNAME": "urn:ogc:def:crs:EPSG::4326",
+                                "BBOX": f"{s},{w},{n},{e},urn:ogc:def:crs:EPSG::4326"})
+    raw = get("https://geoportal.saarland.de/gdi-sl/inspirewfs_Gebaeude_3D_LoD2?" + q)
+    if raw.count(b"<wfs:member") >= cap:
+        ms, me = (s + n) / 2, (w + e) / 2
+        return [b for part in ((s, w, ms, me), (s, me, ms, e), (ms, w, n, me), (ms, me, n, e)) for b in saarland(part, cap)]
+    return saarland_buildings(raw)
+
 def gipuzkoa(rect, cap=2000):
     """Gipuzkoa Provincial Council's INSPIRE buildings WFS (~13 KB a building: addresses ride along); a full page is split in four."""
     s, w, n, e = rect
@@ -157,6 +183,26 @@ def sh_lod2_url(e, n):
     """The URL of the 1 km tile at (e, n) km, the index read once a run; None where the index lists none."""
     if not _sh_links: _sh_links.update(sh_lod2_links(get(SH_LOD2_INDEX, parse=json.loads)))
     return _sh_links.get((e, n))
+
+# LVermGeo Sachsen-Anhalt's 3D-Gebäudemodell LoD2 (dl-de/by-2-0; 2026-12-18): 2 km CityGML tiles in UTM 32N behind the
+# portal's map downloader, whose page holds the tiles' GeoJSON (each tile's item id); asking `prepare` for an item
+# answers a one-off zip's URL.
+ST_LOD2_PAGE = "https://www.lvermgeo.sachsen-anhalt.de/de/gdp-download-lod2.html"
+ST_LOD2_PREPARE = "https://www.lvermgeo.sachsen-anhalt.de/de/mod/4,1965,501/ajax/1/prepare/?items={}&format=zip"
+_st_ids, _st_urls = {}, {}
+
+def st_lod2_ids(page):
+    """{(easting km, northing km): the downloader's item id} from the page's tile GeoJSON (EPSG:4647, zone-prefixed)."""
+    tiles = json.loads(re.search(r"'mapdownloader_content',\s*'(\{.*?\})',", page, re.S).group(1))
+    return {(int(f["geometry"]["bbox"][0] - 32_000_000) // 1000, int(f["geometry"]["bbox"][1]) // 1000): f["properties"]["id"]
+            for f in tiles["features"]}
+
+def st_lod2_url(e, n):
+    """The zip URL of the 2 km tile at (e, n) km, prepared once a run; None where the downloader has no tile."""
+    if not _st_ids: _st_ids.update(st_lod2_ids(get(ST_LOD2_PAGE).decode()))
+    if (e, n) not in _st_ids: return None
+    if (e, n) not in _st_urls: _st_urls[e, n] = get(ST_LOD2_PREPARE.format(_st_ids[e, n])).decode().strip()
+    return _st_urls[e, n]
 
 def citygml_archive(url, name, km):
     """LoD2 CityGML tiles of `km` km in UTM 32N held in one archive (Bremen's: a zip holding a stored zip of
