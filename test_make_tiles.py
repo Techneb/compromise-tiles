@@ -23,6 +23,14 @@ all_cells = cells_in(*box)
 kept = clip(all_cells, holed)
 assert 0 < len(kept) < len(all_cells)
 assert all(c.lat < 0.01 for c in kept) and not any(c.lat < 0.004 and c.lon < 0.004 for c in kept)
+# clip scans a boundary once a row of cells, not once a cell: the same cells as contains() on each, on a real boundary.
+import json as _json
+from make_tiles import contains
+_paris = _json.load(open("boundaries/paris.geojson"))
+_paris = _paris.get("geometry", _paris)
+_cells = cells_in(48.81, 2.22, 48.91, 2.47)
+assert clip(_cells, _paris) == [c for c in _cells if contains(_paris, c.lat, c.lon)]
+assert clip(_cells, None) == []
 
 # Rooftop tags: the three that mean a roof, and the two that do not.
 assert rooftop({"location": "roof"}) and rooftop({"roof_terrace": "yes"}) and rooftop({"terrace": "roof"})

@@ -505,8 +505,10 @@ jobs:
             --content-type application/json --cache-control "public, max-age=300"
           aws s3 cp slim/summary.json "s3://${{ secrets.R2_BUCKET }}/summary.json" --only-show-errors --endpoint-url "$ENDPOINT" \
             --content-type application/json --cache-control "public, max-age=300"
-      # The store's numbers for the site's overview page: size and file count per layer (the bucket listed in
-      # parallel ranges, about 2,500 list requests) and this run's build durations per city. Never fails the feed.
+      # The store's numbers for the site's overview page: size and file count per layer (the whole bucket listed in
+      # parallel ranges: 13.4 M objects in about 16,000 requests, ~3 min on 2026-12-18) and this run's build durations per
+      # city. Never fails the feed. The feed job took 45-50 min until 2026-12-18: clip() tested every cell against the whole
+      # boundary, here and in coverage.py; it now cuts each boundary once a row (builder/cells.py crossings).
       - name: Stats
         continue-on-error: true
         timeout-minutes: 30

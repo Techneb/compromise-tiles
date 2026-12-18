@@ -44,6 +44,7 @@ With --cities it also writes summary.json there: one record per city of cities.j
 """
 import argparse, bisect, datetime, http.client, json, math, os, re, time, urllib.request
 from make_tiles import CITY_BUILDINGS, PERMIT_CITIES, Cell, cells_in, guessed_height, in_box
+from builder.cells import crossings
 from storage import COARSE, FINE, MAIN, areas, owners
 
 FLOOR = 20        # buildings a cell needs for the filter; terraces too where no venue tile gives a denominator
@@ -59,14 +60,6 @@ def floor_waived(survey, venues):
     floor there is open land, not missing data. Per cell. Not exempt where the source (None: a tile from before
     the flag) or the venue count (None: no venue tile counted the cell) is unknown."""
     return survey == 1 and venues is not None and venues < OPEN_LAND_VENUES
-
-
-def crossings(geometry, lat):
-    """The longitudes where a GeoJSON (Multi)Polygon's rings cross a latitude, sorted: builder.cells.contains' even-odd
-    test, done once for a row of cells instead of once a cell (a boundary of thousands of vertices, millions of cells)."""
-    polygons = [geometry["coordinates"]] if geometry["type"] == "Polygon" else geometry["coordinates"]
-    return sorted(a[0] + (lat - a[1]) * (b[0] - a[0]) / (b[1] - a[1])
-                  for p in polygons for ring in p for a, b in zip(ring, ring[1:] + ring[:1]) if (a[1] > lat) != (b[1] > lat))
 
 
 def city_height_cells(box, keys, survey):
