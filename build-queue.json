@@ -336,6 +336,26 @@
    "name": "mix-20",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Neuchâtel,Maribor"
+  },
+  {
+   "name": "mix-21",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Kołobrzeg,Kielce,Rzeszów,Pardubice,Zlín,Karlovy Vary,Pärnu,Split"
+  },
+  {
+   "name": "mix-22",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Gorzów Wielkopolski,Sopot,Gliwice,Žilina,Nitra,Novi Sad,Piraeus,Cluj-Napoca"
+  },
+  {
+   "name": "mix-23",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Košice,Prešov,Banja Luka,Mostar,Durrës,Shkodër,Timișoara,Brașov"
+  },
+  {
+   "name": "mix-24",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Rijeka,Dubrovnik,Kaunas,Valletta,Podgorica"
   }
  ],
  "held": [
