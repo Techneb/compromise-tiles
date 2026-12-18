@@ -1,8 +1,8 @@
-"""Building feeds in CityGML and its relatives (Hamburg, Gipuzkoa, Espoo, Estonia, PLATEAU, Hesse, swisstopo)."""
+"""Building feeds in CityGML and its relatives (Hamburg, Gipuzkoa, Espoo, Estonia, PLATEAU, Hesse, swisstopo, Luxembourg)."""
 import gzip, io, json, math, os, re, urllib.error, urllib.parse, urllib.request, xml.etree.ElementTree as ET, zipfile
-from builder.net import download, get, get_json, SourceError
+from builder.net import download, get, get_json, Ranged, RANGE_CHUNK, SourceError
 from builder.buildings_measured import kept
-from builder.projections import cs92_to_wgs84, GK25, lcc3301_to_wgs84, lv95_to_wgs84, tm_to_wgs84, utm_to_wgs84, wgs84_to_tm, wgs84_to_utm
+from builder.projections import cs92_to_wgs84, GK25, lcc3301_to_wgs84, luref_to_wgs84, lv95_to_wgs84, tm_to_wgs84, utm_to_wgs84, wgs84_to_tm, wgs84_to_utm
 from builder.shapes import building, from_floors, number, triangles_outline, vertex
 
 def hamburg(rect):
@@ -348,15 +348,31 @@ def swissbuildings3d(urls):
     """A fetch over swissBUILDINGS3D CityGML zips: each downloaded once a run (kept a month), streamed and parsed
     whole on first use; the buildings with a vertex in the box."""
     def fetch(rect):
-        s, w, n, e = rect
         out = []
         for url in urls:
             if url not in _citygml:
                 with zipfile.ZipFile(download(url, os.path.join("extracts", "citygml", "swisstopo"), max_days=30)) as z:
                     _citygml[url] = [b for m in z.namelist() if m.lower().endswith(".gml")
                                      for b in citygml_buildings(z.open(m), to_wgs84=lv95_to_wgs84)]
-            out += [b for b in _citygml[url] if any(s <= p["latitude"] <= n and w <= p["longitude"] <= e for p in b["outline"])]
+            out += with_vertex_in(_citygml[url], rect)
         return out
+    return fetch
+
+def with_vertex_in(buildings, rect):
+    s, w, n, e = rect
+    return [b for b in buildings if any(s <= p["latitude"] <= n and w <= p["longitude"] <= e for p in b["outline"])]
+
+# The Administration du Cadastre et de la Topographie's Bâtiments 3D 2023 (Luxembourg, 2026-12-18; CC0 on data.public.lu):
+# LoD2.2 CityGML 2.0 in LUREF (EPSG:2169), each posList north before east, one zip a commune holding its textures and one
+# GML file (Luxembourg City's zip 5.4 GB, its GML 221 MB of it compressed): the GML member alone is read by range, parsed
+# once a run. measuredHeight is metres, ground to roof.
+def act_buildings(url):
+    def fetch(rect):
+        if url not in _citygml:
+            with zipfile.ZipFile(io.BufferedReader(Ranged(url, {}), RANGE_CHUNK)) as z:
+                _citygml[url] = [b for m in z.namelist() if m.lower().endswith(".gml")
+                                 for b in citygml_buildings(z.open(m), to_wgs84=lambda north, east: luref_to_wgs84(east, north))]
+        return with_vertex_in(_citygml[url], rect)
     return fetch
 
 # MLIT's Project PLATEAU (3D都市モデル): CityGML 2.0 per city, one building file per 1 km mesh, listed by the

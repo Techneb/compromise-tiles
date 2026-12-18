@@ -134,11 +134,19 @@ def to_tm(tm, lat, lon):
 # (transformation 1954, TM75 to WGS 84 (2), ~1 m, the one PROJ picks), reversed by its negation: Belfast's 2006 lidar.
 MODIFIED_AIRY = (6_377_340.189, 1 / 299.3249646)
 IRISH_GRID = tm_constants(*MODIFIED_AIRY, -8, 1.000035, 53.5, 200_000, 250_000)
+LUREF = tm_constants(*INTERNATIONAL_1924, 6 + 10 / 60, 1.0, 49 + 50 / 60, 80_000, 100_000)
 TM75_TO_WGS84 = (482.5, -130.6, 564.6, -1.042, -0.214, -0.631, 8.15)
 
 def irish_grid(lat, lon):
     """WGS84 → Irish Grid (east, north) metres."""
     return to_tm(IRISH_GRID, *helmert(lat, lon, WGS84_ELLIPSOID, MODIFIED_AIRY, tuple(-v for v in TM75_TO_WGS84)))
+
+# LUREF / Luxembourg TM (EPSG:2169) on the International 1924 ellipsoid, and EPSG's LUREF to WGS 84 (3) shift (~1 m, the
+# Helmert one PROJ lists), its coordinate-frame rotations negated to helmert()'s position vector convention.
+LUREF_TO_WGS84 = (-189.6806, 18.3463, -42.7695, -0.33746, -3.09264, 2.53861, 0.4598)
+
+def luref_to_wgs84(easting, northing):
+    return helmert(*from_tm(LUREF, easting, northing), INTERNATIONAL_1924, WGS84_ELLIPSOID, LUREF_TO_WGS84)
 
 def from_tm(tm, east, north):
     """The projection's (east, north) metres to WGS84 (latitude, longitude)."""

@@ -314,7 +314,8 @@ none, this says so rather than guessing.
 - Vancouver: City of Vancouver, Building footprints 2009. Contains
   information licensed under the Open Government Licence – Vancouver.
 - Zurich: Stadt Zürich, Blockmodell, CC0.
-- Basel, Bern, Lucerne, Lugano, Winterthur, St. Gallen: Federal Office of Topography swisstopo, swissBUILDINGS3D
+- Basel, Bern, Lucerne, Lugano, Winterthur, St. Gallen, Zug, Biel/Bienne, Fribourg, Neuchâtel: Federal Office of
+  Topography swisstopo, swissBUILDINGS3D
   3.0 Beta (terms of use for free geodata and geoservices, OGD).
 - Lausanne: Bundesamt für Statistik (BFS), Eidg. Gebäude- und Wohnungsregister (free use, source must be
   stated), with © OpenStreetMap contributors, ODbL.
@@ -569,6 +570,11 @@ none, this says so rather than guessing.
   Altofonte, Isola delle Femmine, Torretta: Regione Siciliana - SITR, Carta Tecnica 1:2000
   DBTRS (CC BY 4.0, the geoportal's terms).
 - Zagreb: Grad Zagreb, ZG3D 2022 3D model Grada Zagreba (Otvorena dozvola).
+- Ljubljana, Maribor: Geodetska uprava Republike Slovenije, Ciklično lasersko skeniranje Slovenije
+  2023–2025, nDMP (CC BY 4.0); heights on OpenStreetMap's footprints.
+- Liège, Namur: Service public de Wallonie (SPW), Bâtiments 3D 2013-2014 (CC BY 4.0); heights on
+  OpenStreetMap's footprints.
+- Luxembourg, Esch-sur-Alzette: Administration du Cadastre et de la Topographie, Bâtiments 3D 2023 (CC0).
 - Belgrade: Beoland, Beograd 3D (licence not stated by the publisher).
 - San José: Municipalidad de San José, SIG_SER_3D_Edificaciones ("Definidos
   por la Municipalidad de San José").
@@ -645,6 +651,9 @@ none, this says so rather than guessing.
   (Licence Ouverte 2.0) when the geo API does not answer.
 
 **City boundaries (`boundaries/`)**
+- Liège, Namur: SPF Finances - AGDP, Limites administratives wallonnes (through the SPW), CC BY 4.0.
+- Luxembourg, Esch-sur-Alzette: Administration du Cadastre et de la Topographie, Limites administratives, CC0.
+- Ljubljana, Maribor: Geodetska uprava Republike Slovenije, Register prostorskih enot, občine (CC BY 4.0).
 - Poitiers, Dunkerque, Quimper, Saint-Nazaire, Chambéry, Vannes, Valenciennes, Saint-Denis (La Réunion), Saint-Pierre (La Réunion): Etalab geo API (IGN Admin Express), Licence Ouverte 2.0.
 - 's-Hertogenbosch, Amersfoort, Leeuwarden, Alkmaar, Zwolle, Enschede, Dordrecht: CBS, Wijken en buurten 2025 (gemeenten, through PDOK), CC BY 4.0.
 - Leuven, Mechelen, Ostend, Hasselt, Kortrijk: Digitaal Vlaanderen, Voorlopig referentiebestand gemeentegrenzen (VRBG),
@@ -660,8 +669,8 @@ none, this says so rather than guessing.
   statistici al 1° gennaio 2025, CC BY 4.0.
 - Granada: Instituto de Estadística y Cartografía de Andalucía, Datos Espaciales de
   Referencia de Andalucía (DERA), términos municipales, CC BY 4.0.
-- Bern, Lausanne, Lucerne, Lugano, Winterthur, St. Gallen: Federal Office of Topography swisstopo,
-  swissBOUNDARIES3D (terms of use for free geodata and geoservices, OGD).
+- Bern, Lausanne, Lucerne, Lugano, Winterthur, St. Gallen, Zug, Biel/Bienne, Fribourg, Neuchâtel: Federal Office of
+  Topography swisstopo, swissBOUNDARIES3D (terms of use for free geodata and geoservices, OGD).
 - Yokohama, Kawasaki, Saitama, Nagoya, Kyoto, Kobe, Hiroshima, Fukuoka, Kitakyushu,
   Sendai, Sapporo, Chiba, Sagamihara, Shizuoka, Hamamatsu, Niigata, Kanazawa, Okayama,
   Matsuyama, Utsunomiya, Naha: 出典：政府統計の総合窓口(e-Stat)（https://www.e-stat.go.jp/）, 2020

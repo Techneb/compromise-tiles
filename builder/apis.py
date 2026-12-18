@@ -14,13 +14,13 @@ def wfs(url, params, rect, cap=5000, depth=0):
     return [f for part in ((s, w, ms, me), (s, me, ms, e), (ms, w, n, me), (ms, me, n, e))
             for f in wfs(url, params, part, cap, depth + 1)]
 
-def ogc_features(url, rect, limit=1000):
+def ogc_features(url, rect, limit=1000, start="offset"):
     """An OGC API Features collection's items over a box (WGS84, longitude first), paged by offset: Turku's "next" link
-    drops the bbox."""
+    drops the bbox. `start`: the server's name for the offset (GeoServer's is startIndex, and it ignores "offset")."""
     s, w, n, e = rect
     out = []
     while True:
-        q = urllib.parse.urlencode({"f": "json", "bbox": f"{w},{s},{e},{n}", "limit": str(limit), "offset": str(len(out))})
+        q = urllib.parse.urlencode({"f": "json", "bbox": f"{w},{s},{e},{n}", "limit": str(limit), start: str(len(out))})
         page = get_json(f"{url}/items?{q}").get("features") or []
         out += page
         if len(page) < limit: return out

@@ -1,7 +1,7 @@
 """Building heights measured from elevation: lidar and other heights grids (London, Washington DC, Naples, Florence, Belfast, Kobe,
 Flanders, Prague; COGs read by range for Wales, Austria and New Zealand), USGS ground, Seattle, Virginia Beach, Yarra's
 meshes."""
-import array, csv, functools, io, json, math, os, struct, zipfile, zlib
+import array, csv, functools, io, json, math, os, struct, sys, zipfile, zlib
 from builder.cells import contains, padded
 from builder.net import download, get, get_json, get_range, log, Ranged, SourceError, with_intermediate
 from builder.projections import bng, irish_grid, laea_europe, lcc, lv95_to_wgs84, nztm, tm_constants, to_tm, wgs84_to_krovak, wgs84_to_lambert72, wgs84_to_tm, wgs84_to_utm
@@ -323,6 +323,58 @@ def bolzano_height(outline):
     return raster_height(outline, lambda lat, lon: wgs84_to_utm(lat, lon, 32), BOLZANO_CHUNK, chunk)
 
 bolzano = on_osm(bolzano_height)
+
+# Slovenia (2026-12-18; Ljubljana, Maribor): GURS's Ciklično lasersko skeniranje Slovenije (CLSS, lidar 2023–2025), its
+# nDMP (the surface's height above the terrain), one GeoTIFF a 1 km sheet on D96/TM (EPSG:3794), named by its south-west
+# corner in km: 0.5 m, uncompressed strips of int16 whole metres (-32767 for none; Ljubljana's block) or of float32
+# metres (Maribor's). The files lie on the CLSS viewer's
+# store (assets.flycom.si) in each survey block's folder: a row names its block, and the sheets lying in another. The
+# store answers 429 to quick requests: two seconds between them. GURS's data are CC BY 4.0. The grid counts half
+# metres, as Scotland's.
+CLSS_NDMP = "https://assets.flycom.si/clss/raw/{}/zls/ndmp/nDMP_{}_{}.tif"
+CLSS_SHEET = 2000    # half metres a sheet's side
+CLSS_NONE = -32767
+_clss = {}
+
+def d96(lat, lon): return wgs84_to_tm(lat, lon, 15, 0.9999, 500_000, -5_000_000)
+
+CLSS_TYPES = {(16, 2): "h", (32, 3): "f"}   # (bits, sample format) → the values' array type
+
+def clss_layout(tags):
+    """The tags, checked as a CLSS sheet: one band of int16 or float32, uncompressed, 2000 px a side at 0.5 m."""
+    if ((tags.get(258, (0,))[0], tags.get(339, (1,))[0]) not in CLSS_TYPES or (tags.get(259, (1,))[0], tags.get(277, (1,))[0],
+            tags[256][0], tags[257][0], tags.get(33550, ())[:2]) != (1, 1, CLSS_SHEET, CLSS_SHEET, (0.5, 0.5))):
+        raise SourceError("not a CLSS nDMP sheet (int16 or float32, uncompressed, 2000 px at 0.5 m)")
+    return tags
+
+def clss_metres(raw, e0, n0):
+    """A sheet's heights, row 0 north, metres (None where none), its corner checked against (e0, n0) in half metres: the
+    tie point is its first pixel's centre."""
+    order, tags = tiff_tags(raw, check=clss_layout)
+    if (round(tags[33922][3] * 2 - 0.5), round(tags[33922][4] * 2 + 0.5)) != (e0, n0 + CLSS_SHEET):
+        raise SourceError(f"CLSS nDMP: sheet {e0 // 2000}_{n0 // 2000} lies at {tags[33922][3:5]}")
+    values = array.array(CLSS_TYPES[(tags[258][0], tags[339][0])], b"".join(raw[start:start + size] for start, size in zip(tags[273], tags[279])))
+    if order != ("<" if sys.byteorder == "little" else ">"): values.byteswap()
+    if len(values) != CLSS_SHEET * CLSS_SHEET: raise SourceError("CLSS nDMP: a sheet cut short")
+    return [None if v == CLSS_NONE else float(v) for v in values]
+
+def clss(block, elsewhere=None):
+    """A combine row's fetch on CLSS's nDMP: each sheet in `block`'s folder, or in the folder `elsewhere` gives it
+    ({folder: "478_97 479_101 …"}). A sheet the store lacks gives no heights."""
+    folder = {sheet: b for b, sheets in (elsewhere or {}).items() for sheet in sheets.split()}
+    def chunk(e0, n0):
+        def read():
+            sheet = f"{e0 // 2000}_{n0 // 2000}"
+            try: raw = get(CLSS_NDMP.format(folder.get(sheet, block), *sheet.split("_")), gap=2)
+            except SourceError as e:
+                if "HTTP 404" not in str(e): raise
+                return array.array("h", [VOID]) * (CLSS_SHEET * CLSS_SHEET)
+            return decimetres(clss_metres(raw, e0, n0))
+        return kept(_clss, (e0, n0), read, LIDAR_KEPT)
+    def height(outline): return raster_height(outline, lambda lat, lon: tuple(2 * v for v in d96(lat, lon)), CLSS_SHEET, chunk)
+    fetch = on_osm(height)
+    fetch.source = ("clss", block)
+    return fetch
 
 # The Scottish Remote Sensing Portal's LiDAR for Scotland Phase V (2020–21, Open Government Licence v3): a DSM and a
 # DTM, 0.5 m, in 5 km GeoTIFFs on British National Grid (an OS 10 km square and its quarter, NT27SE), LZW in 256 px

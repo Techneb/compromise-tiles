@@ -320,6 +320,54 @@
     "boundary": "boundaries/st-gallen.geojson"
   },
   {
+    "city": "Zug",
+    "streets": true,
+    "district": "Zug (whole municipality)",
+    "box": [
+      47.081,
+      8.4738,
+      47.1899,
+      8.5776
+    ],
+    "boundary": "boundaries/zug.geojson"
+  },
+  {
+    "city": "Biel/Bienne",
+    "streets": true,
+    "district": "Biel/Bienne (whole municipality)",
+    "box": [
+      47.1221,
+      7.2011,
+      47.1771,
+      7.3128
+    ],
+    "boundary": "boundaries/biel.geojson"
+  },
+  {
+    "city": "Fribourg",
+    "streets": true,
+    "district": "Fribourg (whole municipality)",
+    "box": [
+      46.7848,
+      7.1356,
+      46.8216,
+      7.184
+    ],
+    "boundary": "boundaries/fribourg.geojson"
+  },
+  {
+    "city": "Neuch\u00e2tel",
+    "streets": true,
+    "district": "Neuch\u00e2tel (whole municipality)",
+    "box": [
+      46.9778,
+      6.8451,
+      47.0639,
+      6.9918
+    ],
+    "boundary": "boundaries/neuchatel.geojson"
+  },
+  {
     "city": "Berlin",
     "streets": true,
     "overture": true,
@@ -4980,6 +5028,54 @@
     "boundary": "boundaries/kortrijk.geojson"
   },
   {
+    "city": "Li\u00e8ge",
+    "streets": true,
+    "district": "Li\u00e8ge (whole municipality)",
+    "box": [
+      50.561,
+      5.5232,
+      50.6882,
+      5.6753
+    ],
+    "boundary": "boundaries/liege.geojson"
+  },
+  {
+    "city": "Namur",
+    "streets": true,
+    "district": "Namur (whole municipality)",
+    "box": [
+      50.3873,
+      4.7229,
+      50.5312,
+      4.9844
+    ],
+    "boundary": "boundaries/namur.geojson"
+  },
+  {
+    "city": "Luxembourg",
+    "streets": true,
+    "district": "Luxembourg (whole municipality)",
+    "box": [
+      49.5609,
+      6.0692,
+      49.6549,
+      6.2037
+    ],
+    "boundary": "boundaries/luxembourg.geojson"
+  },
+  {
+    "city": "Esch-sur-Alzette",
+    "streets": true,
+    "district": "Esch-sur-Alzette (whole municipality)",
+    "box": [
+      49.4609,
+      5.9432,
+      49.5187,
+      6.0052
+    ],
+    "boundary": "boundaries/esch-sur-alzette.geojson"
+  },
+  {
     "city": "Bordeaux",
     "streets": true,
     "overture": true,
@@ -5512,6 +5608,30 @@
       45.843,
       16.0428
     ]
+  },
+  {
+    "city": "Ljubljana",
+    "streets": true,
+    "district": "Ljubljana (whole municipality)",
+    "box": [
+      45.9739,
+      14.4086,
+      46.146,
+      14.7553
+    ],
+    "boundary": "boundaries/ljubljana.geojson"
+  },
+  {
+    "city": "Maribor",
+    "streets": true,
+    "district": "Maribor (whole municipality)",
+    "box": [
+      46.4994,
+      15.517,
+      46.6343,
+      15.7722
+    ],
+    "boundary": "boundaries/maribor.geojson"
   },
   {
     "city": "Belgrade",
