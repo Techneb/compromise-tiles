@@ -1,5 +1,5 @@
 """The ~200 m, ~2 km and ~4 km cell grids, boxes, point tests and the boundaries/ files."""
-import json, math, os
+import bisect, json, math, os
 from builder import ROOT
 
 def boundary(slug):
@@ -80,6 +80,19 @@ def area(entry, half_km):
     dlat, dlon = half_km / 111.32, half_km / (111.32 * math.cos(math.radians(lat)))
     return lat - dlat, lon - dlon, lat + dlat, lon + dlon
 
+def crossings(geometry, lat):
+    """The longitudes where a GeoJSON (Multi)Polygon's rings cross a latitude, sorted: contains' even-odd test, done once
+    for a row of cells instead of once a cell (a boundary of thousands of vertices, millions of cells)."""
+    polygons = [geometry["coordinates"]] if geometry["type"] == "Polygon" else geometry["coordinates"]
+    return sorted(a[0] + (lat - a[1]) * (b[0] - a[0]) / (b[1] - a[1])
+                  for p in polygons for ring in p for a, b in zip(ring, ring[1:] + ring[:1]) if (a[1] > lat) != (b[1] > lat))
+
 def clip(cells, boundary):
-    """The cells whose centre falls inside a GeoJSON (Multi)Polygon."""
-    return [c for c in cells if contains(boundary, c.lat, c.lon)]
+    """The cells whose centre falls inside a GeoJSON (Multi)Polygon: contains(), its crossings counted once a row."""
+    if not boundary: return []
+    rows = {}
+    def inside(c):
+        xs = rows.get(c.lat)
+        if xs is None: xs = rows[c.lat] = crossings(boundary, c.lat)
+        return (len(xs) - bisect.bisect_right(xs, c.lon)) % 2 == 1
+    return [c for c in cells if inside(c)]
