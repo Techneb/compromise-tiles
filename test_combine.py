@@ -603,7 +603,7 @@ assert manifest_files(manifest) == [("https://storage.googleapis.com/open-buildi
                                      954864, 4313936, 25000, 25000)]
 # The rows: every city Google's raster covers and Overture gives nothing to, each on its own row, credited apart.
 gob_cities = [b["city"] for b in mt.CITY_BUILDINGS if b["credit"] == "GoogleOpenBuildings"]
-assert len(gob_cities) == 31, gob_cities   # Guadalajara and San Pedro Tlaquepaque since 2026-12-10; four on Overture's footprints too since 2026-12-15
+assert len(gob_cities) == 43, gob_cities   # Guadalajara and San Pedro Tlaquepaque since 2026-12-10; four on Overture's footprints too since 2026-12-15; twelve Latin American cities since 2026-12-18
 for city, lat, lon in (("Mexico City", 19.4199, -99.1600), ("Manila", 14.5995, 120.9842), ("Lima", -12.1060, -77.0306),
                        ("Kinshasa", -4.3449, 15.3043), ("Mumbai", 19.0559, 72.8331), ("Santo Domingo", 18.4752, -69.8834)):
     assert at(lat, lon) == city, (city, at(lat, lon))
@@ -650,7 +650,10 @@ for city, lat, lon in zip(mexican, (19.4007, 20.6419, 20.5930, 19.5096, 20.6390)
     assert at(lat, lon) == city, (city, at(lat, lon))
     row = next(b for b in mt.CITY_BUILDINGS if b["city"] == city)
     assert row["footprints"] is mt.osm_and_overture and row["credit"] == "GoogleOpenBuildings" and city in mt.COMBINE
-assert all(b["footprints"] is None for b in mt.CITY_BUILDINGS if b["city"] not in mexican)
+# The Latin American cities where OSM draws few footprints (2026-12-18), on the same rows.
+latam = ("Valparaíso", "Viña del Mar", "Montevideo", "Rosario", "Medellín", "Cali", "Curitiba", "Belo Horizonte")
+assert all(next(b for b in mt.CITY_BUILDINGS if b["city"] == city)["footprints"] is mt.osm_and_overture for city in latam)
+assert all(b["footprints"] is None for b in mt.CITY_BUILDINGS if b["city"] not in mexican + latam)
 print("ok")
 
 # A Socrata reply with no features list raises: Oakland's floors read 0 on every CI block (2026-12-16).

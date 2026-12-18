@@ -1065,5 +1065,20 @@
 {"city": "Taichung", "country": "Taiwan", "lat": 24.1617, "lon": 120.6469},
 {"city": "Kaohsiung", "country": "Taiwan", "lat": 22.6203, "lon": 120.3121},
 {"city": "Tainan", "country": "Taiwan", "lat": 22.9921, "lon": 120.185},
-{"city": "New Taipei", "country": "Taiwan", "lat": 25.0124, "lon": 121.4651}
+{"city": "New Taipei", "country": "Taiwan", "lat": 25.0124, "lon": 121.4651},
+{"city": "Santiago", "country": "Chile", "lat": -33.4378, "lon": -70.6505},
+{"city": "Valparaíso", "country": "Chile", "lat": -33.0393, "lon": -71.6276},
+{"city": "Viña del Mar", "country": "Chile", "lat": -33.0245, "lon": -71.5518},
+{"city": "Montevideo", "country": "Uruguay", "lat": -34.9056, "lon": -56.1855},
+{"city": "Córdoba (Argentina)", "country": "Argentina", "lat": -31.4166, "lon": -64.1834},
+{"city": "Rosario", "country": "Argentina", "lat": -32.9475, "lon": -60.6302},
+{"city": "Mendoza", "country": "Argentina", "lat": -32.8895, "lon": -68.8458},
+{"city": "Medellín", "country": "Colombia", "lat": 6.2442, "lon": -75.5737},
+{"city": "Cali", "country": "Colombia", "lat": 3.4526, "lon": -76.5338},
+{"city": "Quito", "country": "Ecuador", "lat": -0.2201, "lon": -78.5121},
+{"city": "Curitiba", "country": "Brazil", "lat": -25.4166, "lon": -49.2687},
+{"city": "Porto Alegre", "country": "Brazil", "lat": -30.0277, "lon": -51.2287},
+{"city": "Florianópolis", "country": "Brazil", "lat": -27.5966, "lon": -48.5491},
+{"city": "Belo Horizonte", "country": "Brazil", "lat": -19.9227, "lon": -43.9378},
+{"city": "Brasília", "country": "Brazil", "lat": -15.7836, "lon": -47.9124}
 ]

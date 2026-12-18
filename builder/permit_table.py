@@ -346,4 +346,11 @@ PERMIT_CITIES = [
     row("Victoria", "", "maps.victoria.ca/server/rest/services", "OpenData/OpenData_City/MapServer/31", "", [],
         (48.4029, 48.4505), (-123.3944, -123.3223), shape="arcgis", boundary=boundary("victoria-bc"),
         filter="PatioAreaType IN ('Patio Licence', 'BBV Licence', 'Parklet')"),
+    # Providencia (2026-12-18), a commune of Santiago's tiled area: the Municipalidad's terraces on public ground (its
+    # SECPLA's ArcGIS Online layer TERRAZAS EN BNUP, dated 23 April 2026 in its name; no licence stated by the publisher,
+    # credited under the stricter reading), 553 points, all "BNUP MESAS SEMESTRAL". The name field is the permit holder's
+    # company name, not the venue's, so no name: the door rule. The box is the commune's.
+    row("Providencia", "", "services5.arcgis.com/HBydSh3UXvRchl5X/arcgis/rest/services",
+        "TERRAZAS_EN_BNUP_23042026_WFL1/FeatureServer/0", "", [], (-33.4499, -33.4091), (-70.6363, -70.5822), shape="arcgis",
+        oid="FID", boundary=boundary("providencia")),
 ]

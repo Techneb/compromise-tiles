@@ -12157,5 +12157,200 @@
       121.7301
     ],
     "boundary": "boundaries/new-taipei.geojson"
+  },
+  {
+    "city": "Santiago",
+    "streets": true,
+    "overture": true,
+    "district": "Santiago (whole communes of Santiago, Providencia, Las Condes and \u00d1u\u00f1oa)",
+    "box": [
+      -33.4867,
+      -70.6919,
+      -33.3642,
+      -70.4281
+    ],
+    "boundary": "boundaries/santiago-cl.geojson"
+  },
+  {
+    "city": "Valpara\u00edso",
+    "streets": true,
+    "overture": true,
+    "district": "Valpara\u00edso (whole built-up area)",
+    "box": [
+      -33.0811,
+      -71.6583,
+      -33.0185,
+      -71.5571
+    ],
+    "boundary": "boundaries/valparaiso.geojson"
+  },
+  {
+    "city": "Vi\u00f1a del Mar",
+    "streets": true,
+    "overture": true,
+    "district": "Vi\u00f1a del Mar (whole built-up area)",
+    "box": [
+      -33.0669,
+      -71.5868,
+      -32.9459,
+      -71.4737
+    ],
+    "boundary": "boundaries/vina-del-mar.geojson"
+  },
+  {
+    "city": "Montevideo",
+    "streets": true,
+    "overture": true,
+    "district": "Montevideo (whole department)",
+    "box": [
+      -34.9381,
+      -56.4316,
+      -34.7018,
+      -56.0164
+    ],
+    "boundary": "boundaries/montevideo.geojson"
+  },
+  {
+    "city": "C\u00f3rdoba (Argentina)",
+    "streets": true,
+    "overture": true,
+    "district": "C\u00f3rdoba (Argentina) (whole municipality)",
+    "box": [
+      -31.5251,
+      -64.3102,
+      -31.3073,
+      -64.056
+    ],
+    "boundary": "boundaries/cordoba-ar.geojson"
+  },
+  {
+    "city": "Rosario",
+    "streets": true,
+    "overture": true,
+    "district": "Rosario (whole municipality)",
+    "box": [
+      -33.039,
+      -60.7969,
+      -32.8699,
+      -60.6071
+    ],
+    "boundary": "boundaries/rosario.geojson"
+  },
+  {
+    "city": "Mendoza",
+    "streets": true,
+    "overture": true,
+    "district": "Mendoza (whole municipality)",
+    "box": [
+      -32.9046,
+      -68.9583,
+      -32.8621,
+      -68.8173
+    ],
+    "boundary": "boundaries/mendoza.geojson"
+  },
+  {
+    "city": "Medell\u00edn",
+    "streets": true,
+    "overture": true,
+    "district": "Medell\u00edn (whole urban area, the 16 comunas)",
+    "box": [
+      6.1757,
+      -75.6325,
+      6.3129,
+      -75.5247
+    ],
+    "boundary": "boundaries/medellin.geojson"
+  },
+  {
+    "city": "Cali",
+    "streets": true,
+    "overture": true,
+    "district": "Cali (whole urban perimeter)",
+    "box": [
+      3.3318,
+      -76.5908,
+      3.5059,
+      -76.4612
+    ],
+    "boundary": "boundaries/cali.geojson"
+  },
+  {
+    "city": "Quito",
+    "streets": true,
+    "overture": true,
+    "district": "Quito (whole urban parishes)",
+    "box": [
+      -0.3663,
+      -78.6193,
+      -0.0493,
+      -78.4411
+    ],
+    "boundary": "boundaries/quito.geojson"
+  },
+  {
+    "city": "Curitiba",
+    "streets": true,
+    "overture": true,
+    "district": "Curitiba (whole municipality)",
+    "box": [
+      -25.6454,
+      -49.3893,
+      -25.3451,
+      -49.1852
+    ],
+    "boundary": "boundaries/curitiba.geojson"
+  },
+  {
+    "city": "Porto Alegre",
+    "streets": true,
+    "overture": true,
+    "district": "Porto Alegre (whole municipality)",
+    "box": [
+      -30.2692,
+      -51.3032,
+      -29.9323,
+      -51.0119
+    ],
+    "boundary": "boundaries/porto-alegre.geojson"
+  },
+  {
+    "city": "Florian\u00f3polis",
+    "streets": true,
+    "overture": true,
+    "district": "Florian\u00f3polis (whole municipality)",
+    "box": [
+      -27.848,
+      -48.6135,
+      -27.2684,
+      -48.3279
+    ],
+    "boundary": "boundaries/florianopolis.geojson"
+  },
+  {
+    "city": "Belo Horizonte",
+    "streets": true,
+    "overture": true,
+    "district": "Belo Horizonte (whole municipality)",
+    "box": [
+      -20.0597,
+      -44.0633,
+      -19.7765,
+      -43.8572
+    ],
+    "boundary": "boundaries/belo-horizonte.geojson"
+  },
+  {
+    "city": "Bras\u00edlia",
+    "streets": true,
+    "overture": true,
+    "district": "Bras\u00edlia (whole built-up area of the Plano Piloto, Sudoeste and Cruzeiro)",
+    "box": [
+      -15.851,
+      -47.9533,
+      -15.6879,
+      -47.8185
+    ],
+    "boundary": "boundaries/brasilia.geojson"
   }
 ]
