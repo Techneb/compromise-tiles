@@ -222,17 +222,22 @@
   {
    "name": "mix-8",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Gelsenkirchen,Oberhausen,Braunschweig,Halle (Saale),Kassel"
+   "only": "Gelsenkirchen,Oberhausen,Braunschweig,Halle (Saale),Kassel,Bergamo,Brescia,Pisa"
   },
   {
    "name": "mix-9",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Mönchengladbach,Göttingen,Magdeburg,Darmstadt,Ulm"
+   "only": "Mönchengladbach,Göttingen,Magdeburg,Darmstadt,Ulm,Parma,Modena,Livorno"
   },
   {
    "name": "mix-10",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Krefeld,Chemnitz,Potsdam,Saarbrücken,Konstanz"
+   "only": "Krefeld,Chemnitz,Potsdam,Saarbrücken,Konstanz,Prato,Trento,Reggio Emilia"
+  },
+  {
+   "name": "mix-11",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Bolzano,Cagliari"
   }
  ],
  "held": [
