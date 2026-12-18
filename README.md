@@ -233,6 +233,11 @@ none, this says so rather than guessing.
 - Asheville: City of Asheville, Accela Permits (Outdoor Dining), Open Data
   Commons Public Domain Dedication and License (PDDL).
 - Victoria: City of Victoria, Patio Area, City of Victoria Open Data Licence.
+- Buffalo: City of Buffalo, Business Licenses (Sidewalk Cafe), Public Domain
+  U.S. Government.
+- St. Louis: City of St. Louis, Excise Division, Excise Establishments (Sidewalk
+  Cafe Liquor and Summer Garden permits; licence not stated by the publisher);
+  placed once with the US Census Bureau's geocoder (public domain).
 - Providencia (Santiago): Municipalidad de Providencia, Terrazas en BNUP (licence not stated by
   the publisher).
 
@@ -328,7 +333,7 @@ none, this says so rather than guessing.
 - Gold Coast, Logan City, Brisbane, Cairns: © State of Queensland (Department of Natural
   Resources and Mines, Manufacturing, and Regional and Rural Development),
   Building outlines [generated], CC BY 4.0.
-- Vaughan, Toronto, Montréal, Markham, Hamilton, London (Ontario), Winnipeg, Québec, Halifax, Ottawa, Burnaby, Laval, Victoria, Kitchener: Natural Resources Canada, Automatically
+- Vaughan, Toronto, Montréal, Markham, Hamilton, London (Ontario), Winnipeg, Québec, Halifax, Ottawa, Burnaby, Laval, Victoria, Kitchener, Regina, Saskatoon, Surrey, Kelowna: Natural Resources Canada, Automatically
   Extracted Buildings. Contains information licensed under the Open
   Government Licence – Canada.
 - Bogotá: Unidad Administrativa Especial de Catastro Distrital – UAECD
@@ -364,6 +369,9 @@ none, this says so rather than guessing.
 - Asheville, St. Petersburg, Charleston, Des Moines: U.S. Geological Survey, 3D
   Elevation Program, lidar point clouds (public domain); heights on
   OpenStreetMap's footprints.
+- Salt Lake City, St. Louis, Buffalo, New Haven, Rochester (New York),
+  El Paso: U.S. Geological Survey, 3D Elevation Program, lidar
+  point clouds (public domain); heights on OpenStreetMap's footprints.
 - Las Vegas, Honolulu: U.S. Geological Survey, 3D Elevation Program,
   lidar point clouds (public domain); heights on OpenStreetMap's footprints.
 - Oakland: U.S. Geological Survey, 3D Elevation Program, lidar point clouds
@@ -525,7 +533,7 @@ none, this says so rather than guessing.
 - Houston, Orlando, San Antonio, Dallas, Jacksonville, Fort Worth, Charlotte,
   Indianapolis, Oklahoma City, Atlanta, Raleigh, Kansas City, Miami, Tampa,
   Tulsa, Cleveland, New Orleans, Aurora, Colorado Springs, Decatur, Miami Beach,
-  Coral Gables, Boise: Oak Ridge National
+  Coral Gables, Boise, Santa Fe: Oak Ridge National
   Laboratory (ORNL) and FEMA Geospatial Response
   Office, USA Structures (CC BY 4.0), combined with OpenStreetMap's footprints.
 - San Salvador: Ministerio de Turismo (MITUR), Altura de las edificaciones, made by
@@ -899,11 +907,15 @@ none, this says so rather than guessing.
   city): U.S. Census Bureau,
   TIGER/Line places through TIGERweb, lakes, bays and sea of 1 km² or more left
   out with TIGER's areal hydrography (public domain).
+- Salt Lake City, St. Louis, Buffalo, New Haven, Rochester (New York),
+  El Paso, Santa Fe (each the whole city): U.S. Census Bureau,
+  TIGER/Line places through TIGERweb, lakes, bays and sea of 1 km² or more left
+  out with TIGER's areal hydrography (public domain).
 - Nicosia, Limassol, Larnaca, Paphos (each the whole municipality; Nicosia's south of the
   buffer zone): Department of Lands and Surveys (Cyprus), Administrative Boundaries of
   Municipalities and Communities (August 2024), CC BY 4.0; the buffer zone and the areas
   north of it, and the coastline: © OpenStreetMap contributors, ODbL.
-- Laval, Longueuil, Burnaby, Victoria, Kitchener: Statistics Canada, 2026 Census cartographic
+- Laval, Longueuil, Burnaby, Victoria, Kitchener, Regina, Saskatoon, Surrey, Kelowna: Statistics Canada, 2026 Census cartographic
   boundary files, census subdivisions, Open Government Licence – Canada.
 - Ho Chi Minh City, Karachi, Mexico City, Dubai, Tijuana, Zapopan, Mérida,
   Cancún, San Luis Potosí, Mazatlán, Tegucigalpa, San Pedro Sula, Gold Coast,

@@ -346,6 +346,17 @@ PERMIT_CITIES = [
     row("Victoria", "", "maps.victoria.ca/server/rest/services", "OpenData/OpenData_City/MapServer/31", "", [],
         (48.4029, 48.4505), (-123.3944, -123.3223), shape="arcgis", boundary=boundary("victoria-bc"),
         filter="PatioAreaType IN ('Patio Licence', 'BBV Licence', 'Parklet')"),
+    # Buffalo (2026-12-18): the City's business licences (Socrata qcyy-feh8, "Public Domain U.S. Government"), the Sidewalk
+    # Cafe licences not yet expired (138 on 2026-12-18; every row reads Active, the expired ones too, so the date is the
+    # filter), named by businessname, at the licensed premises. Only those two columns are asked. The box is the city's.
+    row("Buffalo", "", "data.buffalony.gov", "qcyy-feh8", "businessname", [], (42.826, 42.9665), (-78.9125, -78.7951),
+        shape="socrata", point="location", filter="descript = 'Sidewalk Cafe' AND expdttm >= '{today}'",
+        boundary=boundary("buffalo-ny")),
+    # St. Louis (2026-12-18): the City's Excise Division licences (stlouis-mo.gov open data, licence not stated by the
+    # publisher), the active Sidewalk Cafe Liquor and Summer Garden permits not yet expired, addresses only: placed once
+    # with the US Census Bureau's geocoder (permits/geocode_st_louis.py), 404 named points on 2026-12-18. The box is the city's.
+    row("St. Louis", "", "raw.githubusercontent.com", "Techneb/compromise-tiles/master/permits/st-louis.geojson",
+        "name", [], (38.533, 38.7743), (-90.3205, -90.1753), shape="geojson", boundary=boundary("st-louis")),
     # Providencia (2026-12-18), a commune of Santiago's tiled area: the Municipalidad's terraces on public ground (its
     # SECPLA's ArcGIS Online layer TERRAZAS EN BNUP, dated 23 April 2026 in its name; no licence stated by the publisher,
     # credited under the stricter reading), 553 points, all "BNUP MESAS SEMESTRAL". The name field is the permit holder's

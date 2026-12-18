@@ -12352,5 +12352,148 @@
       -47.8185
     ],
     "boundary": "boundaries/brasilia.geojson"
+  },
+  {
+    "city": "Saskatoon",
+    "streets": true,
+    "overture": true,
+    "district": "Saskatoon (whole city)",
+    "box": [
+      52.0695,
+      -106.8244,
+      52.2313,
+      -106.5037
+    ],
+    "boundary": "boundaries/saskatoon.geojson"
+  },
+  {
+    "city": "Regina",
+    "streets": true,
+    "overture": true,
+    "district": "Regina (whole city)",
+    "box": [
+      50.3963,
+      -104.7784,
+      50.5217,
+      -104.4923
+    ],
+    "boundary": "boundaries/regina.geojson"
+  },
+  {
+    "city": "Surrey",
+    "streets": true,
+    "overture": true,
+    "district": "Surrey (whole city)",
+    "box": [
+      49.0021,
+      -122.9234,
+      49.2212,
+      -122.678
+    ],
+    "boundary": "boundaries/surrey-bc.geojson"
+  },
+  {
+    "city": "Kelowna",
+    "streets": true,
+    "overture": true,
+    "district": "Kelowna (whole city)",
+    "box": [
+      49.7734,
+      -119.5898,
+      50.026,
+      -119.3199
+    ],
+    "boundary": "boundaries/kelowna.geojson"
+  },
+  {
+    "city": "Salt Lake City",
+    "streets": true,
+    "overture": true,
+    "district": "Salt Lake City (whole city)",
+    "box": [
+      40.6998,
+      -112.1014,
+      40.854,
+      -111.7405
+    ],
+    "boundary": "boundaries/salt-lake-city.geojson"
+  },
+  {
+    "city": "St. Louis",
+    "streets": true,
+    "overture": true,
+    "district": "St. Louis (whole city)",
+    "box": [
+      38.533,
+      -90.3205,
+      38.7743,
+      -90.1753
+    ],
+    "boundary": "boundaries/st-louis.geojson"
+  },
+  {
+    "city": "Buffalo",
+    "streets": true,
+    "overture": true,
+    "district": "Buffalo (whole city)",
+    "box": [
+      42.826,
+      -78.9125,
+      42.9665,
+      -78.7951
+    ],
+    "boundary": "boundaries/buffalo-ny.geojson"
+  },
+  {
+    "city": "New Haven",
+    "streets": true,
+    "overture": true,
+    "district": "New Haven (whole city)",
+    "box": [
+      41.2464,
+      -72.9981,
+      41.3504,
+      -72.8603
+    ],
+    "boundary": "boundaries/new-haven.geojson"
+  },
+  {
+    "city": "Rochester (New York)",
+    "streets": true,
+    "overture": true,
+    "district": "Rochester (New York) (whole city)",
+    "box": [
+      43.1033,
+      -77.7017,
+      43.2678,
+      -77.5311
+    ],
+    "boundary": "boundaries/rochester-ny.geojson"
+  },
+  {
+    "city": "El Paso",
+    "streets": true,
+    "overture": true,
+    "district": "El Paso (whole city)",
+    "box": [
+      31.6224,
+      -106.636,
+      32.0017,
+      -106.1992
+    ],
+    "boundary": "boundaries/el-paso.geojson"
+  },
+  {
+    "city": "Santa Fe",
+    "streets": true,
+    "overture": true,
+    "district": "Santa Fe (whole city)",
+    "box": [
+      35.5879,
+      -106.1122,
+      35.7547,
+      -105.8942
+    ],
+    "boundary": "boundaries/santa-fe.geojson"
   }
 ]
