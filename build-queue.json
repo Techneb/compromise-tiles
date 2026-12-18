@@ -200,6 +200,12 @@
    "only": "Galway,Odense,Trondheim,Kanazawa,Heidelberg,Rostock,Ithaca,Padua"
   },
   {
+   "name": "retry-mix-1",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Cork,Verona,Bergen",
+   "why": "mix-1: Geofabrik refused and the mirror path 404'd (Cork, Verona); Bergen's upload was cancelled by the runner"
+  },
+  {
    "name": "dgt-braga-coimbra-faro",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Braga,Coimbra,Faro",
