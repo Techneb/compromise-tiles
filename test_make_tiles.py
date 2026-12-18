@@ -2546,6 +2546,48 @@ assert fetched_mirror({MIRROR, COPY}) == ("java-latest.osm.pbf", MIRROR, "mirror
 assert fetched_mirror({COPY}) == ("java-latest.osm.pbf", COPY, "store", [URL, PREVIOUS, MIRROR, COPY])
 print("ok (geofabrik: the mirror before the store's older copy)")
 
+# A region the mirror has no file over may have one over a part (Ireland without Northern Ireland, mix-1/2, 2026-12-18:
+# Cork and Galway lost twice to Geofabrik's refusals). A part is taken only for an area wholly inside its polygon (the
+# mirror's .poly, read like osmosis'), and never under the region's name: tiles.yml copies up only "geofabrik" and "mirror".
+part = osmium.parse_poly(open("fixtures/part.poly").read())
+assert len(part["coordinates"]) == 3 and part["coordinates"][0][:2] == [[0.0, 0.0], [10.0, 0.0]] and part["coordinates"][2][2] == [21.0, 2.0]
+assert osmium.inside(part, (1, 1, 3, 3))                # [s, w, n, e] inside
+assert not osmium.inside(part, (8, 8, 12, 9))           # across the border: every corner but two inside
+assert not osmium.inside(part, (-1, 2, 11, 3))          # across it with every corner outside
+assert not osmium.inside(part, (1, 3, 9, 7))            # around the hole: every corner inside
+assert not osmium.inside(part, (30, 30, 31, 31)) and not osmium.inside(None, (1, 1, 3, 3))
+assert osmium.inside(part, (0.5, 20.5, 0.8, 21.5))      # the other ring
+IRELAND = G + "europe/ireland-and-northern-ireland/ireland-and-northern-ireland-latest.osm.pbf"
+PART = osmium.MIRROR + "europe/ireland-latest.osm.pbf"
+assert osmium.mirror(IRELAND) is None and osmium.mirror_parts(IRELAND) == ["europe/ireland", "europe/united_kingdom/northern_ireland"]
+def fetched_part(rect):
+    asked, real = [], (osmium.download, osmium.copy_age, osmium.previous_extract, osmium._polygons, osmium.crop_of)
+    def download(url, folder, max_days=6):
+        asked.append(url)
+        if url.endswith(".poly"):
+            os.makedirs(folder, exist_ok=True)
+            with open(os.path.join(folder, url.rsplit("/", 1)[1]), "w") as f: f.write(open("fixtures/part.poly").read())
+        elif url != PART: raise SourceError(f"{url}: Connection refused")
+        else:
+            os.makedirs(folder, exist_ok=True)
+            with open(os.path.join(folder, url.rsplit("/", 1)[1]), "w") as f: f.write(url)
+        return os.path.join(folder, url.rsplit("/", 1)[1])
+    osmium.download, osmium.copy_age, osmium.previous_extract, osmium._polygons, osmium.crop_of = download, lambda url: None, lambda url: None, {}, lambda pbf: None
+    try:
+        with tempfile.TemporaryDirectory() as folder:
+            try: file, source = osmium.geofabrik(IRELAND, folder, rect=rect)
+            except SourceError: return None, asked
+            assert not os.path.exists(os.path.join(folder, IRELAND.rsplit("/", 1)[1]))   # nothing under the region's name
+            return (os.path.relpath(file, folder), open(file).read(), source), asked
+    finally: osmium.download, osmium.copy_age, osmium.previous_extract, osmium._polygons, osmium.crop_of = real
+got, asked = fetched_part((1, 1, 3, 3))
+assert got == ("openstreetmap.fr/europe/ireland-latest.osm.pbf", PART, "partial"), got
+assert sum(url.endswith(".poly") for url in asked) == 1, asked   # each part's polygon fetched once a run
+for rect in ((8, 8, 12, 9), (30, 30, 31, 31), None):
+    got, asked = fetched_part(rect)
+    assert got is None and PART not in asked, (rect, got, asked)
+print("ok (geofabrik: a mirror part holding the whole area, never copied up)")
+
 # A refused download is retried for about ten minutes, each wait jittered so parallel jobs do not ask again in step.
 import random, builder.net as net
 slept, real_urlopen, real_sleep = [], urllib.request.urlopen, net.time.sleep

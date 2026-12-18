@@ -16,7 +16,7 @@ STALE_COPY_DAYS = 30   # the oldest copy taken when Geofabrik refuses: a week-ol
 # openstreetmap.fr's extracts: the same ODbL OSM data, cut by its own region polygons, renewed every 1 to 4 days. Its
 # listing (MIRROR_LISTING, walked 2026-12-18) says what it holds: a Geofabrik region it lacks is taken from the smallest
 # region above it that it has (Bavaria's from Germany's, a US state's from its census region's), a superset the store's
-# crop then cuts to the cities; with none (Ireland and Northern Ireland, Greece, Hawaii…) there is no mirror. A guessed
+# crop then cuts to the cities; with none (Ireland and Northern Ireland, Greece, Hawaii…) there is no mirror, at most a part (MIRROR_PARTS). A guessed
 # path 404'd (mix-1, 2026-12-18: Cork, Verona).
 MIRROR = "https://download.openstreetmap.fr/extracts/"
 MIRROR_LISTING = os.path.join(os.path.dirname(__file__), "mirror-listing.txt")
@@ -39,7 +39,18 @@ US_REGIONS = {"us-west": "arizona california colorado idaho nevada new-mexico or
               "us-midwest": "illinois indiana iowa michigan minnesota missouri nebraska ohio wisconsin",
               "us-northeast": "connecticut massachusetts new-jersey new-york pennsylvania rhode-island"}
 US_REGION = {state: region for region, states in US_REGIONS.items() for state in states.split()}
+# Its files over parts of a Geofabrik region it has no file over (by Geofabrik's folder; one ending "/": every file under it),
+# each taken only for an area wholly inside the part's polygon (MIRROR_POLYGONS), never copied up to the store: the region's
+# other cities lie outside it (Ireland without Northern Ireland: Cork and Galway, not Belfast; mix-1/2, 2026-12-18).
+MIRROR_PARTS = {"europe/ireland-and-northern-ireland": ["europe/ireland", "europe/united_kingdom/northern_ireland"],
+                "asia/malaysia-singapore-brunei": ["asia/malaysia", "asia/singapore", "asia/brunei"],
+                "asia/gcc-states": ["asia/united_arab_emirates", "asia/saudi_arabia", "asia/qatar", "asia/kuwait", "asia/bahrain", "asia/oman"],
+                "central-america/haiti-and-domrep": ["central-america/dominican_republic", "central-america/haiti"],
+                "africa/congo-democratic-republic": ["africa/congo_kinshasa"],
+                "europe/ukraine": ["europe/ukraine/"]}
+MIRROR_POLYGONS = "https://download.openstreetmap.fr/polygons/"   # <path>.poly beside each extract's path (europe/ireland.poly)
 _mirror_files = None
+_polygons = {}   # a part's polygon, or None when not served: fetched once a run
 
 def mirror_path(url, listing):
     """The listing's file holding a Geofabrik extract's region (europe/italy/nord-est/nord-est-latest → europe/italy):
@@ -58,14 +69,63 @@ def mirror_path(url, listing):
         parts.pop()
     return None
 
-def mirror(url):
-    """openstreetmap.fr's copy of a Geofabrik extract, or of a region holding it (mirror_path); None when it has none."""
+def _listing():
     global _mirror_files
     if _mirror_files is None:
         with open(MIRROR_LISTING) as f:
             _mirror_files = {line.split()[0].removesuffix("-latest.osm.pbf") for line in f if line.strip() and not line.startswith("#")}
-    path = mirror_path(url, _mirror_files)
+    return _mirror_files
+
+def mirror(url):
+    """openstreetmap.fr's copy of a Geofabrik extract, or of a region holding it (mirror_path); None when it has none."""
+    path = mirror_path(url, _listing())
     return path and MIRROR + path
+
+def mirror_parts(url):
+    """The listing's files over parts of the extract's region (MIRROR_PARTS), in the table's order."""
+    region = urllib.parse.urlsplit(url).path.strip("/").rsplit("/", 1)[0]
+    return [f for part in MIRROR_PARTS.get(region, ()) for f in sorted(_listing()) if f == part or (part.endswith("/") and f.startswith(part))]
+
+def parse_poly(text):
+    """An osmosis .poly file as a GeoJSON Polygon of all its rings: its holes ("!") too, as contains() is even-odd."""
+    rings, ring = [], None
+    for fields in (line.split() for line in text.splitlines()[1:]):
+        if not fields: continue
+        if ring is None:
+            if fields[0] == "END": break
+            ring = []
+        elif fields[0] == "END": rings.append(ring); ring = None
+        else: ring.append([float(fields[0]), float(fields[1])])
+    return {"type": "Polygon", "coordinates": rings}
+
+def _meets(a, b, s, w, n, e):
+    """The segment a→b ([lon, lat]) touches the box (Liang–Barsky)."""
+    t0, t1, dx, dy = 0.0, 1.0, b[0] - a[0], b[1] - a[1]
+    for p, q in ((-dx, a[0] - w), (dx, e - a[0]), (-dy, a[1] - s), (dy, n - a[1])):
+        if p == 0:
+            if q < 0: return False
+        elif p < 0: t0 = max(t0, q / p)
+        else: t1 = min(t1, q / p)
+    return t0 <= t1
+
+def inside(polygon, rect):
+    """The [s, w, n, e] rect lies wholly inside the polygon: its corners inside, no ring's edge touching it."""
+    if not polygon: return False
+    s, w, n, e = rect
+    return all(contains(polygon, lat, lon) for lat in (s, n) for lon in (w, e)) and \
+        not any(_meets(a, b, s, w, n, e) for ring in polygon["coordinates"] for a, b in zip(ring, ring[1:] + ring[:1]))
+
+def mirror_part(url, rect, folder, max_days):
+    """openstreetmap.fr's file over a part of the extract's region holding all of `rect`, downloaded under its own path
+    (folder/openstreetmap.fr/…, never the region's name); None when no part holds it."""
+    for path in mirror_parts(url) if rect else ():
+        part_folder = os.path.join(folder, "openstreetmap.fr", os.path.dirname(path))
+        if path not in _polygons:
+            try:
+                with open(download(MIRROR_POLYGONS + path + ".poly", part_folder, max_days)) as f: _polygons[path] = parse_poly(f.read())
+            except SourceError: _polygons[path] = None
+        if inside(_polygons[path], rect): return download(MIRROR + path + "-latest.osm.pbf", part_folder, max_days), path
+    return None
 
 def store_key(url): return "geofabrik/" + urllib.parse.urlsplit(url).path.lstrip("/")
 
@@ -98,17 +158,17 @@ def previous_extract(url):
 
 def geofabrik(url, folder, max_days=6, rect=None):
     """A Geofabrik file (the index or an extract) in `folder`, and where it came from: "disk", "store", "geofabrik" or
-    "mirror" (the last two copied up by tiles.yml). The store's copy from today first (Geofabrik asked once a day per file,
+    "mirror" (the last two copied up by tiles.yml) or "partial" (mirror_part, never copied up). The store's copy from today first (Geofabrik asked once a day per file,
     not once per job), then Geofabrik (download()'s backoff), then, Geofabrik failing, the day before's file, the mirror's,
     and a store copy up to STALE_COPY_DAYS old. The store's copies are crops (crop()): with `rect`, the area the caller
     reads, a crop that does not hold it is dropped for the whole file, the store's copies skipped."""
-    file, source = fetched(url, folder, max_days)
+    file, source = fetched(url, folder, max_days, rect)
     if holds(file, rect): return file, source
     log(f"  {url.rsplit('/', 1)[1]}: the copy is cropped short of this area, the whole file instead")
     os.remove(file)
-    return fetched(url, folder, max_days, store=False)
+    return fetched(url, folder, max_days, rect, store=False)
 
-def fetched(url, folder, max_days, store=True):
+def fetched(url, folder, max_days, rect=None, store=True):
     file = os.path.join(folder, url.rsplit("/", 1)[1])
     if kept(file, max_days): return file, "disk"
     copy = STORE_COPY + store_key(url)
@@ -129,6 +189,12 @@ def fetched(url, folder, max_days, store=True):
                 log(f"  {url.rsplit('/', 1)[1]}: Geofabrik refused, openstreetmap.fr's copy")
                 return file, "mirror"
             except SourceError: pass
+        else:
+            try: part = mirror_part(url, rect, folder, max_days)
+            except SourceError: part = None
+            if part:
+                log(f"  {url.rsplit('/', 1)[1]}: Geofabrik refused, openstreetmap.fr's {part[1]}, which holds this area")
+                return part[0], "partial"   # not "mirror": tiles.yml never copies it up
         age = copy_age(copy) if store else None   # asked again: a sibling job may have copied it up during the backoff (Leeds after Bradford, 2026-11-18)
         if age is None or age > STALE_COPY_DAYS: raise SourceError(f"{refused}; the store has no copy from the last {STALE_COPY_DAYS} days") from refused
         log(f"  {url.rsplit('/', 1)[1]}: Geofabrik refused, the store's copy from {age:.1f} days ago")
