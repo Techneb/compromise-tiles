@@ -156,6 +156,10 @@ none, this says so rather than guessing.
   snapshot, licence not stated by the publisher; geocoded with OpenStreetMap
   Nominatim, ODbL, and ONS postcode centres, OGL). Read by hand from the
   council's register: it changes only when refreshed by hand.
+- Oxford: © Oxford City Council, pavement licences (2026-12-15 snapshot,
+  licence not stated by the publisher; geocoded with OpenStreetMap Nominatim,
+  ODbL, and ONS postcode centres, OGL). Read by hand from the council's
+  register: it changes only when refreshed by hand.
 - Southwark (London): © London Borough of Southwark, pavement licences
   (read from the council's public register at each build; licence not
   stated by the publisher).
@@ -348,7 +352,8 @@ none, this says so rather than guessing.
 - London, Birmingham, Bristol, Leeds, Liverpool, Sheffield, Manchester,
   Bradford, Newcastle upon Tyne, Nottingham, Leicester, Kingston upon Hull,
   Reading, Preston, Coventry, Salford, Trafford, Gateshead, Sefton, Wirral, Brighton and
-  Hove, Oxford, Cambridge: Environment
+  Hove, Oxford, Cambridge,
+  Bournemouth, Portsmouth, Southampton, Wakefield, York, Norwich, Derby, Plymouth, Milton Keynes, Exeter: Environment
   Agency, LIDAR Composite DSM and DTM, 1 m. © Environment Agency copyright
   and/or database right 2022. All rights reserved. Open Government Licence;
   heights on OpenStreetMap's footprints.
@@ -444,7 +449,7 @@ none, this says so rather than guessing.
 - Napier–Hastings: Toitū Te Whenua Land Information New Zealand, Hawke's Bay
   LiDAR 1m DSM and DEM (2023), CC BY 4.0 (nz-elevation); heights on
   OpenStreetMap's footprints.
-- Antwerp, Ghent, Leuven, Mechelen, Ostend, Hasselt, Kortrijk: Digitaal Vlaanderen, Digitaal Hoogtemodel Vlaanderen II, DSM
+- Antwerp, Ghent, Leuven, Mechelen, Ostend, Hasselt, Kortrijk, Bruges: Digitaal Vlaanderen, Digitaal Hoogtemodel Vlaanderen II, DSM
   and DTM, 1 m (Modellicentie voor gratis hergebruik; Bron: Digitaal Vlaanderen);
   heights on OpenStreetMap's footprints.
 - Prague, Ostrava, Plzeň, Olomouc, České Budějovice, Liberec, Hradec Králové, Pardubice, Zlín, Karlovy Vary: © ČÚZK, Digitální model povrchu České republiky 1. generace (DMP 1G) and
@@ -491,16 +496,16 @@ none, this says so rather than guessing.
   City of Mississauga Terms of Use:
   https://mississauga.maps.arcgis.com/sharing/rest/content/items/961c790805c14d8da258ec91bf4117e3/data
 - Düsseldorf, Essen, Dortmund, Wuppertal, Duisburg, Bochum, Bielefeld, Bonn, Cologne, Münster, Aachen, Gelsenkirchen,
-  Oberhausen, Mönchengladbach, Krefeld: Geobasis
+  Oberhausen, Mönchengladbach, Krefeld, Hagen: Geobasis
   NRW, 3D-Gebäudemodell LoD2 (Datenlizenz Deutschland –
   Zero – Version 2.0).
-- Nuremberg, Augsburg, Munich, Regensburg, Würzburg: Datenquelle: Bayerische Vermessungsverwaltung –
+- Nuremberg, Augsburg, Munich, Regensburg, Würzburg, Erlangen: Datenquelle: Bayerische Vermessungsverwaltung –
   www.geodaten.bayern.de, 3D-Gebäudemodelle LoD2 (CC BY 4.0).
 - Leipzig, Dresden, Chemnitz: GeoSN, 3D-Gebäudemodell LoD2 (Datenlizenz Deutschland –
   Namensnennung – Version 2.0).
-- Mannheim, Stuttgart, Freiburg, Heidelberg, Karlsruhe, Ulm, Konstanz: LGL Baden-Württemberg, 3D-Gebäudemodell LoD2
+- Mannheim, Stuttgart, Freiburg, Heidelberg, Karlsruhe, Ulm, Konstanz, Heilbronn: LGL Baden-Württemberg, 3D-Gebäudemodell LoD2
   (Datenlizenz Deutschland – Namensnennung – Version 2.0).
-- Mainz: ©GeoBasis-DE / LVermGeoRP 2026, dl-de/by-2-0, www.lvermgeo.rlp.de, 3D-Gebäudemodell LoD2 [Daten bearbeitet].
+- Mainz, Koblenz: ©GeoBasis-DE / LVermGeoRP 2026, dl-de/by-2-0, www.lvermgeo.rlp.de, 3D-Gebäudemodell LoD2 [Daten bearbeitet].
 - Kiel, Lübeck: Landesamt für Vermessung und Geoinformation Schleswig-Holstein (LVermGeo SH), 3D-Gebäudemodell
   LOD2, CC BY 4.0 (http://creativecommons.org/licenses/by/4.0), data changed (processed into footprints and heights).
 - Rostock: © GeoBasis-DE/M-V 2026, 3D-Gebäudedaten LoD2 (CC BY 4.0).
@@ -551,7 +556,7 @@ none, this says so rather than guessing.
   Elevation Program (public domain).
 - Portland: City of Portland, Bureau of Planning and Sustainability, Building Footprints
   (licence not stated by the publisher).
-- Hannover, Braunschweig, Göttingen: LGLN, 3D-Gebäudemodell LoD2 (Datenlizenz Deutschland – Namensnennung
+- Hannover, Braunschweig, Göttingen, Osnabrück, Oldenburg, Wolfsburg: LGLN, 3D-Gebäudemodell LoD2 (Datenlizenz Deutschland – Namensnennung
   – Version 2.0).
 - Brno: Statutární město Brno (data.brno.cz), Výška budov (CC BY).
 - Lublin, Bydgoszcz, Gdańsk, Szczecin, Warsaw, Kraków, Łódź, Poznań, Radom, Białystok, Katowice, Gdynia,
@@ -574,7 +579,7 @@ none, this says so rather than guessing.
 - Zagreb: Grad Zagreb, ZG3D 2022 3D model Grada Zagreba (Otvorena dozvola).
 - Ljubljana, Maribor: Geodetska uprava Republike Slovenije, Ciklično lasersko skeniranje Slovenije
   2023–2025, nDMP (CC BY 4.0); heights on OpenStreetMap's footprints.
-- Liège, Namur: Service public de Wallonie (SPW), Bâtiments 3D 2013-2014 (CC BY 4.0); heights on
+- Liège, Namur, Mons: Service public de Wallonie (SPW), Bâtiments 3D 2013-2014 (CC BY 4.0); heights on
   OpenStreetMap's footprints.
 - Luxembourg, Esch-sur-Alzette: Administration du Cadastre et de la Topographie, Bâtiments 3D 2023 (CC0).
 - Belgrade: Beoland, Beograd 3D (licence not stated by the publisher).
@@ -583,7 +588,7 @@ none, this says so rather than guessing.
 - San Jose, Cupertino: County of Santa Clara; Sanborn Map Co., Buildings Footprints 2D
   (licence not stated by the publisher).
 - Genoa: Regione Liguria, DB Geotopografico NC5 3D (CC BY 4.0).
-- Trieste: Regione Autonoma Friuli Venezia Giulia, CTRN 1:5000, Edificato (2nd edition),
+- Trieste, Udine: Regione Autonoma Friuli Venezia Giulia, CTRN 1:5000, Edificato (2nd edition),
   CC BY 4.0.
 - Bergamo: Comune di Bergamo, Database Topografico, IODL 2.0.
 - Parma: Comune di Parma, Livello cartografico dei fabbricati e manufatti 2025, Creative
@@ -604,7 +609,8 @@ none, this says so rather than guessing.
   Montcada i Reixac, Sabadell, Terrassa, Mataró, Utebo, Cuarte de Huerva, La Puebla
   de Alfindén, Cadrete, María de Huerva, Villanueva de Gállego, Zuera, Alagón, La Muela, Tauste, Granada,
   A Coruña, Santiago de Compostela, Santander, Oviedo, Salamanca, Burgos, Cádiz, Tarragona, Santa Cruz de Tenerife,
-  León, Almería, Jerez de la Frontera, Girona, Castellón de la Plana, Cartagena, Elche):
+  León, Almería, Jerez de la Frontera, Girona, Castellón de la Plana, Cartagena, Elche,
+  Albacete, Lleida, Alcalá de Henares, Lugo, Torrevieja, Marbella, Jaén, Logroño):
   outlines and heights derived from the Dirección General del Catastro's
   INSPIRE Buildings service (INSPIRE access and use licence). A derived
   dataset, not cadastral information; the cadastre's own files are not
@@ -655,15 +661,16 @@ none, this says so rather than guessing.
   (Licence Ouverte 2.0) when the geo API does not answer.
 
 **City boundaries (`boundaries/`)**
-- Liège, Namur: SPF Finances - AGDP, Limites administratives wallonnes (through the SPW), CC BY 4.0.
+- Liège, Namur, Mons: SPF Finances - AGDP, Limites administratives wallonnes (through the SPW), CC BY 4.0.
 - Luxembourg, Esch-sur-Alzette: Administration du Cadastre et de la Topographie, Limites administratives, CC0.
 - Ljubljana, Maribor: Geodetska uprava Republike Slovenije, Register prostorskih enot, občine (CC BY 4.0).
-- Poitiers, Dunkerque, Quimper, Saint-Nazaire, Chambéry, Vannes, Valenciennes, Saint-Denis (La Réunion), Saint-Pierre (La Réunion): Etalab geo API (IGN Admin Express), Licence Ouverte 2.0.
+- Poitiers, Dunkerque, Quimper, Saint-Nazaire, Chambéry, Vannes, Valenciennes, Saint-Denis (La Réunion), Saint-Pierre (La Réunion), Chalon-sur-Saône, Belfort: Etalab geo API (IGN Admin Express), Licence Ouverte 2.0.
 - 's-Hertogenbosch, Amersfoort, Leeuwarden, Alkmaar, Zwolle, Enschede, Dordrecht: CBS, Wijken en buurten 2025 (gemeenten, through PDOK), CC BY 4.0.
-- Leuven, Mechelen, Ostend, Hasselt, Kortrijk: Digitaal Vlaanderen, Voorlopig referentiebestand gemeentegrenzen (VRBG),
+- Leuven, Mechelen, Ostend, Hasselt, Kortrijk, Bruges: Digitaal Vlaanderen, Voorlopig referentiebestand gemeentegrenzen (VRBG),
   Modellicentie Gratis Hergebruik.
 - A Coruña, Santiago de Compostela, Santander, Oviedo, Salamanca, Burgos, Cádiz, Tarragona, Santa Cruz de Tenerife,
-  León, Almería, Jerez de la Frontera, Girona, Castellón de la Plana, Cartagena, Elche: Instituto Geográfico Nacional,
+  León, Almería, Jerez de la Frontera, Girona, Castellón de la Plana, Cartagena, Elche,
+  Albacete, Lleida, Alcalá de Henares, Lugo, Torrevieja, Marbella, Jaén, Logroño: Instituto Geográfico Nacional,
   Unidades administrativas (INSPIRE), CC BY 4.0.
 - Ostrava, Plzeň, Olomouc, České Budějovice, Liberec, Hradec Králové, Pardubice, Zlín, Karlovy Vary: © ČÚZK, RÚIAN, obce
   (CC BY 4.0).
@@ -672,7 +679,7 @@ none, this says so rather than guessing.
 - Linz, Salzburg, Innsbruck, Klagenfurt, Villach, Wels: Statistik Austria, Gliederung Österreichs in Gemeinden
   2026-01-01, CC BY 4.0.
 - Venice, Verona, Padua, Trieste, Bergamo, Brescia, Parma, Modena, Reggio Emilia, Pisa, Prato,
-  Livorno, Trento, Bolzano, Cagliari: ISTAT, Confini delle unità amministrative a fini
+  Livorno, Trento, Bolzano, Cagliari, Udine: ISTAT, Confini delle unità amministrative a fini
   statistici al 1° gennaio 2025, CC BY 4.0.
 - Granada: Instituto de Estadística y Cartografía de Andalucía, Datos Espaciales de
   Referencia de Andalucía (DERA), términos municipales, CC BY 4.0.
@@ -795,7 +802,8 @@ none, this says so rather than guessing.
   cells Manchester's and Liverpool's tiled areas already hold). Source: Office for
   National Statistics licensed under the Open Government Licence v.3.0. Contains OS
   data © Crown copyright and database right 2025.
-- Brighton and Hove, Oxford, Cambridge (each the whole city): Office for National
+- Brighton and Hove, Oxford, Cambridge (each the whole city), Bournemouth, Portsmouth, Southampton, Wakefield, York, Norwich, Derby, Plymouth, Milton Keynes, Exeter (each the whole
+  district): Office for National
   Statistics, Local Authority Districts (December 2025) Boundaries UK BFC, simplified to
   2 m. Source: Office for National Statistics licensed under the Open Government Licence
   v.3.0. Contains OS data © Crown copyright and database right 2025.
@@ -814,7 +822,8 @@ none, this says so rather than guessing.
   Regensburg, Würzburg: © BKG (2026) CC BY 4.0, Verwaltungsgebiete 1:25 000 (VG25), Datenquellen:
   https://sg.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg25.pdf (each municipality).
 - Braunschweig, Göttingen, Chemnitz, Halle (Saale), Magdeburg, Potsdam, Kassel, Darmstadt, Saarbrücken, Ulm, Konstanz,
-  Gelsenkirchen, Oberhausen, Mönchengladbach, Krefeld: © BKG (2026) CC BY 4.0, Verwaltungsgebiete 1:25 000 (VG25),
+  Gelsenkirchen, Oberhausen, Mönchengladbach, Krefeld, Osnabrück, Oldenburg, Wolfsburg, Hagen, Erlangen, Heilbronn,
+  Koblenz: © BKG (2026) CC BY 4.0, Verwaltungsgebiete 1:25 000 (VG25),
   Datenquellen: https://sg.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg25.pdf (each municipality).
 - Vantaa: Helsingin seudun kunnat and HSY, Seutukartta (Helsinki Region Map), kuntarajat,
   version of 2023-12-09, through Helsinki's open data; Seudullinen avoimen tietoaineiston

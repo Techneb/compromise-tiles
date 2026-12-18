@@ -13191,5 +13191,365 @@
       -105.8942
     ],
     "boundary": "boundaries/santa-fe.geojson"
+  },
+  {
+    "city": "Chalon-sur-Sa\u00f4ne",
+    "streets": true,
+    "district": "Chalon-sur-Sa\u00f4ne (whole commune)",
+    "box": [
+      46.7602,
+      4.8194,
+      46.819,
+      4.8823
+    ],
+    "boundary": "boundaries/chalon-sur-saone.geojson"
+  },
+  {
+    "city": "Belfort",
+    "streets": true,
+    "district": "Belfort (whole commune)",
+    "box": [
+      47.6203,
+      6.7871,
+      47.6714,
+      6.8949
+    ],
+    "boundary": "boundaries/belfort.geojson"
+  },
+  {
+    "city": "Bruges (Belgium)",
+    "streets": true,
+    "district": "Bruges (whole municipality)",
+    "box": [
+      51.1581,
+      3.1341,
+      51.3634,
+      3.3101
+    ],
+    "boundary": "boundaries/bruges-belgium.geojson"
+  },
+  {
+    "city": "Mons",
+    "streets": true,
+    "district": "Mons (whole municipality)",
+    "box": [
+      50.3777,
+      3.8544,
+      50.5139,
+      4.0852
+    ],
+    "boundary": "boundaries/mons.geojson"
+  },
+  {
+    "city": "Udine",
+    "streets": true,
+    "district": "Udine (whole municipality)",
+    "box": [
+      46.0017,
+      13.1847,
+      46.1172,
+      13.2942
+    ],
+    "boundary": "boundaries/udine.geojson"
+  },
+  {
+    "city": "Albacete",
+    "streets": true,
+    "district": "Albacete (whole municipality)",
+    "box": [
+      38.6723,
+      -2.1804,
+      39.1866,
+      -1.6228
+    ],
+    "boundary": "boundaries/albacete.geojson"
+  },
+  {
+    "city": "Lleida",
+    "streets": true,
+    "district": "Lleida (whole municipality)",
+    "box": [
+      41.5101,
+      0.3635,
+      41.7404,
+      0.7426
+    ],
+    "boundary": "boundaries/lleida.geojson"
+  },
+  {
+    "city": "Alcal\u00e1 de Henares",
+    "streets": true,
+    "district": "Alcal\u00e1 de Henares (whole municipality)",
+    "box": [
+      40.4458,
+      -3.4472,
+      40.5455,
+      -3.2838
+    ],
+    "boundary": "boundaries/alcala-de-henares.geojson"
+  },
+  {
+    "city": "Lugo",
+    "streets": true,
+    "district": "Lugo (whole municipality)",
+    "box": [
+      42.8833,
+      -7.7353,
+      43.0988,
+      -7.4059
+    ],
+    "boundary": "boundaries/lugo.geojson"
+  },
+  {
+    "city": "Torrevieja",
+    "streets": true,
+    "district": "Torrevieja (whole municipality)",
+    "box": [
+      37.941,
+      -0.7619,
+      38.0481,
+      -0.6473
+    ],
+    "boundary": "boundaries/torrevieja.geojson"
+  },
+  {
+    "city": "Marbella",
+    "streets": true,
+    "district": "Marbella (whole municipality)",
+    "box": [
+      36.4595,
+      -5.0147,
+      36.555,
+      -4.7307
+    ],
+    "boundary": "boundaries/marbella.geojson"
+  },
+  {
+    "city": "Ja\u00e9n",
+    "streets": true,
+    "district": "Ja\u00e9n (whole municipality)",
+    "box": [
+      37.6281,
+      -3.8732,
+      37.9343,
+      -3.6117
+    ],
+    "boundary": "boundaries/jaen.geojson"
+  },
+  {
+    "city": "Logro\u00f1o",
+    "streets": true,
+    "district": "Logro\u00f1o (whole municipality)",
+    "box": [
+      42.4289,
+      -2.5422,
+      42.52,
+      -2.3419
+    ],
+    "boundary": "boundaries/logrono.geojson"
+  },
+  {
+    "city": "Osnabr\u00fcck",
+    "streets": true,
+    "district": "Osnabr\u00fcck (whole municipality)",
+    "box": [
+      52.2186,
+      7.9298,
+      52.3374,
+      8.1805
+    ],
+    "boundary": "boundaries/osnabrueck.geojson"
+  },
+  {
+    "city": "Oldenburg",
+    "streets": true,
+    "district": "Oldenburg (whole municipality)",
+    "box": [
+      53.0833,
+      8.1292,
+      53.2048,
+      8.3123
+    ],
+    "boundary": "boundaries/oldenburg.geojson"
+  },
+  {
+    "city": "Wolfsburg",
+    "streets": true,
+    "district": "Wolfsburg (whole municipality)",
+    "box": [
+      52.316,
+      10.6472,
+      52.4952,
+      10.9067
+    ],
+    "boundary": "boundaries/wolfsburg.geojson"
+  },
+  {
+    "city": "Hagen",
+    "streets": true,
+    "district": "Hagen (whole municipality)",
+    "box": [
+      51.2649,
+      7.3759,
+      51.4186,
+      7.5989
+    ],
+    "boundary": "boundaries/hagen.geojson"
+  },
+  {
+    "city": "Erlangen",
+    "streets": true,
+    "district": "Erlangen (whole municipality)",
+    "box": [
+      49.5328,
+      10.9154,
+      49.6456,
+      11.0536
+    ],
+    "boundary": "boundaries/erlangen.geojson"
+  },
+  {
+    "city": "Heilbronn",
+    "streets": true,
+    "district": "Heilbronn (whole municipality)",
+    "box": [
+      49.0929,
+      9.0446,
+      49.2097,
+      9.302
+    ],
+    "boundary": "boundaries/heilbronn.geojson"
+  },
+  {
+    "city": "Koblenz",
+    "streets": true,
+    "district": "Koblenz (whole municipality)",
+    "box": [
+      50.283,
+      7.4807,
+      50.4096,
+      7.6964
+    ],
+    "boundary": "boundaries/koblenz.geojson"
+  },
+  {
+    "city": "Bournemouth",
+    "streets": true,
+    "district": "Bournemouth, Christchurch and Poole (whole district)",
+    "box": [
+      50.6826,
+      -2.0408,
+      50.8097,
+      -1.6816
+    ],
+    "boundary": "boundaries/bournemouth.geojson"
+  },
+  {
+    "city": "Portsmouth",
+    "streets": true,
+    "district": "Portsmouth (whole district)",
+    "box": [
+      50.7498,
+      -1.171,
+      50.8593,
+      -1.0206
+    ],
+    "boundary": "boundaries/portsmouth.geojson"
+  },
+  {
+    "city": "Southampton",
+    "streets": true,
+    "district": "Southampton (whole district)",
+    "box": [
+      50.88,
+      -1.4774,
+      50.9562,
+      -1.3219
+    ],
+    "boundary": "boundaries/southampton.geojson"
+  },
+  {
+    "city": "Wakefield",
+    "streets": true,
+    "district": "Wakefield (whole district)",
+    "box": [
+      53.5753,
+      -1.6249,
+      53.7418,
+      -1.1987
+    ],
+    "boundary": "boundaries/wakefield.geojson"
+  },
+  {
+    "city": "York",
+    "streets": true,
+    "district": "York (whole district)",
+    "box": [
+      53.8746,
+      -1.2238,
+      54.0569,
+      -0.9196
+    ],
+    "boundary": "boundaries/york.geojson"
+  },
+  {
+    "city": "Norwich",
+    "streets": true,
+    "district": "Norwich (whole district)",
+    "box": [
+      52.5952,
+      1.2038,
+      52.685,
+      1.3423
+    ],
+    "boundary": "boundaries/norwich.geojson"
+  },
+  {
+    "city": "Derby",
+    "streets": true,
+    "district": "Derby (whole district)",
+    "box": [
+      52.861,
+      -1.5569,
+      52.9682,
+      -1.383
+    ],
+    "boundary": "boundaries/derby.geojson"
+  },
+  {
+    "city": "Plymouth",
+    "streets": true,
+    "district": "Plymouth (whole district)",
+    "box": [
+      50.333,
+      -4.2054,
+      50.4442,
+      -4.0196
+    ],
+    "boundary": "boundaries/plymouth.geojson"
+  },
+  {
+    "city": "Milton Keynes",
+    "streets": true,
+    "district": "Milton Keynes (whole district)",
+    "box": [
+      51.9692,
+      -0.8874,
+      52.1964,
+      -0.5918
+    ],
+    "boundary": "boundaries/milton-keynes.geojson"
+  },
+  {
+    "city": "Exeter",
+    "streets": true,
+    "district": "Exeter (whole district)",
+    "box": [
+      50.6749,
+      -3.5702,
+      50.7615,
+      -3.4514
+    ],
+    "boundary": "boundaries/exeter.geojson"
   }
 ]

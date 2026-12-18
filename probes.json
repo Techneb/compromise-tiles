@@ -2241,6 +2241,10 @@
   "key": "26102,59",
   "picked": "2026-12-16"
  },
+ "permits/Oxford": {
+  "key": "25875,-628",
+  "picked": "2026-12-18"
+ },
  "buildings/Dunedin": {
   "key": "-22937,85251",
   "picked": "2026-12-16",
@@ -2866,5 +2870,129 @@
   "key": "24153,9043",
   "picked": "2026-12-18",
   "skip": "wired 2026-12-18, before its permits run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Bruges (Belgium)": {
+  "key": "25604,1612",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Mons": {
+  "key": "25227,1976",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Udine": {
+  "key": "23034,6618",
+  "picked": "2026-12-18"
+ },
+ "buildings/Albacete": {
+  "key": "19497,-928",
+  "picked": "2026-12-18"
+ },
+ "buildings/Lleida": {
+  "key": "20808,311",
+  "picked": "2026-12-18"
+ },
+ "buildings/Alcalá de Henares": {
+  "key": "20241,-1680",
+  "picked": "2026-12-18"
+ },
+ "buildings/Lugo": {
+  "key": "21504,-3778",
+  "picked": "2026-12-18"
+ },
+ "buildings/Torrevieja": {
+  "key": "18989,-341",
+  "picked": "2026-12-18"
+ },
+ "buildings/Marbella": {
+  "key": "18257,-2442",
+  "picked": "2026-12-18"
+ },
+ "buildings/Jaén": {
+  "key": "18884,-1895",
+  "picked": "2026-12-18"
+ },
+ "buildings/Logroño": {
+  "key": "21233,-1225",
+  "picked": "2026-12-18"
+ },
+ "buildings/Osnabrück": {
+  "key": "26137,4025",
+  "picked": "2026-12-18"
+ },
+ "buildings/Oldenburg": {
+  "key": "26570,4107",
+  "picked": "2026-12-18"
+ },
+ "buildings/Wolfsburg": {
+  "key": "26211,5388",
+  "picked": "2026-12-18"
+ },
+ "buildings/Hagen": {
+  "key": "25680,3735",
+  "picked": "2026-12-18"
+ },
+ "buildings/Erlangen": {
+  "key": "24795,5503",
+  "picked": "2026-12-18"
+ },
+ "buildings/Heilbronn": {
+  "key": "24569,4610",
+  "picked": "2026-12-18"
+ },
+ "buildings/Koblenz": {
+  "key": "25176,3789",
+  "picked": "2026-12-18"
+ },
+ "buildings/Bournemouth": {
+  "key": "25360,-939",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Portsmouth": {
+  "key": "25399,-545",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Southampton": {
+  "key": "25452,-702",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Wakefield": {
+  "key": "26841,-748",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/York": {
+  "key": "26978,-541",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Norwich": {
+  "key": "26313,649",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Derby": {
+  "key": "26461,-738",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Plymouth": {
+  "key": "25185,-2071",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Milton Keynes": {
+  "key": "26020,-377",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Exeter": {
+  "key": "25361,-1763",
+  "picked": "2026-12-18",
+  "combine": true
  }
 }
