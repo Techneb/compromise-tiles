@@ -2813,5 +2813,58 @@
   "key": "23278,7822",
   "picked": "2026-12-18",
   "combine": true
+ },
+ "buildings/Kołobrzeg": {
+  "key": "27087,7791",
+  "picked": "2026-12-18"
+ },
+ "buildings/Kielce": {
+  "key": "25435,10313",
+  "picked": "2026-12-18"
+ },
+ "buildings/Rzeszów": {
+  "key": "25018,11002",
+  "picked": "2026-12-18"
+ },
+ "buildings/Gorzów Wielkopolski": {
+  "key": "26366,7618",
+  "picked": "2026-12-18"
+ },
+ "buildings/Sopot": {
+  "key": "27220,9280",
+  "picked": "2026-12-18"
+ },
+ "buildings/Gliwice": {
+  "key": "25147,9335",
+  "picked": "2026-12-18"
+ },
+ "buildings/Pardubice": {
+  "key": "25018,7889",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Zlín": {
+  "key": "24613,8835",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Karlovy Vary": {
+  "key": "25115,6435",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Pärnu": {
+  "key": "29192,12248",
+  "picked": "2026-12-18"
+ },
+ "permits/Žilina": {
+  "key": "24611,9369",
+  "picked": "2026-12-18",
+  "skip": "wired 2026-12-18, before its permits run: delete this entry and run check_data.py pick after it"
+ },
+ "permits/Nitra": {
+  "key": "24153,9043",
+  "picked": "2026-12-18",
+  "skip": "wired 2026-12-18, before its permits run: delete this entry and run check_data.py pick after it"
  }
 }

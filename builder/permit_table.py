@@ -171,6 +171,14 @@ PERMIT_CITIES = [
     # kvass stalls (müügikoht) left out.
     row("Tartu", "", "gis.tartulv.ee/arcgis/rest/services", "Linnavara/VA_valikohvik/FeatureServer/1", "Nimetus", [],
         (58.332, 58.4587), (26.4571, 26.7981), shape="arcgis", filter="Nimetus NOT LIKE '%müügikoht%'"),
+    # Žilina (2026-12-18): Mesto Žilina's terraces let on public space (ArcGIS Online, terasy_v20_11_2025; licence not stated
+    # by the publisher), polygons at their mean vertex, named by Prevadzka (the venue; Najomca, the tenant, is never read).
+    row("Žilina", "", "services-eu1.arcgis.com/YbrKs9bCrNqe7yP4/arcgis/rest/services", "terasy_v20_11_2025/FeatureServer/0",
+        "Prevadzka", [], (49.163, 49.278), (18.6615, 18.8365), shape="arcgis"),
+    # Nitra (2026-12-18): Mesto Nitra's register of terraces on public space (ArcGIS Online, Terasy_zobrazenie; licence not
+    # stated by the publisher; the 2023 permits), polygons at their mean vertex, named by nazov.
+    row("Nitra", "", "services-eu1.arcgis.com/3EnLFR2iBNxznmDC/arcgis/rest/services", "Terasy_zobrazenie/FeatureServer/0",
+        "nazov", [], (48.2377, 48.3851), (18.0006, 18.1759), shape="arcgis", oid="FID"),
     # Opendatasoft (no licence stated): the latest permit's terrace drawing, at its centre point; the only
     # text is the drawing's file name (an address), so no name field — door rule only.
     # ArcGIS MapServer ext/URBANISMO/MapServer/34 on www.donostia.eus (© Donostiako Udala - Ayuntamiento de Donostia /
