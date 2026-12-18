@@ -218,6 +218,66 @@
    "name": "mix-7",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Geelong,Oulu,Hamamatsu,Aachen,Kiel,Kitchener,Venice"
+  },
+  {
+   "name": "mix-8",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Gelsenkirchen,Oberhausen,Braunschweig,Halle (Saale),Kassel,Bergamo,Brescia,Pisa"
+  },
+  {
+   "name": "mix-9",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Mönchengladbach,Göttingen,Magdeburg,Darmstadt,Ulm,Parma,Modena,Livorno"
+  },
+  {
+   "name": "mix-10",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Krefeld,Chemnitz,Potsdam,Saarbrücken,Konstanz,Prato,Trento,Reggio Emilia"
+  },
+  {
+   "name": "mix-11",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Bolzano,Cagliari,Poitiers,Dunkerque,Quimper,A Coruña,Santander,Oviedo"
+  },
+  {
+   "name": "world-1",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Nicosia,Limassol,Larnaca,Cairns,Hamilton (New Zealand),Busan,Taichung,Incheon"
+  },
+  {
+   "name": "world-2",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Paphos,Napier–Hastings,Daegu,Kaohsiung,New Taipei"
+  },
+  {
+   "name": "mix-12",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Saint-Nazaire,Chambéry,Vannes,Salamanca,Burgos,Cádiz,'s-Hertogenbosch,Amersfoort"
+  },
+  {
+   "name": "mix-13",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Valenciennes,Saint-Denis (La Réunion),Saint-Pierre (La Réunion),Santiago de Compostela,Tarragona,Santa Cruz de Tenerife,Leeuwarden,Alkmaar"
+  },
+  {
+   "name": "mix-14",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Leuven,Mechelen,Ostend,Ostrava,Plzeň,Olomouc"
+  },
+  {
+   "name": "mix-15",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Hasselt,Kortrijk,České Budějovice"
+  },
+  {
+   "name": "world-3",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Santiago,Quito,Montevideo,Córdoba (Argentina),Daejeon"
+  },
+  {
+   "name": "world-4",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Curitiba,Belo Horizonte,Medellín,Mendoza,Tainan"
   }
  ],
  "held": [

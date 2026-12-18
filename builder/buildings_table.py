@@ -6,11 +6,11 @@ from builder.shapes import combined, difference, footprints, from_floors, number
 from builder.formats import geopackage, shapefile
 from builder.extract import osm_buildings
 from builder.apis import arcgis, in_bbox, intersects, ogc_features, opendatasoft, socrata, wfs
-from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, estonia_lod1_buildings, gipuzkoa, hamburg, hessen_lod2, lod1_archive, plateau, sh_lod2_url, swissbuildings3d
+from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, estonia_lod1_buildings, gipuzkoa, hamburg, hessen_lod2, lod1_archive, plateau, saarland, sh_lod2_url, st_lod2_url, swissbuildings3d
 from builder.buildings_vector import mississauga, oakland, PALERMO_CTC
 from builder.overture import overture_footprints, overture_heights
 from builder.open_buildings import gob_height, open_buildings
-from builder.buildings_measured import on_osm, osm_footprints, auckland, austria, dunedin, tauranga, beer_sheva, belfast, czechia, flanders, florence, gwr, kobe, lidar, naples, norway, scotland, seattle, virginia_beach, wales, washington_dc, yarra
+from builder.buildings_measured import on_osm, osm_footprints, auckland, austria, bolzano, dunedin, tauranga, hamilton_nz, napier_hastings, beer_sheva, belfast, czechia, flanders, florence, gwr, kobe, lidar, naples, norway, scotland, seattle, virginia_beach, wales, washington_dc, yarra
 from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_BURNABY, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_LAKE_ERIE_2018, NRCAN_LAKE_ERIE_FALL_2017, NRCAN_REGINA, NRCAN_SASKATOON, NRCAN_SASKATCHEWAN_RIVER, NRCAN_SURREY, NRCAN_OKANAGAN, NRCAN_QC_PARTIE_NO, NRCAN_QUEBEC, NRCAN_VANCOUVER_ISLAND, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
 
 SWISSBUILDINGS3D = ("https://data.geo.admin.ch/ch.swisstopo.swissbuildings3d_3_0/swissbuildings3d_3_0_{0}_{1}/"
@@ -48,10 +48,18 @@ RLP_LOD2 = "https://geobasis-rlp.de/data/geb3dlo/current/gml/LoD2_32_{e}_{n}_2_R
 # Mecklenburg-Western Pomerania's LoD2 (LAiV M-V, CC BY 4.0; 2026-12-16), 2 km zipped tiles in UTM 33N, its ATOM feed's.
 MV_LOD2 = ("https://www.geodaten-mv.de/dienste/gebaeude_download?index=0&dataset=8397b554-5cb9-4274-8be8-c20490d9a6e8"
            "&file=lod2_33_{e}_{n}_2_gml.zip")
+# Lower Saxony's (LGLN, 1 km tiles, as Hannover's), Saxony's (GeoSN, 2 km zips in UTM 33N, as Leipzig's) and
+# Brandenburg's LoD2 (LGB, dl-de/by-2-0, 1 km zips in UTM 33N; 2026-12-18), for the rows of 2026-12-18.
+LGLN_LOD2 = "https://lod2.opengeodata.lgln.niedersachsen.de/LoD2_32_{e}_{n}_1_ni.gml"
+SN_LOD2 = "https://geocloud.landesvermessung.sachsen.de/public.php/dav/files/AyJqXpJAZJXomCb/lod2_33{e}_{n}_2_sn_citygml.zip"
+BB_LOD2 = "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/lod2_33{e}-{n}.zip"
 # The canton of Geneva's Bâtiments hors-sol (SITG): HAUTEUR, metres. Canton-wide: Geneva's row and its communes'.
 sitg_buildings = lambda r: footprints(arcgis(
     "https://vector.sitg.ge.ch/arcgis/rest/services/CAD_BATIMENT_HORSOL/FeatureServer/0", r, ["HAUTEUR"]),
     lambda p: p.get("HAUTEUR"))
+CYPRUS_DLS = "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/BU_Buildings/MapServer/6"
+cyprus_dls = lambda r: footprints(arcgis(CYPRUS_DLS, r, ["H_ROOF_A_1", "FLOOR_QTY"]),
+                                  lambda p: number(p.get("H_ROOF_A_1")) or from_floors(number(p.get("FLOOR_QTY"))))
 USA_STRUCTURES ="https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/USA_Structures_View/FeatureServer/0"
 # A combine row's fetch on USA Structures (Houston's, Orlando's and the 2026-12-06 cities'): HEIGHT in metres, no guess.
 usa_structures = lambda r: footprints(arcgis(USA_STRUCTURES, r, ["HEIGHT"]), lambda p: number(p.get("HEIGHT")), guess=False)
@@ -72,6 +80,16 @@ palermo_ring = sitr_dbtrs(45)   # the comuni beside Palermo (2026-12-12): over 4
 # Regione Friuli Venezia Giulia's CTRN 1:5000 buildings, 2nd edition (CC BY 4.0), one WFS layer per IGM 1:50,000 sheet:
 # ALTEZZA, eaves above the foot (QUOTA_GRONDA − QUOTA_PIEDE), metres; 0 the flagged guess.
 FVG_EDIFICI = "https://serviziogc.regione.fvg.it/geoserver/EDIFICI/wfs"
+
+# 2026-12-18: the Comune di Bergamo's DBT (ArcGIS), the Comune di Parma's and the Comune di Prato's buildings (zipped
+# Shapefiles), the Comune di Reggio Emilia's (WFS).
+BERGAMO_DBT = "https://territorio.comune.bergamo.it/arcgis/rest/services/AtlanteBG/DBT_2k/MapServer/43"
+PARMA_FABBRICATI = "https://opendata.comune.parma.it/sites/default/files/Fabbricati_PARMA_2025_RDN2008%20%28SHP%29.zip"
+PRATO_EDIFICI = ("https://odn.comune.prato.it/dataset/1295f18c-5a10-43fc-81ed-18e1a931cfab/resource/"
+                 "865f2dcc-159a-4636-bacb-a58f60c20fb6/download/edifici.zip")
+REGGIO_EDIFICI = "https://geoserver.comune.re.it/geoserver/geo_re/ows"
+WGS84_PRJ = ('GEOGCS["GCS_WGS_1984",DATUM["D_WGS_1984",SPHEROID["WGS_1984",6378137.0,298.257223563]],'
+             'PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]]')
 
 def fvg_ctrn(sheet):
     return lambda r: footprints(wfs(FVG_EDIFICI, {"TYPENAMES": f"EDIFICI:EDIFICATO_CTRN_ED2_{sheet}", "OUTPUTFORMAT": "application/json",
@@ -132,6 +150,10 @@ def footprints_row(name, lat, lon, boundary=None):
     return building_row(name, lat, lon, on_osm(gob_height, osm_and_overture), boundary=boundary, combine="floors",
                         credit="GoogleOpenBuildings", footprints=osm_and_overture)
 
+CORDOBA_AR_EDIFICACIONES = "https://gis.cordoba.gob.ar/server/rest/services/Catastro/Edificaciones_v2/FeatureServer/0"
+MENDOZA_EDIFICACIONES = "https://webgis.ciudaddemendoza.gob.ar/server/rest/services/Catastro_p%C3%BAblico/FeatureServer/6"
+BRASILIA_EDIFICACAO = "https://www.ide.df.gov.br/server/rest/services/Publico/edificacao/MapServer/0"
+
 CITY_BUILDINGS = [
     building_row("Melbourne", (-37.8507, -37.7755), (144.897, 144.9913), boundary=boundary("melbourne"), fetch=lambda r: footprints(opendatasoft(
         "data.melbourne.vic.gov.au", "2023-building-footprints", in_bbox("geo_point_2d", r) + ' and footprint_type != "Tunnel"',
@@ -169,6 +191,11 @@ CITY_BUILDINGS = [
     building_row("Arnhem", (51.9334, 52.0779), (5.8029, 5.9904), boundary=boundary("arnhem"), fetch=bag3d),
     building_row("Maastricht", (50.8038, 50.912), (5.6388, 5.763), boundary=boundary("maastricht"), fetch=bag3d),
     building_row("Leiden", (52.1189, 52.1847), (4.4388, 4.5241), boundary=boundary("leiden"), fetch=bag3d),
+    # 2026-12-18 (owner): each tiled whole on 3DBAG, held to its gemeente (CBS, Wijken en buurten 2025, through PDOK, CC BY 4.0).
+    building_row("'s-Hertogenbosch", (51.664, 51.7651), (5.2064, 5.4997), boundary=boundary("s-hertogenbosch"), fetch=bag3d),
+    building_row("Amersfoort", (52.1083, 52.2192), (5.3064, 5.4844), boundary=boundary("amersfoort"), fetch=bag3d),
+    building_row("Leeuwarden", (53.0458, 53.2948), (5.6319, 5.9497), boundary=boundary("leeuwarden"), fetch=bag3d),
+    building_row("Alkmaar", (52.5191, 52.6825), (4.7082, 4.927), boundary=boundary("alkmaar"), fetch=bag3d),
     building_row("Berlin", (52.33, 52.68), (13.08, 13.77), lambda r: footprints(wfs(
         "https://gdi.berlin.de/services/wfs/ua_gebaeudehoehen", {"TYPENAMES": "ua_gebaeudehoehen:gebaeudehoehen",
         "OUTPUTFORMAT": "application/json", "SRSNAME": "EPSG:4326", "PROPERTYNAME": "geom,hoehe"}, r), lambda p: p.get("hoehe"))),
@@ -234,6 +261,14 @@ CITY_BUILDINGS = [
     building_row("Jerusalem", (31.70, 31.89), (35.085, 35.27), lambda r: footprints(arcgis(
         "https://services3.arcgis.com/jeqc1A7OfE9m4EPO/arcgis/rest/services/bldg2020/FeatureServer/0", r,
         ["realHeight", "height"]), lambda p: p["realHeight"] if (p.get("realHeight") or 0) > 0 else p.get("height"))),
+    # Nicosia, Limassol, Larnaca, Paphos (2026-12-18): the Department of Lands and Surveys' INSPIRE buildings
+    # (data.gov.cy, CC BY 4.0), every footprint of the four with H_ROOF_A_1, the roof above the ground in metres, else
+    # FLOOR_QTY × 3 m. Each held to its municipality: Nicosia's stops at the buffer zone.
+    *[building_row(city, lat, lon, boundary=boundary(slug), fetch=cyprus_dls) for city, slug, lat, lon in (
+        ("Nicosia", "nicosia", (35.1207, 35.1962), (33.295, 33.428)),
+        ("Limassol", "limassol", (34.6222, 34.7402), (32.9678, 33.0708)),
+        ("Larnaca", "larnaca", (34.8455, 35.0109), (33.5835, 33.6781)),
+        ("Paphos", "paphos", (34.7432, 34.8018), (32.3998, 32.4659)))],
     # Spain's cadastre (owner's decision, 2026-09-25): tiles hold derived footprints and heights, never
     # Catastro's GML, which its licence forbids spreading untransformed. A cell Catastro fails gets no tile
     # (the next run retries), never an OSM tile.
@@ -300,6 +335,17 @@ CITY_BUILDINGS = [
     building_row("Alicante", (38.2742, 38.5371), (-0.6567, -0.375), catastro),   # the whole municipality's box (2026-10-11)
     building_row("Córdoba", (37.6658, 38.0315), (-4.9986, -4.3514), catastro),   # the whole municipality's box (2026-10-25)
     building_row("Granada", (37.1367, 37.2251), (-3.7004, -3.4963), boundary=boundary("granada"), fetch=catastro),   # whole (2026-12-16)
+    # 2026-12-18 (owner): each tiled whole on Catastro, held to its municipality (Instituto Geográfico Nacional, Unidades
+    # administrativas, INSPIRE, CC BY 4.0; offshore islets left out).
+    building_row("A Coruña", (43.3012, 43.39), (-8.4691, -8.3743), boundary=boundary("a-coruna"), fetch=catastro),
+    building_row("Santiago de Compostela", (42.8241, 42.9897), (-8.6321, -8.3896), boundary=boundary("santiago-de-compostela"), fetch=catastro),
+    building_row("Santander", (43.4341, 43.495), (-3.8889, -3.7546), boundary=boundary("santander"), fetch=catastro),
+    building_row("Oviedo", (43.2791, 43.4275), (-6.0179, -5.7422), boundary=boundary("oviedo"), fetch=catastro),
+    building_row("Salamanca", (40.9145, 40.9942), (-5.7359, -5.6226), boundary=boundary("salamanca"), fetch=catastro),
+    building_row("Burgos", (42.2852, 42.4043), (-3.7944, -3.5853), boundary=boundary("burgos"), fetch=catastro),
+    building_row("Cádiz", (36.4359, 36.5488), (-6.3222, -6.224), boundary=boundary("cadiz"), fetch=catastro),
+    building_row("Tarragona", (41.0786, 41.1669), (1.1868, 1.3753), boundary=boundary("tarragona"), fetch=catastro),
+    building_row("Santa Cruz de Tenerife", (28.4097, 28.6053), (-16.3454, -16.1194), boundary=boundary("santa-cruz-de-tenerife"), fetch=catastro),
     building_row("Valladolid", (41.5231, 41.8156), (-4.9282, -4.6308), catastro),
     building_row("Vigo", (42.1324, 42.2647), (-8.9183, -8.627), boundary=boundary("vigo"), fetch=catastro),
     building_row("Gijón", (43.4415, 43.5868), (-5.8214, -5.5628), catastro),
@@ -604,6 +650,13 @@ CITY_BUILDINGS = [
     # Ghent's Belfry 93.7 m.
     building_row("Antwerp", (51.1432, 51.3777), (4.2175, 4.5091), boundary=boundary("antwerp"), combine="metres", fetch=flanders),
     building_row("Ghent", (50.9795, 51.1889), (3.5797, 3.8494), boundary=boundary("ghent"), combine="metres", fetch=flanders),
+    # 2026-12-18 (owner): each tiled whole on Antwerp's and Ghent's DHMV II heights, held to its gemeente (Digitaal Vlaanderen,
+    # VRBG, the reference municipal boundaries, Modellicentie Gratis Hergebruik).
+    building_row("Leuven", (50.8242, 50.9441), (4.6403, 4.7705), boundary=boundary("leuven"), combine="metres", fetch=flanders),
+    building_row("Mechelen", (50.9909, 51.0786), (4.37, 4.5491), boundary=boundary("mechelen"), combine="metres", fetch=flanders),
+    building_row("Ostend", (51.1845, 51.2459), (2.8384, 3.0044), boundary=boundary("ostend"), combine="metres", fetch=flanders),
+    building_row("Hasselt", (50.8077, 50.9816), (5.2121, 5.4502), boundary=boundary("hasselt"), combine="metres", fetch=flanders),
+    building_row("Kortrijk", (50.731, 50.8747), (3.2007, 3.3591), boundary=boundary("kortrijk"), combine="metres", fetch=flanders),
     # Brussels: UrbIS-Buildings3D's LoD2 solids (CC0), the city's own footprints; the Town Hall's tower reads 93 m.
     # Seattle: Building Outlines 2015's roof apex less the 3DEP ground (licence not stated: credited to the City),
     # combined with OSM's footprints: the outlines are 2015's, OSM's are newer.
@@ -682,6 +735,12 @@ CITY_BUILDINGS = [
     # Prague (2026-12-07): ČÚZK's DMP 1G less its DMR 5G on OSM's footprints (buildings_measured.czechia), held to the
     # city's boundary (IPR Praha's městské části, merged). City Tower reads 116 m at its top pixel.
     building_row("Prague", (49.9418, 50.1775), (14.2244, 14.7068), boundary=boundary("prague"), combine="metres", fetch=czechia),
+    # 2026-12-18 (owner): each tiled whole on Prague's ČÚZK heights (DMP 1G less DMR 5G, national), held to its obec
+    # (ČÚZK, RÚIAN, CC BY 4.0).
+    building_row("Ostrava", (49.7257, 49.9138), (18.0984, 18.3763), boundary=boundary("ostrava"), combine="metres", fetch=czechia),
+    building_row("Plzeň", (49.6776, 49.8058), (13.2679, 13.4759), boundary=boundary("plzen"), combine="metres", fetch=czechia),
+    building_row("Olomouc", (49.5347, 49.662), (17.1621, 17.3961), boundary=boundary("olomouc"), combine="metres", fetch=czechia),
+    building_row("České Budějovice", (48.9334, 49.0199), (14.3869, 14.5952), boundary=boundary("ceske-budejovice"), combine="metres", fetch=czechia),
     # Bergen and Trondheim (2026-12-16, each tiled whole): Kartverket's Nasjonal høydemodell, DOM less DTM at 1 m
     # on OSM's footprints (buildings_measured.norway), held to each kommune's outline. Bergen's FKB-Bygning is restricted
     # nationally (Geonorge): not used.
@@ -714,6 +773,26 @@ CITY_BUILDINGS = [
     building_row("Rostock", (54.0505, 54.2446), (11.9984, 12.2956), boundary=boundary("rostock"), fetch=citygml_tiles(MV_LOD2, 2, zone=33)),
     building_row("Regensburg", (48.9667, 49.0764), (12.0291, 12.1916), boundary=boundary("regensburg"), fetch=citygml_tiles(BAVARIA_LOD2, 2)),
     building_row("Würzburg", (49.7105, 49.8456), (9.8716, 10.0144), boundary=boundary("wurzburg"), fetch=citygml_tiles(BAVARIA_LOD2, 2)),
+    # 2026-12-18 (owner): fifteen more German cities, each tiled whole and held to its outline (BKG's VG25, CC BY 4.0), on
+    # its state's LoD2: Lower Saxony's, Saxony's, Hesse's, Baden-Württemberg's and NRW's as above, and three new ones:
+    # Saxony-Anhalt's (LVermGeo ST, the map downloader's tiles), Brandenburg's (LGB) and Saarland's (LVGL's INSPIRE WFS).
+    building_row("Braunschweig", (52.1868, 52.3576), (10.4124, 10.6434), boundary=boundary("braunschweig"), fetch=citygml_tiles(LGLN_LOD2, 1)),
+    building_row("Göttingen", (51.4829, 51.5909), (9.8001, 10.0536), boundary=boundary("gottingen"), fetch=citygml_tiles(LGLN_LOD2, 1)),
+    building_row("Chemnitz", (50.7414, 50.9039), (12.7274, 13.054), boundary=boundary("chemnitz"), fetch=citygml_tiles(SN_LOD2, 2, zone=33)),
+    building_row("Halle (Saale)", (51.4021, 51.5435), (11.8552, 12.0892), boundary=boundary("halle-saale"), fetch=citygml_tiles(st_lod2_url, 2)),
+    building_row("Magdeburg", (52.0238, 52.2284), (11.5173, 11.764), boundary=boundary("magdeburg"), fetch=citygml_tiles(st_lod2_url, 2)),
+    building_row("Potsdam", (52.342, 52.5147), (12.8867, 13.1682), boundary=boundary("potsdam"), fetch=citygml_tiles(BB_LOD2, 1, zone=33)),
+    building_row("Kassel", (51.2603, 51.3694), (9.3511, 9.5701), boundary=boundary("kassel"), fetch=hessen_lod2(
+        "3D-Daten/3D-Gebäudemodelle/3D-Gebäudemodelle LoD2/Kreisfreie Stadt Kassel")),
+    building_row("Darmstadt", (49.7956, 49.9539), (8.5581, 8.7498), boundary=boundary("darmstadt"), fetch=hessen_lod2(
+        "3D-Daten/3D-Gebäudemodelle/3D-Gebäudemodelle LoD2/Kreisfreie Stadt Darmstadt")),
+    building_row("Saarbrücken", (49.1721, 49.3222), (6.827, 7.138), boundary=boundary("saarbrucken"), fetch=saarland),
+    building_row("Ulm", (48.3067, 48.4685), (9.8421, 10.0428), boundary=boundary("ulm"), fetch=citygml_tiles(BW_LOD2, 2, odd_e=True)),
+    building_row("Konstanz", (47.654, 47.7627), (9.0854, 9.218), boundary=boundary("konstanz"), fetch=citygml_tiles(BW_LOD2, 2, odd_e=True)),
+    building_row("Gelsenkirchen", (51.4808, 51.6316), (6.9875, 7.1523), boundary=boundary("gelsenkirchen"), fetch=citygml_tiles(NRW_LOD2, 1)),
+    building_row("Oberhausen", (51.4487, 51.58), (6.7773, 6.9305), boundary=boundary("oberhausen"), fetch=citygml_tiles(NRW_LOD2, 1)),
+    building_row("Mönchengladbach", (51.0858, 51.2479), (6.2911, 6.5365), boundary=boundary("monchengladbach"), fetch=citygml_tiles(NRW_LOD2, 1)),
+    building_row("Krefeld", (51.2858, 51.4056), (6.4779, 6.7062), boundary=boundary("krefeld"), fetch=citygml_tiles(NRW_LOD2, 1)),
     # Brno's Výška budov (data.brno.cz, CC BY): vyska_komp, metres (228 of 236 at náměstí Svobody).
     building_row("Brno", (49.1098, 49.2944), (16.4279, 16.7279), boundary=boundary("brno"), fetch=lambda r: footprints(arcgis(
         "https://services6.arcgis.com/fUWVlHWZNxUvTUh8/arcgis/rest/services/V%C3%BD%C5%A1ka_budov/FeatureServer/0", r,
@@ -942,10 +1021,35 @@ CITY_BUILDINGS = [
     building_row("Linz", (48.2113, 48.3787), (14.2457, 14.4093), boundary=boundary("linz"), combine="metres", fetch=austria),
     building_row("Salzburg", (47.7512, 47.8544), (12.9856, 13.1276), boundary=boundary("salzburg"), combine="metres", fetch=austria),
     building_row("Innsbruck", (47.2107, 47.3602), (11.3016, 11.456), boundary=boundary("innsbruck"), combine="metres", fetch=austria),
+    # 2026-12-18 (owner): two communes of La Réunion, each tiled whole on IGN's BD TOPO, which covers the island (in_france's box
+    # does not reach it), held to its commune (Etalab geo API, IGN Admin Express, Licence Ouverte 2.0).
+    building_row("Saint-Denis (La Réunion)", (-21.0151, -20.8718), (55.3756, 55.5132), boundary=boundary("saint-denis-la-reunion"), fetch=ign_buildings),
+    building_row("Saint-Pierre (La Réunion)", (-21.3635, -21.2545), (55.404, 55.6048), boundary=boundary("saint-pierre-la-reunion"), fetch=ign_buildings),
     # Trieste (2026-12-16): Regione Friuli Venezia Giulia's CTRN 1:5000 buildings, 2nd edition (flown 2003; CC BY 4.0),
     # sheet 110, which holds the whole comune: ALTEZZA, eaves above the foot, metres (Piazza Unità's palaces read up to
     # 46 m). Held to the comune (ISTAT, Confini delle unità amministrative a fini statistici al 1° gennaio 2025, CC BY 4.0).
     building_row("Trieste", (45.6068, 45.7462), (13.6683, 13.8984), boundary=boundary("trieste"), fetch=fvg_ctrn("110")),
+    # 2026-12-18 (owner): Bergamo, Parma, Reggio Emilia, Prato and Bolzano, each tiled whole on its comune's or province's
+    # heights, held to the comune (ISTAT, Confini delle unità amministrative a fini statistici al 1° gennaio 2025, CC BY
+    # 4.0). Bergamo: the Comune di Bergamo's DBT 2007–2008 (IODL 2.0), Unità volumetrica, UN_VOL_AV, a volume's height
+    # above its base, metres (the Campanone's volume 55.7 m).
+    building_row("Bergamo", (45.6551, 45.7321), (9.6192, 9.7138), boundary=boundary("bergamo"), fetch=lambda r: footprints(arcgis(
+        BERGAMO_DBT, r, ["UN_VOL_AV"]), lambda p: number(p.get("UN_VOL_AV")))),
+    # Parma: the Comune di Parma's Fabbricati e manufatti 2025 (CC BY), H_METRI, metres; RDN2008 / UTM 32N.
+    building_row("Parma", (44.6625, 44.901), (10.2135, 10.4427), boundary=boundary("parma"),
+                 fetch=shapefile(PARMA_FABBRICATI, "Fabbricati_PARMA_2025_RDN2008", "parma", ("H_METRI",), lambda p, f: p["H_METRI"])),
+    # Reggio Emilia: the Comune's buildings by main use (GeoSmartCity, 2017; CC BY 4.0), HEIGHT_HEIGHT_VAL, metres, each
+    # flagged estimated by the Comune (coarse: 43 values in the centre's 283 buildings, the highest 21.4 m).
+    building_row("Reggio Emilia", (44.6242, 44.7741), (10.4908, 10.7734), boundary=boundary("reggio-emilia"), fetch=lambda r: footprints(wfs(
+        REGGIO_EDIFICI, {"TYPENAMES": "geo_re:GSC_P_EDIFICI_USO_PREVALENTE", "OUTPUTFORMAT": "application/json",
+                         "SRSNAME": "urn:ogc:def:crs:EPSG::4326"}, r), lambda p: number(p.get("HEIGHT_HEIGHT_VAL")))),
+    # Prato: the Comune di Prato's edifici (2022, mostly from the CTR 1:2000; CC BY-SA), altezza, eaves above ground,
+    # metres (the Duomo 45 m); longitude and latitude, the zip holding no .prj, and its server no range.
+    building_row("Prato", (43.8158, 43.9495), (11.0131, 11.1694), boundary=boundary("prato"),
+                 fetch=shapefile(PRATO_EDIFICI, "edifici", "prato", ("altezza",), lambda p, f: p["altezza"], prj=WGS84_PRJ)),
+    # Bolzano: the Provincia autonoma di Bolzano's DSM minus DTM, 0.5 m (lidar 2013, CC0), on OSM's footprints
+    # (buildings_measured.bolzano).
+    building_row("Bolzano", (46.4449, 46.5304), (11.2753, 11.4328), boundary=boundary("bolzano"), combine="metres", fetch=bolzano),
     # Auckland (2026-12-07): LINZ's Auckland Part 1 and Part 2 LiDAR 1m DSM minus DEM (2024, CC BY 4.0), read by range
     # from the nz-elevation bucket's 1:10k COGs, on OSM's footprints; the Sky Tower reads 298.0 m (328 m to its tip),
     # the PwC Tower 157.4 m (180 m). Held to the tiled city (auckland.geojson, LINZ's NZ Suburbs and Localities).
@@ -954,6 +1058,12 @@ CITY_BUILDINGS = [
     # Otago's Coastal Catchments 2021; Tauranga 2025), each held to its built-up area (Stats NZ, Urban Rural 2023).
     building_row("Dunedin", (-45.933, -45.8001), (170.3778, 170.665), boundary=boundary("dunedin"), combine="metres", fetch=dunedin),
     building_row("Tauranga", (-37.7838, -37.6251), (176.0699, 176.4149), boundary=boundary("tauranga"), combine="metres", fetch=tauranga),
+    # Hamilton (New Zealand) and Napier–Hastings (2026-12-18, owner): LINZ's lidar the same way (Waikato - Hamilton 2025;
+    # Hawke's Bay 2023), each held to its built-up area (Stats NZ, Urban Rural 2023; Napier's and Hastings' together).
+    building_row("Hamilton (New Zealand)", (-37.8461, -37.6993), (175.1843, 175.3449), boundary=boundary("hamilton-nz"), combine="metres",
+                 fetch=hamilton_nz),
+    building_row("Napier–Hastings", (-39.6611, -39.3879), (176.7651, 176.9265), boundary=boundary("napier-hastings"), combine="metres",
+                 fetch=napier_hastings),
     # Wired 2026-10-05 (the heights survey of 2026-10-04). Toronto: Vaughan's GTA GeoPackage again (heightmax on all
     # 928,813 footprints; one download serves both rows), the box the City's boundary's and held to it (toronto.geojson,
     # the permit row's): York University is in, Mississauga, Markham and Pickering stay OSM. After Vaughan, whose box
@@ -1083,6 +1193,9 @@ CITY_BUILDINGS = [
     building_row("Logan City", (-27.8338, -27.5873), (152.9337, 153.2338), queensland, boundary=boundary("logan")),
     building_row("Brisbane", (-27.6603, -27.022), (152.6796, 153.4683), queensland, boundary=boundary("brisbane")),
     building_row("Gold Coast", (-28.1777, -27.7254), (153.1938, 153.552), queensland, boundary=boundary("gold-coast")),
+    # Cairns (2026-12-18, owner): the same outlines (the Cairns 2024 project), held to its built-up area (ABS Urban Centre
+    # Cairns in the Cairns LGA, ASGS 2021).
+    building_row("Cairns", (-17.0387, -16.7223), (145.6504, 145.7835), queensland, boundary=boundary("cairns")),
     # Bangkok: on OSM. The BMA's server (cpudgiapp.bangkok.go.th) resets every connection, from GitHub and elsewhere,
     # since 2026-12-08; Overture's estimates gave no cell a height (run 49517644686, 2026-12-15, so its row went); not
     # Google's raster (owner, 2026-12-08: it reads Bangkok's towers low). The BMA's row returns when its server answers: the City Planning
@@ -1118,6 +1231,18 @@ CITY_BUILDINGS = [
     estimated_row("Venice", (45.2311, 45.578), (12.1668, 12.5967), boundary=boundary("venice")),
     estimated_row("Verona", (45.3494, 45.5418), (10.8767, 11.1239), boundary=boundary("verona")),
     estimated_row("Padua", (45.34, 45.4576), (11.8054, 11.9761), boundary=boundary("padua")),
+    # 2026-12-18 (owner): Brescia, Modena, Pisa, Livorno, Trento and Cagliari, each tiled whole, on Overture's estimates
+    # until their official heights are wired: Regione Lombardia's DBTR withholds its outlines from queries (Brescia);
+    # Emilia-Romagna's DBTR answers no geometry and Modena's servers refuse the connection; Tuscany's 2008 lidar (Pisa)
+    # and Sardinia's 2008 coastal lidar (Cagliari) are zipped grids per sheet, Trento's 2014 lidar a queued download, not
+    # read yet; Livorno's DBT gives absolute eaves only. Each held to its comune (ISTAT 2025, as above; Livorno's
+    # mainland).
+    estimated_row("Brescia", (45.4814, 45.5901), (10.1473, 10.3), boundary=boundary("brescia")),
+    estimated_row("Modena", (44.5629, 44.7425), (10.7819, 11.011), boundary=boundary("modena")),
+    estimated_row("Pisa", (43.5812, 43.7517), (10.2681, 10.4558), boundary=boundary("pisa")),
+    estimated_row("Livorno", (43.4465, 43.596), (10.2904, 10.4195), boundary=boundary("livorno")),
+    estimated_row("Trento", (45.9757, 46.1522), (11.0214, 11.1939), boundary=boundary("trento")),
+    estimated_row("Cagliari", (39.1571, 39.2829), (9.0107, 9.1821), boundary=boundary("cagliari")),
     # Wired 2026-12-07: Google's Open Buildings 2.5D Temporal (google_row) for the grade-C cities where Overture gives no
     # height from a source other than OSM and Google's raster covers the city. Each reads a height for at least 40 % of
     # OSM's footprints in a 1 km box at its centre (2023 rasters): Panama City, San Luis Potosí, Toluca, Cancún 100 %;
@@ -1165,6 +1290,38 @@ CITY_BUILDINGS = [
     google_row("Cancún", (20.8495, 21.2131), (-87.2163, -86.738), boundary=boundary("cancun")),
     google_row("Xalapa de Enríquez", (19.5211, 19.5351), (-96.9306, -96.9158)),
     google_row("Mazatlán", (23.1829, 23.2913), (-106.4686, -106.1995), boundary=boundary("mazatlan")),
+    # 2026-12-18 (owner): fifteen Latin American cities, each tiled whole, each held to its outline. Three on their city's
+    # own buildings, every footprint replacing OSM's, as Bogotá's (no licence stated by any of the three publishers;
+    # credited under the stricter reading). Córdoba: the Municipalidad's Catastro, Edificaciones_v2 (1.1 M parts; the
+    # covered ones, tipo_sup CU), plantas × 3 m (Plaza San Martín: 1–24 floors). Mendoza: the Ciudad's Catastro público,
+    # Edificaciones (the standing covered ones), edi_plantas × 3 m. Brasília: IDE-DF's Edificação (SEDUH, 2016 survey),
+    # vlr_edif_alt_aprox in metres, else qtd_edif_pav × 3 m (Conjunto Nacional: 63–86 m towers).
+    building_row("Córdoba (Argentina)", (-31.5251, -31.3073), (-64.3102, -64.056), boundary=boundary("cordoba-ar"),
+                 fetch=lambda r: footprints(arcgis(CORDOBA_AR_EDIFICACIONES, r, ["plantas"], "tipo_sup = 'CU'", oid="objectid_1"),
+                                            lambda p: from_floors(number(p.get("plantas"))))),
+    building_row("Mendoza", (-32.9046, -32.8621), (-68.9583, -68.8173), boundary=boundary("mendoza"),
+                 fetch=lambda r: footprints(arcgis(MENDOZA_EDIFICACIONES, r, ["edi_plantas"], "edi_tipo = 'CU' AND edi_baja IS NULL",
+                                                   oid="objectid"), lambda p: from_floors(number(p.get("edi_plantas"))))),
+    building_row("Brasília", (-15.851, -15.6879), (-47.9533, -47.8185), boundary=boundary("brasilia"),
+                 fetch=lambda r: footprints(arcgis(BRASILIA_EDIFICACAO, r, ["vlr_edif_alt_aprox", "qtd_edif_pav"], oid="objectid"),
+                                            lambda p: number(p.get("vlr_edif_alt_aprox")) or from_floors(number(p.get("qtd_edif_pav"))))),
+    # The other twelve on Google's raster: each reads a height for 89–99 % of OSM's footprints in a 1 km box at its city
+    # hall. Where OSM draws under 600 footprints in that box (Valparaíso 437, Viña del Mar 413, Montevideo 281, Medellín
+    # 116, Cali 117, Rosario 557, Curitiba 221, Belo
+    # Horizonte 133), footprints_row adds Overture's. Medellín's Catastro (numero_pisos, altura)
+    # is left out: a sibling layer of the same Alcaldía says its data "no puede ser comercializada o transferida".
+    google_row("Santiago", (-33.4867, -33.3642), (-70.6919, -70.4281), boundary=boundary("santiago-cl")),
+    footprints_row("Valparaíso", (-33.0811, -33.0185), (-71.6583, -71.5571), boundary=boundary("valparaiso")),
+    footprints_row("Viña del Mar", (-33.0669, -32.9459), (-71.5868, -71.4737), boundary=boundary("vina-del-mar")),
+    footprints_row("Montevideo", (-34.9381, -34.7018), (-56.4316, -56.0164), boundary=boundary("montevideo")),
+    footprints_row("Rosario", (-33.039, -32.8699), (-60.7969, -60.6071), boundary=boundary("rosario")),
+    footprints_row("Medellín", (6.1757, 6.3129), (-75.6325, -75.5247), boundary=boundary("medellin")),
+    footprints_row("Cali", (3.3318, 3.5059), (-76.5908, -76.4612), boundary=boundary("cali")),
+    google_row("Quito", (-0.3663, -0.0493), (-78.6193, -78.4411), boundary=boundary("quito")),
+    footprints_row("Curitiba", (-25.6454, -25.3451), (-49.3893, -49.1852), boundary=boundary("curitiba")),
+    google_row("Porto Alegre", (-30.2692, -29.9323), (-51.3032, -51.0119), boundary=boundary("porto-alegre")),
+    google_row("Florianópolis", (-27.848, -27.2684), (-48.6135, -48.3279), boundary=boundary("florianopolis")),
+    footprints_row("Belo Horizonte", (-20.0597, -19.7765), (-44.0633, -43.8572), boundary=boundary("belo-horizonte")),
 ]
 
 def building_source(cell):
