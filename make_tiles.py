@@ -230,6 +230,22 @@ BUILDINGS_BUILD = "2026-11-20"
 
 def built_stamp(cell): return f"{BUILDINGS_BUILD} {building_source(cell)}"
 
+def kept_as_built(cells, published, out):
+    """The cells whose published buildings are this build's, each skipped: its sources/ stamp is today's, the store's
+    listing holds its buildings-v2/ tile, and that tile reads (not empty), copied to `out` so the coverage feed counts
+    it (changed.py finds it unchanged and leaves it out of the upload). The stamp alone is not enough (Bergen,
+    2026-12-18): mix-1's job was cancelled in its upload with the stamps up and the feed not merged, so retry-mix-1
+    skipped all 528 cells, wrote no buildings-v2/ tile, and the feed counted 0 buildings."""
+    stamped = [c for c in cells if isinstance(e := published.get(c.key), dict) and e.get("built") == built_stamp(c)
+               and store.LISTED is not None and f"tiles/buildings-v2/{c.key}.json" in store.LISTED]
+    with concurrent.futures.ThreadPoolExecutor(STORE_THREADS) as pool:
+        tiles = list(pool.map(lambda c: published_items("buildings-v2", c.key, bust=True), stamped))
+    kept = set()
+    for c, items in zip(stamped, tiles):
+        if isinstance(items, SourceError) or not items: continue
+        write(path(out, "buildings-v2", c), items); kept.add(c.key)
+    return kept
+
 def do_buildings(cells, out, failures, published=None, tiles=True):
     """The building tiles (with tiles=False, only each cell's source in sources/), by source. sources/ also says
     "survey" (2026-12-08): whether the tile is a survey's word, so that the app and the feed waive the buildings floor
@@ -240,7 +256,8 @@ def do_buildings(cells, out, failures, published=None, tiles=True):
     # A dispatch's rebuild_before (REBUILD_BEFORE) re-cuts every cell asked: a row's fetch changed under the same stamp
     # (Oakland's floors fallback, 2026-12-16, whose first run skipped all 956 cells).
     if tiles and not os.environ.get("REBUILD_BEFORE"):
-        cells = [c for c in cells if not (isinstance(e := published.get(c.key), dict) and e.get("built") == built_stamp(c))]
+        kept = kept_as_built(cells, published, out)
+        cells = [c for c in cells if c.key not in kept]
     groups, surveyed_empty = {}, set()
     for c in cells: groups.setdefault(building_source(c), []).append(c)
     while groups:

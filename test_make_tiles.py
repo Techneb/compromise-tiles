@@ -306,10 +306,29 @@ with tempfile.TemporaryDirectory() as out:
         asked = []
         make_tiles.FETCH_BUILDINGS["OSM"] = lambda r: asked.append(r) or [{"height": 9, "outline": [{"latitude": cell.lat, "longitude": cell.lon}] * 3}]
         kept = {cell.key: {"buildings": "OSM", "permits": None, "built": built_stamp(cell)}}
-        do_buildings([cell], fresh, [], kept)
-        # Skipped: no file in out at all, sources/ included. The upload sends only out's files and --stale never lists
-        # sources/ (test_changed.py), so the published entry, its credit and its stamp stay as they are.
-        assert not asked and os.listdir(fresh) == []
+        # The stamp alone skips nothing (Bergen, 2026-12-18): mix-1's job was cancelled in its upload with the stamps up,
+        # so retry-mix-1 skipped all 528 cells and wrote no buildings-v2/ tile, and the feed counted 0 buildings. With
+        # no listing, a listing without the cell's buildings-v2/ tile, or that tile unread or empty, the cell is built.
+        published_tile = [[[0, 0, 5, 0, 0, 5], 9]]
+        real_items, real_listed = make_tiles.published_items, make_tiles.store.LISTED
+        make_tiles.published_items = lambda layer, key, bust=False: published_tile if (layer, key) == ("buildings-v2", cell.key) else []
+        try:
+            for listed, tile in ((None, published_tile), (set(), published_tile),
+                                 ({f"tiles/buildings-v2/{cell.key}.json"}, make_tiles.SourceError("store: HTTP 500")),
+                                 ({f"tiles/buildings-v2/{cell.key}.json"}, [])):
+                make_tiles.store.LISTED, published_tile = listed, tile
+                with tempfile.TemporaryDirectory() as again:
+                    do_buildings([cell], again, [], kept)
+                    assert asked, (listed, tile)
+                asked.clear()
+            make_tiles.store.LISTED, published_tile = {f"tiles/buildings-v2/{cell.key}.json"}, [[[0, 0, 5, 0, 0, 5], 9]]
+            do_buildings([cell], fresh, [], kept)
+        finally: make_tiles.published_items, make_tiles.store.LISTED = real_items, real_listed
+        # Skipped: the store's buildings-v2/ tile copied to out, so the feed counts it (changed.py finds it unchanged
+        # and leaves it out of the upload), and no sources/ file: the upload sends only out's files and --stale never
+        # lists sources/ (test_changed.py), so the published entry, its credit and its stamp stay as they are.
+        assert not asked and os.listdir(fresh) == ["buildings-v2"] and read(path(fresh, "buildings-v2", cell)) == published_tile
+        os.remove(path(fresh, "buildings-v2", cell)); os.rmdir(os.path.join(fresh, "buildings-v2"))
         note_sources(fresh, cell, kept, permits="Paris")   # the same run's terraces, written over the published entry
         assert read(path(fresh, "sources", cell)) == [{"buildings": "OSM", "permits": "Paris", "built": built_stamp(cell)}]
         os.remove(path(fresh, "sources", cell))

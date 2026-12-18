@@ -223,6 +223,12 @@
    "why": "First build with the DGT lidar login (tiles #333, secrets set 2026-12-18): moved up from mix-17/18 to check the login early."
   },
   {
+   "name": "retry-bergen",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Bergen",
+   "why": "retry-mix-1 skipped Bergen's 528 buildings cells on mix-1's stamps (that job's upload was cancelled) and wrote no buildings-v2 tile, so the feed counts 0 buildings; the skip now copies the stored tile or rebuilds the cell"
+  },
+  {
    "name": "mix-3",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Dunedin,Aalborg,Chiba,Okayama,Karlsruhe,Regensburg,Linz,Granada"
