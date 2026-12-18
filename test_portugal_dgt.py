@@ -58,7 +58,7 @@ def sheet_tiff(e0, n0, value):
     out = b"II*\0" + struct.pack("<IH", 8, len(tags))
     out += b"".join(struct.pack("<HHI", t, k, n) + struct.pack("<HH" if k == 3 else "<I", *((v, 0) if k == 3 else (v,)))
                     for t, k, n, v in tags) + struct.pack("<I", 0)
-    out += struct.pack("<3d", 0.5, 0.5, 0.0) + struct.pack("<6d", 0, 0, 0, e0, n0 + 1000, 0)
+    out += struct.pack("<3d", 0.5, 0.5, 0.0) + struct.pack("<6d", 0, 0, 0, e0 + 0.25, n0 + 1000 - 0.25, 0)   # the first pixel's centre, as DGT's files give it
     return out + array.array("f", [value]) * 4_000_000
 
 LOGIN_PAGE = (b'<html><form id="kc-form-login" class="pf-v5-c-form" onsubmit="login.disabled = true; return true;" '
@@ -126,3 +126,11 @@ for city in LANDMARKS: bt.usable(row[city])
 assert not any(USER in t or PASSWORD in t or "s3cret" in t for t in errors + [str(x) for x in logged]), (errors, logged)
 for k in bm.DGT_LOGIN: os.environ.pop(k)
 print("ok (the login in no log line or error)")
+
+
+# DGT's GeoTIFF corner is the first pixel's centre (login check, 2026-12-18): half_metres puts it on the sheet's grid.
+from builder.buildings_measured import half_metres, placed
+grid = half_metres((-24999.75, 208999.75, 2000, 2000, [1.0] * 4))
+assert grid[:2] == (-50000.0, 418000.0)
+assert placed("DGT LiDAR", grid, -50000, 416000, 2000)[:4] == (-50000, 418000, 2000, 2000)
+print("ok half_metres")
