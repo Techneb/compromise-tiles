@@ -382,6 +382,16 @@ CITY_BUILDINGS = [
     building_row("Girona", (41.9382, 42.0298), (2.7827, 2.8979), boundary=boundary("girona"), fetch=catastro),
     building_row("Castellón de la Plana", (39.9425, 40.0645), (-0.1642, 0.0393), boundary=boundary("castellon-de-la-plana"), fetch=catastro),
     building_row("Cartagena", (37.5339, 37.7306), (-1.2257, -0.6881), boundary=boundary("cartagena"), fetch=catastro),
+    # 2026-12-18 (owner, europe-7w): each tiled whole on Catastro, held to its municipality (Instituto Geográfico Nacional,
+    # Unidades administrativas, INSPIRE, CC BY 4.0; offshore islets left out).
+    building_row("Albacete", (38.6723, 39.1866), (-2.1804, -1.6228), boundary=boundary("albacete"), fetch=catastro),
+    building_row("Lleida", (41.5101, 41.7404), (0.3635, 0.7426), boundary=boundary("lleida"), fetch=catastro),
+    building_row("Alcalá de Henares", (40.4458, 40.5455), (-3.4472, -3.2838), boundary=boundary("alcala-de-henares"), fetch=catastro),
+    building_row("Lugo", (42.8833, 43.0988), (-7.7353, -7.4059), boundary=boundary("lugo"), fetch=catastro),
+    building_row("Torrevieja", (37.941, 38.0481), (-0.7619, -0.6473), boundary=boundary("torrevieja"), fetch=catastro),
+    building_row("Marbella", (36.4595, 36.555), (-5.0147, -4.7307), boundary=boundary("marbella"), fetch=catastro),
+    building_row("Jaén", (37.6281, 37.9343), (-3.8732, -3.6117), boundary=boundary("jaen"), fetch=catastro),
+    building_row("Logroño", (42.4289, 42.52), (-2.5422, -2.3419), boundary=boundary("logrono"), fetch=catastro),
     building_row("Valladolid", (41.5231, 41.8156), (-4.9282, -4.6308), catastro),
     building_row("Vigo", (42.1324, 42.2647), (-8.9183, -8.627), boundary=boundary("vigo"), fetch=catastro),
     building_row("Gijón", (43.4415, 43.5868), (-5.8214, -5.5628), catastro),
@@ -705,10 +715,14 @@ CITY_BUILDINGS = [
     building_row("Ostend", (51.1845, 51.2459), (2.8384, 3.0044), boundary=boundary("ostend"), combine="metres", fetch=flanders),
     building_row("Hasselt", (50.8077, 50.9816), (5.2121, 5.4502), boundary=boundary("hasselt"), combine="metres", fetch=flanders),
     building_row("Kortrijk", (50.731, 50.8747), (3.2007, 3.3591), boundary=boundary("kortrijk"), combine="metres", fetch=flanders),
+    # 2026-12-18 (owner, europe-7w): Bruges, tiled whole on the DHMV II heights, held to its gemeente (Digitaal Vlaanderen, VRBG).
+    building_row("Bruges (Belgium)", (51.1581, 51.3634), (3.1341, 3.3101), boundary=boundary("bruges-belgium"), combine="metres", fetch=flanders),
     # Liège and Namur (2026-12-18): Wallonia's LoD1 heights (wallonia) on OSM's footprints, which are newer, each
     # held to its commune (AGDP's Limites administratives, through the SPW, CC BY 4.0).
     building_row("Liège", (50.561, 50.6882), (5.5232, 5.6753), boundary=boundary("liege"), combine="metres", fetch=wallonia),
     building_row("Namur", (50.3873, 50.5312), (4.7229, 4.9844), boundary=boundary("namur"), combine="metres", fetch=wallonia),
+    # 2026-12-18 (owner, europe-7w): Mons, Wallonia's LoD1 heights on OSM's footprints, held to its commune (SPW, AGDP).
+    building_row("Mons", (50.3777, 50.5139), (3.8544, 4.0852), boundary=boundary("mons"), combine="metres", fetch=wallonia),
     # Luxembourg and Esch-sur-Alzette (2026-12-18): ACT's Bâtiments 3D 2023, the commune's own file, its own footprints, held
     # to the commune (ACT's Limites administratives, CC0).
     building_row("Luxembourg", (49.5609, 49.6549), (6.0692, 6.2037), boundary=boundary("luxembourg"),
@@ -1070,6 +1084,30 @@ CITY_BUILDINGS = [
     building_row("Oxford", (51.7109, 51.7963), (-1.3043, -1.1757), boundary=boundary("oxford"), combine="metres", fetch=lidar),
     building_row("Cambridge (UK)", (52.1579, 52.2373), (0.0686, 0.1846), boundary=boundary("cambridge-uk"), combine="metres",
                  fetch=lidar),
+    # 2026-12-18 (owner, europe-7w): Koblenz, tiled whole on LVermGeo RP's LoD2, held to its Gemeinde (BKG VG25, CC BY 4.0).
+    building_row("Koblenz", (50.283, 50.4096), (7.4807, 7.6964), boundary=boundary("koblenz"), fetch=citygml_tiles(RLP_LOD2, 2)),
+    # 2026-12-18 (owner, europe-7w): Heilbronn, tiled whole on LGL's LoD2, held to its Gemeinde (BKG VG25, CC BY 4.0).
+    building_row("Heilbronn", (49.0929, 49.2097), (9.0446, 9.302), boundary=boundary("heilbronn"), fetch=citygml_tiles(BW_LOD2, 2, odd_e=True)),
+    # 2026-12-18 (owner, europe-7w): Erlangen, tiled whole on Bavaria's LoD2, held to its Gemeinde (BKG VG25, CC BY 4.0).
+    building_row("Erlangen", (49.5328, 49.6456), (10.9154, 11.0536), boundary=boundary("erlangen"), fetch=citygml_tiles(BAVARIA_LOD2, 2)),
+    # 2026-12-18 (owner, europe-7w): each tiled whole on the Environment Agency's lidar, held to its ONS district
+    # (December 2025, BFC) and named for its own credit.
+    building_row("Bournemouth", (50.6826, 50.8097), (-2.0408, -1.6816), boundary=boundary("bournemouth"), combine="metres", fetch=lidar),
+    building_row("Portsmouth", (50.7498, 50.8593), (-1.171, -1.0206), boundary=boundary("portsmouth"), combine="metres", fetch=lidar),
+    building_row("Southampton", (50.88, 50.9562), (-1.4774, -1.3219), boundary=boundary("southampton"), combine="metres", fetch=lidar),
+    building_row("Wakefield", (53.5753, 53.7418), (-1.6249, -1.1987), boundary=boundary("wakefield"), combine="metres", fetch=lidar),
+    building_row("York", (53.8746, 54.0569), (-1.2238, -0.9196), boundary=boundary("york"), combine="metres", fetch=lidar),
+    building_row("Norwich", (52.5952, 52.685), (1.2038, 1.3423), boundary=boundary("norwich"), combine="metres", fetch=lidar),
+    building_row("Derby", (52.861, 52.9682), (-1.5569, -1.383), boundary=boundary("derby"), combine="metres", fetch=lidar),
+    building_row("Plymouth", (50.333, 50.4442), (-4.2054, -4.0196), boundary=boundary("plymouth"), combine="metres", fetch=lidar),
+    building_row("Milton Keynes", (51.9692, 52.1964), (-0.8874, -0.5918), boundary=boundary("milton-keynes"), combine="metres", fetch=lidar),
+    building_row("Exeter", (50.6749, 50.7615), (-3.5702, -3.4514), boundary=boundary("exeter"), combine="metres", fetch=lidar),
+    # 2026-12-18 (owner, europe-7w): each tiled whole on Geobasis NRW's LoD2, held to its Gemeinde (BKG VG25, CC BY 4.0).
+    building_row("Hagen", (51.2649, 51.4186), (7.3759, 7.5989), boundary=boundary("hagen"), fetch=citygml_tiles(NRW_LOD2, 1)),
+    # 2026-12-18 (owner, europe-7w): each tiled whole on LGLN's LoD2, held to its Gemeinde (BKG VG25, CC BY 4.0).
+    building_row("Osnabrück", (52.2186, 52.3374), (7.9298, 8.1805), boundary=boundary("osnabrueck"), fetch=citygml_tiles(LGLN_LOD2, 1)),
+    building_row("Oldenburg", (53.0833, 53.2048), (8.1292, 8.3123), boundary=boundary("oldenburg"), fetch=citygml_tiles(LGLN_LOD2, 1)),
+    building_row("Wolfsburg", (52.316, 52.4952), (10.6472, 10.9067), boundary=boundary("wolfsburg"), fetch=citygml_tiles(LGLN_LOD2, 1)),
     # Wired 2026-11-24 (the heights survey of that day). Mississauga: the City's LoD2 3D Massing Model (30 tiles; City of
     # Mississauga Terms of Use, any lawful purpose, the Terms' URL passed on), its Existing solids as LoD1 prisms
     # (massing_prisms): Absolute World's towers read 179.3 and 162.1 m (published 176 and 158). NRCan's GTA file has
@@ -1127,6 +1165,8 @@ CITY_BUILDINGS = [
     # sheet 110, which holds the whole comune: ALTEZZA, eaves above the foot, metres (Piazza Unità's palaces read up to
     # 46 m). Held to the comune (ISTAT, Confini delle unità amministrative a fini statistici al 1° gennaio 2025, CC BY 4.0).
     building_row("Trieste", (45.6068, 45.7462), (13.6683, 13.8984), boundary=boundary("trieste"), fetch=fvg_ctrn("110")),
+    # 2026-12-18 (owner, europe-7w): Udine, the Region's CTRN buildings (sheet 066), held to its comune (ISTAT, CC BY 4.0).
+    building_row("Udine", (46.0017, 46.1172), (13.1847, 13.2942), boundary=boundary("udine"), fetch=fvg_ctrn("066")),
     # 2026-12-18 (owner): Bergamo, Parma, Reggio Emilia, Prato and Bolzano, each tiled whole on its comune's or province's
     # heights, held to the comune (ISTAT, Confini delle unità amministrative a fini statistici al 1° gennaio 2025, CC BY
     # 4.0). Bergamo: the Comune di Bergamo's DBT 2007–2008 (IODL 2.0), Unità volumetrica, UN_VOL_AV, a volume's height
