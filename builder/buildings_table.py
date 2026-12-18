@@ -1,5 +1,5 @@
 """CITY_BUILDINGS: one row per city height feed, and which feed a cell takes."""
-import re
+import os, re
 from builder.net import log
 from builder.cells import boundary, in_feed, in_france
 from builder.shapes import combined, difference, footprints, from_floors, number, plan_area, with_added
@@ -10,17 +10,18 @@ from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, est
 from builder.buildings_vector import mississauga, oakland, PALERMO_CTC
 from builder.overture import overture_footprints, overture_heights
 from builder.open_buildings import gob_height, open_buildings
-from builder.buildings_measured import on_osm, osm_footprints, auckland, austria, bolzano, clss, dunedin, tauranga, hamilton_nz, napier_hastings, beer_sheva, belfast, czechia, flanders, florence, gwr, kobe, lidar, naples, norway, scotland, seattle, virginia_beach, wales, washington_dc, yarra
+from builder.buildings_measured import on_osm, osm_footprints, auckland, austria, bolzano, clss, DGT_LOGIN, portugal, dunedin, tauranga, hamilton_nz, napier_hastings, beer_sheva, belfast, czechia, flanders, florence, gwr, kobe, lidar, naples, norway, scotland, seattle, virginia_beach, wales, washington_dc, yarra
 from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_BURNABY, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_LAKE_ERIE_2018, NRCAN_LAKE_ERIE_FALL_2017, NRCAN_REGINA, NRCAN_SASKATOON, NRCAN_SASKATCHEWAN_RIVER, NRCAN_SURREY, NRCAN_OKANAGAN, NRCAN_QC_PARTIE_NO, NRCAN_QUEBEC, NRCAN_VANCOUVER_ISLAND, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
 
 SWISSBUILDINGS3D = ("https://data.geo.admin.ch/ch.swisstopo.swissbuildings3d_3_0/swissbuildings3d_3_0_{0}_{1}/"
                     "swissbuildings3d_3_0_{0}_{1}_2056_5728.citygml.zip")
 
-def building_row(name, lat, lon, fetch, osm_on_error=False, boundary=None, combine=None, credit=None, footprints=None):
+def building_row(name, lat, lon, fetch, osm_on_error=False, boundary=None, combine=None, credit=None, footprints=None, login=None):
     """`credit`: the name sources/ gives the row's heights, when not the city's (a shared source such as Overture's).
-    `footprints`: a combine row's footprints when not OSM's alone (osm_and_overture)."""
+    `footprints`: a combine row's footprints when not OSM's alone (osm_and_overture). `login`: the environment variables
+    a source behind an account needs (DGT's); a row without them is passed over (usable)."""
     return dict(city=name, lat=lat, lon=lon, fetch=fetch, osm_on_error=osm_on_error, boundary=boundary, combine=combine, credit=credit,
-                footprints=footprints)
+                footprints=footprints, login=login)
 
 # Santa Clara County's 2020 lidar footprints (county-wide, no licence stated): Building_H is feet above
 # ground (houses 10–30, San Jose City Hall 285.6).
@@ -1126,6 +1127,11 @@ CITY_BUILDINGS = [
     # Bolzano: the Provincia autonoma di Bolzano's DSM minus DTM, 0.5 m (lidar 2013, CC0), on OSM's footprints
     # (buildings_measured.bolzano).
     building_row("Bolzano", (46.4449, 46.5304), (11.2753, 11.4328), boundary=boundary("bolzano"), combine="metres", fetch=bolzano),
+    # Braga, Coimbra, Faro (2026-12-18, owner): DGT's LiDAR MDS less MDT, 0.5 m (2024–2025, CC BY 4.0), on OSM's footprints
+    # (buildings_measured.portugal), behind the owner's DGT account; without it, OSM's heights as before. Funchal: no lidar.
+    building_row("Braga", (41.4637, 41.6172), (-8.5261, -8.2954), boundary=boundary("braga"), combine="metres", fetch=portugal, login=DGT_LOGIN),
+    building_row("Coimbra", (40.0989, 40.3521), (-8.5917, -8.3129), boundary=boundary("coimbra"), combine="metres", fetch=portugal, login=DGT_LOGIN),
+    building_row("Faro", (36.9617, 37.1458), (-8.0065, -7.8093), boundary=boundary("faro"), combine="metres", fetch=portugal, login=DGT_LOGIN),
     # Auckland (2026-12-07): LINZ's Auckland Part 1 and Part 2 LiDAR 1m DSM minus DEM (2024, CC BY 4.0), read by range
     # from the nz-elevation bucket's 1:10k COGs, on OSM's footprints; the Sky Tower reads 298.0 m (328 m to its tip),
     # the PwC Tower 157.4 m (180 m). Held to the tiled city (auckland.geojson, LINZ's NZ Suburbs and Localities).
@@ -1400,8 +1406,22 @@ CITY_BUILDINGS = [
     footprints_row("Belo Horizonte", (-20.0597, -19.7765), (-44.0633, -43.8572), boundary=boundary("belo-horizonte")),
 ]
 
+def login_unset(row):
+    """The row's login variables not set (a fork, a local run, the owner's secrets not yet added)."""
+    return [k for k in row["login"] or () if not os.environ.get(k, "").strip()]
+
+_passed_over = set()
+
+def usable(row):
+    """A row is used unless its login is unset: then the cell gets what it would without the row, said once a run."""
+    if not login_unset(row): return True
+    if row["city"] not in _passed_over:
+        _passed_over.add(row["city"])
+        log(f"  {row['city']} buildings: {' and '.join(login_unset(row))} not set, skipping (OSM heights)")
+    return False
+
 def building_source(cell):
-    city = next((b for b in CITY_BUILDINGS if in_feed(b, cell.lat, cell.lon)), None)
+    city = next((b for b in CITY_BUILDINGS if in_feed(b, cell.lat, cell.lon) and usable(b)), None)
     return city["city"] if city else "IGN" if in_france(cell.lat, cell.lon) else "OSM"
 
 FETCH_BUILDINGS = dict({b["city"]: (lambda r, b=b: combined((b["footprints"] or osm_footprints)(r), b["fetch"](r), b["combine"] == "metres"))

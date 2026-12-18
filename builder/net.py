@@ -43,10 +43,12 @@ class SourceError(Exception):
 _last, _dead = {}, {}
 
 def redact(text):
-    """The text with every keyed row's secret blanked: a key sits in its feed's URL path."""
+    """The text with every keyed row's secret blanked, as typed and as a URL or a form quotes it: a key sits in its feed's
+    URL path, DGT's login in a posted form."""
     for key in SECRET_ENVS:
-        secret = os.environ.get(key)
-        if secret: text = text.replace(secret, "***")
+        secret = os.environ.get(key, "").strip()
+        for form in sorted({secret, urllib.parse.quote(secret, safe=""), urllib.parse.quote_plus(secret)} - {""}, key=len, reverse=True):
+            text = text.replace(form, "***")
     return text
 
 def log(message): print(redact(str(message)), file=sys.stderr, flush=True)
@@ -57,12 +59,12 @@ def keyed_host(c):
     secret = os.environ.get(c["key"], "").strip()
     return c["host"].replace("{key}", urllib.parse.quote(secret, safe="")) if secret else None
 
-def get(url, data=None, parse=None, waits=WAITS, context=None, headers=None, gap=GAP):
+def get(url, data=None, parse=None, waits=WAITS, context=None, headers=None, gap=GAP, opener=None):
     """One request, retried after each of `waits`: spaced per host, gzip asked
     for (smaller transfers are the ones the proxy lets through), the body
     parsed inside the retry so a truncated answer is asked again rather than
     trusted. A host that fails DEAD_AFTER requests in a row is skipped. gap=0 for a store that wants no spacing
-    (S3's point-cloud nodes, asked a hundred a chunk)."""
+    (S3's point-cloud nodes, asked a hundred a chunk). `opener`: a urllib opener holding a session's cookies (DGT's)."""
     host = urllib.parse.urlsplit(url).hostname
     if _dead.get(host, 0) >= DEAD_AFTER:
         raise SourceError(f"{host}: skipped, failed {DEAD_AFTER} requests in a row")
@@ -72,7 +74,7 @@ def get(url, data=None, parse=None, waits=WAITS, context=None, headers=None, gap
         if wait > 0: time.sleep(wait)
         try:
             request = urllib.request.Request(url, data=data, headers={"User-Agent": UA, "Accept-Encoding": "gzip", **(headers or {})})
-            with urllib.request.urlopen(request, timeout=TIMEOUT, context=context) as response:
+            with (opener.open(request, timeout=TIMEOUT) if opener else urllib.request.urlopen(request, timeout=TIMEOUT, context=context)) as response:
                 body = response.read()
                 if response.headers.get("Content-Encoding") == "gzip": body = gzip.decompress(body)
             result = parse(body) if parse else body

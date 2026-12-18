@@ -2396,6 +2396,21 @@
   "picked": "2026-12-18",
   "combine": true
  },
+ "buildings/Braga": {
+  "key": "20775,-4210",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Coimbra": {
+  "key": "20105,-4214",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Faro": {
+  "key": "18507,-3967",
+  "picked": "2026-12-18",
+  "combine": true
+ },
  "buildings/Cagliari": {
   "key": "19608,4557",
   "picked": "2026-12-18",
