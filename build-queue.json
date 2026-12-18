@@ -200,6 +200,11 @@
    "only": "Galway,Odense,Trondheim,Kanazawa,Heidelberg,Rostock,Ithaca,Padua"
   },
   {
+   "name": "oxford-terraces",
+   "layers": "terraces-v2,sources",
+   "only": "Oxford"
+  },
+  {
    "name": "retry-mix-1",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Cork,Verona,Bergen",
@@ -376,11 +381,6 @@
    "name": "mix-28",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Exeter,Hagen,Erlangen,Heilbronn,Koblenz,Udine"
-  },
-  {
-   "name": "oxford-terraces",
-   "layers": "terraces-v2,sources",
-   "only": "Oxford"
   }
  ],
  "held": [
