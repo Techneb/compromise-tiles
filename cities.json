@@ -3820,6 +3820,186 @@
     "boundary": "boundaries/wurzburg.geojson"
   },
   {
+    "city": "Braunschweig",
+    "streets": true,
+    "district": "Braunschweig (whole municipality)",
+    "box": [
+      52.1868,
+      10.4124,
+      52.3576,
+      10.6434
+    ],
+    "boundary": "boundaries/braunschweig.geojson"
+  },
+  {
+    "city": "G\u00f6ttingen",
+    "streets": true,
+    "district": "G\u00f6ttingen (whole municipality)",
+    "box": [
+      51.4829,
+      9.8001,
+      51.5909,
+      10.0536
+    ],
+    "boundary": "boundaries/gottingen.geojson"
+  },
+  {
+    "city": "Chemnitz",
+    "streets": true,
+    "district": "Chemnitz (whole municipality)",
+    "box": [
+      50.7414,
+      12.7274,
+      50.9039,
+      13.054
+    ],
+    "boundary": "boundaries/chemnitz.geojson"
+  },
+  {
+    "city": "Halle (Saale)",
+    "streets": true,
+    "district": "Halle (Saale) (whole municipality)",
+    "box": [
+      51.4021,
+      11.8552,
+      51.5435,
+      12.0892
+    ],
+    "boundary": "boundaries/halle-saale.geojson"
+  },
+  {
+    "city": "Magdeburg",
+    "streets": true,
+    "district": "Magdeburg (whole municipality)",
+    "box": [
+      52.0238,
+      11.5173,
+      52.2284,
+      11.764
+    ],
+    "boundary": "boundaries/magdeburg.geojson"
+  },
+  {
+    "city": "Potsdam",
+    "streets": true,
+    "district": "Potsdam (whole municipality)",
+    "box": [
+      52.342,
+      12.8867,
+      52.5147,
+      13.1682
+    ],
+    "boundary": "boundaries/potsdam.geojson"
+  },
+  {
+    "city": "Kassel",
+    "streets": true,
+    "district": "Kassel (whole municipality)",
+    "box": [
+      51.2603,
+      9.3511,
+      51.3694,
+      9.5701
+    ],
+    "boundary": "boundaries/kassel.geojson"
+  },
+  {
+    "city": "Darmstadt",
+    "streets": true,
+    "district": "Darmstadt (whole municipality)",
+    "box": [
+      49.7956,
+      8.5581,
+      49.9539,
+      8.7498
+    ],
+    "boundary": "boundaries/darmstadt.geojson"
+  },
+  {
+    "city": "Saarbr\u00fccken",
+    "streets": true,
+    "district": "Saarbr\u00fccken (whole municipality)",
+    "box": [
+      49.1721,
+      6.827,
+      49.3222,
+      7.138
+    ],
+    "boundary": "boundaries/saarbrucken.geojson"
+  },
+  {
+    "city": "Ulm",
+    "streets": true,
+    "district": "Ulm (whole municipality)",
+    "box": [
+      48.3067,
+      9.8421,
+      48.4685,
+      10.0428
+    ],
+    "boundary": "boundaries/ulm.geojson"
+  },
+  {
+    "city": "Konstanz",
+    "streets": true,
+    "district": "Konstanz (whole municipality)",
+    "box": [
+      47.654,
+      9.0854,
+      47.7627,
+      9.218
+    ],
+    "boundary": "boundaries/konstanz.geojson"
+  },
+  {
+    "city": "Gelsenkirchen",
+    "streets": true,
+    "district": "Gelsenkirchen (whole municipality)",
+    "box": [
+      51.4808,
+      6.9875,
+      51.6316,
+      7.1523
+    ],
+    "boundary": "boundaries/gelsenkirchen.geojson"
+  },
+  {
+    "city": "Oberhausen",
+    "streets": true,
+    "district": "Oberhausen (whole municipality)",
+    "box": [
+      51.4487,
+      6.7773,
+      51.58,
+      6.9305
+    ],
+    "boundary": "boundaries/oberhausen.geojson"
+  },
+  {
+    "city": "M\u00f6nchengladbach",
+    "streets": true,
+    "district": "M\u00f6nchengladbach (whole municipality)",
+    "box": [
+      51.0858,
+      6.2911,
+      51.2479,
+      6.5365
+    ],
+    "boundary": "boundaries/monchengladbach.geojson"
+  },
+  {
+    "city": "Krefeld",
+    "streets": true,
+    "district": "Krefeld (whole municipality)",
+    "box": [
+      51.2858,
+      6.4779,
+      51.4056,
+      6.7062
+    ],
+    "boundary": "boundaries/krefeld.geojson"
+  },
+  {
     "city": "Helsinki",
     "streets": true,
     "overture": true,
@@ -4193,6 +4373,138 @@
       13.8984
     ],
     "boundary": "boundaries/trieste.geojson"
+  },
+  {
+    "city": "Bergamo",
+    "streets": true,
+    "district": "Bergamo (whole municipality)",
+    "box": [
+      45.6551,
+      9.6192,
+      45.7321,
+      9.7138
+    ],
+    "boundary": "boundaries/bergamo.geojson"
+  },
+  {
+    "city": "Brescia",
+    "streets": true,
+    "district": "Brescia (whole municipality)",
+    "box": [
+      45.4814,
+      10.1473,
+      45.5901,
+      10.3
+    ],
+    "boundary": "boundaries/brescia.geojson"
+  },
+  {
+    "city": "Parma",
+    "streets": true,
+    "district": "Parma (whole municipality)",
+    "box": [
+      44.6625,
+      10.2135,
+      44.901,
+      10.4427
+    ],
+    "boundary": "boundaries/parma.geojson"
+  },
+  {
+    "city": "Modena",
+    "streets": true,
+    "district": "Modena (whole municipality)",
+    "box": [
+      44.5629,
+      10.7819,
+      44.7425,
+      11.011
+    ],
+    "boundary": "boundaries/modena.geojson"
+  },
+  {
+    "city": "Reggio Emilia",
+    "streets": true,
+    "district": "Reggio Emilia (whole municipality)",
+    "box": [
+      44.6242,
+      10.4908,
+      44.7741,
+      10.7734
+    ],
+    "boundary": "boundaries/reggio-emilia.geojson"
+  },
+  {
+    "city": "Pisa",
+    "streets": true,
+    "district": "Pisa (whole municipality)",
+    "box": [
+      43.5812,
+      10.2681,
+      43.7517,
+      10.4558
+    ],
+    "boundary": "boundaries/pisa.geojson"
+  },
+  {
+    "city": "Prato",
+    "streets": true,
+    "district": "Prato (whole municipality)",
+    "box": [
+      43.8158,
+      11.0131,
+      43.9495,
+      11.1694
+    ],
+    "boundary": "boundaries/prato.geojson"
+  },
+  {
+    "city": "Livorno",
+    "streets": true,
+    "district": "Livorno (whole municipality)",
+    "box": [
+      43.4465,
+      10.2904,
+      43.596,
+      10.4195
+    ],
+    "boundary": "boundaries/livorno.geojson"
+  },
+  {
+    "city": "Trento",
+    "streets": true,
+    "district": "Trento (whole municipality)",
+    "box": [
+      45.9757,
+      11.0214,
+      46.1522,
+      11.1939
+    ],
+    "boundary": "boundaries/trento.geojson"
+  },
+  {
+    "city": "Bolzano",
+    "streets": true,
+    "district": "Bolzano (whole municipality)",
+    "box": [
+      46.4449,
+      11.2753,
+      46.5304,
+      11.4328
+    ],
+    "boundary": "boundaries/bolzano.geojson"
+  },
+  {
+    "city": "Cagliari",
+    "streets": true,
+    "district": "Cagliari (whole municipality)",
+    "box": [
+      39.1571,
+      9.0107,
+      39.2829,
+      9.1821
+    ],
+    "boundary": "boundaries/cagliari.geojson"
   },
   {
     "city": "Bristol",
@@ -11278,6 +11590,58 @@
       40.024,
       116.4867
     ]
+  },
+  {
+    "city": "Nicosia",
+    "streets": true,
+    "overture": true,
+    "district": "Nicosia (whole city)",
+    "box": [
+      35.1207,
+      33.295,
+      35.1962,
+      33.428
+    ],
+    "boundary": "boundaries/nicosia.geojson"
+  },
+  {
+    "city": "Limassol",
+    "streets": true,
+    "overture": true,
+    "district": "Limassol (whole city)",
+    "box": [
+      34.6222,
+      32.9678,
+      34.7402,
+      33.0708
+    ],
+    "boundary": "boundaries/limassol.geojson"
+  },
+  {
+    "city": "Larnaca",
+    "streets": true,
+    "overture": true,
+    "district": "Larnaca (whole city)",
+    "box": [
+      34.8455,
+      33.5835,
+      35.0109,
+      33.6781
+    ],
+    "boundary": "boundaries/larnaca.geojson"
+  },
+  {
+    "city": "Paphos",
+    "streets": true,
+    "overture": true,
+    "district": "Paphos (whole city)",
+    "box": [
+      34.7432,
+      32.3998,
+      34.8018,
+      32.4659
+    ],
+    "boundary": "boundaries/paphos.geojson"
   },
   {
     "city": "Cairns",

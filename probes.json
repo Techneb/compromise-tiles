@@ -1804,6 +1804,66 @@
   "key": "24896,4964",
   "picked": "2026-12-16"
  },
+ "buildings/Braunschweig": {
+  "key": "26131,5261",
+  "picked": "2026-12-18"
+ },
+ "buildings/Göttingen": {
+  "key": "25766,4967",
+  "picked": "2026-12-18"
+ },
+ "buildings/Chemnitz": {
+  "key": "25416,6460",
+  "picked": "2026-12-18"
+ },
+ "buildings/Halle (Saale)": {
+  "key": "25741,5984",
+  "picked": "2026-12-18"
+ },
+ "buildings/Magdeburg": {
+  "key": "26065,5820",
+  "picked": "2026-12-18"
+ },
+ "buildings/Potsdam": {
+  "key": "26201,6529",
+  "picked": "2026-12-18"
+ },
+ "buildings/Kassel": {
+  "key": "25656,4746",
+  "picked": "2026-12-18"
+ },
+ "buildings/Darmstadt": {
+  "key": "24936,4327",
+  "picked": "2026-12-18"
+ },
+ "buildings/Saarbrücken": {
+  "key": "24618,3498",
+  "picked": "2026-12-18"
+ },
+ "buildings/Ulm": {
+  "key": "24198,4996",
+  "picked": "2026-12-18"
+ },
+ "buildings/Konstanz": {
+  "key": "23830,4587",
+  "picked": "2026-12-18"
+ },
+ "buildings/Gelsenkirchen": {
+  "key": "25753,3548",
+  "picked": "2026-12-18"
+ },
+ "buildings/Oberhausen": {
+  "key": "25736,3426",
+  "picked": "2026-12-18"
+ },
+ "buildings/Mönchengladbach": {
+  "key": "25597,3217",
+  "picked": "2026-12-18"
+ },
+ "buildings/Krefeld": {
+  "key": "25665,3281",
+  "picked": "2026-12-18"
+ },
  "buildings/Florence": {
   "key": "21884,5627",
   "picked": "2026-12-07",
@@ -2290,9 +2350,76 @@
   "key": "22825,6884",
   "picked": "2026-12-16"
  },
+ "buildings/Bergamo": {
+  "key": "22851,4831",
+  "picked": "2026-12-18"
+ },
+ "buildings/Brescia": {
+  "key": "22770,5109",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Parma": {
+  "key": "22400,5163",
+  "picked": "2026-12-18"
+ },
+ "buildings/Modena": {
+  "key": "22323,5462",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Reggio Emilia": {
+  "key": "22348,5315",
+  "picked": "2026-12-18"
+ },
+ "buildings/Pisa": {
+  "key": "21861,5198",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Prato": {
+  "key": "21940,5548",
+  "picked": "2026-12-18"
+ },
+ "buildings/Livorno": {
+  "key": "21775,5154",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Trento": {
+  "key": "23033,5560",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Bolzano": {
+  "key": "23249,5677",
+  "picked": "2026-12-18",
+  "combine": true
+ },
+ "buildings/Cagliari": {
+  "key": "19608,4557",
+  "picked": "2026-12-18",
+  "combine": true
+ },
  "buildings/Granada": {
   "key": "18588,-1799",
   "picked": "2026-12-16"
+ },
+ "buildings/Nicosia": {
+  "key": "17586,16682",
+  "picked": "2026-12-18"
+ },
+ "buildings/Limassol": {
+  "key": "17337,16521",
+  "picked": "2026-12-18"
+ },
+ "buildings/Larnaca": {
+  "key": "17456,16818",
+  "picked": "2026-12-18"
+ },
+ "buildings/Paphos": {
+  "key": "17387,16211",
+  "picked": "2026-12-18"
  },
  "buildings/Cairns": {
   "key": "-8461,72885",
