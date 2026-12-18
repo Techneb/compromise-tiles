@@ -293,6 +293,21 @@
    "name": "world-7",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Santa Fe,Brasília"
+  },
+  {
+   "name": "mix-16",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Zwolle,Enschede,Dordrecht,León,Almería,Jerez de la Frontera,Liberec,Hradec Králové"
+  },
+  {
+   "name": "mix-17",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Girona,Castellón de la Plana,Cartagena,Klagenfurt,Villach,Wels,Braga,Coimbra"
+  },
+  {
+   "name": "mix-18",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Elche,Faro,Funchal"
   }
  ],
  "held": [
