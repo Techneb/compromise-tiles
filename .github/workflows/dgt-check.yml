@@ -1,0 +1,21 @@
+# One DGT login check, by hand (2026-12-18): logs in with the owner's account, finds one Braga sheet, downloads it, stops.
+# Its own workflow, so it never touches tiles.yml's queue. dgt_check.py prints nothing of the login.
+name: DGT login check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: python3 -m pip install --user --break-system-packages -q -r requirements.txt
+      - run: python3 dgt_check.py
+        env:
+          DGT_USERNAME: ${{ secrets.DGT_USERNAME }}
+          DGT_PASSWORD: ${{ secrets.DGT_PASSWORD }}
