@@ -444,10 +444,11 @@ def dgt_downloads(e0, n0):
             if f["id"].split("-")[2] == sheet}
 
 def half_metres(grid):
-    """A DGT sheet in half metres. Its GeoTIFF gives the first pixel's centre, not its corner (-24999.75 for a sheet at
-    -25000, the login check of 2026-12-18): moved a quarter metre out, onto the sheet's own grid."""
+    """A DGT sheet in half metres, its corner on the half-metre grid. Braga's GeoTIFFs give the first pixel's centre
+    (-24999.75 for a sheet at -25000, the login check of 2026-12-18), Coimbra's and Faro's its corner (-24000 for a
+    sheet at -24000, the run of 2026-12-19): a centre is moved a quarter metre out, a corner kept."""
     west, north, width, height, values = grid
-    return 2 * west - 0.5, 2 * north + 0.5, width, height, values
+    return round(2 * west - 0.25), round(2 * north + 0.25), width, height, values
 
 def portugal_chunk(e0, n0):
     """Heights above ground in one sheet (corner in half metres), decimetres: MDS less MDT, both placed on the sheet."""

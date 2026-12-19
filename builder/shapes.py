@@ -119,8 +119,10 @@ def compact_buildings(items, cell_key):
     return [c for c in (compact_building(b, cell_key) for b in items) if c is not None]
 
 def outer_rings(geometry):
-    coordinates = (geometry or {}).get("coordinates") or []
-    polygons = [coordinates] if (geometry or {}).get("type") == "Polygon" else coordinates
+    """A Polygon's or MultiPolygon's outer rings; any other geometry (a point or line among Turku's buildings, 2026-12-19)
+    none."""
+    kind, coordinates = (geometry or {}).get("type"), (geometry or {}).get("coordinates") or []
+    polygons = {"Polygon": [coordinates], "MultiPolygon": coordinates}.get(kind, [])
     for polygon in polygons:
         ring = [vertex(v[1], v[0]) for v in (polygon[0] if polygon else []) if len(v) >= 2]
         if len(ring) >= 3: yield ring
