@@ -260,6 +260,12 @@
    "only": "Gelsenkirchen,Oberhausen,Braunschweig,Halle (Saale),Kassel,Bergamo,Brescia,Pisa"
   },
   {
+   "name": "retry-trieste",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Trieste",
+   "why": "Regione FVG's building WFS times out from GitHub's runners (mix-6 and a data check, 2026-12-19); its CTRN sheets 110 and 066 (Udine) are now read from the store's copy (sources/fvg-ctrn/), fetched once from the Mac."
+  },
+  {
    "name": "retry-mix-3-6",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Coimbra,Faro,Linz,Tartu,Turku",
@@ -407,12 +413,6 @@
    "layers": "buildings",
    "only": "Bangkok",
    "why": "Bangkok's building server (cpudgiapp.bangkok.go.th) reset every connection and failed 41% of cells (survey4, 2026-12-11). Re-check it on 2026-12-15: if it answers, move this line into entries; if not, move Bangkok onto estimated heights."
-  },
-  {
-   "name": "trieste",
-   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Trieste",
-   "why": "Regione FVG's building WFS (serviziogc.regione.fvg.it) times out from GitHub's runners (mix-6 and a data check 2026-12-19, hours apart) while it answers from Europe: blocked for runners, not down. Decide: build it elsewhere, or move Trieste onto OSM or estimated heights."
   }
  ]
 }
