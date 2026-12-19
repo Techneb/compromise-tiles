@@ -260,16 +260,16 @@
    "only": "Gelsenkirchen,Oberhausen,Braunschweig,Halle (Saale),Kassel,Bergamo,Brescia,Pisa"
   },
   {
-   "name": "retry-trieste",
-   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Trieste",
-   "why": "Regione FVG's building WFS times out from GitHub's runners (mix-6 and a data check, 2026-12-19); its CTRN sheets 110 and 066 (Udine) are now read from the store's copy (sources/fvg-ctrn/), fetched once from the Mac."
-  },
-  {
    "name": "retry-mix-3-6",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Coimbra,Faro,Linz,Tartu,Turku",
    "why": "Failed 2026-12-19 (tiles #340): Coimbra and Faro's DGT sheets read half a pixel off (corner vs centre) and Coimbra's runner shut down; Linz's BEV ranges timed out for the whole cap (BEV answers runners again, data check 2026-12-19); Tartu's terrace server answers 403 behind a bot wall, now OSM terraces only; Turku crashed on a non-polygon footprint."
+  },
+  {
+   "name": "retry-trieste",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Trieste",
+   "why": "Regione FVG's building WFS times out from GitHub's runners (mix-6 and a data check, 2026-12-19); its CTRN sheets 110 and 066 (Udine) are now read from the store's copy (sources/fvg-ctrn/), fetched once from the Mac."
   },
   {
    "name": "mix-9",
