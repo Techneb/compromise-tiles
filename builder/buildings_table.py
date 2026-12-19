@@ -1,6 +1,6 @@
 """CITY_BUILDINGS: one row per city height feed, and which feed a cell takes."""
-import os, re
-from builder.net import log
+import gzip, json, os, re
+from builder.net import download, log, SourceError
 from builder.cells import boundary, in_feed, in_france
 from builder.shapes import combined, difference, footprints, from_floors, number, plan_area, with_added
 from builder.formats import geopackage, shapefile
@@ -113,9 +113,39 @@ REGGIO_EDIFICI = "https://geoserver.comune.re.it/geoserver/geo_re/ows"
 WGS84_PRJ = ('GEOGCS["GCS_WGS_1984",DATUM["D_WGS_1984",SPHEROID["WGS_1984",6378137.0,298.257223563]],'
              'PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]]')
 
+# The store's copy of each sheet (2026-12-19): the WFS times out from GitHub's runners (Trieste held, 2026-12-19) and
+# answers from a Mac. The CTRN is static (flown 2003), so each sheet was fetched whole once from the Mac (ALTEZZA and the
+# geometry as the WFS serves them, a gzipped FeatureCollection) and is read from the store; the WFS only without a copy.
+FVG_COPY = "https://tiles.alephb.uk/sources/fvg-ctrn/{}.geojson.gz"
+_fvg_sheets = {}   # sheet → [(its box, a building)], or None where the store holds no copy; read once a run
+
+def fvg_height(p): return number(p.get("ALTEZZA"))
+
+def fvg_sheet(sheet):
+    if sheet not in _fvg_sheets:
+        try: file = download(FVG_COPY.format(sheet), os.path.join("extracts", "fvg-ctrn"), max_days=365)
+        except SourceError as missing:
+            log(f"  CTRN sheet {sheet}: {missing}; the live WFS instead")
+            _fvg_sheets[sheet] = None
+        else:
+            with gzip.open(file, "rt") as f: features = json.load(f).get("features") or []
+            _fvg_sheets[sheet] = [(box(b), b) for b in footprints(features, fvg_height)]
+    return _fvg_sheets[sheet]
+
+def box(b):
+    lats, lons = [p["latitude"] for p in b["outline"]], [p["longitude"] for p in b["outline"]]
+    return min(lats), min(lons), max(lats), max(lons)
+
 def fvg_ctrn(sheet):
-    return lambda r: footprints(wfs(FVG_EDIFICI, {"TYPENAMES": f"EDIFICI:EDIFICATO_CTRN_ED2_{sheet}", "OUTPUTFORMAT": "application/json",
-                                                  "SRSNAME": "urn:ogc:def:crs:EPSG::4326"}, r), lambda p: number(p.get("ALTEZZA")))
+    def fetch(r):
+        held = fvg_sheet(sheet)
+        if held is None:
+            return footprints(wfs(FVG_EDIFICI, {"TYPENAMES": f"EDIFICI:EDIFICATO_CTRN_ED2_{sheet}", "OUTPUTFORMAT": "application/json",
+                                                "SRSNAME": "urn:ogc:def:crs:EPSG::4326"}, r), fvg_height)
+        s, w, n, e = r
+        # ponytail: a scan of the sheet a cell (57k buildings for Trieste's); a grid index if a sheet's run gets slow.
+        return [b for (bs, bw, bn, be), b in held if bs <= n and bn >= s and bw <= e and be >= w]
+    return fetch
 
 def point_cloud(name, *args):
     """A fetch from buildings_points (lidar point clouds), imported when a cell first asks: numpy, laspy and lazrs are in

@@ -70,3 +70,27 @@ for city, country, _, (lat, lon), _ in NEW:
     assert probes[f"buildings/{city}"] == {"key": f"{int(lat * 500)},{int(lon * 500)}", "picked": "2026-12-16",
                                            **({"combine": True} if combine else {})}, city
 print("ok (the heights rows)")
+
+# Trieste's sheet from the store's copy (2026-12-19: the WFS times out from GitHub's runners), read once and cut to each
+# box; a sheet the store has no copy of goes to the live WFS, parsed the same way.
+import gzip, os, tempfile
+from builder import patch
+from builder import buildings_table as bt
+from builder.net import SourceError
+def square(lon, lat, h): return {"type": "Feature", "properties": {"ALTEZZA": h}, "geometry": {"type": "Polygon", "coordinates": [[
+    [lon, lat, 0], [lon + 0.0001, lat, 0], [lon + 0.0001, lat + 0.0001, 0], [lon, lat + 0.0001, 0], [lon, lat, 0]]]}}
+copy = os.path.join(tempfile.mkdtemp(), "110.geojson.gz")
+with gzip.open(copy, "wt") as f: json.dump({"type": "FeatureCollection", "features": [square(13.77, 45.65, 12.5), square(13.80, 45.66, 0)]}, f)
+fetched, asked = [], []
+def fake_download(url, folder, max_days=6, headers=None):
+    fetched.append(url)
+    if url.endswith("/110.geojson.gz"): return copy
+    raise SourceError(f"{url}: HTTP Error 404")
+patch(download=fake_download, wfs=lambda url, params, rect: asked.append(params["TYPENAMES"]) or [square(13.23, 46.06, 9.0)])
+bt._fvg_sheets.clear()
+here = fvg_ctrn("110")((45.6495, 13.7695, 45.6505, 13.7705))
+assert [b.get("height") for b in here] == [12.5] and asked == [], here
+assert [b.get("guessed") for b in fvg_ctrn("110")((45.6595, 13.7995, 45.6605, 13.8005))] == [True]   # ALTEZZA 0: the guess
+assert fvg_ctrn("110")((45.70, 13.70, 45.71, 13.71)) == [] and fetched == [bt.FVG_COPY.format("110")], fetched   # read once
+assert [b.get("height") for b in fvg_ctrn("066")((46.05, 13.22, 46.07, 13.24))] == [9.0] and asked == ["EDIFICI:EDIFICATO_CTRN_ED2_066"]
+print("ok (the CTRN store copy)")
