@@ -150,16 +150,24 @@ def download(url, folder, max_days=6, headers=None):
 RANGE_CHUNK = 8 << 20   # bytes a ranged request asks for
 
 def get_range(url, start, end, headers=None):
-    """Bytes start to end (inclusive) of a remote file, and the answer's Content-Range; retried like download()."""
+    """Bytes start to end (inclusive) of a remote file, and the answer's Content-Range; retried like download(). A host
+    that fails DEAD_AFTER ranges in a row is skipped, as get() skips it (data.bev.gv.at timing out every range from a
+    runner held Linz's job for its whole 290 minutes, 2026-12-19)."""
+    host = urllib.parse.urlsplit(url).hostname
+    if _dead.get(host, 0) >= DEAD_AFTER: raise SourceError(f"{host}: skipped, failed {DEAD_AFTER} requests in a row")
     for wait in (*WAITS, None):
         try:
             request = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {}), "Range": f"bytes={start}-{end}"})
             with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
                 if response.status != 206: raise SourceError(f"{url}: no range support (HTTP {response.status})")
-                return response.read(), response.headers.get("Content-Range", "")
+                body = response.read(), response.headers.get("Content-Range", "")
+            _dead[host] = 0
+            return body
         except SourceError: raise
         except Exception as e:  # noqa: BLE001 — resets, timeouts: worth another try
-            if wait is None: raise SourceError(f"{url}: {type(e).__name__}: {e}") from e
+            if wait is None:
+                _dead[host] = _dead.get(host, 0) + 1
+                raise SourceError(f"{url}: {type(e).__name__}: {e}") from e
             log(f"    {url.rsplit('/', 1)[1]}: {type(e).__name__}: {e}; retry in {wait} s")
             time.sleep(wait)
 

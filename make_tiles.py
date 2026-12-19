@@ -319,15 +319,29 @@ def do_terraces(cells, communes, out, failures):
             if why := short_permits(group, answers, before):
                 log(f"    {feed['city']}: {why}")
                 short.update((c.key, f"{feed['city']} {why}") for c in group)
+    unbuilt = set()
     for c in cells:
         if c.key in short:
             failures.append((c.key, "terraces-v2", short[c.key])); continue
+        feed = feed_of[c.key]
+        if isinstance(found.get(c.key), SourceError) and not isinstance(osm[c.key], SourceError) \
+                and not permits_built(out, c, published):   # nothing of the feed's to keep: OSM only, as a keyless row
+            unbuilt.add(feed["city"])
+            found.pop(c.key); feed = None
         answers = [osm[c.key]] + ([found[c.key]] if c.key in found else [])
         errors = [a for a in answers if isinstance(a, SourceError)]
         if errors:  # half an answer is not a tile
             failures.append((c.key, "terraces-v2", "; ".join(map(str, errors)))); continue
         write(path(out, "terraces-v2", c), near_terraces(c, [t for a in answers[1:] for t in a] + answers[0]))
-        note_sources(out, c, published, permits=feed_of[c.key] and feed_of[c.key]["city"])
+        note_sources(out, c, published, permits=feed and feed["city"])
+    for city in sorted(unbuilt): log(f"    {city} permits: failed on cells they never built, OSM terraces only there")
+
+def permits_built(out, cell, published):
+    """Whether the cell's sources/ entry (the run's, else the published one) names a permit feed, or could not be read:
+    a feed that fails on a cell it never built (a new city's, Tartu's behind a bot wall, 2026-12-19) leaves nothing to keep."""
+    local = read(path(out, "sources", cell))
+    entry = local[0] if local else published.get(cell.key, {})
+    return isinstance(entry, SourceError) or bool(entry.get("permits"))
 
 def do_streets(cells, out, failures):
     """The street tiles of a block: OpenStreetMap's ways and house numbers asked once, cut cell by cell."""

@@ -2735,3 +2735,45 @@ try:
 finally:
     store.STORE = saved_store
 print("ok (a short permit feed keeps the published tiles)")
+
+# Turku's buildings (2026-12-19): a point or a line among the polygons is passed over, not a crash of the whole city.
+from builder.shapes import footprints
+square = [[22.26, 60.45], [22.261, 60.45], [22.261, 60.451], [22.26, 60.451], [22.26, 60.45]]
+got = footprints([{"geometry": {"type": "Point", "coordinates": [22.26, 60.45]}, "properties": {}},
+                  {"geometry": {"type": "LineString", "coordinates": square}, "properties": {}},
+                  {"geometry": {"type": "Polygon", "coordinates": [square]}, "properties": {}},
+                  {"geometry": None, "properties": {}}], lambda p: 9)
+assert len(got) == 1, got
+print("ok (a point or a line among the footprints)")
+
+# A permit feed that fails (Tartu's behind a bot wall, 2026-12-19): on a cell it never built, OSM's terraces alone and no
+# feed credited; on a cell whose sources/ names it, the cell fails as before, so the upload keeps its published tile.
+def broken(f, r): raise mt.SourceError("gis.example: HTTP 403")
+patch(osm_terraces=lambda r: pin(2, "TERRASSE (OSM)"), permit_city=lambda c, communes: feed, published_sources=lambda out, cells: {},
+      permits=broken, log=lambda m: None)
+for credited, written in ((None, True), ("Testville", False)):
+    with tempfile.TemporaryDirectory() as out:
+        if credited: mt.write(mt.path(out, "sources", cell), [{"permits": credited}])
+        failures = []
+        mt.do_terraces([cell], {}, out, failures)
+        assert (mt.read(mt.path(out, "terraces-v2", cell)) is not None) == written, (credited, failures)
+        assert bool(failures) != written, failures
+        if written:
+            assert len(mt.read(mt.path(out, "terraces-v2", cell))) == 2
+            assert mt.read(mt.path(out, "sources", cell))[0]["permits"] is None
+print("ok (a failing permit feed on cells it never built: OSM terraces only)")
+
+# A host that times out every range (data.bev.gv.at from a runner, 2026-12-19) is skipped after DEAD_AFTER, as get() skips it.
+import builder.net as net
+calls = []
+def timing_out(request, timeout=None): calls.append(request.full_url); raise TimeoutError("timed out")
+saved = net.urllib.request.urlopen, net.WAITS
+net.urllib.request.urlopen, net.WAITS = timing_out, ()
+try:
+    for k in range(net.DEAD_AFTER + 2):
+        try: net.get_range("https://ranges.invalid/a.tif", 0, 15); raise AssertionError("answered")
+        except net.SourceError as e: assert ("skipped" in str(e)) == (k >= net.DEAD_AFTER), (k, e)
+    assert len(calls) == net.DEAD_AFTER, calls
+finally:
+    net.urllib.request.urlopen, net.WAITS = saved
+print("ok (a host timing out every range is skipped)")

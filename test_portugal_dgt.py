@@ -128,9 +128,15 @@ for k in bm.DGT_LOGIN: os.environ.pop(k)
 print("ok (the login in no log line or error)")
 
 
-# DGT's GeoTIFF corner is the first pixel's centre (login check, 2026-12-18): half_metres puts it on the sheet's grid.
+# Braga's GeoTIFF corner is the first pixel's centre (login check, 2026-12-18): half_metres puts it on the sheet's grid.
 from builder.buildings_measured import half_metres, placed
 grid = half_metres((-24999.75, 208999.75, 2000, 2000, [1.0] * 4))
 assert grid[:2] == (-50000.0, 418000.0)
 assert placed("DGT LiDAR", grid, -50000, 416000, 2000)[:4] == (-50000, 418000, 2000, 2000)
+# Coimbra's and Faro's give the corner itself (the run of 2026-12-19): kept, not moved.
+grid = half_metres((-24000.0, 48000.0, 2000, 2000, [1.0] * 4))
+assert grid[:2] == (-48000, 96000)
+assert placed("DGT LiDAR", grid, -48000, 94000, 2000)[:4] == (-48000, 96000, 2000, 2000)
+grid = half_metres((22000.0, -286000.0, 2000, 2000, [1.0] * 4))
+assert placed("DGT LiDAR", grid, 44000, -574000, 2000)[:4] == (44000, -572000, 2000, 2000)
 print("ok half_metres")
