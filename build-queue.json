@@ -390,8 +390,8 @@
   {
    "name": "retry-maribor",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Maribor",
-   "why": "mix-20: Geofabrik refused every connection for slovenia-latest.osm.pbf on 2026-12-21 and the store had no copy yet; Neuchâtel built."
+   "only": "Maribor,Ljubljana",
+   "why": "mix-20: Geofabrik refused every connection for slovenia-latest.osm.pbf on 2026-12-21 and the store had no copy yet; Neuchâtel built. retry-mix-19: Ljubljana failed the same way on 2026-12-21."
   },
   {
    "name": "south-oz-1",
