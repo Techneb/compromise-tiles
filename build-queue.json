@@ -383,6 +383,16 @@
    "only": "Pretoria,Durban"
   },
   {
+   "name": "south-am-1",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Salvador,Guayaquil,Fortaleza,Santa Cruz de la Sierra,Recife,Belém,Campinas,Callao"
+  },
+  {
+   "name": "south-am-2",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Arequipa,São Bernardo do Campo,La Plata,Santo André,Cochabamba,Asunción,Niterói,Concepción"
+  },
+  {
    "name": "mix-21",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Kołobrzeg,Kielce,Rzeszów,Pardubice,Zlín,Karlovy Vary,Pärnu,Split"
