@@ -207,6 +207,38 @@ MENDOZA_EDIFICACIONES = "https://webgis.ciudaddemendoza.gob.ar/server/rest/servi
 BRASILIA_EDIFICACAO = "https://www.ide.df.gov.br/server/rest/services/Publico/edificacao/MapServer/0"
 
 CITY_BUILDINGS = [
+    # 2026-12-21: towns and cities beside the tiled ones, each tiled whole and held to its outline, first so that no
+    # older row's box (Hamburg's, San Jose's, New York's) takes their cells; Giza is a box west of the Nile, beside Cairo.
+    building_row("Wangen im Allgäu", (47.603, 47.7738), (9.7274, 9.8984), boundary=boundary("wangen-im-allgau"), fetch=citygml_tiles(BW_LOD2, 2, odd_e=True)),
+    building_row("Eriskirch", (47.612, 47.6618), (9.5107, 9.5691), boundary=boundary("eriskirch"), fetch=citygml_tiles(BW_LOD2, 2, odd_e=True)),
+    building_row("Oberkochen", (48.7533, 48.809), (10.0565, 10.1485), boundary=boundary("oberkochen"), fetch=citygml_tiles(BW_LOD2, 2, odd_e=True)),
+    building_row("Barsbüttel", (53.5541, 53.599), (10.1475, 10.2784), boundary=boundary("barsbuettel"), fetch=citygml_tiles(sh_lod2_url, 1)),
+    building_row("Schwentinental", (54.2499, 54.3193), (10.1889, 10.2928), boundary=boundary("schwentinental"), fetch=citygml_tiles(sh_lod2_url, 1)),
+    building_row("Mülheim an der Ruhr", (51.3507, 51.4714), (6.8067, 6.9595), boundary=boundary("muelheim-an-der-ruhr"), fetch=citygml_tiles(NRW_LOD2, 1)),
+    building_row("Weert", (51.1804, 51.2906), (5.566, 5.7918), boundary=boundary("weert"), fetch=bag3d),
+    building_row("Nederweert", (51.2369, 51.3469), (5.644, 5.8779), boundary=boundary("nederweert"), fetch=bag3d),
+    building_row("Sneek", (52.8481, 53.1539), (5.1658, 5.7883), boundary=boundary("sudwest-fryslan"), fetch=bag3d),
+    building_row("Zaventem", (50.8343, 50.9024), (4.4208, 4.5364), boundary=boundary("zaventem"), combine="metres", fetch=flanders),
+    building_row("Tubize", (50.6522, 50.7291), (4.1309, 4.2463), boundary=boundary("tubize"), combine="metres", fetch=wallonia),
+    building_row("Henley-on-Thames", (51.4594, 51.8138), (-1.2903, -0.87), boundary=boundary("south-oxfordshire"), combine="metres", fetch=lidar),
+    building_row("Torrelles de Llobregat", (41.3333, 41.376), (1.9435, 2.0032), boundary=boundary("torrelles-de-llobregat"), fetch=catastro),
+    building_row("Pozuelo de Alarcón", (40.392, 40.4664), (-3.8632, -3.7707), boundary=boundary("pozuelo-de-alarcon"), fetch=catastro),
+    building_row("Derendingen", (47.1741, 47.2132), (7.5748, 7.6057), boundary=boundary("derendingen"), fetch=swissbuildings3d([SWISSBUILDINGS3D.format(year, sheet) for year, sheet in (
+        ("2018", "1127-12"), ("2024", "1127-14"), ("2024", "1127-21"), ("2024", "1127-23"))])),
+    building_row("Vyšší Brod", (48.5518, 48.681), (14.219, 14.3937), boundary=boundary("vyssi-brod"), combine="metres", fetch=czechia),
+    building_row("Volders", (47.1708, 47.3005), (11.5403, 11.5949), boundary=boundary("volders"), combine="metres", fetch=austria),
+    building_row("San Pietro Clarenza", (37.5493, 37.5845), (15.0096, 15.0393), boundary=boundary("san-pietro-clarenza"), fetch=sitr_dbtrs(45)),
+    building_row("Alessandria della Rocca", (37.4836, 37.6027), (13.407, 13.5129), boundary=boundary("alessandria-della-rocca"), fetch=sitr_dbtrs(45)),
+    estimated_row("Vicenza", (45.4834, 45.6091), (11.4856, 11.615), boundary=boundary("vicenza")),
+    estimated_row("Torri di Quartesolo", (45.4976, 45.5533), (11.6008, 11.6586), boundary=boundary("torri-di-quartesolo")),
+    estimated_row("Lonigo", (45.3363, 45.4383), (11.3308, 11.4556), boundary=boundary("lonigo")),
+    estimated_row("Preganziol", (45.5758, 45.6429), (12.1911, 12.2681), boundary=boundary("preganziol")),
+    estimated_row("Paese", (45.6561, 45.7438), (12.1086, 12.196), boundary=boundary("paese")),
+    estimated_row("Zero Branco", (45.5739, 45.6324), (12.0834, 12.1937), boundary=boundary("zero-branco")),
+    estimated_row("Carate Brianza", (45.6516, 45.7002), (9.2115, 9.2615), boundary=boundary("carate-brianza")),
+    building_row("Sunnyvale", (37.3302, 37.4641), (-122.0652, -121.9824), boundary=boundary("sunnyvale"), fetch=santa_clara),
+    building_row("Mountain View", (37.354, 37.4699), (-122.1177, -122.0449), boundary=boundary("mountain-view"), fetch=santa_clara),
+    google_row("Giza", (29.98, 30.1), (31.13, 31.21)),
     building_row("Melbourne", (-37.8507, -37.7755), (144.897, 144.9913), boundary=boundary("melbourne"), fetch=lambda r: footprints(opendatasoft(
         "data.melbourne.vic.gov.au", "2023-building-footprints", in_bbox("geo_point_2d", r) + ' and footprint_type != "Tunnel"',
         "structure_extrusion"), lambda p: p.get("structure_extrusion"))),

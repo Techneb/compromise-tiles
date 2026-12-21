@@ -2998,5 +2998,142 @@
  "buildings/Sunshine Coast": {
   "key": "-13327,76546",
   "picked": "2026-12-21"
+ },
+ "buildings/Wangen im Allgäu": {
+  "key": "23842,4916",
+  "picked": "2026-12-21"
+ },
+ "buildings/Eriskirch": {
+  "key": "23813,4771",
+  "picked": "2026-12-21"
+ },
+ "buildings/Oberkochen": {
+  "key": "24391,5051",
+  "picked": "2026-12-21"
+ },
+ "buildings/Barsbüttel": {
+  "key": "26784,5085",
+  "picked": "2026-12-21"
+ },
+ "buildings/Schwentinental": {
+  "key": "27148,5112",
+  "picked": "2026-12-21"
+ },
+ "buildings/Mülheim an der Ruhr": {
+  "key": "25713,3441",
+  "picked": "2026-12-21"
+ },
+ "buildings/Weert": {
+  "key": "25625,2853",
+  "picked": "2026-12-21"
+ },
+ "buildings/Nederweert": {
+  "key": "25643,2874",
+  "picked": "2026-12-21"
+ },
+ "buildings/Sneek": {
+  "key": "26516,2829",
+  "picked": "2026-12-21"
+ },
+ "buildings/Zaventem": {
+  "key": "25441,2236",
+  "picked": "2026-12-21",
+  "combine": true
+ },
+ "buildings/Tubize": {
+  "key": "25346,2102",
+  "picked": "2026-12-21",
+  "combine": true
+ },
+ "buildings/Henley-on-Thames": {
+  "key": "25767,-450",
+  "picked": "2026-12-21",
+  "combine": true
+ },
+ "buildings/Torrelles de Llobregat": {
+  "key": "20678,990",
+  "picked": "2026-12-21"
+ },
+ "buildings/Pozuelo de Alarcón": {
+  "key": "20217,-1906",
+  "picked": "2026-12-21"
+ },
+ "buildings/Derendingen": {
+  "key": "23599,3794",
+  "picked": "2026-12-21"
+ },
+ "buildings/Vyšší Brod": {
+  "key": "24308,7155",
+  "picked": "2026-12-21",
+  "combine": true
+ },
+ "buildings/Volders": {
+  "key": "23643,5784",
+  "picked": "2026-12-21",
+  "combine": true
+ },
+ "buildings/San Pietro Clarenza": {
+  "key": "18784,7511",
+  "picked": "2026-12-21"
+ },
+ "buildings/Alessandria della Rocca": {
+  "key": "18784,6726",
+  "picked": "2026-12-21"
+ },
+ "buildings/Vicenza": {
+  "key": "22773,5773",
+  "picked": "2026-12-21",
+  "combine": true
+ },
+ "buildings/Torri di Quartesolo": {
+  "key": "22759,5811",
+  "picked": "2026-12-21",
+  "combine": true
+ },
+ "buildings/Lonigo": {
+  "key": "22693,5692",
+  "picked": "2026-12-21",
+  "combine": true
+ },
+ "buildings/Preganziol": {
+  "key": "22800,6118",
+  "picked": "2026-12-21",
+  "combine": true
+ },
+ "buildings/Paese": {
+  "key": "22837,6081",
+  "picked": "2026-12-21",
+  "combine": true
+ },
+ "buildings/Zero Branco": {
+  "key": "22799,6081",
+  "picked": "2026-12-21",
+  "combine": true
+ },
+ "buildings/Carate Brianza": {
+  "key": "22836,4618",
+  "picked": "2026-12-21",
+  "combine": true
+ },
+ "buildings/Sunnyvale": {
+  "key": "18684,-61018",
+  "picked": "2026-12-21",
+  "licence": {
+   "kind": "arcgis",
+   "url": "https://maps.santaclaracounty.gov/server/rest/services/opendata/SCCGISHUB/MapServer/40?f=json"
+  }
+ },
+ "buildings/Mountain View": {
+  "key": "18693,-61041",
+  "picked": "2026-12-21",
+  "licence": {
+   "kind": "arcgis",
+   "url": "https://maps.santaclaracounty.gov/server/rest/services/opendata/SCCGISHUB/MapServer/40?f=json"
+  }
+ },
+ "buildings/Giza": {
+  "key": "15019,15602",
+  "picked": "2026-12-21",
+  "combine": true
  }
 }
