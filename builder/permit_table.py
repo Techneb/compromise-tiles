@@ -89,8 +89,8 @@ PERMIT_CITIES = [
         (41.32, 41.47), (2.05, 2.23), shape="barcelona"),
     # Hand-refreshed snapshots in this repository (`permits/`): the feeds carry street addresses only,
     # geocoded once on the Mac (2026-09-28); a build reads the static file and never calls a geocoder.
-    # Buenos Aires: granted sidewalk-dining permits (CC BY 2.5 AR), USIG's normaliser; no name, the
-    # feed names only the holder (a company or a person), never kept.
+    # Buenos Aires: granted sidewalk-dining permits still valid (CC BY 2.5 AR), USIG's normaliser; no name, the
+    # feed names only the holder (a company or a person), never kept. Refreshed 2026-12-21 (permits/geocode_buenos_aires.py).
     row("Buenos Aires", "", "raw.githubusercontent.com", "Techneb/compromise-tiles/master/permits/buenos-aires.geojson",
         "", [], (-34.71, -34.52), (-58.54, -58.33), shape="geojson"),
     # Adelaide: City of Adelaide outdoor dining permits (CC BY), matched on the city's own property parcels.
