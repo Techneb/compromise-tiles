@@ -446,6 +446,31 @@
    "name": "missing-fr-4",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Montaut,Bolsenheim,Anzême,Cronat,Rouvroy,Saint-Michel-de-Volangis"
+  },
+  {
+   "name": "missing-w-1",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Vicenza,Torri di Quartesolo,Lonigo,Wangen im Allgäu,Eriskirch,Oberkochen,Weert,Nederweert"
+  },
+  {
+   "name": "missing-w-2",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Preganziol,Paese,Zero Branco,Sneek,Barsbüttel,Schwentinental,Mülheim an der Ruhr,Zaventem"
+  },
+  {
+   "name": "missing-w-3",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Carate Brianza,Tubize,Henley-on-Thames,Torrelles de Llobregat,Pozuelo de Alarcón,Derendingen,Vyšší Brod,Volders"
+  },
+  {
+   "name": "missing-w-4",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "San Pietro Clarenza,Alessandria della Rocca,Sunnyvale,Mountain View,Giza,Bad Langensalza,Craiova,Kfar Saba"
+  },
+  {
+   "name": "missing-w-5",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Elizabeth,Garden City,Plainview"
   }
  ],
  "held": [
