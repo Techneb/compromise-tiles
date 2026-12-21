@@ -378,9 +378,19 @@
    "only": "Montevideo,Florianópolis,Saint-Denis (La Réunion),Saint-Pierre (La Réunion),Konstanz,Oviedo,Larnaca,Paphos"
   },
   {
+   "name": "south-oz-1",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Pretoria,Durban"
+  },
+  {
    "name": "mix-21",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Kołobrzeg,Kielce,Rzeszów,Pardubice,Zlín,Karlovy Vary,Pärnu,Split"
+  },
+  {
+   "name": "south-oz-2",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Sunshine Coast"
   },
   {
    "name": "mix-22",
