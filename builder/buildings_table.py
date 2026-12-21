@@ -1369,6 +1369,9 @@ CITY_BUILDINGS = [
     # Cairns (2026-12-18, owner): the same outlines (the Cairns 2024 project), held to its built-up area (ABS Urban Centre
     # Cairns in the Cairns LGA, ASGS 2021).
     building_row("Cairns", (-17.0387, -16.7223), (145.6504, 145.7835), queensland, boundary=boundary("cairns")),
+    # Sunshine Coast (2026-12-21, owner): the same outlines (the Sunshine Coast 2022 project), held to its built-up area (ABS
+    # Urban Centre Sunshine Coast, ASGS 2021, Caloundra to Noosa).
+    building_row("Sunshine Coast", (-26.8534, -26.3596), (152.974, 153.1514), queensland, boundary=boundary("sunshine-coast")),
     # Bangkok: on OSM. The BMA's server (cpudgiapp.bangkok.go.th) resets every connection, from GitHub and elsewhere,
     # since 2026-12-08; Overture's estimates gave no cell a height (run 49517644686, 2026-12-15, so its row went); not
     # Google's raster (owner, 2026-12-08: it reads Bangkok's towers low). The BMA's row returns when its server answers: the City Planning

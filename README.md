@@ -337,7 +337,7 @@ none, this says so rather than guessing.
 - Jakarta: Pemprov DKI Jakarta, Master Bangunan, Bangunan Jakarta (licence not
   stated by the publisher); floor counts on OpenStreetMap's footprints, only
   those OpenStreetMap does not give.
-- Gold Coast, Logan City, Brisbane, Cairns: © State of Queensland (Department of Natural
+- Gold Coast, Logan City, Brisbane, Cairns, Sunshine Coast: © State of Queensland (Department of Natural
   Resources and Mines, Manufacturing, and Regional and Rural Development),
   Building outlines [generated], CC BY 4.0.
 - Vaughan, Toronto, Montréal, Markham, Hamilton, London (Ontario), Winnipeg, Québec, Halifax, Ottawa, Burnaby, Laval, Victoria, Kitchener, Regina, Saskatoon, Surrey, Kelowna: Natural Resources Canada, Automatically
@@ -973,6 +973,11 @@ none, this says so rather than guessing.
 - Hobart, Wollongong, Geelong, Cairns (each its built-up area: the Urban Centre in the
   municipality): Based on Australian Bureau of Statistics data, Urban Centres
   and Localities and Local Government Areas (ASGS 2021), CC BY 4.0.
+- Sunshine Coast (its built-up area): Based on Australian Bureau of Statistics data,
+  Urban Centres and Localities (ASGS 2021), CC BY 4.0.
+- Durban (the main places Durban, Umhlanga and Westville), Pretoria (the main places
+  Pretoria and Centurion): Statistics South Africa, Census 2011 sub places (UCT
+  Libraries' republication); Stats SA is the source of the basic data.
 - Dunedin, Tauranga, Hamilton (New Zealand), Napier–Hastings (each its built-up area):
   Stats NZ, Urban Rural 2023, CC BY 4.0.
 - Busan, Incheon, Daegu, Daejeon (each city's districts, its counties left out), Taichung,
