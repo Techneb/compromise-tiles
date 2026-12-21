@@ -65,6 +65,11 @@ field as absent, and new fields can appear in later builds.
 - `booking` (since 2026-12-09) is the address of the venue's own booking page: OpenStreetMap's `reservation:website`,
   `website:booking` or `website:reservation`, else its `website` or `contact:website` when that is a page on a booking
   site. `reservation` is OpenStreetMap's `reservation` when it is `yes`, `required`, `recommended` or `no`.
+- `wheelchair` and `dog` (since 2026-12-21) are OpenStreetMap's, folded into three values each: `wheelchair` `yes`
+  (`designated` too), `limited` or `no`; `dog` `yes` (`unleashed` too), `leashed` or `no`. Any other value is left out.
+  `diet:vegetarian` and `diet:vegan` are `yes` or `only`, and since 2026-12-21 `limited` or `no` too; `diet:gluten_free`
+  stays `yes` or `only`. A reader of the earlier format ignores the two new keys and reads `limited` and `no` as any
+  other diet value.
 - A venue OpenStreetMap marks as closed is left out: `opening_hours` of `off` or `closed`, `disused=yes` or `abandoned=yes`,
   or a lifecycle prefix (`disused:`, `abandoned:`, `was:`, `demolished:`, `removed:`, `razed:`, `destroyed:`) on its own
   `amenity` value or its own `name`. A prefix on another amenity (`amenity=cafe` beside `disused:amenity=restaurant`) does

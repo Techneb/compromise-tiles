@@ -1977,6 +1977,11 @@ assert details({"real_ale": "yes", "beer_garden": "yes", "karaoke": "yes", "brun
     "quiz": True, "food": False, "brewery": "Fuller's", "internet_access": True, "specialty_coffee": True, "brand": "Nicholson's"}
 assert details({"real_fire": "no", "quiz": "no", "food": "snacks", "brewery": "various", "internet_access": "no", "real_ale": "no"}) == {}
 assert not any("brewery" in details({"brewery": b}) for b in ("Fuller's;Dark Star", "guinness", "local", "Various", ""))
+# Access and diets for the app's filters (2026-12-21): wheelchair yes/limited/no, dog yes/leashed/no, vegetarian and vegan limited or no too.
+assert details({"wheelchair": "designated", "dog": "Leashed", "diet:vegetarian": "limited", "diet:vegan": "no"}) == {
+    "wheelchair": "yes", "dog": "leashed", "diet:vegetarian": "limited", "diet:vegan": "no"}
+assert details({"wheelchair": "limited", "dog": "unleashed"}) == {"wheelchair": "limited", "dog": "yes"}
+assert details({"wheelchair": "bad", "dog": "outside", "diet:vegetarian": "maybe", "diet:gluten_free": "no"}) == {}
 assert details({"coffee": "specialty"}) == {"specialty_coffee": True} and details({"food": "yes"}) == {"food": True}
 # live_sport (owner, 2026-10-22): a yes only; "no" and other values say nothing.
 assert details({"live_sport": "yes"}) == {"live_sport": True} and details({"live_sport": "no"}) == {} and details({"live_sport": "football"}) == {}

@@ -80,7 +80,8 @@ def details(tags):
     """The OSM tags behind a spot's subtitle (owner, 2026-10-20), short and left out when absent:
     cuisine as up to three lowercased ;-separated values, sport's first value, and True for
     microbrewery, live_music and cocktails tagged yes, drink:wine/drink:beer tagged yes or served, and
-    diet:vegan, diet:vegetarian and diet:gluten_free as their value when yes or only. They also feed
+    diet:vegan, diet:vegetarian and diet:gluten_free as their value when yes or only (vegan and vegetarian limited or no too),
+    and wheelchair and dog folded by ACCESS. They also feed
     the app's keyword match (cocktail, pizza, vegan…). fine_dining and hotel feed the app's style labels (2026-11-17)."""
     out = {}
     cuisine = [v.strip().lower() for v in str(tags.get("cuisine") or "").split(";") if v.strip()][:3]
@@ -93,6 +94,12 @@ def details(tags):
         if tags.get(key) in ("yes", "served"): out[key] = True
     for key in ("diet:vegan", "diet:vegetarian", "diet:gluten_free"):
         if tags.get(key) in ("yes", "only"): out[key] = tags[key]
+    # The app's access and diet filters (owner, 2026-12-21): "no" and "limited" too, so a reader knows a venue was surveyed.
+    for key in ("diet:vegan", "diet:vegetarian"):
+        if tags.get(key) in ("limited", "no"): out[key] = tags[key]
+    for key, values in ACCESS.items():
+        value = values.get(str(tags.get(key) or "").strip().lower())
+        if value: out[key] = value
     # A venue's character (owner, 2026-10-21): True for real_ale, beer_garden, karaoke, brunch and live_sport (2026-10-22) tagged yes, real_fire
     # unless no, quiz whatever its value but no; food as yes/no; the brewery when it is one display name, not a tap
     # list or an id ("1664;leffe", "guinness", "local"; 2026-10-24);
@@ -113,6 +120,11 @@ def details(tags):
     if fine_dining(tags): out["fine_dining"] = True
     if hotel_class(tags): out["hotel"] = hotel_class(tags)
     return out
+
+# wheelchair and dog as the app's filters read them (2026-12-21): OSM's value folded into three, the rest left out
+# ("outside" for a dog: only on the terrace, no answer for a table inside).
+ACCESS = {"wheelchair": {"yes": "yes", "designated": "yes", "limited": "limited", "no": "no"},
+          "dog": {"yes": "yes", "unleashed": "yes", "leashed": "leashed", "no": "no"}}
 
 # Where a table is booked (owner, 2026-12-09): the venue's own booking page, for the app's "Book" button.
 BOOKING_KEYS = ("reservation:website", "website:booking", "website:reservation")
