@@ -337,6 +337,11 @@ none, this says so rather than guessing.
 - Jakarta: Pemprov DKI Jakarta, Master Bangunan, Bangunan Jakarta (licence not
   stated by the publisher); floor counts on OpenStreetMap's footprints, only
   those OpenStreetMap does not give.
+- Singapore: Contains information from the Housing & Development Board's HDB
+  Property Information and HDB Existing Building (data.gov.sg), which is made
+  available under the terms of the Singapore Open Data Licence version 1.0
+  (https://data.gov.sg/open-data-licence); floor counts on OpenStreetMap's
+  footprints, only those OpenStreetMap does not give.
 - Gold Coast, Logan City, Brisbane, Cairns, Sunshine Coast: © State of Queensland (Department of Natural
   Resources and Mines, Manufacturing, and Regional and Rural Development),
   Building outlines [generated], CC BY 4.0.
