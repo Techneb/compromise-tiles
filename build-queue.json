@@ -416,6 +416,26 @@
    "name": "mix-28",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Exeter,Hagen,Erlangen,Heilbronn,Koblenz,Udine"
+  },
+  {
+   "name": "missing-fr-1",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Narbonne,Meaux,Castres,Torcy,Sélestat,Le Pecq,Montesson,Figeac"
+  },
+  {
+   "name": "missing-fr-2",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Grenade,Jouy-en-Josas,Castelnau-d'Estrétefonds,Nègrepelisse,Saint-Mathieu-de-Tréviers,Bièvres,Les Molières,Dieupentale"
+  },
+  {
+   "name": "missing-fr-3",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Giroussens,Triguères,Kogenheim,Berry-Bouy,Técou,Castelnau-de-Montmiral,Bruch,Montalzat"
+  },
+  {
+   "name": "missing-fr-4",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Montaut,Bolsenheim,Anzême,Cronat,Rouvroy,Saint-Michel-de-Volangis"
   }
  ],
  "held": [
