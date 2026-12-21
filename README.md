@@ -664,7 +664,7 @@ none, this says so rather than guessing.
 - Liège, Namur, Mons: SPF Finances - AGDP, Limites administratives wallonnes (through the SPW), CC BY 4.0.
 - Luxembourg, Esch-sur-Alzette: Administration du Cadastre et de la Topographie, Limites administratives, CC0.
 - Ljubljana, Maribor: Geodetska uprava Republike Slovenije, Register prostorskih enot, občine (CC BY 4.0).
-- Poitiers, Dunkerque, Quimper, Saint-Nazaire, Chambéry, Vannes, Valenciennes, Saint-Denis (La Réunion), Saint-Pierre (La Réunion), Chalon-sur-Saône, Belfort: Etalab geo API (IGN Admin Express), Licence Ouverte 2.0.
+- Poitiers, Dunkerque, Quimper, Saint-Nazaire, Chambéry, Vannes, Valenciennes, Saint-Denis (La Réunion), Saint-Pierre (La Réunion), Chalon-sur-Saône, Belfort, Narbonne, Meaux, Castres, Torcy, Sélestat, Le Pecq, Montesson, Figeac, Grenade, Jouy-en-Josas, Castelnau-d'Estrétefonds, Nègrepelisse, Saint-Mathieu-de-Tréviers, Bièvres, Les Molières, Dieupentale, Giroussens, Triguères, Kogenheim, Berry-Bouy, Técou, Castelnau-de-Montmiral, Bruch, Montalzat, Montaut, Bolsenheim, Anzême, Cronat, Rouvroy, Saint-Michel-de-Volangis: Etalab geo API (IGN Admin Express), Licence Ouverte 2.0.
 - 's-Hertogenbosch, Amersfoort, Leeuwarden, Alkmaar, Zwolle, Enschede, Dordrecht: CBS, Wijken en buurten 2025 (gemeenten, through PDOK), CC BY 4.0.
 - Leuven, Mechelen, Ostend, Hasselt, Kortrijk, Bruges: Digitaal Vlaanderen, Voorlopig referentiebestand gemeentegrenzen (VRBG),
   Modellicentie Gratis Hergebruik.
