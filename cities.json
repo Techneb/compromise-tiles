@@ -13913,6 +13913,45 @@
     "boundary": "boundaries/saint-michel-de-volangis.geojson"
   },
   {
+    "city": "Sunshine Coast",
+    "streets": true,
+    "overture": true,
+    "district": "Sunshine Coast (whole built-up area)",
+    "box": [
+      -26.8534,
+      152.974,
+      -26.3596,
+      153.1514
+    ],
+    "boundary": "boundaries/sunshine-coast.geojson"
+  },
+  {
+    "city": "Durban",
+    "streets": true,
+    "overture": true,
+    "district": "Durban (Durban, Umhlanga and Westville)",
+    "box": [
+      -30.0444,
+      30.8788,
+      -29.7002,
+      31.1017
+    ],
+    "boundary": "boundaries/durban.geojson"
+  },
+  {
+    "city": "Pretoria",
+    "streets": true,
+    "overture": true,
+    "district": "Pretoria (Pretoria and Centurion)",
+    "box": [
+      -25.945,
+      27.9003,
+      -25.6182,
+      28.3884
+    ],
+    "boundary": "boundaries/pretoria.geojson"
+  },
+  {
     "city": "Wangen im Allg\u00e4u",
     "streets": true,
     "district": "Wangen im Allg\u00e4u (whole municipality)",
