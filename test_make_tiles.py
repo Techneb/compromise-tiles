@@ -2678,6 +2678,21 @@ finally:
 import json as _json
 assert {"Paris", "London", "Lyon", "Marseille", "New York"} <= {e["city"] for e in _json.load(open("cities.json")) if e.get("overture") is True}   # more by batch
 print("ok (Overture: the entry's flag)")
+# La Réunion (mix-13, 2026-12-20): a French extract outside in_france's box asks no commune, so its terraces are
+# OSM's and none fails as "commune unknown" (every cell of Saint-Denis and Saint-Pierre did).
+terraced = []
+saved = {k: getattr(make_tiles, k) for k in ("geofabrik_pbf", "geofabrik", "OSM", "do_terraces", "commune")}
+patch(geofabrik_pbf=lambda lat, lon: "https://download.example/europe/france/reunion-latest.osm.pbf",
+      geofabrik=lambda url, folder, rect=None: ("x.pbf", "disk"), OSM=lambda pbf, box: FakeArea(),
+      do_terraces=lambda cells, communes, out, failures: terraced.extend(cells),
+      commune=lambda lat, lon: (_ for _ in ()).throw(AssertionError("asked a commune")))
+try:
+    with tempfile.TemporaryDirectory() as out:
+        n, failed, _ = make_tiles.run("Saint-Denis", (-20.880, 55.450, -20.879, 55.451), out, 3, ["terraces-v2"], "extracts")
+    assert not failed and len(terraced) == n > 0, (failed, len(terraced), n)
+finally:
+    patch(**saved)
+print("ok (La Réunion: no commune asked, none missed)")
 # Be'er Sheva's buildings-br7 (data.gov.il): a point and a floor count per building, no outline. Each OSM footprint takes
 # the floors of a point inside it, × 3 m; one holding none, or a point with 0 floors, has none (OSM's own rule stays).
 from builder.buildings_measured import floors_inside
