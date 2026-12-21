@@ -736,7 +736,8 @@ for city, (lat, lon) in inside6.items():
     (os_, on), (ow, oe) = old6[city]
     assert not (os_ <= lat <= on and ow <= lon <= oe) and contains(shape, lat, lon) and at(lat, lon) == city, (city, at(lat, lon))
     olat, olon = outside6[city]
-    assert in_box(row, olat, olon) and not contains(shape, olat, olon) and at(olat, olon) == "OSM", (city, at(olat, olon))
+    # Madrid's point is Pozuelo de Alarcón's, tiled on its own Catastro row since 2026-12-21
+    assert in_box(row, olat, olon) and not contains(shape, olat, olon) and at(olat, olon) == {"Madrid": "Pozuelo de Alarcón"}.get(city, "OSM"), (city, at(olat, olon))
 # 2026-12-08, whole-city batch 5: ten cities whose heights rows already spanned the whole city become one entry each,
 # held to the row's own outline (ONS LAD December 2025 BFC; Virginia Beach the Census TIGER place without water of 1 km²
 # or more), Hull's and Swansea's united with the old cells the coastline leaves out; a point outside the old boxes is in

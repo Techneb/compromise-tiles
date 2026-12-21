@@ -13551,5 +13551,424 @@
       -3.4514
     ],
     "boundary": "boundaries/exeter.geojson"
+  },
+  {
+    "city": "Wangen im Allg\u00e4u",
+    "streets": true,
+    "district": "Wangen im Allg\u00e4u (whole municipality)",
+    "box": [
+      47.603,
+      9.7274,
+      47.7738,
+      9.8984
+    ],
+    "boundary": "boundaries/wangen-im-allgau.geojson"
+  },
+  {
+    "city": "Eriskirch",
+    "streets": true,
+    "district": "Eriskirch (whole municipality)",
+    "box": [
+      47.612,
+      9.5107,
+      47.6618,
+      9.5691
+    ],
+    "boundary": "boundaries/eriskirch.geojson"
+  },
+  {
+    "city": "Oberkochen",
+    "streets": true,
+    "district": "Oberkochen (whole municipality)",
+    "box": [
+      48.7533,
+      10.0565,
+      48.809,
+      10.1485
+    ],
+    "boundary": "boundaries/oberkochen.geojson"
+  },
+  {
+    "city": "Barsb\u00fcttel",
+    "streets": true,
+    "district": "Barsb\u00fcttel (whole municipality)",
+    "box": [
+      53.5541,
+      10.1475,
+      53.599,
+      10.2784
+    ],
+    "boundary": "boundaries/barsbuettel.geojson"
+  },
+  {
+    "city": "Schwentinental",
+    "streets": true,
+    "district": "Schwentinental (whole municipality)",
+    "box": [
+      54.2499,
+      10.1889,
+      54.3193,
+      10.2928
+    ],
+    "boundary": "boundaries/schwentinental.geojson"
+  },
+  {
+    "city": "Bad Langensalza",
+    "streets": true,
+    "district": "Bad Langensalza (whole municipality)",
+    "box": [
+      51.0319,
+      10.4574,
+      51.184,
+      10.764
+    ],
+    "boundary": "boundaries/bad-langensalza.geojson"
+  },
+  {
+    "city": "M\u00fclheim an der Ruhr",
+    "streets": true,
+    "district": "M\u00fclheim an der Ruhr (whole municipality)",
+    "box": [
+      51.3507,
+      6.8067,
+      51.4714,
+      6.9595
+    ],
+    "boundary": "boundaries/muelheim-an-der-ruhr.geojson"
+  },
+  {
+    "city": "Weert",
+    "streets": true,
+    "district": "Weert (whole municipality)",
+    "box": [
+      51.1804,
+      5.566,
+      51.2906,
+      5.7918
+    ],
+    "boundary": "boundaries/weert.geojson"
+  },
+  {
+    "city": "Nederweert",
+    "streets": true,
+    "district": "Nederweert (whole municipality)",
+    "box": [
+      51.2369,
+      5.644,
+      51.3469,
+      5.8779
+    ],
+    "boundary": "boundaries/nederweert.geojson"
+  },
+  {
+    "city": "Sneek",
+    "streets": true,
+    "district": "S\u00fadwest-Frysl\u00e2n (whole municipality)",
+    "box": [
+      52.8481,
+      5.1658,
+      53.1539,
+      5.7883
+    ],
+    "boundary": "boundaries/sudwest-fryslan.geojson"
+  },
+  {
+    "city": "Zaventem",
+    "streets": true,
+    "district": "Zaventem (whole municipality)",
+    "box": [
+      50.8343,
+      4.4208,
+      50.9024,
+      4.5364
+    ],
+    "boundary": "boundaries/zaventem.geojson"
+  },
+  {
+    "city": "Tubize",
+    "streets": true,
+    "district": "Tubize (whole commune)",
+    "box": [
+      50.6522,
+      4.1309,
+      50.7291,
+      4.2463
+    ],
+    "boundary": "boundaries/tubize.geojson"
+  },
+  {
+    "city": "Henley-on-Thames",
+    "streets": true,
+    "district": "South Oxfordshire (whole district)",
+    "box": [
+      51.4594,
+      -1.2903,
+      51.8138,
+      -0.87
+    ],
+    "boundary": "boundaries/south-oxfordshire.geojson"
+  },
+  {
+    "city": "Torrelles de Llobregat",
+    "streets": true,
+    "district": "Torrelles de Llobregat (whole municipality)",
+    "box": [
+      41.3333,
+      1.9435,
+      41.376,
+      2.0032
+    ],
+    "boundary": "boundaries/torrelles-de-llobregat.geojson"
+  },
+  {
+    "city": "Pozuelo de Alarc\u00f3n",
+    "streets": true,
+    "district": "Pozuelo de Alarc\u00f3n (whole municipality)",
+    "box": [
+      40.392,
+      -3.8632,
+      40.4664,
+      -3.7707
+    ],
+    "boundary": "boundaries/pozuelo-de-alarcon.geojson"
+  },
+  {
+    "city": "Derendingen",
+    "streets": true,
+    "district": "Derendingen (whole municipality)",
+    "box": [
+      47.1741,
+      7.5748,
+      47.2132,
+      7.6057
+    ],
+    "boundary": "boundaries/derendingen.geojson"
+  },
+  {
+    "city": "Vy\u0161\u0161\u00ed Brod",
+    "streets": true,
+    "district": "Vy\u0161\u0161\u00ed Brod (whole municipality)",
+    "box": [
+      48.5518,
+      14.219,
+      48.681,
+      14.3937
+    ],
+    "boundary": "boundaries/vyssi-brod.geojson"
+  },
+  {
+    "city": "Volders",
+    "streets": true,
+    "district": "Volders (whole municipality)",
+    "box": [
+      47.1708,
+      11.5403,
+      47.3005,
+      11.5949
+    ],
+    "boundary": "boundaries/volders.geojson"
+  },
+  {
+    "city": "San Pietro Clarenza",
+    "streets": true,
+    "district": "San Pietro Clarenza (whole municipality)",
+    "box": [
+      37.5493,
+      15.0096,
+      37.5845,
+      15.0393
+    ],
+    "boundary": "boundaries/san-pietro-clarenza.geojson"
+  },
+  {
+    "city": "Alessandria della Rocca",
+    "streets": true,
+    "district": "Alessandria della Rocca (whole municipality)",
+    "box": [
+      37.4836,
+      13.407,
+      37.6027,
+      13.5129
+    ],
+    "boundary": "boundaries/alessandria-della-rocca.geojson"
+  },
+  {
+    "city": "Vicenza",
+    "streets": true,
+    "district": "Vicenza (whole municipality)",
+    "box": [
+      45.4834,
+      11.4856,
+      45.6091,
+      11.615
+    ],
+    "boundary": "boundaries/vicenza.geojson"
+  },
+  {
+    "city": "Torri di Quartesolo",
+    "streets": true,
+    "district": "Torri di Quartesolo (whole municipality)",
+    "box": [
+      45.4976,
+      11.6008,
+      45.5533,
+      11.6586
+    ],
+    "boundary": "boundaries/torri-di-quartesolo.geojson"
+  },
+  {
+    "city": "Lonigo",
+    "streets": true,
+    "district": "Lonigo (whole municipality)",
+    "box": [
+      45.3363,
+      11.3308,
+      45.4383,
+      11.4556
+    ],
+    "boundary": "boundaries/lonigo.geojson"
+  },
+  {
+    "city": "Preganziol",
+    "streets": true,
+    "district": "Preganziol (whole municipality)",
+    "box": [
+      45.5758,
+      12.1911,
+      45.6429,
+      12.2681
+    ],
+    "boundary": "boundaries/preganziol.geojson"
+  },
+  {
+    "city": "Paese",
+    "streets": true,
+    "district": "Paese (whole municipality)",
+    "box": [
+      45.6561,
+      12.1086,
+      45.7438,
+      12.196
+    ],
+    "boundary": "boundaries/paese.geojson"
+  },
+  {
+    "city": "Zero Branco",
+    "streets": true,
+    "district": "Zero Branco (whole municipality)",
+    "box": [
+      45.5739,
+      12.0834,
+      45.6324,
+      12.1937
+    ],
+    "boundary": "boundaries/zero-branco.geojson"
+  },
+  {
+    "city": "Carate Brianza",
+    "streets": true,
+    "district": "Carate Brianza (whole municipality)",
+    "box": [
+      45.6516,
+      9.2115,
+      45.7002,
+      9.2615
+    ],
+    "boundary": "boundaries/carate-brianza.geojson"
+  },
+  {
+    "city": "Sunnyvale",
+    "streets": true,
+    "district": "Sunnyvale (whole city)",
+    "box": [
+      37.3302,
+      -122.0652,
+      37.4641,
+      -121.9824
+    ],
+    "boundary": "boundaries/sunnyvale.geojson"
+  },
+  {
+    "city": "Mountain View",
+    "streets": true,
+    "district": "Mountain View (whole city)",
+    "box": [
+      37.354,
+      -122.1177,
+      37.4699,
+      -122.0449
+    ],
+    "boundary": "boundaries/mountain-view.geojson"
+  },
+  {
+    "city": "Elizabeth",
+    "streets": true,
+    "district": "Elizabeth (whole city)",
+    "box": [
+      40.6329,
+      -74.2543,
+      40.6908,
+      -74.1357
+    ],
+    "boundary": "boundaries/elizabeth-nj.geojson"
+  },
+  {
+    "city": "Garden City",
+    "streets": true,
+    "district": "Garden City (whole village)",
+    "box": [
+      40.7073,
+      -73.683,
+      40.743,
+      -73.6087
+    ],
+    "boundary": "boundaries/garden-city-ny.geojson"
+  },
+  {
+    "city": "Plainview",
+    "streets": true,
+    "district": "Plainview (whole census-designated place)",
+    "box": [
+      40.7616,
+      -73.5037,
+      40.8055,
+      -73.4441
+    ],
+    "boundary": "boundaries/plainview-ny.geojson"
+  },
+  {
+    "city": "Craiova",
+    "streets": true,
+    "district": "Craiova (whole municipality)",
+    "box": [
+      44.268,
+      23.7079,
+      44.3787,
+      23.9059
+    ],
+    "boundary": "boundaries/craiova.geojson"
+  },
+  {
+    "city": "Kfar Saba",
+    "streets": true,
+    "district": "Kfar Saba (whole municipality)",
+    "box": [
+      32.1593,
+      34.885,
+      32.2012,
+      34.9571
+    ],
+    "boundary": "boundaries/kfar-saba.geojson"
+  },
+  {
+    "city": "Giza",
+    "streets": true,
+    "district": "Giza (Dokki, Agouza, Mohandessin, Giza and Haram, west of the Nile)",
+    "box": [
+      29.98,
+      31.13,
+      30.1,
+      31.21
+    ]
   }
 ]
