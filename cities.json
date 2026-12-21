@@ -14369,5 +14369,213 @@
       30.1,
       31.21
     ]
+  },
+  {
+    "city": "Salvador",
+    "streets": true,
+    "overture": true,
+    "district": "Salvador (whole municipality)",
+    "box": [
+      -13.0173,
+      -38.6993,
+      -12.7335,
+      -38.3043
+    ],
+    "boundary": "boundaries/salvador.geojson"
+  },
+  {
+    "city": "Fortaleza",
+    "streets": true,
+    "overture": true,
+    "district": "Fortaleza (whole municipality)",
+    "box": [
+      -3.8946,
+      -38.6379,
+      -3.692,
+      -38.4014
+    ],
+    "boundary": "boundaries/fortaleza.geojson"
+  },
+  {
+    "city": "Recife",
+    "streets": true,
+    "overture": true,
+    "district": "Recife (whole municipality)",
+    "box": [
+      -8.1551,
+      -35.0167,
+      -7.9292,
+      -34.859
+    ],
+    "boundary": "boundaries/recife.geojson"
+  },
+  {
+    "city": "Bel\u00e9m",
+    "streets": true,
+    "overture": true,
+    "district": "Bel\u00e9m (whole mainland urban area of the municipality)",
+    "box": [
+      -1.48,
+      -48.5201,
+      -1.28,
+      -48.4
+    ],
+    "boundary": "boundaries/belem.geojson"
+  },
+  {
+    "city": "Campinas",
+    "streets": true,
+    "overture": true,
+    "district": "Campinas (whole municipality)",
+    "box": [
+      -23.0612,
+      -47.2468,
+      -22.7292,
+      -46.8153
+    ],
+    "boundary": "boundaries/campinas.geojson"
+  },
+  {
+    "city": "Callao",
+    "streets": true,
+    "overture": true,
+    "district": "Callao (whole Constitutional Province)",
+    "box": [
+      -12.1208,
+      -77.2516,
+      -11.8178,
+      -77.0767
+    ],
+    "boundary": "boundaries/callao.geojson"
+  },
+  {
+    "city": "S\u00e3o Bernardo do Campo",
+    "streets": true,
+    "overture": true,
+    "district": "S\u00e3o Bernardo do Campo (whole urban area of the municipality)",
+    "box": [
+      -23.8,
+      -46.652,
+      -23.6409,
+      -46.4799
+    ],
+    "boundary": "boundaries/sao-bernardo-do-campo.geojson"
+  },
+  {
+    "city": "Santo Andr\u00e9",
+    "streets": true,
+    "overture": true,
+    "district": "Santo Andr\u00e9 (whole urban area of the municipality)",
+    "box": [
+      -23.72,
+      -46.5672,
+      -23.6057,
+      -46.4742
+    ],
+    "boundary": "boundaries/santo-andre.geojson"
+  },
+  {
+    "city": "Niter\u00f3i",
+    "streets": true,
+    "overture": true,
+    "district": "Niter\u00f3i (whole municipality)",
+    "box": [
+      -22.9897,
+      -43.1382,
+      -22.8558,
+      -42.9529
+    ],
+    "boundary": "boundaries/niteroi.geojson"
+  },
+  {
+    "city": "Guayaquil",
+    "streets": true,
+    "overture": true,
+    "district": "Guayaquil (whole urban area of the city)",
+    "box": [
+      -2.3,
+      -80.0401,
+      -2.02,
+      -79.8563
+    ],
+    "boundary": "boundaries/guayaquil.geojson"
+  },
+  {
+    "city": "Santa Cruz de la Sierra",
+    "streets": true,
+    "overture": true,
+    "district": "Santa Cruz de la Sierra (whole urban area of the municipality)",
+    "box": [
+      -17.88,
+      -63.26,
+      -17.7,
+      -63.08
+    ],
+    "boundary": "boundaries/santa-cruz-bo.geojson"
+  },
+  {
+    "city": "Arequipa",
+    "streets": true,
+    "overture": true,
+    "district": "Arequipa (whole built-up area of the province)",
+    "box": [
+      -16.48,
+      -71.63,
+      -16.32,
+      -71.4599
+    ],
+    "boundary": "boundaries/arequipa.geojson"
+  },
+  {
+    "city": "Asunci\u00f3n",
+    "streets": true,
+    "overture": true,
+    "district": "Asunci\u00f3n (whole Capital District)",
+    "box": [
+      -25.3812,
+      -57.6737,
+      -25.2188,
+      -57.5249
+    ],
+    "boundary": "boundaries/asuncion.geojson"
+  },
+  {
+    "city": "Cochabamba",
+    "streets": true,
+    "overture": true,
+    "district": "Cochabamba (whole urban area of the Cercado municipality)",
+    "box": [
+      -17.45,
+      -66.24,
+      -17.3299,
+      -66.1
+    ],
+    "boundary": "boundaries/cochabamba.geojson"
+  },
+  {
+    "city": "La Plata",
+    "streets": true,
+    "overture": true,
+    "district": "La Plata (whole urban area of the partido)",
+    "box": [
+      -35.0201,
+      -58.08,
+      -34.85,
+      -57.88
+    ],
+    "boundary": "boundaries/la-plata.geojson"
+  },
+  {
+    "city": "Concepci\u00f3n",
+    "streets": true,
+    "overture": true,
+    "district": "Concepci\u00f3n (whole built-up area of Greater Concepci\u00f3n)",
+    "box": [
+      -36.93,
+      -73.1801,
+      -36.69,
+      -72.97
+    ],
+    "boundary": "boundaries/concepcion-cl.geojson"
   }
 ]
