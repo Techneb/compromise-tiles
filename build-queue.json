@@ -378,6 +378,16 @@
    "only": "Montevideo,Florianópolis,Saint-Denis (La Réunion),Saint-Pierre (La Réunion),Konstanz,Oviedo,Larnaca,Paphos"
   },
   {
+   "name": "ad-1",
+   "layers": "transit,boundaries",
+   "only": "Rio de Janeiro,Lima"
+  },
+  {
+   "name": "ad-2",
+   "layers": "terraces-v2,sources",
+   "only": "Buenos Aires"
+  },
+  {
    "name": "retry-maribor",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Maribor",
