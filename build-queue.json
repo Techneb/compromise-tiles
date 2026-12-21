@@ -367,6 +367,12 @@
    "only": "Neuchâtel,Maribor"
   },
   {
+   "name": "retry-mix-19",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Zug,Biel/Bienne,Fribourg,Liège,Namur,Luxembourg,Esch-sur-Alzette,Ljubljana",
+   "why": "mix-19 was waiting behind mix-18 when the weekly scheduled run took the pending slot on 2026-12-21 and GitHub cancelled it; no city built."
+  },
+  {
    "name": "mix-21",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Kołobrzeg,Kielce,Rzeszów,Pardubice,Zlín,Karlovy Vary,Pärnu,Split"
