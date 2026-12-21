@@ -496,7 +496,7 @@ def run(label, rect, out, block, layers, extracts, departements=None, boundary=N
                 need_buildings.append(c)
             if "streets" in layers and not done(out, "streets", c): need_streets.append(c)
             if "terraces-v2" in layers and not done(out, "terraces-v2", c):
-                if french and communes.get(c.key) is None:
+                if c.key in communes and communes[c.key] is None:   # asked and not answered (La Réunion is never asked)
                     failures.append((c.key, "terraces-v2", "commune unknown, so the permit feed is too")); continue
                 need_terraces.append(c)
         skipped += sum(1 for c in group if c not in need_buildings and c not in need_terraces and c not in need_sources
