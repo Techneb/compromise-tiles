@@ -2,6 +2,7 @@
 Flanders, Prague; COGs read by range for Wales, Austria and New Zealand), USGS ground, Seattle, Virginia Beach, Yarra's
 meshes."""
 import array, csv, functools, html, http.cookiejar, io, json, math, os, re, struct, sys, urllib.error, urllib.parse, urllib.request, zipfile, zlib
+from builder import ROOT
 from builder.cells import contains, padded
 from builder.net import download, get, get_json, get_range, log, Ranged, redact, SECRET_ENVS, SourceError, with_intermediate
 from builder.projections import bng, from_tm, irish_grid, laea_europe, lcc, lv95_to_wgs84, nztm, tm_constants, to_tm, wgs84_to_krovak, wgs84_to_lambert72, wgs84_to_tm, wgs84_to_utm
@@ -185,6 +186,14 @@ def beer_sheva_height():
     return floors_inside((number(r["lat"]), number(r["lon"]), number(r["floors"])) for r in rows if number(r["lat"]) and number(r["lon"]))
 
 beer_sheva = on_osm(lambda outline: beer_sheva_height()(outline))
+
+# Singapore's HDB blocks (Housing & Development Board, data.gov.sg, Singapore Open Data Licence v1.0), 2026-12-21: a
+# point per block and its highest floor, heights/singapore-hdb.csv (heights/singapore_hdb.py joins the two datasets,
+# which share no key), on OSM's footprints. Public housing only: the rest of the city takes Google's raster (the row).
+@functools.cache
+def singapore_hdb_height():
+    with open(os.path.join(ROOT, "heights", "singapore-hdb.csv")) as f:
+        return floors_inside((float(r["lat"]), float(r["lon"]), int(r["floors"])) for r in csv.DictReader(f))
 
 # Switzerland's federal buildings register (GWR; Bundesamt für Statistik, MADD public download, "Freie Nutzung.
 # Quellenangabe ist Pflicht."), 2026-12-16, for a city swissBUILDINGS3D 3.0 serves no CityGML (Lausanne): one zip per

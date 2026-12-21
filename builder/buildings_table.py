@@ -10,7 +10,7 @@ from builder.buildings_citygml import citygml_archive, citygml_tiles, espoo, est
 from builder.buildings_vector import mississauga, oakland, PALERMO_CTC
 from builder.overture import overture_footprints, overture_heights
 from builder.open_buildings import gob_height, open_buildings
-from builder.buildings_measured import on_osm, osm_footprints, auckland, austria, bolzano, clss, DGT_LOGIN, portugal, dunedin, tauranga, hamilton_nz, napier_hastings, beer_sheva, belfast, czechia, flanders, florence, gwr, kobe, lidar, naples, norway, scotland, seattle, virginia_beach, wales, washington_dc, yarra
+from builder.buildings_measured import on_osm, osm_footprints, singapore_hdb_height, auckland, austria, bolzano, clss, DGT_LOGIN, portugal, dunedin, tauranga, hamilton_nz, napier_hastings, beer_sheva, belfast, czechia, flanders, florence, gwr, kobe, lidar, naples, norway, scotland, seattle, virginia_beach, wales, washington_dc, yarra
 from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_BURNABY, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_LAKE_ERIE_2018, NRCAN_LAKE_ERIE_FALL_2017, NRCAN_REGINA, NRCAN_SASKATOON, NRCAN_SASKATCHEWAN_RIVER, NRCAN_SURREY, NRCAN_OKANAGAN, NRCAN_QC_PARTIE_NO, NRCAN_QUEBEC, NRCAN_VANCOUVER_ISLAND, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
 
 SWISSBUILDINGS3D = ("https://data.geo.admin.ch/ch.swisstopo.swissbuildings3d_3_0/swissbuildings3d_3_0_{0}_{1}/"
@@ -1471,7 +1471,10 @@ CITY_BUILDINGS = [
     google_row("Lima", (-12.3126, -11.68), (-77.1883, -76.6466), boundary=boundary("lima")),
     google_row("Manila", (14.5333, 14.6433), (120.9314, 121.0873)),
     google_row("Delhi", (28.4046, 28.8835), (76.8388, 77.3454), boundary=boundary("delhi")),
-    google_row("Singapore", (1.1586, 1.4716), (103.6056, 104.0884), boundary=boundary("singapore")),
+    # Singapore (2026-12-21): HDB's floor counts × 3 m on the public housing blocks (buildings_measured.singapore_hdb_height),
+    # Google's raster on the rest, both as google_row's ("floors": a mapper's `height` and `building:levels` stay).
+    building_row("Singapore", (1.1586, 1.4716), (103.6056, 104.0884), boundary=boundary("singapore"), combine="floors",
+                 credit="HDB+GoogleOpenBuildings", fetch=on_osm(lambda o: singapore_hdb_height()(o) or gob_height(o))),
     google_row("Mexico City", (19.1662, 19.583), (-99.3496, -98.9402), boundary=boundary("mexico-city")),
     google_row("Ho Chi Minh City", (10.3758, 11.1496), (106.367, 106.9755), boundary=boundary("ho-chi-minh-city")),
     google_row("San Luis Potosí", (22.0245, 22.2246), (-101.058, -100.8579), boundary=boundary("san-luis-potosi")),
