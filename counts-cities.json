@@ -1209,5 +1209,8 @@
 {"city": "Anzême", "country": "France", "lat": 46.2676, "lon": 1.8645},
 {"city": "Cronat", "country": "France", "lat": 46.7215, "lon": 3.6845},
 {"city": "Rouvroy", "country": "France", "lat": 49.8542, "lon": 3.3181},
-{"city": "Saint-Michel-de-Volangis", "country": "France", "lat": 47.148, "lon": 2.4892}
+{"city": "Saint-Michel-de-Volangis", "country": "France", "lat": 47.148, "lon": 2.4892},
+{"city": "Sunshine Coast", "country": "Australia", "lat": -26.654, "lon": 153.092},
+{"city": "Durban", "country": "South Africa", "lat": -29.8587, "lon": 31.0218},
+{"city": "Pretoria", "country": "South Africa", "lat": -25.7461, "lon": 28.1881}
 ]
