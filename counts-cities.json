@@ -1247,5 +1247,21 @@
 {"city": "Plainview", "country": "United States", "lat": 40.7765, "lon": -73.4673},
 {"city": "Craiova", "country": "Romania", "lat": 44.319, "lon": 23.7967},
 {"city": "Kfar Saba", "country": "Israel", "lat": 32.1782, "lon": 34.9076},
-{"city": "Giza", "country": "Egypt", "lat": 30.0385, "lon": 31.205}
+{"city": "Giza", "country": "Egypt", "lat": 30.0385, "lon": 31.205},
+{"city": "Salvador", "country": "Brazil", "lat": -12.9737, "lon": -38.5128},
+{"city": "Fortaleza", "country": "Brazil", "lat": -3.7271, "lon": -38.5251},
+{"city": "Recife", "country": "Brazil", "lat": -8.0631, "lon": -34.8711},
+{"city": "Belém", "country": "Brazil", "lat": -1.456, "lon": -48.504},
+{"city": "Campinas", "country": "Brazil", "lat": -22.9064, "lon": -47.0616},
+{"city": "Callao", "country": "Peru", "lat": -12.0566, "lon": -77.1489},
+{"city": "São Bernardo do Campo", "country": "Brazil", "lat": -23.6939, "lon": -46.565},
+{"city": "Santo André", "country": "Brazil", "lat": -23.6542, "lon": -46.5331},
+{"city": "Niterói", "country": "Brazil", "lat": -22.8945, "lon": -43.1236},
+{"city": "Guayaquil", "country": "Ecuador", "lat": -2.194, "lon": -79.882},
+{"city": "Santa Cruz de la Sierra", "country": "Bolivia", "lat": -17.7834, "lon": -63.1821},
+{"city": "Arequipa", "country": "Peru", "lat": -16.3989, "lon": -71.5369},
+{"city": "Asunción", "country": "Paraguay", "lat": -25.282, "lon": -57.635},
+{"city": "Cochabamba", "country": "Bolivia", "lat": -17.3935, "lon": -66.157},
+{"city": "La Plata", "country": "Argentina", "lat": -34.9214, "lon": -57.9545},
+{"city": "Concepción", "country": "Chile", "lat": -36.827, "lon": -73.0503}
 ]

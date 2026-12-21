@@ -309,7 +309,7 @@ CITY_BUILDINGS = [
     building_row("Cape Town", (-34.36, -33.47), (18.30, 19.01), lambda r: footprints(arcgis(
         "https://esapqa.capetown.gov.za/agsext/rest/services/Theme_Based/ODP_SPLIT_6/FeatureServer/2", r, ["BLD_HGT"]),
         lambda p: p.get("BLD_HGT"))),
-    building_row("São Paulo", (-24.01, -23.35), (-46.83, -46.36), lambda r: footprints(wfs(
+    building_row("São Paulo", (-24.01, -23.35), (-46.83, -46.36), boundary=boundary("sao-paulo"), fetch=lambda r: footprints(wfs(
         "https://wfs.geosampa.prefeitura.sp.gov.br/geoserver/ows", {"TYPENAMES": "geoportal:edificacao",
         "OUTPUTFORMAT": "application/json", "SRSNAME": "EPSG:4326", "PROPERTYNAME": "ge_poligono,qt_altura_edificacao"}, r),
         lambda p: p.get("qt_altura_edificacao"))),
@@ -1530,6 +1530,29 @@ CITY_BUILDINGS = [
     google_row("Porto Alegre", (-30.2692, -29.9323), (-51.3032, -51.0119), boundary=boundary("porto-alegre")),
     google_row("Florianópolis", (-27.848, -27.2684), (-48.6135, -48.3279), boundary=boundary("florianopolis")),
     footprints_row("Belo Horizonte", (-20.0597, -19.7765), (-44.0633, -43.8572), boundary=boundary("belo-horizonte")),
+    # 2026-12-21 (owner: the southern summer first): South American cities, each tiled whole, each held to its outline, on
+    # Google's raster. No city publishes open building heights: Salvador's Edificação WFS needs a registration (CPF) and
+    # forbids commercial use; Recife's portal and ESIG did not answer. Fortaleza's own heights are in OSM already (the
+    # Prefeitura's import: 1,842 of 1,881 footprints at the Paço carry a height), and stay: google_row fills only the rest.
+    # Where OSM draws under 600 footprints in the 1 km box at the city hall (Recife 344, Guayaquil 395, Callao 438,
+    # Campinas 239, La Plata 133), footprints_row adds Overture's. São Paulo's row is held to its outline since, so its
+    # neighbours take their own rows.
+    google_row("Salvador", (-13.0173, -12.7335), (-38.6993, -38.3043), boundary=boundary("salvador")),
+    google_row("Fortaleza", (-3.8946, -3.692), (-38.6379, -38.4014), boundary=boundary("fortaleza")),
+    footprints_row("Recife", (-8.1551, -7.9292), (-35.0167, -34.859), boundary=boundary("recife")),
+    google_row("Belém", (-1.48, -1.28), (-48.5201, -48.4), boundary=boundary("belem")),
+    footprints_row("Guayaquil", (-2.3, -2.02), (-80.0401, -79.8563), boundary=boundary("guayaquil")),
+    google_row("Santa Cruz de la Sierra", (-17.88, -17.7), (-63.26, -63.08), boundary=boundary("santa-cruz-bo")),
+    google_row("Arequipa", (-16.48, -16.32), (-71.63, -71.4599), boundary=boundary("arequipa")),
+    footprints_row("Callao", (-12.1208, -11.8178), (-77.2516, -77.0767), boundary=boundary("callao")),
+    google_row("Asunción", (-25.3812, -25.2188), (-57.6737, -57.5249), boundary=boundary("asuncion")),
+    google_row("Cochabamba", (-17.45, -17.3299), (-66.24, -66.1), boundary=boundary("cochabamba")),
+    footprints_row("Campinas", (-23.0612, -22.7292), (-47.2468, -46.8153), boundary=boundary("campinas")),
+    google_row("São Bernardo do Campo", (-23.8, -23.6409), (-46.652, -46.4799), boundary=boundary("sao-bernardo-do-campo")),
+    google_row("Santo André", (-23.72, -23.6057), (-46.5672, -46.4742), boundary=boundary("santo-andre")),
+    google_row("Niterói", (-22.9897, -22.8558), (-43.1382, -42.9529), boundary=boundary("niteroi")),
+    footprints_row("La Plata", (-35.0201, -34.85), (-58.08, -57.88), boundary=boundary("la-plata")),
+    google_row("Concepción", (-36.93, -36.69), (-73.1801, -72.97), boundary=boundary("concepcion-cl")),
 ]
 
 def login_unset(row):

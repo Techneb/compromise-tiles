@@ -429,6 +429,12 @@ none, this says so rather than guessing.
   Valparaíso, Viña del Mar, Montevideo, Rosario, Medellín, Cali, Curitiba, Belo Horizonte
   (building footprints where OpenStreetMap has none): Overture Maps Foundation, Overture Maps
   buildings, with the credits given above for San Pedro Tlaquepaque and the others.
+- Salvador, Fortaleza, Recife, Belém, Campinas, São Bernardo do Campo, Santo André, Niterói,
+  Callao, Guayaquil, Santa Cruz de la Sierra, Arequipa, Asunción, Cochabamba, La Plata,
+  Concepción (estimated heights): Google, Open Buildings 2.5D Temporal Dataset, under CC BY 4.0,
+  with the credits given above for Lima and the others. Recife, Campinas, Callao, Guayaquil,
+  La Plata (building footprints where OpenStreetMap has none): Overture Maps Foundation,
+  Overture Maps buildings, with the credits given above for San Pedro Tlaquepaque and the others.
 - Graz, Linz, Salzburg, Innsbruck, Klagenfurt, Villach, Wels, Volders: Bundesamt für Eich- und Vermessungswesen (BEV), ALS-DOM and ALS-DGM
   Höhenraster 1 m (Stichtag 15.09.2025), CC BY 4.0; heights on OpenStreetMap's
   footprints.
@@ -1054,6 +1060,15 @@ none, this says so rather than guessing.
   (licence not stated by the publisher).
 - Quito (its 32 urban parishes, dissolved): Municipio del Distrito Metropolitano de Quito,
   Instituto de Investigación de la Ciudad, Límite Parroquial (licence not stated by the publisher).
+- Salvador, Fortaleza, Recife, Campinas, Niterói (each município), Belém, São Bernardo do Campo,
+  Santo André (the urban part of each município): Instituto Brasileiro de Geografia e Estatística
+  (IBGE), Malhas territoriais (licence not stated by the publisher).
+- La Plata (the urban part of the partido): Instituto Geográfico Nacional (Argentina), Municipios
+  (its WFS: free reuse and redistribution under Article 2 of Law 27.275).
+- Callao (the Constitutional Province), Arequipa (the built-up part of its province), Asunción (the
+  Capital District), Cochabamba, Santa Cruz de la Sierra (the urban part of each municipio),
+  Guayaquil (the urban part of the city), Concepción (the built-up part of its province):
+  © OpenStreetMap contributors, ODbL (each administrative boundary).
 
 **Neighbourhood boundaries (`boundaries/`, by the `source` key)**
 - OSM (Barcelona, Belgrade, Budapest, Delhi, Istanbul, Jerusalem, Kraków,
