@@ -1,94 +1,95 @@
 {
- "run": "2026-12-14",
+ "run": "2026-12-21",
  "rows": {
-  "permits/Paris": {
-   "key": "24430,1174",
+  "permits/Strasbourg": {
+   "key": "24290,3872",
    "status": "ok",
-   "count": 642,
-   "fetched": 926,
+   "count": 235,
+   "fetched": 312,
    "named": 1.0,
-   "seconds": 0.6,
+   "seconds": 1.6,
    "tile": {
     "status": "ok",
-    "count": 643,
+    "count": 235,
     "named": 1.0,
-    "source": "Paris"
+    "source": "Strasbourg"
    },
-   "licence": "Open Database License (ODbL)"
+   "licence": "Licence Ouverte v2.0 (Etalab)"
   },
-  "permits/Issy-les-Moulineaux": {
-   "key": "24413,1134",
+  "permits/Melbourne": {
+   "key": "-18907,72481",
    "status": "ok",
-   "count": 55,
-   "fetched": 64,
+   "count": 306,
+   "fetched": 471,
    "named": 1.0,
-   "seconds": 0.8,
+   "seconds": 1.5,
    "tile": {
     "status": "ok",
-    "count": 55,
+    "count": 306,
     "named": 1.0,
-    "source": "Issy-les-Moulineaux"
+    "source": "Melbourne"
+   },
+   "licence": "CC BY"
+  },
+  "permits/Vienna": {
+   "key": "24104,8186",
+   "status": "ok",
+   "count": 59,
+   "fetched": 98,
+   "named": 0.0,
+   "total": 1581,
+   "seconds": 1.4,
+   "tile": {
+    "status": "ok",
+    "count": 59,
+    "named": 0.0,
+    "source": "Vienna"
+   },
+   "licence": "https://creativecommons.org/licenses/by/3.0/at/deed.de / https://data.wien.gv.at/nutzungsbedingungen"
+  },
+  "permits/Vilnius": {
+   "key": "27341,12641",
+   "status": "ok",
+   "count": 9,
+   "fetched": 23,
+   "named": 1.0,
+   "seconds": 0.4,
+   "tile": {
+    "status": "ok",
+    "count": 9,
+    "named": 1.0,
+    "source": "Vilnius"
    },
    "licence": null
   },
-  "permits/San Francisco": {
-   "key": "18899,-61219",
+  "permits/Edinburgh": {
+   "key": "27975,-1601",
    "status": "ok",
-   "count": 46,
-   "fetched": 50,
+   "count": 47,
+   "fetched": 72,
    "named": 1.0,
-   "seconds": 0.8,
+   "total": 338,
+   "seconds": 0.2,
    "tile": {
     "status": "ok",
     "count": 47,
     "named": 1.0,
-    "source": "San Francisco"
-   },
-   "licence": "Open Data Commons Public Domain Dedication and License"
-  },
-  "permits/Geneva": {
-   "key": "23104,3072",
-   "status": "ok",
-   "count": 546,
-   "fetched": 755,
-   "named": 1.0,
-   "seconds": 4.6,
-   "tile": {
-    "status": "ok",
-    "count": 546,
-    "named": 1.0,
-    "source": "Geneva"
-   },
-   "licence": null
-  },
-  "permits/Buenos Aires": {
-   "key": "-17293,-29212",
-   "status": "ok",
-   "count": 13,
-   "fetched": 17,
-   "named": 0.0,
-   "total": 417,
-   "seconds": 0.2,
-   "tile": {
-    "status": "ok",
-    "count": 13,
-    "named": 0.0,
-    "source": "Buenos Aires"
+    "source": "Edinburgh"
    }
   },
-  "permits/Tower Hamlets": {
-   "key": "25759,-36",
+  "permits/Richmond upon Thames": {
+   "key": "25723,-165",
    "status": "ok",
-   "count": 45,
-   "fetched": 52,
+   "count": 29,
+   "fetched": 29,
    "named": 0.0,
-   "total": 221,
+   "total": 84,
    "seconds": 0.5,
    "tile": {
     "status": "ok",
-    "count": 45,
+    "count": 29,
     "named": 0.0,
-    "source": "Tower Hamlets"
+    "source": "Richmond upon Thames"
    }
   },
   "permits/Hackney": {
@@ -106,109 +107,163 @@
     "source": null
    }
   },
-  "permits/San Sebastián": {
-   "key": "21661,-990",
-   "status": "ok",
-   "count": 155,
-   "fetched": 195,
-   "named": 1.0,
-   "total": 663,
-   "seconds": 0.4,
+  "permits/Tartu": {
+   "key": "29190,13361",
+   "status": "skipped",
+   "error": "wired 2026-12-16, before its permits run: delete this entry and run check_data.py pick after it",
    "tile": {
     "status": "ok",
-    "count": 155,
-    "named": 1.0,
-    "source": "San Sebastián"
+    "count": 0,
+    "named": 0.0,
+    "source": null
+   },
+   "licence": null
+  },
+  "permits/La Rochelle": {
+   "key": "23079,-575",
+   "status": "ok",
+   "count": 318,
+   "fetched": 454,
+   "named": 0.978,
+   "total": 572,
+   "seconds": 1.3,
+   "tile": {
+    "status": "ok",
+    "count": 319,
+    "named": 0.991,
+    "source": "La Rochelle"
    }
   },
-  "permits/Washington DC": {
-   "key": "19452,-38521",
+  "permits/Kensington and Chelsea": {
+   "key": "25749,-99",
    "status": "ok",
-   "count": 56,
-   "fetched": 96,
-   "named": 0.196,
-   "seconds": 0.4,
-   "tile": {
-    "status": "ok",
-    "count": 56,
-    "named": 0.196,
-    "source": "Washington DC"
-   },
-   "licence": "DDOT"
-  },
-  "permits/San Diego": {
-   "key": "16360,-58583",
-   "status": "ok",
-   "count": 7,
-   "fetched": 10,
+   "count": 0,
+   "fetched": 0,
    "named": 0.0,
-   "total": 167,
    "seconds": 6.9,
    "tile": {
     "status": "ok",
-    "count": 7,
+    "count": 0,
     "named": 0.0,
-    "source": "San Diego"
+    "source": "Kensington and Chelsea"
+   },
+   "licence": null
+  },
+  "permits/Pittsburgh": {
+   "key": "20220,-40001",
+   "status": "ok",
+   "count": 12,
+   "fetched": 12,
+   "named": 0.0,
+   "seconds": 0.2,
+   "tile": {
+    "status": "ok",
+    "count": 12,
+    "named": 0.0,
+    "source": "Pittsburgh"
+   },
+   "licence": null
+  },
+  "permits/Hong Kong": {
+   "key": "11190,57136",
+   "status": "ok",
+   "count": 38,
+   "fetched": 38,
+   "named": 1.0,
+   "seconds": 0.9,
+   "tile": {
+    "status": "ok",
+    "count": 38,
+    "named": 1.0,
+    "source": "Hong Kong"
+   },
+   "licence": null
+  },
+  "permits/Victoria": {
+   "key": "24212,-61683",
+   "status": "skipped",
+   "error": "wired 2026-12-16, before its permits run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 58,
+    "named": 0.0,
+    "source": "Victoria"
+   },
+   "licence": null
+  },
+  "buildings/Yarra": {
+   "key": "-18902,72489",
+   "status": "ok",
+   "count": 657,
+   "fetched": 2906,
+   "height": 1.0,
+   "seconds": 129.7,
+   "tile": {
+    "status": "ok",
+    "count": 662,
+    "height": 0.992,
+    "with_height": 657,
+    "source": "Yarra+OSM"
    }
   },
-  "permits/Baltimore": {
-   "key": "19641,-38296",
+  "buildings/Rijswijk": {
+   "key": "26024,2165",
    "status": "ok",
-   "count": 31,
-   "fetched": 35,
-   "named": 0.0,
-   "seconds": 0.3,
+   "count": 735,
+   "fetched": 1109,
+   "height": 0.999,
+   "seconds": 0.8,
    "tile": {
     "status": "ok",
-    "count": 31,
-    "named": 0.0,
-    "source": "Baltimore"
+    "count": 735,
+    "height": 1.0,
+    "with_height": 735,
+    "source": "Rijswijk"
    },
    "licence": null
   },
-  "permits/Calgary": {
-   "key": "25517,-57037",
+  "buildings/Almere": {
+   "key": "26185,2609",
    "status": "ok",
-   "count": 42,
-   "fetched": 67,
-   "named": 1.0,
-   "seconds": 1.0,
+   "count": 110,
+   "fetched": 186,
+   "height": 0.991,
+   "seconds": 2.1,
    "tile": {
     "status": "ok",
-    "count": 42,
-    "named": 1.0,
-    "source": "Calgary"
+    "count": 109,
+    "height": 1.0,
+    "with_height": 109,
+    "source": "Almere"
    },
-   "licence": "See Terms of Use"
+   "licence": null
   },
-  "buildings/Amsterdam": {
-   "key": "26170,2472",
+  "buildings/'s-Hertogenbosch": {
+   "key": "25844,2651",
    "status": "ok",
-   "count": 2614,
-   "fetched": 2960,
-   "height": 1.0,
-   "seconds": 1.7,
+   "count": 1277,
+   "fetched": 1594,
+   "height": 0.995,
+   "seconds": 1.8,
+   "tile": {
+    "status": "ok",
+    "count": 1277,
+    "height": 1.0,
+    "with_height": 1277,
+    "source": "'s-Hertogenbosch"
+   }
+  },
+  "buildings/Dordrecht": {
+   "key": "25905,2330",
+   "status": "ok",
+   "count": 1153,
+   "fetched": 1433,
+   "height": 0.999,
+   "seconds": 1.1,
    "tile": {
     "status": "HTTP 404",
-    "source": "Amsterdam"
-   },
-   "licence": null
-  },
-  "buildings/Utrecht": {
-   "key": "26055,2543",
-   "status": "ok",
-   "count": 2883,
-   "fetched": 3831,
-   "height": 1.0,
-   "seconds": 2.5,
-   "tile": {
-    "status": "ok",
-    "count": 2883,
-    "height": 1.0,
-    "with_height": 2883,
-    "source": "Utrecht"
-   },
-   "licence": null
+    "source": null
+   }
   },
   "buildings/Onex": {
    "key": "23092,3054",
@@ -216,7 +271,7 @@
    "count": 511,
    "fetched": 653,
    "height": 0.994,
-   "seconds": 1.2,
+   "seconds": 1.5,
    "tile": {
     "status": "ok",
     "count": 511,
@@ -245,1742 +300,26 @@
    "count": 787,
    "fetched": 1046,
    "height": 0.986,
-   "seconds": 1.9,
+   "seconds": 0.6,
    "tile": {
     "status": "HTTP 404",
     "source": "Holon"
    },
    "licence": null
   },
-  "buildings/Madrid": {
-   "key": "20231,-1851",
-   "status": "ok",
-   "count": 5365,
-   "fetched": 6994,
-   "height": 0.884,
-   "seconds": 672.0,
-   "tile": {
-    "status": "ok",
-    "count": 5182,
-    "height": 0.997,
-    "with_height": 5168,
-    "source": "Madrid"
-   }
-  },
-  "buildings/Santa Coloma de Gramenet": {
-   "key": "20726,1103",
-   "status": "ok",
-   "count": 4402,
-   "fetched": 5587,
-   "height": 0.853,
-   "seconds": 703.8,
-   "tile": {
-    "status": "ok",
-    "count": 4365,
-    "height": 0.997,
-    "with_height": 4352,
-    "source": "Santa Coloma de Gramenet"
-   }
-  },
-  "buildings/Viladecans": {
-   "key": "20658,1010",
-   "status": "ok",
-   "count": 3401,
-   "fetched": 4502,
-   "height": 0.909,
-   "seconds": 0.1,
-   "tile": {
-    "status": "ok",
-    "count": 3353,
-    "height": 0.996,
-    "with_height": 3339,
-    "source": "Viladecans"
-   }
-  },
-  "buildings/Molins de Rei": {
-   "key": "20706,1008",
-   "status": "ok",
-   "count": 3500,
-   "fetched": 4136,
-   "height": 0.902,
-   "seconds": 0.1,
-   "tile": {
-    "status": "ok",
-    "count": 3480,
-    "height": 0.995,
-    "with_height": 3461,
-    "source": "Molins de Rei"
-   }
-  },
-  "buildings/Sabadell": {
-   "key": "20773,1054",
-   "status": "ok",
-   "count": 5626,
-   "fetched": 7723,
-   "height": 0.921,
-   "seconds": 0.1,
-   "tile": {
-    "status": "ok",
-    "count": 5612,
-    "height": 0.996,
-    "with_height": 5592,
-    "source": "Sabadell"
-   }
-  },
-  "buildings/Alagón": {
-   "key": "20885,-560",
-   "status": "ok",
-   "count": 3309,
-   "fetched": 4027,
-   "height": 0.992,
-   "seconds": 303.5,
-   "tile": {
-    "status": "ok",
-    "count": 3308,
-    "height": 1.0,
-    "with_height": 3308,
-    "source": "Alagón"
-   }
-  },
-  "buildings/Zuera": {
-   "key": "20934,-393",
-   "status": "ok",
-   "count": 2522,
-   "fetched": 3019,
-   "height": 0.983,
-   "seconds": 0.0,
-   "tile": {
-    "status": "ok",
-    "count": 2514,
-    "height": 1.0,
-    "with_height": 2514,
-    "source": "Zuera"
-   }
-  },
-  "buildings/Murcia": {
-   "key": "18992,-563",
-   "status": "ok",
-   "count": 3048,
-   "fetched": 3669,
-   "height": 0.803,
-   "seconds": 550.1,
-   "tile": {
-    "status": "ok",
-    "count": 3034,
-    "height": 0.995,
-    "with_height": 3020,
-    "source": "Murcia"
-   }
-  },
-  "buildings/San Sebastián": {
-   "key": "21658,-991",
-   "status": "ok",
-   "count": 587,
-   "fetched": 704,
-   "height": 0.942,
-   "seconds": 16.4,
-   "tile": {
-    "status": "ok",
-    "count": 587,
-    "height": 0.942,
-    "with_height": 553,
-    "source": "San Sebastián"
-   },
-   "licence": "free access / The content geographic information corresponding to the Gipuzkoa Provincial Council may be reproduced, removed and reused freely on a nonexclusive basis, in whole or in part, by any person in any format and for any subsequent legitimate use under the following terms:\n1. Authorship must be indicated in any case.\n2. Gipuzkoa Provincial Council disclaims any warranty for the errors in the access to its contents or accuracy, but the effort to avoid and, if necessary, correct or update them as soon as possible.\n3. Gipuzkoa Provincial Council is not responsible for any damages from the use of any content, services and information by users, or the infringement of any rule."
-  },
-  "buildings/Chicago": {
-   "key": "20973,-43840",
-   "status": "ok",
-   "count": 1361,
-   "fetched": 1872,
-   "height": 0.477,
-   "seconds": 2.7,
-   "tile": {
-    "status": "HTTP 404",
-    "source": "Chicago"
-   },
-   "licence": "See Terms of Use"
-  },
-  "buildings/Basel": {
-   "key": "23779,3793",
-   "status": "ok",
-   "count": 14430,
-   "fetched": 18544,
-   "height": 0.999,
-   "seconds": 213.3,
-   "tile": {
-    "status": "ok",
-    "count": 558,
-    "height": 0.143,
-    "with_height": 80,
-    "source": "OSM"
-   }
-  },
-  "buildings/Nuremberg": {
-   "key": "24739,5533",
-   "status": "ok",
-   "count": 1464,
-   "fetched": 1863,
-   "height": 0.999,
-   "seconds": 12.5,
-   "tile": {
-    "status": "HTTP 404",
-    "source": "Nuremberg"
-   }
-  },
-  "buildings/Cincinnati": {
-   "key": "19551,-42256",
-   "status": "ok",
-   "count": 186,
-   "fetched": 255,
-   "height": 1.0,
-   "seconds": 0.3,
-   "tile": {
-    "status": "ok",
-    "count": 186,
-    "height": 1.0,
-    "with_height": 186,
-    "source": "Cincinnati"
-   }
-  },
-  "buildings/Houston": {
-   "key": "14880,-47681",
-   "status": "ok",
-   "count": 38,
-   "fetched": 49,
-   "height": 1.0,
-   "seconds": 0.2,
-   "tile": {
-    "status": "ok",
-    "count": 129,
-    "height": 0.605,
-    "with_height": 78,
-    "source": "Houston+OSM"
-   }
-  },
-  "buildings/Charlotte": {
-   "key": "17608,-40432",
-   "status": "ok",
-   "count": 266,
-   "fetched": 351,
-   "height": 1.0,
-   "seconds": 2.5,
-   "tile": {
-    "status": "ok",
-    "count": 353,
-    "height": 0.714,
-    "with_height": 252,
-    "source": "Charlotte+OSM"
-   }
-  },
-  "buildings/Kansas City": {
-   "key": "19528,-47299",
-   "status": "ok",
-   "count": 367,
-   "fetched": 478,
-   "height": 1.0,
-   "seconds": 0.6,
-   "tile": {
-    "status": "ok",
-    "count": 456,
-    "height": 0.779,
-    "with_height": 355,
-    "source": "Kansas City+OSM"
-   }
-  },
-  "buildings/Cleveland": {
-   "key": "20740,-40855",
-   "status": "ok",
-   "count": 460,
-   "fetched": 593,
-   "height": 1.0,
-   "seconds": 1.3,
-   "tile": {
-    "status": "ok",
-    "count": 637,
-    "height": 0.606,
-    "with_height": 386,
-    "source": "Cleveland+OSM"
-   }
-  },
-  "buildings/Saint Paul": {
-   "key": "22473,-46547",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 88,
-    "height": 1.0,
-    "with_height": 88,
-    "source": "Saint Paul+OSM"
-   }
-  },
-  "buildings/Dublin": {
-   "key": "26674,-3127",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 388,
-    "height": 0.997,
-    "with_height": 387,
-    "source": "Dublin+OSM"
-   }
-  },
-  "buildings/Brussels": {
-   "key": "25423,2176",
-   "status": "ok",
-   "count": 1260,
-   "fetched": 1513,
-   "height": 0.995,
-   "seconds": 26.6,
-   "tile": {
-    "status": "ok",
-    "count": 1260,
-    "height": 1.0,
-    "with_height": 1260,
-    "source": "Brussels"
-   }
-  },
-  "buildings/Leipzig": {
-   "key": "25670,6187",
-   "status": "ok",
-   "count": 588,
-   "fetched": 769,
-   "height": 1.0,
-   "seconds": 5.0,
-   "tile": {
-    "status": "ok",
-    "count": 588,
-    "height": 1.0,
-    "with_height": 588,
-    "source": "Leipzig"
-   }
-  },
-  "buildings/Dortmund": {
-   "key": "25756,3732",
-   "status": "ok",
-   "count": 659,
-   "fetched": 868,
-   "height": 0.998,
-   "seconds": 10.5,
-   "tile": {
-    "status": "ok",
-    "count": 654,
-    "height": 1.0,
-    "with_height": 654,
-    "source": "Dortmund"
-   }
-  },
-  "buildings/Hannover": {
-   "key": "26185,4866",
-   "status": "ok",
-   "count": 688,
-   "fetched": 876,
-   "height": 0.997,
-   "seconds": 6.2,
-   "tile": {
-    "status": "ok",
-    "count": 687,
-    "height": 1.0,
-    "with_height": 687,
-    "source": "Hannover"
-   }
-  },
-  "buildings/Frankfurt": {
-   "key": "25055,4341",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 1098,
-    "height": 1.0,
-    "with_height": 1098,
-    "source": "Frankfurt"
-   }
-  },
-  "buildings/Warsaw": {
-   "key": "26114,10506",
-   "status": "ok",
-   "count": 181,
-   "fetched": 247,
-   "height": 1.0,
-   "seconds": 123.3,
-   "tile": {
-    "status": "ok",
-    "count": 181,
-    "height": 1.0,
-    "with_height": 181,
-    "source": "Warsaw"
-   }
-  },
-  "buildings/Katowice": {
-   "key": "25129,9510",
-   "status": "ok",
-   "count": 394,
-   "fetched": 549,
-   "height": 0.995,
-   "seconds": 30.6,
-   "tile": {
-    "status": "ok",
-    "count": 394,
-    "height": 1.0,
-    "with_height": 394
-   }
-  },
-  "buildings/Christchurch": {
-   "key": "-21765,86318",
-   "status": "ok",
-   "count": 166,
-   "fetched": 190,
-   "height": 0.97,
-   "seconds": 1.3,
-   "tile": {
-    "status": "ok",
-    "count": 165,
-    "height": 0.97,
-    "with_height": 160,
-    "source": "Christchurch"
-   }
-  },
-  "buildings/Cupertino": {
-   "key": "18661,-61017",
-   "status": "ok",
-   "count": 171,
-   "fetched": 266,
-   "height": 1.0,
-   "seconds": 0.4,
-   "tile": {
-    "status": "ok",
-    "count": 171,
-    "height": 1.0,
-    "with_height": 171,
-    "source": "Cupertino"
-   },
-   "licence": "County of Santa Clara; Sanborn Map Co."
-  },
-  "buildings/Vaughan": {
-   "key": "21922,-39758",
-   "status": "ok",
-   "count": 450,
-   "fetched": 565,
-   "height": 1.0,
-   "seconds": 7.4,
-   "tile": {
-    "status": "HTTP 404",
-    "source": "Vaughan"
-   }
-  },
-  "buildings/Halifax": {
-   "key": "22324,-31787",
-   "status": "ok",
-   "count": 63,
-   "fetched": 84,
-   "height": 1.0,
-   "seconds": 1.9,
-   "tile": {
-    "status": "ok",
-    "count": 63,
-    "height": 1.0,
-    "with_height": 63,
-    "source": "Halifax"
-   }
-  },
-  "buildings/Sefton": {
-   "key": "26722,-1496",
-   "status": "dead",
-   "error": "SourceError: https://download.geofabrik.de/europe/united-kingdom/england/merseyside/merseyside-latest.osm.pbf: URLError: <urlopen error 95.216.245.185: [Errno 111] Connection refused; 95.216.245.233: [Errno 111] Connection refused; 95.217.63.98: [Errno 111] Connection refused; 95.217.45.61: [Errno 1",
-   "seconds": 649.6,
-   "tile": {
-    "status": "HTTP 404",
-    "source": "OSM"
-   }
-  },
-  "buildings/Sheffield": {
-   "key": "26690,-735",
-   "status": "dead",
-   "error": "SourceError: https://download.geofabrik.de/europe/united-kingdom/england/south-yorkshire/south-yorkshire-latest.osm.pbf: URLError: <urlopen error 95.216.245.233: [Errno 111] Connection refused; 95.217.45.61: [Errno 111] Connection refused; 95.217.63.98: [Errno 111] Connection refused; 95.216.245.185",
-   "seconds": 650.8,
-   "tile": {
-    "status": "ok",
-    "count": 280,
-    "height": 1.0,
-    "with_height": 280,
-    "source": "Sheffield+OSM"
-   }
-  },
-  "buildings/Kingston upon Hull": {
-   "key": "26871,-166",
-   "status": "skipped",
-   "error": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 304,
-    "height": 0.961,
-    "with_height": 292,
-    "source": "Kingston upon Hull+OSM"
-   }
-  },
-  "buildings/Naples": {
-   "key": "20419,7122",
-   "status": "dead",
-   "error": "SourceError: https://download.geofabrik.de/europe/italy/sud/sud-latest.osm.pbf: URLError: <urlopen error 95.217.63.98: [Errno 111] Connection refused; 95.216.245.185: [Errno 111] Connection refused; 95.216.245.233: [Errno 111] Connection refused; 95.217.45.61: [Errno 111] Connection refused; 2a01:4f",
-   "seconds": 530.2,
-   "tile": {
-    "status": "ok",
-    "count": 853,
-    "height": 0.996,
-    "with_height": 850,
-    "source": "Naples+OSM"
-   }
-  },
-  "buildings/Swansea": {
-   "key": "25809,-1971",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 216,
-    "height": 0.995,
-    "with_height": 215,
-    "source": "Swansea+OSM"
-   }
-  },
-  "buildings/Ottawa": {
-   "key": "22699,-37868",
-   "status": "ok",
-   "count": 559,
-   "fetched": 718,
-   "height": 1.0,
-   "seconds": 3.3,
-   "tile": {
-    "status": "ok",
-    "count": 559,
-    "height": 1.0,
-    "with_height": 559,
-    "source": "Ottawa"
-   }
-  },
-  "buildings/Carini": {
-   "key": "19066,6591",
-   "status": "ok",
-   "count": 939,
-   "fetched": 1240,
-   "height": 0.987,
-   "seconds": 4.3,
-   "tile": {
-    "status": "ok",
-    "count": 935,
-    "height": 0.988,
-    "with_height": 924,
-    "source": "Carini"
-   }
-  },
-  "buildings/Altofonte": {
-   "key": "19022,6649",
-   "status": "ok",
-   "count": 1500,
-   "fetched": 1761,
-   "height": 0.999,
-   "seconds": 4.3,
-   "tile": {
-    "status": "ok",
-    "count": 1496,
-    "height": 0.999,
-    "with_height": 1495,
-    "source": "Altofonte"
-   }
-  },
-  "buildings/Rome": {
-   "key": "20946,6243",
-   "status": "ok",
-   "count": 311,
-   "fetched": 468,
-   "height": 1.0,
-   "seconds": 28.2,
-   "tile": {
-    "status": "ok",
-    "count": 311,
-    "height": 1.0,
-    "with_height": 311,
-    "source": "Rome"
-   }
-  },
-  "buildings/Canberra": {
-   "key": "-17640,74566",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 66,
-    "height": 0.788,
-    "with_height": 52,
-    "source": "Overture+OSM"
-   }
-  },
-  "buildings/Lima": {
-   "key": "-6053,-38515",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 269,
-    "height": 0.985,
-    "with_height": 265,
-    "source": "GoogleOpenBuildings+OSM"
-   }
-  },
-  "buildings/San Luis Potosí": {
-   "key": "11076,-50485",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 76,
-    "height": 1.0,
-    "with_height": 76,
-    "source": "GoogleOpenBuildings+OSM"
-   }
-  },
-  "buildings/Guatemala City": {
-   "key": "7320,-45256",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 105,
-    "height": 0.971,
-    "with_height": 102,
-    "source": "GoogleOpenBuildings+OSM"
-   }
-  },
-  "buildings/Tegucigalpa": {
-   "key": "7052,-43602",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 155,
-    "height": 1.0,
-    "with_height": 155,
-    "source": "GoogleOpenBuildings+OSM"
-   }
-  },
-  "permits/Toulouse": {
-   "key": "21802,722",
-   "status": "ok",
-   "count": 240,
-   "fetched": 364,
-   "named": 1.0,
-   "seconds": 1.4,
-   "tile": {
-    "status": "ok",
-    "count": 245,
-    "named": 1.0,
-    "source": "Toulouse"
-   },
-   "licence": null
-  },
-  "permits/Boulogne-Billancourt": {
-   "key": "24420,1117",
-   "status": "ok",
-   "count": 68,
-   "fetched": 100,
-   "named": 1.0,
-   "seconds": 0.7,
-   "tile": {
-    "status": "ok",
-    "count": 68,
-    "named": 1.0,
-    "source": "Boulogne-Billancourt"
-   },
-   "licence": null
-  },
-  "permits/Amsterdam": {
-   "key": "26187,2448",
-   "status": "ok",
-   "count": 237,
-   "fetched": 338,
-   "named": 1.0,
-   "seconds": 1.8,
-   "tile": {
-    "status": "ok",
-    "count": 237,
-    "named": 1.0,
-    "source": "Amsterdam"
-   }
-  },
-  "permits/Seville": {
-   "key": "18693,-2996",
-   "status": "dead",
-   "error": "SourceError: www.cert.fnmt.es: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)>",
-   "seconds": 130.3,
-   "tile": {
-    "status": "ok",
-    "count": 170,
-    "named": 0.994,
-    "source": "Seville"
-   }
-  },
-  "permits/Adelaide": {
-   "key": "-17462,69299",
-   "status": "ok",
-   "count": 112,
-   "fetched": 163,
-   "named": 1.0,
-   "total": 442,
-   "seconds": 0.1,
-   "tile": {
-    "status": "ok",
-    "count": 112,
-    "named": 1.0,
-    "source": "Adelaide"
-   }
-  },
-  "permits/Merton": {
-   "key": "25710,-102",
-   "status": "ok",
-   "count": 16,
-   "fetched": 16,
-   "named": 0.0,
-   "total": 46,
-   "seconds": 0.4,
-   "tile": {
-    "status": "ok",
-    "count": 16,
-    "named": 0.0,
-    "source": "Merton"
-   }
-  },
-  "permits/Hammersmith and Fulham": {
-   "key": "25740,-99",
-   "status": "ok",
-   "count": 1,
-   "fetched": 2,
-   "named": 0.0,
-   "total": 13,
-   "seconds": 0.3,
-   "tile": {
-    "status": "ok",
-    "count": 1,
-    "named": 0.0,
-    "source": "Hammersmith and Fulham"
-   }
-  },
-  "permits/Eindhoven": {
-   "key": "25719,2739",
-   "status": "ok",
-   "count": 315,
-   "fetched": 397,
-   "named": 0.0,
-   "seconds": 1.2,
-   "tile": {
-    "status": "ok",
-    "count": 315,
-    "named": 0.0,
-    "source": "Eindhoven"
-   },
-   "licence": null
-  },
-  "permits/Boston": {
-   "key": "21174,-35541",
-   "status": "ok",
-   "count": 2,
-   "fetched": 4,
-   "named": 1.0,
-   "seconds": 0.8,
-   "tile": {
-    "status": "ok",
-    "count": 2,
-    "named": 1.0,
-    "source": "Boston"
-   },
-   "licence": null
-  },
-  "permits/Québec": {
-   "key": "23406,-35603",
-   "status": "ok",
-   "count": 27,
-   "fetched": 33,
-   "named": 0.0,
-   "total": 216,
-   "seconds": 1.4,
-   "tile": {
-    "status": "ok",
-    "count": 27,
-    "named": 0.0,
-    "source": "Québec"
-   }
-  },
-  "permits/Orlando": {
-   "key": "14271,-40689",
-   "status": "ok",
-   "count": 12,
-   "fetched": 12,
-   "named": 1.0,
-   "total": 18,
-   "seconds": 5.9,
-   "tile": {
-    "status": "ok",
-    "count": 12,
-    "named": 1.0,
-    "source": "Orlando"
-   }
-  },
-  "permits/Winnipeg": {
-   "key": "24950,-48570",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its permits run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 3,
-    "named": 1.0,
-    "source": "Winnipeg"
-   }
-  },
-  "buildings/Schiedam": {
-   "key": "25959,2201",
-   "status": "ok",
-   "count": 797,
-   "fetched": 1099,
-   "height": 1.0,
-   "seconds": 1.2,
-   "tile": {
-    "status": "ok",
-    "count": 797,
-    "height": 1.0,
-    "with_height": 797,
-    "source": "Schiedam"
-   },
-   "licence": null
-  },
-  "buildings/Berlin": {
-   "key": "26209,6639",
-   "status": "ok",
-   "count": 1910,
-   "fetched": 2299,
-   "height": 1.0,
-   "seconds": 1.7,
-   "tile": {
-    "status": "HTTP 404",
-    "source": "Berlin"
-   },
-   "licence": "Für die Nutzung der Daten ist die Datenlizenz Deutschland - Zero - Version 2.0 anzuwenden. Die Lizenz ist über https://www.govdata.de/dl-de/zero-2-0 abrufbar. / Es gelten keine Zugriffsbeschränkungen."
-  },
-  "buildings/Thônex": {
-   "key": "23094,3099",
-   "status": "ok",
-   "count": 317,
-   "fetched": 433,
-   "height": 0.972,
-   "seconds": 1.0,
-   "tile": {
-    "status": "ok",
-    "count": 316,
-    "height": 0.972,
-    "with_height": 307,
-    "source": "Thônex"
-   },
-   "licence": null
-  },
-  "buildings/Cape Town": {
-   "key": "-16965,9224",
-   "status": "ok",
-   "count": 981,
-   "fetched": 1372,
-   "height": 0.971,
-   "seconds": 16.9,
-   "tile": {
-    "status": "ok",
-    "count": 981,
-    "height": 0.971,
-    "with_height": 953,
-    "source": "Cape Town"
-   },
-   "licence": "Information & Knowledge Management Dept., Geospatial Section, 1st Floor, Keller House, 121 Loop Street, Cape Town. \nContact: Ms. Lara Röttcher, Tel. 021 487 2599, email: lara.rottcher@capetown.gov.za. \nData distributed by City Maps public counter, 7th Floor, Keller House, 121 Loop Street, Cape Town."
-  },
-  "buildings/Herzliya": {
-   "key": "16083,17429",
-   "status": "ok",
-   "count": 741,
-   "fetched": 952,
-   "height": 0.999,
-   "seconds": 1.0,
-   "tile": {
-    "status": "ok",
-    "count": 741,
-    "height": 0.999,
-    "with_height": 740,
-    "source": "Herzliya"
-   },
-   "licence": null
-  },
-  "buildings/Getafe": {
-   "key": "20149,-1871",
-   "status": "ok",
-   "count": 5093,
-   "fetched": 7199,
-   "height": 1.0,
-   "seconds": 709.0,
-   "tile": {
-    "status": "ok",
-    "count": 5092,
-    "height": 1.0,
-    "with_height": 5092,
-    "source": "Getafe"
-   }
-  },
-  "buildings/Cornellà de Llobregat": {
-   "key": "20677,1035",
-   "status": "ok",
-   "count": 3319,
-   "fetched": 4398,
-   "height": 0.881,
-   "seconds": 728.7,
-   "tile": {
-    "status": "ok",
-    "count": 3285,
-    "height": 0.996,
-    "with_height": 3271,
-    "source": "Cornellà de Llobregat"
-   }
-  },
-  "buildings/Castelldefels": {
-   "key": "20640,988",
-   "status": "ok",
-   "count": 2378,
-   "fetched": 2829,
-   "height": 0.809,
-   "seconds": 0.1,
-   "tile": {
-    "status": "ok",
-    "count": 2370,
-    "height": 0.994,
-    "with_height": 2355,
-    "source": "Castelldefels"
-   }
-  },
-  "buildings/Sant Cugat del Vallès": {
-   "key": "20735,1042",
-   "status": "ok",
-   "count": 3179,
-   "fetched": 4549,
-   "height": 0.934,
-   "seconds": 0.1,
-   "tile": {
-    "status": "ok",
-    "count": 3147,
-    "height": 1.0,
-    "with_height": 3147,
-    "source": "Sant Cugat del Vallès"
-   }
-  },
-  "buildings/Terrassa": {
-   "key": "20781,1005",
-   "status": "ok",
-   "count": 3742,
-   "fetched": 5335,
-   "height": 0.932,
-   "seconds": 0.1,
-   "tile": {
-    "status": "HTTP 404",
-    "source": null
-   }
-  },
-  "buildings/Utebo": {
-   "key": "20854,-499",
-   "status": "ok",
-   "count": 1288,
-   "fetched": 1673,
-   "height": 0.935,
-   "seconds": 292.3,
-   "tile": {
-    "status": "ok",
-    "count": 1279,
-    "height": 1.0,
-    "with_height": 1279,
-    "source": "Utebo"
-   }
-  },
-  "buildings/Tauste": {
-   "key": "20960,-627",
-   "status": "ok",
-   "count": 3181,
-   "fetched": 3691,
-   "height": 0.961,
-   "seconds": 0.1,
-   "tile": {
-    "status": "ok",
-    "count": 3157,
-    "height": 1.0,
-    "with_height": 3157,
-    "source": "Tauste"
-   }
-  },
-  "buildings/Alicante": {
-   "key": "19178,-240",
-   "status": "ok",
-   "count": 6096,
-   "fetched": 7938,
-   "height": 0.835,
-   "seconds": 212.4,
-   "tile": {
-    "status": "ok",
-    "count": 6035,
-    "height": 0.999,
-    "with_height": 6028,
-    "source": "Alicante"
-   }
-  },
-  "buildings/Bilbao": {
-   "key": "21629,-1466",
-   "status": "ok",
-   "count": 501,
-   "fetched": 651,
-   "height": 0.994,
-   "seconds": 1.4,
-   "tile": {
-    "status": "ok",
-    "count": 501,
-    "height": 0.974,
-    "with_height": 488,
-    "source": "Bilbao"
-   }
-  },
-  "buildings/San Francisco": {
-   "key": "18869,-61207",
-   "status": "ok",
-   "count": 1465,
-   "fetched": 1910,
-   "height": 1.0,
-   "seconds": 4.5,
-   "tile": {
-    "status": "ok",
-    "count": 1465,
-    "height": 1.0,
-    "with_height": 1465,
-    "source": "San Francisco"
-   },
-   "licence": "Open Data Commons Public Domain Dedication and License"
-  },
-  "buildings/Austin": {
-   "key": "15114,-48847",
-   "status": "ok",
-   "count": 711,
-   "fetched": 855,
-   "height": 0.862,
-   "seconds": 3.3,
-   "tile": {
-    "status": "HTTP 404",
-    "source": "Austin"
-   },
-   "licence": null
-  },
-  "buildings/Detroit": {
-   "key": "21165,-41523",
-   "status": "ok",
-   "count": 110,
-   "fetched": 135,
-   "height": 0.982,
-   "seconds": 0.3,
-   "tile": {
-    "status": "ok",
-    "count": 110,
-    "height": 0.982,
-    "with_height": 108,
-    "source": "Detroit"
-   }
-  },
-  "buildings/Nashville": {
-   "key": "18081,-43390",
-   "status": "ok",
-   "count": 276,
-   "fetched": 364,
-   "height": 1.0,
-   "seconds": 0.5,
-   "tile": {
-    "status": "ok",
-    "count": 274,
-    "height": 1.0,
-    "with_height": 274,
-    "source": "Nashville"
-   }
-  },
-  "buildings/Orlando": {
-   "key": "14271,-40689",
-   "status": "ok",
-   "count": 72,
-   "fetched": 86,
-   "height": 1.0,
-   "seconds": 0.2,
-   "tile": {
-    "status": "ok",
-    "count": 144,
-    "height": 0.625,
-    "with_height": 90,
-    "source": "Orlando+OSM"
-   }
-  },
-  "buildings/Indianapolis": {
-   "key": "19931,-43072",
-   "status": "ok",
-   "count": 357,
-   "fetched": 482,
-   "height": 1.0,
-   "seconds": 2.8,
-   "tile": {
-    "status": "ok",
-    "count": 368,
-    "height": 0.853,
-    "with_height": 314,
-    "source": "Indianapolis+OSM"
-   }
-  },
-  "buildings/Miami Beach": {
-   "key": "12889,-40067",
-   "status": "ok",
-   "count": 352,
-   "fetched": 439,
-   "height": 1.0,
-   "seconds": 0.8,
-   "tile": {
-    "status": "ok",
-    "count": 363,
-    "height": 0.928,
-    "with_height": 337,
-    "source": "Miami Beach+OSM"
-   }
-  },
-  "buildings/New Orleans": {
-   "key": "14980,-45032",
-   "status": "ok",
-   "count": 520,
-   "fetched": 618,
-   "height": 1.0,
-   "seconds": 3.1,
-   "tile": {
-    "status": "ok",
-    "count": 925,
-    "height": 0.724,
-    "with_height": 670,
-    "source": "New Orleans+OSM"
-   }
-  },
-  "buildings/Lexington": {
-   "key": "19023,-42248",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 192,
-    "height": 1.0,
-    "with_height": 192,
-    "source": "Lexington+OSM"
-   }
-  },
-  "buildings/San Salvador": {
-   "key": "6848,-44595",
-   "status": "ok",
-   "count": 341,
-   "fetched": 475,
-   "height": 0.974,
-   "seconds": 0.7,
-   "tile": {
-    "status": "ok",
-    "count": 340,
-    "height": 1.0,
-    "with_height": 340,
-    "source": "San Salvador"
-   }
-  },
-  "buildings/Seattle": {
-   "key": "23807,-61172",
-   "status": "ok",
-   "count": 206,
-   "fetched": 259,
-   "height": 1.0,
-   "seconds": 8.9,
-   "tile": {
-    "status": "ok",
-    "count": 168,
-    "height": 0.917,
-    "with_height": 154,
-    "source": "Seattle+OSM"
-   }
-  },
-  "buildings/Dresden": {
-   "key": "25525,6868",
-   "status": "ok",
-   "count": 338,
-   "fetched": 502,
-   "height": 1.0,
-   "seconds": 12.6,
-   "tile": {
-    "status": "ok",
-    "count": 335,
-    "height": 1.0,
-    "with_height": 335,
-    "source": "Dresden"
-   }
-  },
-  "buildings/Wuppertal": {
-   "key": "25628,3575",
-   "status": "ok",
-   "count": 1128,
-   "fetched": 1644,
-   "height": 0.989,
-   "seconds": 19.9,
-   "tile": {
-    "status": "ok",
-    "count": 1108,
-    "height": 1.0,
-    "with_height": 1108,
-    "source": "Wuppertal"
-   }
-  },
-  "buildings/Augsburg": {
-   "key": "24184,5448",
-   "status": "ok",
-   "count": 667,
-   "fetched": 911,
+  "buildings/Nicosia": {
+   "key": "17586,16682",
+   "status": "ok",
+   "count": 224,
+   "fetched": 295,
    "height": 0.996,
-   "seconds": 17.5,
-   "tile": {
-    "status": "ok",
-    "count": 667,
-    "height": 1.0,
-    "with_height": 667,
-    "source": "Augsburg"
-   }
-  },
-  "buildings/Brno": {
-   "key": "24596,8304",
-   "status": "ok",
-   "count": 326,
-   "fetched": 419,
-   "height": 0.96,
-   "seconds": 0.7,
-   "tile": {
-    "status": "ok",
-    "count": 326,
-    "height": 0.96,
-    "with_height": 313,
-    "source": "Brno"
-   }
-  },
-  "buildings/Kraków": {
-   "key": "25037,9980",
-   "status": "ok",
-   "count": 454,
-   "fetched": 539,
-   "height": 1.0,
-   "seconds": 66.1,
-   "tile": {
-    "status": "ok",
-    "count": 454,
-    "height": 1.0,
-    "with_height": 454,
-    "source": "Kraków"
-   }
-  },
-  "buildings/Gdynia": {
-   "key": "27254,9269",
-   "status": "ok",
-   "count": 166,
-   "fetched": 231,
-   "height": 1.0,
-   "seconds": 22.4,
-   "tile": {
-    "status": "HTTP 404"
-   }
-  },
-  "buildings/Wellington": {
-   "key": "-20644,87388",
-   "status": "ok",
-   "count": 311,
-   "fetched": 430,
-   "height": 0.945,
-   "seconds": 0.9,
-   "tile": {
-    "status": "ok",
-    "count": 306,
-    "height": 0.944,
-    "with_height": 289,
-    "source": "Wellington"
-   }
-  },
-  "buildings/San Jose": {
-   "key": "18674,-60939",
-   "status": "ok",
-   "count": 876,
-   "fetched": 1215,
-   "height": 1.0,
-   "seconds": 11.7,
-   "tile": {
-    "status": "ok",
-    "count": 876,
-    "height": 1.0,
-    "with_height": 876,
-    "source": "San Jose"
-   },
-   "licence": "County of Santa Clara; Sanborn Map Co."
-  },
-  "buildings/Markham": {
-   "key": "21928,-39668",
-   "status": "ok",
-   "count": 46,
-   "fetched": 80,
-   "height": 1.0,
-   "seconds": 7.7,
-   "tile": {
-    "status": "HTTP 404",
-    "source": null
-   }
-  },
-  "buildings/Edmonton": {
-   "key": "26782,-56740",
-   "status": "ok",
-   "count": 1097,
-   "fetched": 1449,
-   "height": 1.0,
-   "seconds": 6.0,
-   "tile": {
-    "status": "HTTP 404",
-    "source": "Edmonton"
-   },
-   "licence": "See Terms of Use"
-  },
-  "buildings/Wirral": {
-   "key": "26707,-1511",
-   "status": "ok",
-   "count": 897,
-   "fetched": 5629,
-   "height": 1.0,
-   "seconds": 237.7,
-   "tile": {
-    "status": "ok",
-    "count": 898,
-    "height": 0.999,
-    "with_height": 897,
-    "source": "Wirral+OSM"
-   }
-  },
-  "buildings/Manchester": {
-   "key": "26739,-1122",
-   "status": "skipped",
-   "error": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 266,
-    "height": 0.996,
-    "with_height": 265,
-    "source": "Manchester+OSM"
-   }
-  },
-  "buildings/Reading": {
-   "key": "25728,-484",
-   "status": "skipped",
-   "error": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 182,
-    "height": 0.995,
-    "with_height": 181,
-    "source": "Reading+OSM"
-   }
-  },
-  "buildings/Florence": {
-   "key": "21884,5627",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 663,
-    "height": 1.0,
-    "with_height": 663,
-    "source": "Florence+OSM"
-   }
-  },
-  "buildings/Graz": {
-   "key": "23535,7719",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 383,
-    "height": 1.0,
-    "with_height": 383,
-    "source": "Graz+OSM"
-   }
-  },
-  "buildings/Bogotá": {
-   "key": "2308,-37032",
-   "status": "ok",
-   "count": 3276,
-   "fetched": 3614,
-   "height": 0.989,
-   "seconds": 8.1,
-   "tile": {
-    "status": "ok",
-    "count": 3163,
-    "height": 0.988,
-    "with_height": 3126,
-    "source": "Bogotá"
-   },
-   "licence": "Unidad Administrativa Especial de Catastro Distrital - UAECD"
-  },
-  "buildings/Misilmeri": {
-   "key": "19017,6725",
-   "status": "ok",
-   "count": 953,
-   "fetched": 1155,
-   "height": 0.997,
-   "seconds": 4.4,
-   "tile": {
-    "status": "ok",
-    "count": 953,
-    "height": 1.0,
-    "with_height": 953,
-    "source": "Misilmeri"
-   }
-  },
-  "buildings/Isola delle Femmine": {
-   "key": "19098,6624",
-   "status": "ok",
-   "count": 819,
-   "fetched": 970,
-   "height": 1.0,
    "seconds": 2.5,
    "tile": {
     "status": "ok",
-    "count": 809,
+    "count": 224,
     "height": 1.0,
-    "with_height": 809,
-    "source": "Isola delle Femmine"
-   }
-  },
-  "buildings/Logan City": {
-   "key": "-13819,76554",
-   "status": "skipped",
-   "error": "wired 2026-12-08, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 45,
-    "height": 0.6,
-    "with_height": 27,
-    "source": "Overture+OSM"
-   }
-  },
-  "buildings/Kinshasa": {
-   "key": "-2172,7652",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 154,
-    "height": 0.968,
-    "with_height": 149,
-    "source": "GoogleOpenBuildings+OSM"
-   }
-  },
-  "buildings/Manila": {
-   "key": "7292,60515",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "HTTP 404",
-    "source": "OSM"
-   }
-  },
-  "buildings/Puebla": {
-   "key": "9521,-49099",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 503,
-    "height": 0.994,
-    "with_height": 500,
-    "source": "GoogleOpenBuildings+OSM"
-   }
-  },
-  "buildings/Managua": {
-   "key": "6063,-43133",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 110,
-    "height": 0.945,
-    "with_height": 104,
-    "source": "GoogleOpenBuildings+OSM"
-   }
-  },
-  "buildings/Cancún": {
-   "key": "10566,-43373",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 39,
-    "height": 1.0,
-    "with_height": 39,
-    "source": "GoogleOpenBuildings+OSM"
-   }
-  },
-  "permits/Strasbourg": {
-   "key": "24290,3872",
-   "status": "ok",
-   "count": 235,
-   "fetched": 312,
-   "named": 1.0,
-   "seconds": 1.1,
-   "tile": {
-    "status": "ok",
-    "count": 237,
-    "named": 1.0,
-    "source": "Strasbourg"
-   },
-   "licence": "Licence Ouverte v2.0 (Etalab)"
-  },
-  "permits/Melbourne": {
-   "key": "-18907,72481",
-   "status": "ok",
-   "count": 306,
-   "fetched": 471,
-   "named": 1.0,
-   "seconds": 1.1,
-   "tile": {
-    "status": "ok",
-    "count": 306,
-    "named": 1.0,
-    "source": "Melbourne"
-   },
-   "licence": "CC BY"
-  },
-  "permits/Vienna": {
-   "key": "24104,8186",
-   "status": "ok",
-   "count": 59,
-   "fetched": 98,
-   "named": 0.0,
-   "total": 1559,
-   "seconds": 1.0,
-   "tile": {
-    "status": "ok",
-    "count": 58,
-    "named": 0.0,
-    "source": "Vienna"
-   },
-   "licence": "https://creativecommons.org/licenses/by/3.0/at/deed.de / https://data.wien.gv.at/nutzungsbedingungen"
-  },
-  "permits/Vilnius": {
-   "key": "27341,12641",
-   "status": "ok",
-   "count": 9,
-   "fetched": 23,
-   "named": 1.0,
-   "seconds": 0.8,
-   "tile": {
-    "status": "ok",
-    "count": 9,
-    "named": 1.0,
-    "source": "Vilnius"
-   },
-   "licence": null
-  },
-  "permits/Edinburgh": {
-   "key": "27975,-1601",
-   "status": "ok",
-   "count": 47,
-   "fetched": 72,
-   "named": 1.0,
-   "total": 338,
-   "seconds": 0.1,
-   "tile": {
-    "status": "ok",
-    "count": 47,
-    "named": 1.0,
-    "source": "Edinburgh"
-   }
-  },
-  "permits/Richmond upon Thames": {
-   "key": "25723,-165",
-   "status": "ok",
-   "count": 29,
-   "fetched": 29,
-   "named": 0.0,
-   "total": 84,
-   "seconds": 0.3,
-   "tile": {
-    "status": "ok",
-    "count": 29,
-    "named": 0.0,
-    "source": "Richmond upon Thames"
-   }
-  },
-  "permits/Islington": {
-   "key": "25762,-54",
-   "status": "ok",
-   "count": 17,
-   "fetched": 18,
-   "named": 0.0,
-   "total": 55,
-   "seconds": 0.4,
-   "tile": {
-    "status": "ok",
-    "count": 17,
-    "named": 0.0,
-    "source": "Islington"
-   }
-  },
-  "permits/Thessaloníki": {
-   "key": "20317,11470",
-   "status": "ok",
-   "count": 154,
-   "fetched": 226,
-   "named": 0.981,
-   "seconds": 1.4,
-   "tile": {
-    "status": "ok",
-    "count": 154,
-    "named": 0.981,
-    "source": "Thessaloníki"
-   },
-   "licence": "NONE"
-  },
-  "permits/Seattle": {
-   "key": "23807,-61173",
-   "status": "ok",
-   "count": 15,
-   "fetched": 24,
-   "named": 0.467,
-   "seconds": 0.2,
-   "tile": {
-    "status": "ok",
-    "count": 15,
-    "named": 0.467,
-    "source": "Seattle"
-   },
-   "licence": null
-  },
-  "permits/Tucson": {
-   "key": "16111,-55484",
-   "status": "ok",
-   "count": 2,
-   "fetched": 3,
-   "named": 1.0,
-   "seconds": 0.5,
-   "tile": {
-    "status": "ok",
-    "count": 2,
-    "named": 1.0,
-    "source": "Tucson"
-   },
-   "licence": null
-  },
-  "permits/Houston": {
-   "key": "14876,-47704",
-   "status": "ok",
-   "count": 2,
-   "fetched": 2,
-   "named": 1.0,
-   "total": 37,
-   "seconds": 0.5,
-   "tile": {
-    "status": "ok",
-    "count": 2,
-    "named": 1.0,
-    "source": "Houston"
-   }
-  },
-  "buildings/Melbourne": {
-   "key": "-18896,72461",
-   "status": "ok",
-   "count": 2144,
-   "fetched": 2660,
-   "height": 1.0,
-   "seconds": 1.8,
-   "tile": {
-    "status": "HTTP 404",
-    "source": "Melbourne"
-   },
-   "licence": "CC BY"
-  },
-  "buildings/Delft": {
-   "key": "26005,2179",
-   "status": "ok",
-   "count": 1336,
-   "fetched": 1852,
-   "height": 0.999,
-   "seconds": 0.9,
-   "tile": {
-    "status": "ok",
-    "count": 1336,
-    "height": 1.0,
-    "with_height": 1336,
-    "source": "Delft"
-   },
-   "licence": null
-  },
-  "buildings/Vernier": {
-   "key": "23107,3042",
-   "status": "ok",
-   "count": 270,
-   "fetched": 329,
-   "height": 0.97,
-   "seconds": 0.8,
-   "tile": {
-    "status": "ok",
-    "count": 270,
-    "height": 0.97,
-    "with_height": 262,
-    "source": "Vernier"
-   },
-   "licence": null
-  },
-  "buildings/Le Grand-Saconnex": {
-   "key": "23117,3063",
-   "status": "ok",
-   "count": 396,
-   "fetched": 471,
-   "height": 0.992,
-   "seconds": 1.7,
-   "tile": {
-    "status": "ok",
-    "count": 396,
-    "height": 0.992,
-    "with_height": 393,
-    "source": "Le Grand-Saconnex"
-   },
-   "licence": null
-  },
-  "buildings/São Paulo": {
-   "key": "-11803,-23321",
-   "status": "ok",
-   "count": 2259,
-   "fetched": 2851,
-   "height": 0.99,
-   "seconds": 2.4,
-   "tile": {
-    "status": "HTTP 404",
-    "source": "São Paulo"
-   },
-   "licence": "NONE"
-  },
-  "buildings/Netanya": {
-   "key": "16164,17426",
-   "status": "ok",
-   "count": 322,
-   "fetched": 405,
-   "height": 0.981,
-   "seconds": 0.8,
-   "tile": {
-    "status": "ok",
-    "count": 322,
-    "height": 0.96,
-    "with_height": 309,
-    "source": "Netanya"
+    "with_height": 224,
+    "source": "Nicosia"
    }
   },
   "buildings/Alcobendas": {
@@ -1989,7 +328,7 @@
    "count": 3334,
    "fetched": 4417,
    "height": 0.956,
-   "seconds": 464.8,
+   "seconds": 596.4,
    "tile": {
     "status": "ok",
     "count": 3203,
@@ -2004,7 +343,7 @@
    "count": 1787,
    "fetched": 2678,
    "height": 0.852,
-   "seconds": 491.9,
+   "seconds": 620.3,
    "tile": {
     "status": "ok",
     "count": 1782,
@@ -2046,7 +385,7 @@
    "count": 5096,
    "fetched": 6817,
    "height": 0.944,
-   "seconds": 32.4,
+   "seconds": 42.3,
    "tile": {
     "status": "ok",
     "count": 5086,
@@ -2061,7 +400,7 @@
    "count": 2456,
    "fetched": 2815,
    "height": 0.986,
-   "seconds": 194.0,
+   "seconds": 235.8,
    "tile": {
     "status": "ok",
     "count": 2444,
@@ -2085,227 +424,483 @@
     "source": "Zaragoza"
    }
   },
-  "buildings/Córdoba": {
-   "key": "18934,-2386",
+  "buildings/Alicante": {
+   "key": "19178,-240",
    "status": "ok",
-   "count": 3674,
-   "fetched": 4310,
-   "height": 0.983,
-   "seconds": 140.1,
-   "tile": {
-    "status": "HTTP 404",
-    "source": "Córdoba"
-   }
-  },
-  "buildings/Johannesburg": {
-   "key": "-13097,14008",
-   "status": "dead",
-   "error": "SourceError: ags.joburg.org.za: RemoteDisconnected: Remote end closed connection without response",
-   "seconds": 134.0,
-   "tile": {
-    "status": "HTTP 404",
-    "source": "Johannesburg"
-   },
-   "licence": null
-  },
-  "buildings/Calgary": {
-   "key": "25506,-57054",
-   "status": "ok",
-   "count": 934,
-   "fetched": 1182,
-   "height": 1.0,
-   "seconds": 1.4,
-   "tile": {
-    "status": "HTTP 404",
-    "source": "Calgary"
-   },
-   "licence": "See Terms of Use"
-  },
-  "buildings/Los Angeles": {
-   "key": "17042,-59134",
-   "status": "ok",
-   "count": 981,
-   "fetched": 1258,
-   "height": 0.997,
-   "seconds": 1.7,
-   "tile": {
-    "status": "HTTP 404",
-    "source": "Los Angeles"
-   },
-   "licence": null
-  },
-  "buildings/Columbus": {
-   "key": "19990,-41501",
-   "status": "ok",
-   "count": 352,
-   "fetched": 538,
-   "height": 1.0,
-   "seconds": 0.3,
+   "count": 6096,
+   "fetched": 7938,
+   "height": 0.835,
+   "seconds": 316.3,
    "tile": {
     "status": "ok",
-    "count": 525,
-    "height": 0.709,
-    "with_height": 372,
-    "source": "Columbus+OSM"
+    "count": 6035,
+    "height": 0.999,
+    "with_height": 6028,
+    "source": "Alicante"
    }
   },
-  "buildings/Louisville": {
-   "key": "19127,-42878",
+  "buildings/Oviedo": {
+   "key": "21680,-2924",
    "status": "ok",
-   "count": 102,
-   "fetched": 142,
-   "height": 0.98,
-   "seconds": 0.4,
+   "count": 1769,
+   "fetched": 2462,
+   "height": 0.841,
+   "seconds": 89.7,
+   "tile": {
+    "status": "HTTP 404",
+    "source": null
+   }
+  },
+  "buildings/León": {
+   "key": "21299,-2783",
+   "status": "ok",
+   "count": 1819,
+   "fetched": 2432,
+   "height": 0.933,
+   "seconds": 57.4,
    "tile": {
     "status": "ok",
-    "count": 102,
-    "height": 0.0,
-    "with_height": 0,
-    "source": "Louisville"
+    "count": 1809,
+    "height": 0.995,
+    "with_height": 1800,
+    "source": "León"
    }
   },
-  "buildings/San Antonio": {
-   "key": "14709,-49244",
+  "buildings/Albacete": {
+   "key": "19497,-928",
    "status": "ok",
-   "count": 143,
-   "fetched": 187,
-   "height": 1.0,
-   "seconds": 0.4,
+   "count": 2516,
+   "fetched": 3541,
+   "height": 0.897,
+   "seconds": 109.2,
+   "tile": {
+    "status": "HTTP 404"
+   }
+  },
+  "buildings/Jaén": {
+   "key": "18884,-1895",
+   "status": "ok",
+   "count": 3503,
+   "fetched": 4786,
+   "height": 0.874,
+   "seconds": 96.9,
+   "tile": {
+    "status": "HTTP 404"
+   }
+  },
+  "buildings/Bilbao": {
+   "key": "21629,-1466",
+   "status": "ok",
+   "count": 501,
+   "fetched": 651,
+   "height": 0.994,
+   "seconds": 1.3,
    "tile": {
     "status": "ok",
-    "count": 164,
-    "height": 0.732,
-    "with_height": 120,
-    "source": "San Antonio+OSM"
+    "count": 501,
+    "height": 0.974,
+    "with_height": 488,
+    "source": "Bilbao"
    }
   },
-  "buildings/Oklahoma City": {
-   "key": "17735,-48759",
+  "buildings/San Francisco": {
+   "key": "18869,-61207",
    "status": "ok",
-   "count": 70,
-   "fetched": 81,
+   "count": 1465,
+   "fetched": 1910,
    "height": 1.0,
    "seconds": 0.7,
    "tile": {
     "status": "ok",
-    "count": 106,
-    "height": 0.726,
-    "with_height": 77,
-    "source": "Oklahoma City+OSM"
+    "count": 1465,
+    "height": 1.0,
+    "with_height": 1465,
+    "source": "San Francisco"
+   },
+   "licence": "Open Data Commons Public Domain Dedication and License"
+  },
+  "buildings/Saskatoon": {
+   "key": "26065,-53330",
+   "status": "ok",
+   "count": 96,
+   "fetched": 132,
+   "height": 0.979,
+   "seconds": 3.0,
+   "tile": {
+    "status": "HTTP 404",
+    "source": null
    }
   },
-  "buildings/Coral Gables": {
-   "key": "12881,-40140",
+  "buildings/Bern": {
+   "key": "23474,3725",
    "status": "ok",
-   "count": 437,
-   "fetched": 605,
+   "count": 15977,
+   "fetched": 19843,
+   "height": 0.998,
+   "seconds": 273.7,
+   "tile": {
+    "status": "ok",
+    "count": 12205,
+    "height": 0.999,
+    "with_height": 12189,
+    "source": "Bern"
+   }
+  },
+  "buildings/Zug": {
+   "key": "23583,4257",
+   "status": "ok",
+   "count": 6451,
+   "fetched": 7402,
+   "height": 0.999,
+   "seconds": 70.2,
+   "tile": {
+    "status": "HTTP 404"
+   }
+  },
+  "buildings/Hamburg": {
+   "key": "26796,5035",
+   "status": "ok",
+   "count": 684,
+   "fetched": 869,
+   "height": 1.0,
+   "seconds": 6.0,
+   "tile": {
+    "status": "HTTP 404",
+    "source": "Hamburg"
+   }
+  },
+  "buildings/Anaheim": {
+   "key": "16917,-58954",
+   "status": "ok",
+   "count": 394,
+   "fetched": 509,
+   "height": 0.85,
+   "seconds": 0.4,
+   "tile": {
+    "status": "HTTP 404",
+    "source": null
+   }
+  },
+  "buildings/Phoenix": {
+   "key": "16724,-56037",
+   "status": "ok",
+   "count": 332,
+   "fetched": 419,
+   "height": 0.997,
+   "seconds": 1.0,
+   "tile": {
+    "status": "ok",
+    "count": 332,
+    "height": 1.0,
+    "with_height": 332,
+    "source": "Phoenix"
+   }
+  },
+  "buildings/Dallas": {
+   "key": "16397,-48400",
+   "status": "ok",
+   "count": 205,
+   "fetched": 248,
+   "height": 1.0,
+   "seconds": 0.3,
+   "tile": {
+    "status": "ok",
+    "count": 205,
+    "height": 0.868,
+    "with_height": 178,
+    "source": "Dallas+OSM"
+   }
+  },
+  "buildings/Decatur": {
+   "key": "16883,-42151",
+   "status": "ok",
+   "count": 299,
+   "fetched": 389,
+   "height": 1.0,
+   "seconds": 0.6,
+   "tile": {
+    "status": "ok",
+    "count": 471,
+    "height": 0.58,
+    "with_height": 273,
+    "source": "Decatur+OSM"
+   }
+  },
+  "buildings/Miami": {
+   "key": "12880,-40110",
+   "status": "ok",
+   "count": 553,
+   "fetched": 723,
    "height": 1.0,
    "seconds": 0.4,
    "tile": {
     "status": "ok",
-    "count": 486,
-    "height": 0.992,
-    "with_height": 482,
-    "source": "Coral Gables+OSM"
+    "count": 659,
+    "height": 0.998,
+    "with_height": 658,
+    "source": "Miami+OSM"
    }
   },
-  "buildings/Colorado Springs": {
-   "key": "19423,-52429",
-   "status": "ok",
-   "count": 420,
-   "fetched": 518,
-   "height": 1.0,
-   "seconds": 0.5,
-   "tile": {
-    "status": "ok",
-    "count": 540,
-    "height": 0.741,
-    "with_height": 400,
-    "source": "Colorado Springs+OSM"
-   }
-  },
-  "buildings/Sacramento": {
-   "key": "19289,-60746",
+  "buildings/Albuquerque": {
+   "key": "17548,-53335",
    "status": "skipped",
    "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
    "tile": {
     "status": "ok",
-    "count": 130,
-    "height": 1.0,
-    "with_height": 130,
-    "source": "Sacramento+OSM"
+    "count": 271,
+    "height": 0.993,
+    "with_height": 269,
+    "source": "Albuquerque+OSM"
    }
   },
-  "buildings/Vienna": {
-   "key": "24104,8186",
-   "status": "ok",
-   "count": 1253,
-   "fetched": 1642,
-   "height": 1.0,
-   "seconds": 1.8,
-   "tile": {
-    "status": "ok",
-    "count": 1226,
-    "height": 1.0,
-    "with_height": 1226,
-    "source": "Vienna"
-   }
-  },
-  "buildings/Virginia Beach": {
-   "key": "18425,-37989",
+  "buildings/Fresno": {
+   "key": "18368,-59894",
    "status": "skipped",
-   "error": "not tiled yet (no user asked for the city): no published cell to probe",
+   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
    "tile": {
-    "status": "ok",
-    "count": 433,
-    "height": 0.811,
-    "with_height": 351,
-    "source": "Virginia Beach"
+    "status": "HTTP 404",
+    "source": "Fresno+OSM"
    }
   },
-  "buildings/Mannheim": {
-   "key": "24743,4233",
+  "buildings/Providence": {
+   "key": "20912,-35706",
    "status": "ok",
-   "count": 1245,
-   "fetched": 1723,
-   "height": 0.994,
-   "seconds": 31.3,
+   "count": 152,
+   "fetched": 1284,
+   "height": 1.0,
+   "seconds": 152.1,
    "tile": {
     "status": "ok",
-    "count": 1246,
-    "height": 1.0,
-    "with_height": 1246,
-    "source": "Mannheim"
+    "count": 165,
+    "height": 0.921,
+    "with_height": 152,
+    "source": "Providence+OSM"
    }
   },
-  "buildings/Duisburg": {
-   "key": "25717,3381",
+  "buildings/St. Petersburg": {
+   "key": "13886,-41319",
    "status": "ok",
-   "count": 828,
-   "fetched": 1152,
-   "height": 0.984,
-   "seconds": 2.8,
+   "count": 118,
+   "fetched": 1384,
+   "height": 1.0,
+   "seconds": 566.9,
    "tile": {
     "status": "ok",
-    "count": 826,
+    "count": 118,
     "height": 1.0,
-    "with_height": 826,
-    "source": "Duisburg"
+    "with_height": 118,
+    "source": "St. Petersburg+OSM"
    }
   },
-  "buildings/Cologne": {
-   "key": "25474,3460",
+  "buildings/Ithaca": {
+   "key": "21219,-38248",
    "status": "ok",
-   "count": 2760,
-   "fetched": 3380,
-   "height": 0.989,
-   "seconds": 18.8,
+   "count": 287,
+   "fetched": 2772,
+   "height": 0.993,
+   "seconds": 384.2,
    "tile": {
     "status": "ok",
-    "count": 2754,
+    "count": 289,
+    "height": 0.993,
+    "with_height": 287,
+    "source": "Ithaca+OSM"
+   }
+  },
+  "buildings/El Paso": {
+   "key": "15879,-53244",
+   "status": "ok",
+   "count": 129,
+   "fetched": 851,
+   "height": 1.0,
+   "seconds": 320.6,
+   "tile": {
+    "status": "ok",
+    "count": 136,
+    "height": 0.949,
+    "with_height": 129,
+    "source": "El Paso+OSM"
+   }
+  },
+  "buildings/Antwerp": {
+   "key": "25609,2201",
+   "status": "skipped",
+   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 1417,
+    "height": 0.996,
+    "with_height": 1412,
+    "source": "Antwerp+OSM"
+   }
+  },
+  "buildings/Kortrijk": {
+   "key": "25414,1632",
+   "status": "ok",
+   "count": 818,
+   "fetched": 5865,
+   "height": 0.996,
+   "seconds": 416.2,
+   "tile": {
+    "status": "ok",
+    "count": 819,
+    "height": 0.998,
+    "with_height": 817,
+    "source": "Kortrijk+OSM"
+   }
+  },
+  "buildings/Esch-sur-Alzette": {
+   "key": "24747,2990",
+   "status": "ok",
+   "count": 1153,
+   "fetched": 1498,
+   "height": 0.992,
+   "seconds": 18.2,
+   "tile": {
+    "status": "HTTP 404"
+   }
+  },
+  "buildings/Bremen": {
+   "key": "26537,4403",
+   "status": "ok",
+   "count": 481,
+   "fetched": 631,
+   "height": 0.992,
+   "seconds": 11.1,
+   "tile": {
+    "status": "ok",
+    "count": 480,
     "height": 1.0,
-    "with_height": 2754,
-    "source": "Cologne"
+    "with_height": 480,
+    "source": "Bremen"
+   }
+  },
+  "buildings/Aarhus": {
+   "key": "28076,5101",
+   "status": "ok",
+   "count": 368,
+   "fetched": 524,
+   "height": 0.894,
+   "seconds": 1.1,
+   "tile": {
+    "status": "ok",
+    "count": 186,
+    "height": 0.64,
+    "with_height": 119,
+    "source": "Aarhus+OSM"
+   }
+  },
+  "buildings/Bielefeld": {
+   "key": "26010,4267",
+   "status": "ok",
+   "count": 1086,
+   "fetched": 1552,
+   "height": 0.991,
+   "seconds": 8.1,
+   "tile": {
+    "status": "ok",
+    "count": 1078,
+    "height": 1.0,
+    "with_height": 1078,
+    "source": "Bielefeld"
+   }
+  },
+  "buildings/Prague": {
+   "key": "25043,7210",
+   "status": "skipped",
+   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 413,
+    "height": 0.995,
+    "with_height": 411,
+    "source": "Prague+OSM"
+   }
+  },
+  "buildings/Hradec Králové": {
+   "key": "25104,7916",
+   "status": "ok",
+   "count": 343,
+   "fetched": 1480,
+   "height": 0.991,
+   "seconds": 696.8,
+   "tile": {
+    "status": "ok",
+    "count": 350,
+    "height": 0.994,
+    "with_height": 348,
+    "source": "Hradec Králové+OSM"
+   }
+  },
+  "buildings/Offenbach am Main": {
+   "key": "25052,4380",
+   "status": "ok",
+   "count": 1475,
+   "fetched": 2048,
+   "height": 0.99,
+   "seconds": 34.6,
+   "tile": {
+    "status": "ok",
+    "count": 1463,
+    "height": 1.0,
+    "with_height": 1463,
+    "source": "Offenbach am Main"
+   }
+  },
+  "buildings/Karlsruhe": {
+   "key": "24504,4201",
+   "status": "ok",
+   "count": 593,
+   "fetched": 851,
+   "height": 0.99,
+   "seconds": 21.4,
+   "tile": {
+    "status": "ok",
+    "count": 591,
+    "height": 1.0,
+    "with_height": 591,
+    "source": "Karlsruhe"
+   }
+  },
+  "buildings/Regensburg": {
+   "key": "24509,6047",
+   "status": "ok",
+   "count": 949,
+   "fetched": 1156,
+   "height": 0.996,
+   "seconds": 36.9,
+   "tile": {
+    "status": "ok",
+    "count": 947,
+    "height": 1.0,
+    "with_height": 947,
+    "source": "Regensburg"
+   }
+  },
+  "buildings/Magdeburg": {
+   "key": "26065,5820",
+   "status": "ok",
+   "count": 433,
+   "fetched": 622,
+   "height": 1.0,
+   "seconds": 20.8,
+   "tile": {
+    "status": "ok",
+    "count": 416,
+    "height": 1.0,
+    "with_height": 416,
+    "source": "Magdeburg"
+   }
+  },
+  "buildings/Konstanz": {
+   "key": "23830,4587",
+   "status": "ok",
+   "count": 1289,
+   "fetched": 1603,
+   "height": 0.999,
+   "seconds": 23.3,
+   "tile": {
+    "status": "HTTP 404"
    }
   },
   "buildings/Lublin": {
@@ -2314,7 +909,7 @@
    "count": 338,
    "fetched": 436,
    "height": 0.994,
-   "seconds": 22.6,
+   "seconds": 29.1,
    "tile": {
     "status": "ok",
     "count": 338,
@@ -2329,7 +924,7 @@
    "count": 516,
    "fetched": 667,
    "height": 1.0,
-   "seconds": 56.2,
+   "seconds": 74.9,
    "tile": {
     "status": "ok",
     "count": 516,
@@ -2344,24 +939,50 @@
    "count": 252,
    "fetched": 323,
    "height": 0.992,
-   "seconds": 22.7,
+   "seconds": 32.9,
+   "tile": {
+    "status": "ok",
+    "count": 252,
+    "height": 1.0,
+    "with_height": 252,
+    "source": "Częstochowa"
+   }
+  },
+  "buildings/Gliwice": {
+   "key": "25147,9335",
+   "status": "ok",
+   "count": 305,
+   "fetched": 429,
+   "height": 0.997,
+   "seconds": 21.8,
    "tile": {
     "status": "HTTP 404"
    }
   },
-  "buildings/Catania": {
-   "key": "18751,7543",
+  "buildings/Tartu": {
+   "key": "29190,13361",
    "status": "ok",
-   "count": 997,
-   "fetched": 1417,
-   "height": 0.991,
-   "seconds": 4.1,
+   "count": 184,
+   "fetched": 252,
+   "height": 0.978,
+   "seconds": 1.0,
    "tile": {
     "status": "ok",
-    "count": 997,
-    "height": 1.0,
-    "with_height": 997,
-    "source": "Catania"
+    "count": 184,
+    "height": 0.978,
+    "with_height": 180,
+    "source": "Tartu"
+   }
+  },
+  "buildings/Ljubljana": {
+   "key": "23025,7253",
+   "status": "ok",
+   "count": 396,
+   "fetched": 2193,
+   "height": 0.932,
+   "seconds": 138.4,
+   "tile": {
+    "status": "HTTP 404"
    }
   },
   "buildings/Genoa": {
@@ -2370,7 +991,7 @@
    "count": 707,
    "fetched": 839,
    "height": 0.99,
-   "seconds": 2.8,
+   "seconds": 3.7,
    "tile": {
     "status": "ok",
     "count": 707,
@@ -2386,7 +1007,7 @@
    "count": 83,
    "fetched": 125,
    "height": 0.976,
-   "seconds": 1.9,
+   "seconds": 3.1,
    "tile": {
     "status": "ok",
     "count": 83,
@@ -2398,10 +1019,10 @@
   "buildings/London": {
    "key": "25668,-2",
    "status": "ok",
-   "count": 0,
-   "fetched": 0,
-   "height": 0.0,
-   "seconds": 515.2,
+   "count": 2036,
+   "fetched": 5817,
+   "height": 1.0,
+   "seconds": 559.2,
    "tile": {
     "status": "HTTP 404",
     "source": "London+OSM"
@@ -2413,7 +1034,7 @@
    "count": 147,
    "fetched": 1250,
    "height": 0.986,
-   "seconds": 180.5,
+   "seconds": 117.7,
    "tile": {
     "status": "ok",
     "count": 148,
@@ -2446,28 +1067,121 @@
     "source": "Preston+OSM"
    }
   },
-  "buildings/Belfast": {
-   "key": "27298,-2965",
-   "status": "skipped",
-   "error": "wired 2026-12-08, before its buildings run: delete this entry and run check_data.py pick after it",
+  "buildings/Heilbronn": {
+   "key": "24569,4610",
+   "status": "ok",
+   "count": 896,
+   "fetched": 1257,
+   "height": 0.99,
+   "seconds": 17.5,
    "tile": {
-    "status": "ok",
-    "count": 307,
-    "height": 0.98,
-    "with_height": 301,
-    "source": "Belfast+OSM"
+    "status": "HTTP 404"
    }
   },
-  "buildings/Auckland": {
-   "key": "-18424,87381",
+  "buildings/York": {
+   "key": "26978,-541",
+   "status": "ok",
+   "count": 372,
+   "fetched": 2833,
+   "height": 0.992,
+   "seconds": 144.4,
+   "tile": {
+    "status": "HTTP 404"
+   }
+  },
+  "buildings/Hagen": {
+   "key": "25680,3735",
+   "status": "ok",
+   "count": 792,
+   "fetched": 1150,
+   "height": 0.997,
+   "seconds": 8.3,
+   "tile": {
+    "status": "HTTP 404"
+   }
+  },
+  "buildings/Naples": {
+   "key": "20419,7122",
+   "status": "ok",
+   "count": 850,
+   "fetched": 2594,
+   "height": 0.996,
+   "seconds": 386.1,
+   "tile": {
+    "status": "ok",
+    "count": 853,
+    "height": 0.996,
+    "with_height": 850,
+    "source": "Naples+OSM"
+   }
+  },
+  "buildings/Swansea": {
+   "key": "25809,-1971",
    "status": "skipped",
    "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
    "tile": {
     "status": "ok",
-    "count": 271,
-    "height": 0.993,
-    "with_height": 269,
-    "source": "Auckland+OSM"
+    "count": 216,
+    "height": 0.995,
+    "with_height": 215,
+    "source": "Swansea+OSM"
+   }
+  },
+  "buildings/Villach": {
+   "key": "23307,6923",
+   "status": "ok",
+   "count": 378,
+   "fetched": 2004,
+   "height": 0.981,
+   "seconds": 644.6,
+   "tile": {
+    "status": "ok",
+    "count": 383,
+    "height": 0.987,
+    "with_height": 378,
+    "source": "Villach+OSM"
+   }
+  },
+  "buildings/Bergamo": {
+   "key": "22851,4831",
+   "status": "ok",
+   "count": 1080,
+   "fetched": 1288,
+   "height": 0.987,
+   "seconds": 5.5,
+   "tile": {
+    "status": "ok",
+    "count": 1080,
+    "height": 0.987,
+    "with_height": 1066,
+    "source": "Bergamo"
+   }
+  },
+  "buildings/Coimbra": {
+   "key": "20105,-4214",
+   "status": "skipped",
+   "error": "DGT_USERNAME and DGT_PASSWORD not set",
+   "tile": {
+    "status": "ok",
+    "count": 1475,
+    "height": 0.994,
+    "with_height": 1466,
+    "source": "Coimbra+OSM"
+   }
+  },
+  "buildings/Napier–Hastings": {
+   "key": "-19746,88456",
+   "status": "ok",
+   "count": 377,
+   "fetched": 3470,
+   "height": 1.0,
+   "seconds": 448.9,
+   "tile": {
+    "status": "ok",
+    "count": 379,
+    "height": 1.0,
+    "with_height": 379,
+    "source": "Napier–Hastings+OSM"
    }
   },
   "buildings/Rio de Janeiro": {
@@ -2485,45 +1199,1487 @@
     "source": "Rio de Janeiro"
    }
   },
-  "buildings/Villabate": {
-   "key": "19037,6721",
+  "buildings/Nagoya": {
+   "key": "17590,68453",
    "status": "ok",
-   "count": 1448,
-   "fetched": 1892,
-   "height": 0.993,
-   "seconds": 14.8,
+   "count": 259,
+   "fetched": 396,
+   "height": 0.923,
+   "seconds": 48.3,
+   "tile": {
+    "status": "HTTP 404",
+    "source": null
+   }
+  },
+  "buildings/Sapporo": {
+   "key": "21531,70677",
+   "status": "ok",
+   "count": 291,
+   "fetched": 416,
+   "height": 1.0,
+   "seconds": 2.5,
    "tile": {
     "status": "ok",
-    "count": 1447,
+    "count": 269,
     "height": 1.0,
-    "with_height": 1447,
-    "source": "Villabate"
+    "with_height": 269,
+    "source": "Sapporo"
    }
   },
-  "buildings/Torretta": {
-   "key": "19065,6616",
+  "buildings/Kanazawa": {
+   "key": "18280,68328",
    "status": "ok",
-   "count": 1258,
-   "fetched": 1402,
-   "height": 0.998,
-   "seconds": 10.8,
+   "count": 619,
+   "fetched": 809,
+   "height": 0.919,
+   "seconds": 4.5,
    "tile": {
     "status": "ok",
-    "count": 1256,
-    "height": 0.998,
-    "with_height": 1254,
-    "source": "Torretta"
+    "count": 599,
+    "height": 0.917,
+    "with_height": 549,
+    "source": "Kanazawa"
    }
   },
-  "buildings/Brisbane": {
-   "key": "-13734,76512",
+  "buildings/Bagheria": {
+   "key": "19039,6755",
+   "status": "ok",
+   "count": 1009,
+   "fetched": 1359,
+   "height": 0.996,
+   "seconds": 4.5,
+   "tile": {
+    "status": "ok",
+    "count": 1009,
+    "height": 0.996,
+    "with_height": 1005,
+    "source": "Bagheria"
+   }
+  },
+  "buildings/Belmonte Mezzagno": {
+   "key": "19024,6695",
+   "status": "ok",
+   "count": 1595,
+   "fetched": 1949,
+   "height": 0.999,
+   "seconds": 4.7,
+   "tile": {
+    "status": "HTTP 404",
+    "source": null
+   }
+  },
+  "buildings/Milan": {
+   "key": "22742,4615",
+   "status": "ok",
+   "count": 1752,
+   "fetched": 2271,
+   "height": 0.995,
+   "seconds": 14.6,
+   "tile": {
+    "status": "ok",
+    "count": 1751,
+    "height": 1.0,
+    "with_height": 1751,
+    "source": "Milan"
+   },
+   "licence": "Creative Commons Attribution"
+  },
+  "buildings/Jakarta": {
+   "key": "-3095,53410",
    "status": "skipped",
    "error": "wired 2026-12-08, before its buildings run: delete this entry and run check_data.py pick after it",
    "tile": {
     "status": "ok",
-    "count": 204,
-    "height": 0.608,
-    "with_height": 124,
+    "count": 881,
+    "height": 0.056,
+    "with_height": 49,
+    "source": "Jakarta+OSM"
+   }
+  },
+  "buildings/Brescia": {
+   "key": "22770,5109",
+   "status": "dead",
+   "error": "ModuleNotFoundError: No module named 'duckdb'",
+   "seconds": 0.0,
+   "tile": {
+    "status": "ok",
+    "count": 250,
+    "height": 0.144,
+    "with_height": 36,
+    "source": "Overture+OSM"
+   }
+  },
+  "buildings/Kinshasa": {
+   "key": "-2172,7652",
+   "status": "skipped",
+   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 154,
+    "height": 0.968,
+    "with_height": 149,
+    "source": "GoogleOpenBuildings+OSM"
+   }
+  },
+  "buildings/Manila": {
+   "key": "7292,60515",
+   "status": "skipped",
+   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "HTTP 404",
+    "source": "OSM"
+   }
+  },
+  "buildings/Puebla": {
+   "key": "9521,-49099",
+   "status": "skipped",
+   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 503,
+    "height": 0.994,
+    "with_height": 500,
+    "source": "GoogleOpenBuildings+OSM"
+   }
+  },
+  "buildings/Naucalpan de Juárez": {
+   "key": "9754,-49617",
+   "status": "skipped",
+   "error": "wired 2026-12-15, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 287,
+    "height": 0.889,
+    "with_height": 255,
+    "source": "OvertureFootprints+GoogleOpenBuildings+OSM"
+   }
+  },
+  "buildings/Tijuana": {
+   "key": "16264,-58513",
+   "status": "skipped",
+   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 587,
+    "height": 1.0,
+    "with_height": 587,
+    "source": "GoogleOpenBuildings+OSM"
+   }
+  },
+  "buildings/Mazatlán": {
+   "key": "11621,-53224",
+   "status": "skipped",
+   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 39,
+    "height": 0.974,
+    "with_height": 38,
+    "source": "GoogleOpenBuildings+OSM"
+   }
+  },
+  "buildings/Viña del Mar": {
+   "key": "-16512,-35775",
+   "status": "skipped",
+   "error": "wired 2026-12-18, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 338,
+    "height": 0.888,
+    "with_height": 300,
+    "source": "OvertureFootprints+GoogleOpenBuildings+OSM"
+   }
+  },
+  "buildings/Curitiba": {
+   "key": "-12708,-24634",
+   "status": "skipped",
+   "error": "wired 2026-12-18, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 355,
+    "height": 0.927,
+    "with_height": 329,
+    "source": "OvertureFootprints+GoogleOpenBuildings+OSM"
+   }
+  },
+  "permits/Anglet": {
+   "key": "21749,-770",
+   "status": "dead",
+   "error": "SourceError: anglet-opendatapaysbasque.opendatasoft.com: HTTP 404",
+   "seconds": 0.4,
+   "tile": {
+    "status": "ok",
+    "count": 28,
+    "named": 1.0,
+    "source": "Anglet"
+   },
+   "licence": null
+  },
+  "permits/Camden": {
+   "key": "25760,-69",
+   "status": "ok",
+   "count": 50,
+   "fetched": 56,
+   "named": 0.92,
+   "seconds": 0.5,
+   "tile": {
+    "status": "ok",
+    "count": 49,
+    "named": 0.918,
+    "source": "Camden"
+   },
+   "licence": "UK Open Government Licence v3"
+  },
+  "permits/Copenhagen": {
+   "key": "27839,6287",
+   "status": "dead",
+   "error": "SourceError: wfs-kbhkort.kk.dk: URLError: <urlopen error 77.247.66.6: timed out; AF_INET6: [Errno -2] Name or service not known>",
+   "seconds": 370.4,
+   "tile": {
+    "status": "ok",
+    "count": 396,
+    "named": 1.0,
+    "source": "Copenhagen"
+   },
+   "licence": null
+  },
+  "permits/Lisbon": {
+   "key": "19354,-4571",
+   "status": "ok",
+   "count": 7,
+   "fetched": 8,
+   "named": 0.0,
+   "seconds": 0.2,
+   "tile": {
+    "status": "ok",
+    "count": 7,
+    "named": 0.0,
+    "source": "Lisbon"
+   },
+   "licence": "Câmara Municipal de Lisboa"
+  },
+  "permits/Waltham Forest": {
+   "key": "25791,-6",
+   "status": "ok",
+   "count": 7,
+   "fetched": 8,
+   "named": 1.0,
+   "total": 51,
+   "seconds": 0.1,
+   "tile": {
+    "status": "ok",
+    "count": 7,
+    "named": 1.0,
+    "source": "Waltham Forest"
+   }
+  },
+  "permits/Westminster": {
+   "key": "25756,-66",
+   "status": "ok",
+   "count": 177,
+   "fetched": 277,
+   "named": 0.0,
+   "total": 874,
+   "seconds": 0.5,
+   "tile": {
+    "status": "ok",
+    "count": 177,
+    "named": 0.0,
+    "source": "Westminster"
+   }
+  },
+  "permits/Hammersmith and Fulham": {
+   "key": "25740,-99",
+   "status": "ok",
+   "count": 1,
+   "fetched": 2,
+   "named": 0.0,
+   "total": 13,
+   "seconds": 0.7,
+   "tile": {
+    "status": "ok",
+    "count": 1,
+    "named": 0.0,
+    "source": "Hammersmith and Fulham"
+   }
+  },
+  "permits/Žilina": {
+   "key": "24611,9369",
+   "status": "skipped",
+   "error": "wired 2026-12-18, before its permits run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "HTTP 404"
+   },
+   "licence": null
+  },
+  "permits/Helsinki": {
+   "key": "30084,12473",
+   "status": "ok",
+   "count": 16,
+   "fetched": 23,
+   "named": 1.0,
+   "seconds": 0.8,
+   "tile": {
+    "status": "ok",
+    "count": 16,
+    "named": 1.0,
+    "source": "Helsinki"
+   },
+   "licence": "NONE"
+  },
+  "permits/Los Angeles": {
+   "key": "17023,-59119",
+   "status": "ok",
+   "count": 21,
+   "fetched": 24,
+   "named": 1.0,
+   "seconds": 0.6,
+   "tile": {
+    "status": "ok",
+    "count": 21,
+    "named": 1.0,
+    "source": "Los Angeles"
+   },
+   "licence": null
+  },
+  "permits/Long Beach": {
+   "key": "16884,-59096",
+   "status": "ok",
+   "count": 8,
+   "fetched": 9,
+   "named": 1.0,
+   "seconds": 0.2,
+   "tile": {
+    "status": "ok",
+    "count": 0,
+    "named": 0.0,
+    "source": "Los Angeles"
+   },
+   "licence": null
+  },
+  "permits/Málaga": {
+   "key": "18360,-2210",
+   "status": "ok",
+   "count": 349,
+   "fetched": 409,
+   "named": 1.0,
+   "total": 1636,
+   "seconds": 0.7,
+   "tile": {
+    "status": "ok",
+    "count": 351,
+    "named": 1.0,
+    "source": "Málaga"
+   }
+  },
+  "permits/Buffalo": {
+   "key": "21443,-39439",
+   "status": "skipped",
+   "error": "wired 2026-12-18, before its permits run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 2,
+    "named": 1.0,
+    "source": "Buffalo"
+   },
+   "licence": "Public Domain U.S. Government"
+  },
+  "buildings/Amstelveen": {
+   "key": "26154,2427",
+   "status": "ok",
+   "count": 1858,
+   "fetched": 2310,
+   "height": 1.0,
+   "seconds": 0.9,
+   "tile": {
+    "status": "ok",
+    "count": 1858,
+    "height": 1.0,
+    "with_height": 1858,
+    "source": "Amstelveen"
+   },
+   "licence": null
+  },
+  "buildings/Rotterdam": {
+   "key": "25945,2251",
+   "status": "ok",
+   "count": 3132,
+   "fetched": 3996,
+   "height": 1.0,
+   "seconds": 2.1,
+   "tile": {
+    "status": "ok",
+    "count": 3132,
+    "height": 1.0,
+    "with_height": 3132,
+    "source": "Rotterdam"
+   },
+   "licence": null
+  },
+  "buildings/Breda": {
+   "key": "25794,2387",
+   "status": "ok",
+   "count": 738,
+   "fetched": 1027,
+   "height": 0.997,
+   "seconds": 1.5,
+   "tile": {
+    "status": "ok",
+    "count": 738,
+    "height": 1.0,
+    "with_height": 738,
+    "source": "Breda"
+   },
+   "licence": null
+  },
+  "buildings/Amersfoort": {
+   "key": "26078,2693",
+   "status": "ok",
+   "count": 977,
+   "fetched": 1336,
+   "height": 1.0,
+   "seconds": 1.8,
+   "tile": {
+    "status": "ok",
+    "count": 977,
+    "height": 1.0,
+    "with_height": 977,
+    "source": "Amersfoort"
+   }
+  },
+  "buildings/Berlin": {
+   "key": "26209,6639",
+   "status": "ok",
+   "count": 1910,
+   "fetched": 2299,
+   "height": 1.0,
+   "seconds": 1.0,
+   "tile": {
+    "status": "HTTP 404",
+    "source": "Berlin"
+   },
+   "licence": "Für die Nutzung der Daten ist die Datenlizenz Deutschland - Zero - Version 2.0 anzuwenden. Die Lizenz ist über https://www.govdata.de/dl-de/zero-2-0 abrufbar. / Es gelten keine Zugriffsbeschränkungen."
+  },
+  "buildings/Thônex": {
+   "key": "23094,3099",
+   "status": "ok",
+   "count": 317,
+   "fetched": 433,
+   "height": 0.972,
+   "seconds": 0.7,
+   "tile": {
+    "status": "ok",
+    "count": 316,
+    "height": 0.972,
+    "with_height": 307,
+    "source": "Thônex"
+   },
+   "licence": null
+  },
+  "buildings/Cape Town": {
+   "key": "-16965,9224",
+   "status": "ok",
+   "count": 981,
+   "fetched": 1372,
+   "height": 0.971,
+   "seconds": 10.9,
+   "tile": {
+    "status": "ok",
+    "count": 981,
+    "height": 0.971,
+    "with_height": 953,
+    "source": "Cape Town"
+   },
+   "licence": "Information & Knowledge Management Dept., Geospatial Section, 1st Floor, Keller House, 121 Loop Street, Cape Town. \nContact: Ms. Lara Röttcher, Tel. 021 487 2599, email: lara.rottcher@capetown.gov.za. \nData distributed by City Maps public counter, 7th Floor, Keller House, 121 Loop Street, Cape Town."
+  },
+  "buildings/Herzliya": {
+   "key": "16083,17429",
+   "status": "ok",
+   "count": 741,
+   "fetched": 952,
+   "height": 0.999,
+   "seconds": 0.6,
+   "tile": {
+    "status": "ok",
+    "count": 741,
+    "height": 0.999,
+    "with_height": 740,
+    "source": "Herzliya"
+   },
+   "licence": null
+  },
+  "buildings/Limassol": {
+   "key": "17337,16521",
+   "status": "ok",
+   "count": 251,
+   "fetched": 367,
+   "height": 1.0,
+   "seconds": 2.7,
+   "tile": {
+    "status": "ok",
+    "count": 251,
+    "height": 1.0,
+    "with_height": 251,
+    "source": "Limassol"
+   }
+  },
+  "buildings/Seville": {
+   "key": "18694,-2996",
+   "status": "ok",
+   "count": 5831,
+   "fetched": 7567,
+   "height": 0.887,
+   "seconds": 177.9,
+   "tile": {
+    "status": "ok",
+    "count": 5813,
+    "height": 0.998,
+    "with_height": 5803,
+    "source": "Seville"
+   }
+  },
+  "buildings/Sant Adrià de Besòs": {
+   "key": "20715,1108",
+   "status": "ok",
+   "count": 3016,
+   "fetched": 3850,
+   "height": 0.859,
+   "seconds": 495.4,
+   "tile": {
+    "status": "ok",
+    "count": 3010,
+    "height": 0.994,
+    "with_height": 2991,
+    "source": "Sant Adrià de Besòs"
+   }
+  },
+  "buildings/Sant Feliu de Llobregat": {
+   "key": "20690,1022",
+   "status": "ok",
+   "count": 2805,
+   "fetched": 3320,
+   "height": 0.943,
+   "seconds": 0.0,
+   "tile": {
+    "status": "ok",
+    "count": 2802,
+    "height": 1.0,
+    "with_height": 2802,
+    "source": "Sant Feliu de Llobregat"
+   }
+  },
+  "buildings/Ripollet": {
+   "key": "20748,1076",
+   "status": "ok",
+   "count": 1183,
+   "fetched": 1669,
+   "height": 0.964,
+   "seconds": 0.0,
+   "tile": {
+    "status": "ok",
+    "count": 1181,
+    "height": 1.0,
+    "with_height": 1181,
+    "source": "Ripollet"
+   }
+  },
+  "buildings/Valencia": {
+   "key": "19736,-187",
+   "status": "ok",
+   "count": 5363,
+   "fetched": 6800,
+   "height": 0.791,
+   "seconds": 217.2,
+   "tile": {
+    "status": "ok",
+    "count": 5264,
+    "height": 0.997,
+    "with_height": 5249,
+    "source": "Valencia"
+   }
+  },
+  "buildings/Villanueva de Gállego": {
+   "key": "20883,-410",
+   "status": "ok",
+   "count": 836,
+   "fetched": 1211,
+   "height": 0.978,
+   "seconds": 168.9,
+   "tile": {
+    "status": "HTTP 404",
+    "source": null
+   }
+  },
+  "buildings/Málaga": {
+   "key": "18361,-2216",
+   "status": "ok",
+   "count": 3681,
+   "fetched": 4599,
+   "height": 0.922,
+   "seconds": 117.6,
+   "tile": {
+    "status": "ok",
+    "count": 3655,
+    "height": 0.996,
+    "with_height": 3640,
+    "source": "Málaga"
+   }
+  },
+  "buildings/Córdoba": {
+   "key": "18934,-2386",
+   "status": "ok",
+   "count": 3674,
+   "fetched": 4310,
+   "height": 0.983,
+   "seconds": 130.5,
+   "tile": {
+    "status": "HTTP 404",
+    "source": "Córdoba"
+   }
+  },
+  "buildings/Salamanca": {
+   "key": "20482,-2832",
+   "status": "ok",
+   "count": 2543,
+   "fetched": 3145,
+   "height": 0.84,
+   "seconds": 49.6,
+   "tile": {
+    "status": "ok",
+    "count": 2529,
+    "height": 0.994,
+    "with_height": 2515,
+    "source": "Salamanca"
+   }
+  },
+  "buildings/Almería": {
+   "key": "18420,-1234",
+   "status": "ok",
+   "count": 2793,
+   "fetched": 3977,
+   "height": 0.953,
+   "seconds": 65.3,
+   "tile": {
+    "status": "ok",
+    "count": 2772,
+    "height": 1.0,
+    "with_height": 2772,
+    "source": "Almería"
+   }
+  },
+  "buildings/Lleida": {
+   "key": "20808,311",
+   "status": "ok",
+   "count": 1527,
+   "fetched": 2242,
+   "height": 0.832,
+   "seconds": 95.9,
+   "tile": {
+    "status": "HTTP 404"
+   }
+  },
+  "buildings/Logroño": {
+   "key": "21233,-1225",
+   "status": "ok",
+   "count": 1794,
+   "fetched": 2449,
+   "height": 0.858,
+   "seconds": 32.3,
+   "tile": {
+    "status": "HTTP 404"
+   }
+  },
+  "buildings/Johannesburg": {
+   "key": "-13097,14008",
+   "status": "ok",
+   "count": 1214,
+   "fetched": 1393,
+   "height": 1.0,
+   "seconds": 15.8,
+   "tile": {
+    "status": "HTTP 404",
+    "source": "Johannesburg"
+   },
+   "licence": null
+  },
+  "buildings/Calgary": {
+   "key": "25506,-57054",
+   "status": "dead",
+   "error": "RuntimeError: Socrata data.calgary.ca/cchr-krqg: {'message': 'Query coordinator error: query.soql.type-mismatch; Type mismatch for intersects, is text; position: Map(row -> 1, column -> 71, line -> \"SELECT `rooftop_elev_z`, `grd_elev_min_z`, `polygon` WHERE intersects(`polygon`, \\\\\"POLYGON((-114.113",
+   "seconds": 0.1,
+   "tile": {
+    "status": "HTTP 404",
+    "source": "Calgary"
+   },
+   "licence": "See Terms of Use"
+  },
+  "buildings/Surrey": {
+   "key": "24594,-61424",
+   "status": "ok",
+   "count": 62,
+   "fetched": 94,
+   "height": 1.0,
+   "seconds": 1.9,
+   "tile": {
+    "status": "ok",
+    "count": 62,
+    "height": 1.0,
+    "with_height": 62,
+    "source": "Surrey"
+   }
+  },
+  "buildings/Lucerne": {
+   "key": "23525,4153",
+   "status": "ok",
+   "count": 8737,
+   "fetched": 11127,
+   "height": 0.999,
+   "seconds": 162.9,
+   "tile": {
+    "status": "ok",
+    "count": 6413,
+    "height": 1.0,
+    "with_height": 6413,
+    "source": "Lucerne"
+   }
+  },
+  "buildings/Biel/Bienne": {
+   "key": "23568,3623",
+   "status": "ok",
+   "count": 8359,
+   "fetched": 11219,
+   "height": 0.999,
+   "seconds": 79.4,
+   "tile": {
+    "status": "HTTP 404"
+   }
+  },
+  "buildings/Philadelphia": {
+   "key": "19959,-37581",
+   "status": "ok",
+   "count": 2909,
+   "fetched": 3867,
+   "height": 1.0,
+   "seconds": 2.5,
+   "tile": {
+    "status": "HTTP 404",
+    "source": "Philadelphia"
+   },
+   "licence": null
+  },
+  "buildings/Las Vegas": {
+   "key": "18083,-57572",
+   "status": "skipped",
+   "error": "USGS 3DEP lidar wired 2026-12-14, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 107,
+    "height": 1.0,
+    "with_height": 107,
+    "source": "Las Vegas+OSM"
+   }
+  },
+  "buildings/Omaha": {
+   "key": "20628,-47967",
+   "status": "ok",
+   "count": 222,
+   "fetched": 302,
+   "height": 0.995,
+   "seconds": 0.2,
+   "tile": {
+    "status": "ok",
+    "count": 220,
+    "height": 1.0,
+    "with_height": 220,
+    "source": "Omaha"
+   }
+  },
+  "buildings/Jacksonville": {
+   "key": "15157,-40844",
+   "status": "ok",
+   "count": 395,
+   "fetched": 538,
+   "height": 1.0,
+   "seconds": 0.3,
+   "tile": {
+    "status": "ok",
+    "count": 479,
+    "height": 0.758,
+    "with_height": 363,
+    "source": "Jacksonville+OSM"
+   }
+  },
+  "buildings/Atlanta": {
+   "key": "16875,-42176",
+   "status": "ok",
+   "count": 342,
+   "fetched": 417,
+   "height": 1.0,
+   "seconds": 0.9,
+   "tile": {
+    "status": "ok",
+    "count": 598,
+    "height": 0.615,
+    "with_height": 368,
+    "source": "Atlanta+OSM"
+   }
+  },
+  "buildings/Tampa": {
+   "key": "13979,-41217",
+   "status": "ok",
+   "count": 187,
+   "fetched": 237,
+   "height": 1.0,
+   "seconds": 1.0,
+   "tile": {
+    "status": "ok",
+    "count": 245,
+    "height": 0.971,
+    "with_height": 238,
+    "source": "Tampa+OSM"
+   }
+  },
+  "buildings/Mesa": {
+   "key": "16707,-55915",
+   "status": "skipped",
+   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 86,
+    "height": 1.0,
+    "with_height": 86,
+    "source": "Mesa+OSM"
+   }
+  },
+  "buildings/Milwaukee": {
+   "key": "21519,-43951",
+   "status": "skipped",
+   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 104,
+    "height": 0.99,
+    "with_height": 103,
+    "source": "Milwaukee+OSM"
+   }
+  },
+  "buildings/Spokane": {
+   "key": "23830,-58712",
+   "status": "dead",
+   "error": "SourceError: https://download.geofabrik.de/north-america/us/washington/washington-latest.osm.pbf: URLError: <urlopen error 95.216.245.233: [Errno 111] Connection refused; 95.217.45.61: [Errno 111] Connection refused; 95.216.245.185: [Errno 111] Connection refused; 95.216.115.161: [Errno 111] Connect",
+   "seconds": 568.0,
+   "tile": {
+    "status": "ok",
+    "count": 55,
+    "height": 1.0,
+    "with_height": 55,
+    "source": "Spokane+OSM"
+   }
+  },
+  "buildings/Charleston (Berkeley County)": {
+   "key": "16452,-39950",
+   "status": "dead",
+   "error": "SourceError: https://download.geofabrik.de/north-america/us/south-carolina/south-carolina-latest.osm.pbf: URLError: <urlopen error 95.216.115.161: [Errno 111] Connection refused; 95.216.245.185: [Errno 111] Connection refused; 95.216.245.233: [Errno 111] Connection refused; 95.217.45.61: [Errno 111]",
+   "seconds": 549.1,
+   "tile": {
+    "status": "HTTP 404",
+    "source": null
+   }
+  },
+  "buildings/Salt Lake City": {
+   "key": "20379,-55943",
+   "status": "dead",
+   "error": "SourceError: https://download.geofabrik.de/north-america/us/utah/utah-latest.osm.pbf: URLError: <urlopen error 95.216.245.185: [Errno 111] Connection refused; 95.216.245.233: [Errno 111] Connection refused; 95.217.63.98: [Errno 111] Connection refused; 95.216.115.161: [Errno 111] Connection refused;",
+   "seconds": 627.3,
+   "tile": {
+    "status": "ok",
+    "count": 64,
+    "height": 1.0,
+    "with_height": 64,
+    "source": "Salt Lake City+OSM"
+   }
+  },
+  "buildings/Santa Fe": {
+   "key": "17842,-52970",
+   "status": "ok",
+   "count": 37,
+   "fetched": 47,
+   "height": 1.0,
+   "seconds": 0.7,
+   "tile": {
+    "status": "ok",
+    "count": 203,
+    "height": 0.394,
+    "with_height": 80,
+    "source": "Santa Fe+OSM"
+   }
+  },
+  "buildings/Ghent": {
+   "key": "25527,1858",
+   "status": "skipped",
+   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 1009,
+    "height": 0.996,
+    "with_height": 1005,
+    "source": "Ghent+OSM"
+   }
+  },
+  "buildings/Bruges (Belgium)": {
+   "key": "25604,1612",
+   "status": "dead",
+   "error": "SourceError: https://download.geofabrik.de/europe/belgium/belgium-latest.osm.pbf: URLError: <urlopen error 95.217.45.61: [Errno 111] Connection refused; 95.217.63.98: [Errno 111] Connection refused; 95.216.115.161: [Errno 111] Connection refused; 95.216.245.185: [Errno 111] Connection refused; 95.21",
+   "seconds": 614.3,
+   "tile": {
+    "status": "HTTP 404"
+   }
+  },
+  "buildings/Brussels": {
+   "key": "25423,2176",
+   "status": "ok",
+   "count": 1260,
+   "fetched": 1513,
+   "height": 0.995,
+   "seconds": 12.7,
+   "tile": {
+    "status": "ok",
+    "count": 1260,
+    "height": 1.0,
+    "with_height": 1260,
+    "source": "Brussels"
+   }
+  },
+  "buildings/Leipzig": {
+   "key": "25670,6187",
+   "status": "ok",
+   "count": 588,
+   "fetched": 769,
+   "height": 1.0,
+   "seconds": 3.9,
+   "tile": {
+    "status": "ok",
+    "count": 588,
+    "height": 1.0,
+    "with_height": 588,
+    "source": "Leipzig"
+   }
+  },
+  "buildings/Essen": {
+   "key": "25727,3505",
+   "status": "ok",
+   "count": 878,
+   "fetched": 1207,
+   "height": 1.0,
+   "seconds": 14.5,
+   "tile": {
+    "status": "ok",
+    "count": 868,
+    "height": 1.0,
+    "with_height": 868,
+    "source": "Essen"
+   }
+  },
+  "buildings/Bonn": {
+   "key": "25368,3549",
+   "status": "ok",
+   "count": 2117,
+   "fetched": 2715,
+   "height": 0.994,
+   "seconds": 19.0,
+   "tile": {
+    "status": "ok",
+    "count": 2109,
+    "height": 1.0,
+    "with_height": 2109,
+    "source": "Bonn"
+   }
+  },
+  "buildings/Ostrava": {
+   "key": "24917,9146",
+   "status": "dead",
+   "error": "SourceError: https://download.geofabrik.de/europe/czech-republic/moravskoslezky/moravskoslezky-latest.osm.pbf: URLError: <urlopen error 95.216.245.185: [Errno 111] Connection refused; 95.217.45.61: [Errno 111] Connection refused; 95.216.115.161: [Errno 111] Connection refused; 95.216.245.233: [Errno",
+   "seconds": 643.1,
+   "tile": {
+    "status": "ok",
+    "count": 299,
+    "height": 0.967,
+    "with_height": 289,
+    "source": "Ostrava+OSM"
+   }
+  },
+  "buildings/Pardubice": {
+   "key": "25018,7889",
+   "status": "dead",
+   "error": "SourceError: https://download.geofabrik.de/europe/czech-republic/pardubicky/pardubicky-latest.osm.pbf: URLError: <urlopen error 95.216.115.161: [Errno 111] Connection refused; 95.216.245.185: [Errno 111] Connection refused; 95.216.245.233: [Errno 111] Connection refused; 95.217.45.61: [Errno 111] Co",
+   "seconds": 530.9,
+   "tile": {
+    "status": "HTTP 404"
+   }
+  },
+  "buildings/Frankfurt": {
+   "key": "25055,4341",
+   "status": "skipped",
+   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 1098,
+    "height": 1.0,
+    "with_height": 1098,
+    "source": "Frankfurt"
+   }
+  },
+  "buildings/Mainz": {
+   "key": "25000,4138",
+   "status": "ok",
+   "count": 747,
+   "fetched": 1092,
+   "height": 0.995,
+   "seconds": 313.5,
+   "tile": {
+    "status": "ok",
+    "count": 742,
+    "height": 1.0,
+    "with_height": 742,
+    "source": "Mainz"
+   }
+  },
+  "buildings/Würzburg": {
+   "key": "24896,4964",
+   "status": "ok",
+   "count": 737,
+   "fetched": 992,
+   "height": 0.995,
+   "seconds": 10.8,
+   "tile": {
+    "status": "ok",
+    "count": 737,
+    "height": 1.0,
+    "with_height": 737,
+    "source": "Würzburg"
+   }
+  },
+  "buildings/Potsdam": {
+   "key": "26201,6529",
+   "status": "ok",
+   "count": 1195,
+   "fetched": 1578,
+   "height": 0.997,
+   "seconds": 57.4,
+   "tile": {
+    "status": "ok",
+    "count": 1193,
+    "height": 1.0,
+    "with_height": 1193,
+    "source": "Potsdam"
+   }
+  },
+  "buildings/Gelsenkirchen": {
+   "key": "25753,3548",
+   "status": "ok",
+   "count": 816,
+   "fetched": 1117,
+   "height": 0.994,
+   "seconds": 13.1,
+   "tile": {
+    "status": "ok",
+    "count": 809,
+    "height": 1.0,
+    "with_height": 809,
+    "source": "Gelsenkirchen"
+   }
+  },
+  "buildings/Bydgoszcz": {
+   "key": "26561,9000",
+   "status": "ok",
+   "count": 467,
+   "fetched": 575,
+   "height": 0.994,
+   "seconds": 28.5,
+   "tile": {
+    "status": "ok",
+    "count": 467,
+    "height": 1.0,
+    "with_height": 467,
+    "source": "Bydgoszcz"
+   }
+  },
+  "buildings/Poznań": {
+   "key": "26181,8441",
+   "status": "ok",
+   "count": 735,
+   "fetched": 990,
+   "height": 1.0,
+   "seconds": 46.9,
+   "tile": {
+    "status": "ok",
+    "count": 735,
+    "height": 1.0,
+    "with_height": 735,
+    "source": "Poznań"
+   }
+  },
+  "buildings/Kołobrzeg": {
+   "key": "27087,7791",
+   "status": "ok",
+   "count": 138,
+   "fetched": 160,
+   "height": 1.0,
+   "seconds": 19.5,
+   "tile": {
+    "status": "HTTP 404"
+   }
+  },
+  "buildings/Riga": {
+   "key": "28475,12068",
+   "status": "ok",
+   "count": 768,
+   "fetched": 1017,
+   "height": 0.852,
+   "seconds": 0.8,
+   "tile": {
+    "status": "ok",
+    "count": 768,
+    "height": 0.852,
+    "with_height": 654,
+    "source": "Riga"
+   }
+  },
+  "buildings/Pärnu": {
+   "key": "29192,12248",
+   "status": "ok",
+   "count": 193,
+   "fetched": 256,
+   "height": 0.984,
+   "seconds": 0.6,
+   "tile": {
+    "status": "HTTP 404"
+   }
+  },
+  "buildings/Maribor": {
+   "key": "23278,7822",
+   "status": "dead",
+   "error": "SourceError: https://download.geofabrik.de/europe/slovenia/slovenia-latest.osm.pbf: URLError: <urlopen error 95.216.115.161: [Errno 111] Connection refused; 95.217.45.61: [Errno 111] Connection refused; 95.216.245.185: [Errno 111] Connection refused; 95.217.63.98: [Errno 111] Connection refused; 95.",
+   "seconds": 600.1,
+   "tile": {
+    "status": "HTTP 404"
+   }
+  },
+  "buildings/Sofia": {
+   "key": "21347,11635",
+   "status": "ok",
+   "count": 1714,
+   "fetched": 2041,
+   "height": 1.0,
+   "seconds": 2.6,
+   "tile": {
+    "status": "HTTP 404",
+    "source": "Sofia"
+   },
+   "licence": null
+  },
+  "buildings/London (Canada)": {
+   "key": "21492,-40622",
+   "status": "ok",
+   "count": 82,
+   "fetched": 114,
+   "height": 1.0,
+   "seconds": 2.2,
+   "tile": {
+    "status": "ok",
+    "count": 82,
+    "height": 1.0,
+    "with_height": 82,
+    "source": "London (Canada)"
+   }
+  },
+  "buildings/Salford": {
+   "key": "26755,-1169",
+   "status": "dead",
+   "error": "SourceError: https://download.geofabrik.de/europe/united-kingdom/england/greater-manchester/greater-manchester-latest.osm.pbf: URLError: <urlopen error 95.217.63.98: [Errno 111] Connection refused; 95.216.115.161: [Errno 111] Connection refused; 95.216.245.185: [Errno 111] Connection refused; 95.216",
+   "seconds": 567.8,
+   "tile": {
+    "status": "ok",
+    "count": 51,
+    "height": 1.0,
+    "with_height": 51,
+    "source": "Salford+OSM"
+   }
+  },
+  "buildings/Bristol": {
+   "key": "25727,-1293",
+   "status": "dead",
+   "error": "SourceError: https://download.geofabrik.de/europe/united-kingdom/england/bristol/bristol-latest.osm.pbf: URLError: <urlopen error 95.216.245.185: [Errno 111] Connection refused; 95.216.245.233: [Errno 111] Connection refused; 95.216.115.161: [Errno 111] Connection refused; 95.217.45.61: [Errno 111] ",
+   "seconds": 647.6,
+   "tile": {
+    "status": "ok",
+    "count": 236,
+    "height": 0.996,
+    "with_height": 235,
+    "source": "Bristol+OSM"
+   }
+  },
+  "buildings/Newcastle upon Tyne": {
+   "key": "27486,-806",
+   "status": "skipped",
+   "error": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 173,
+    "height": 1.0,
+    "with_height": 173,
+    "source": "Newcastle upon Tyne+OSM"
+   }
+  },
+  "buildings/Coventry": {
+   "key": "26204,-755",
+   "status": "skipped",
+   "error": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 215,
+    "height": 0.926,
+    "with_height": 199,
+    "source": "Coventry+OSM"
+   }
+  },
+  "buildings/Erlangen": {
+   "key": "24795,5503",
+   "status": "ok",
+   "count": 346,
+   "fetched": 460,
+   "height": 0.994,
+   "seconds": 6.2,
+   "tile": {
+    "status": "HTTP 404"
+   }
+  },
+  "buildings/Norwich": {
+   "key": "26313,649",
+   "status": "dead",
+   "error": "SourceError: https://download.geofabrik.de/europe/united-kingdom/england/norfolk/norfolk-latest.osm.pbf: URLError: <urlopen error 95.217.45.61: [Errno 111] Connection refused; 95.216.245.233: [Errno 111] Connection refused; 95.216.115.161: [Errno 111] Connection refused; 95.216.245.185: [Errno 111] ",
+   "seconds": 645.4,
+   "tile": {
+    "status": "HTTP 404"
+   }
+  },
+  "buildings/Osnabrück": {
+   "key": "26137,4025",
+   "status": "ok",
+   "count": 751,
+   "fetched": 1063,
+   "height": 0.999,
+   "seconds": 12.4,
+   "tile": {
+    "status": "HTTP 404"
+   }
+  },
+  "buildings/Florence": {
+   "key": "21884,5627",
+   "status": "skipped",
+   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 663,
+    "height": 1.0,
+    "with_height": 663,
+    "source": "Florence+OSM"
+   }
+  },
+  "buildings/Graz": {
+   "key": "23535,7719",
+   "status": "skipped",
+   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 383,
+    "height": 1.0,
+    "with_height": 383,
+    "source": "Graz+OSM"
+   }
+  },
+  "buildings/Wels": {
+   "key": "24078,7014",
+   "status": "dead",
+   "error": "SourceError: https://download.geofabrik.de/europe/austria/austria-latest.osm.pbf: URLError: <urlopen error 95.216.245.185: [Errno 111] Connection refused; 95.216.245.233: [Errno 111] Connection refused; 95.217.45.61: [Errno 111] Connection refused; 95.217.63.98: [Errno 111] Connection refused; 95.21",
+   "seconds": 583.4,
+   "tile": {
+    "status": "ok",
+    "count": 404,
+    "height": 1.0,
+    "with_height": 404,
+    "source": "Wels+OSM"
+   }
+  },
+  "buildings/Parma": {
+   "key": "22400,5163",
+   "status": "ok",
+   "count": 494,
+   "fetched": 665,
+   "height": 0.992,
+   "seconds": 5.6,
+   "tile": {
+    "status": "ok",
+    "count": 494,
+    "height": 0.992,
+    "with_height": 490,
+    "source": "Parma"
+   }
+  },
+  "buildings/Faro": {
+   "key": "18507,-3967",
+   "status": "skipped",
+   "error": "DGT_USERNAME and DGT_PASSWORD not set",
+   "tile": {
+    "status": "ok",
+    "count": 340,
+    "height": 1.0,
+    "with_height": 340,
+    "source": "Faro+OSM"
+   }
+  },
+  "buildings/Toronto": {
+   "key": "21841,-39724",
+   "status": "ok",
+   "count": 327,
+   "fetched": 416,
+   "height": 1.0,
+   "seconds": 4.3,
+   "tile": {
+    "status": "ok",
+    "count": 327,
+    "height": 1.0,
+    "with_height": 327,
+    "source": "Toronto"
+   }
+  },
+  "buildings/Yokohama": {
+   "key": "17725,69815",
+   "status": "ok",
+   "count": 1127,
+   "fetched": 1665,
+   "height": 0.992,
+   "seconds": 21.9,
+   "tile": {
+    "status": "ok",
+    "count": 811,
+    "height": 0.989,
+    "with_height": 802,
+    "source": "Yokohama"
+   }
+  },
+  "buildings/Kyoto": {
+   "key": "17505,67884",
+   "status": "ok",
+   "count": 1070,
+   "fetched": 1560,
+   "height": 0.996,
+   "seconds": 22.2,
+   "tile": {
+    "status": "ok",
+    "count": 1070,
+    "height": 0.996,
+    "with_height": 1066,
+    "source": "Kyoto"
+   }
+  },
+  "buildings/Chiba": {
+   "key": "17803,70053",
+   "status": "ok",
+   "count": 335,
+   "fetched": 519,
+   "height": 0.872,
+   "seconds": 2.6,
+   "tile": {
+    "status": "ok",
+    "count": 335,
+    "height": 0.872,
+    "with_height": 292,
+    "source": "Chiba"
+   }
+  },
+  "buildings/Okayama": {
+   "key": "17327,66959",
+   "status": "ok",
+   "count": 902,
+   "fetched": 1269,
+   "height": 0.906,
+   "seconds": 3.9,
+   "tile": {
+    "status": "ok",
+    "count": 902,
+    "height": 0.906,
+    "with_height": 817,
+    "source": "Okayama"
+   }
+  },
+  "buildings/Carini": {
+   "key": "19066,6591",
+   "status": "ok",
+   "count": 939,
+   "fetched": 1240,
+   "height": 0.987,
+   "seconds": 3.7,
+   "tile": {
+    "status": "ok",
+    "count": 935,
+    "height": 0.988,
+    "with_height": 924,
+    "source": "Carini"
+   }
+  },
+  "buildings/Altofonte": {
+   "key": "19022,6649",
+   "status": "ok",
+   "count": 1500,
+   "fetched": 1761,
+   "height": 0.999,
+   "seconds": 4.1,
+   "tile": {
+    "status": "ok",
+    "count": 1496,
+    "height": 0.999,
+    "with_height": 1495,
+    "source": "Altofonte"
+   }
+  },
+  "buildings/Rome": {
+   "key": "20946,6243",
+   "status": "ok",
+   "count": 311,
+   "fetched": 468,
+   "height": 1.0,
+   "seconds": 28.3,
+   "tile": {
+    "status": "ok",
+    "count": 311,
+    "height": 1.0,
+    "with_height": 311,
+    "source": "Rome"
+   }
+  },
+  "buildings/Canberra": {
+   "key": "-17640,74566",
+   "status": "skipped",
+   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 66,
+    "height": 0.788,
+    "with_height": 52,
+    "source": "Overture+OSM"
+   }
+  },
+  "buildings/Modena": {
+   "key": "22323,5462",
+   "status": "dead",
+   "error": "ModuleNotFoundError: No module named 'duckdb'",
+   "seconds": 0.0,
+   "tile": {
+    "status": "ok",
+    "count": 535,
+    "height": 0.019,
+    "with_height": 10,
     "source": "Overture+OSM"
    }
   },
@@ -2563,380 +2719,536 @@
     "source": "GoogleOpenBuildings+OSM"
    }
   },
-  "buildings/Santo Domingo": {
-   "key": "9237,-34941",
+  "buildings/Santiago de Querétaro": {
+   "key": "10296,-50194",
+   "status": "skipped",
+   "error": "wired 2026-12-15, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 707,
+    "height": 0.965,
+    "with_height": 682,
+    "source": "OvertureFootprints+GoogleOpenBuildings+OSM"
+   }
+  },
+  "buildings/Toluca": {
+   "key": "9646,-49826",
    "status": "skipped",
    "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
    "tile": {
     "status": "ok",
-    "count": 320,
-    "height": 0.997,
-    "with_height": 319,
+    "count": 78,
+    "height": 1.0,
+    "with_height": 78,
     "source": "GoogleOpenBuildings+OSM"
    }
   },
-  "buildings/Xalapa de Enríquez": {
-   "key": "9763,-48461",
+  "buildings/Córdoba (Argentina)": {
+   "key": "-15708,-32091",
+   "status": "ok",
+   "count": 1759,
+   "fetched": 2475,
+   "height": 0.932,
+   "seconds": 1.8,
+   "tile": {
+    "status": "ok",
+    "count": 1759,
+    "height": 0.981,
+    "with_height": 1725,
+    "source": "Córdoba (Argentina)"
+   }
+  },
+  "buildings/Montevideo": {
+   "key": "-17452,-28092",
    "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
+   "error": "wired 2026-12-18, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "HTTP 404"
+   }
+  },
+  "buildings/Porto Alegre": {
+   "key": "-15013,-25614",
+   "status": "skipped",
+   "error": "wired 2026-12-18, before its buildings run: delete this entry and run check_data.py pick after it",
    "tile": {
     "status": "ok",
-    "count": 219,
-    "height": 0.995,
-    "with_height": 218,
+    "count": 284,
+    "height": 0.958,
+    "with_height": 272,
     "source": "GoogleOpenBuildings+OSM"
    }
   },
-  "permits/Anglet": {
-   "key": "21749,-770",
-   "status": "dead",
-   "error": "SourceError: anglet-opendatapaysbasque.opendatasoft.com: HTTP 404",
-   "seconds": 0.4,
-   "tile": {
-    "status": "ok",
-    "count": 28,
-    "named": 1.0,
-    "source": "Anglet"
-   },
-   "licence": null
-  },
-  "permits/Camden": {
-   "key": "25760,-69",
+  "permits/Rouen": {
+   "key": "24720,546",
    "status": "ok",
-   "count": 49,
-   "fetched": 55,
-   "named": 0.918,
-   "seconds": 0.9,
-   "tile": {
-    "status": "ok",
-    "count": 49,
-    "named": 0.918,
-    "source": "Camden"
-   },
-   "licence": "UK Open Government Licence v3"
-  },
-  "permits/Copenhagen": {
-   "key": "27839,6287",
-   "status": "ok",
-   "count": 396,
-   "fetched": 572,
+   "count": 181,
+   "fetched": 267,
    "named": 1.0,
    "seconds": 0.6,
    "tile": {
     "status": "ok",
-    "count": 397,
+    "count": 181,
     "named": 1.0,
-    "source": "Copenhagen"
+    "source": "Rouen"
    },
-   "licence": "NONE"
+   "licence": "Licence Ouverte v2.0"
   },
-  "permits/Lisbon": {
-   "key": "19354,-4571",
+  "permits/New York": {
+   "key": "20365,-37000",
    "status": "ok",
-   "count": 7,
-   "fetched": 8,
-   "named": 0.0,
-   "seconds": 0.4,
+   "count": 98,
+   "fetched": 144,
+   "named": 1.0,
+   "seconds": 0.5,
    "tile": {
     "status": "ok",
-    "count": 7,
-    "named": 0.0,
-    "source": "Lisbon"
+    "count": 96,
+    "named": 1.0,
+    "source": "New York"
    },
-   "licence": "Câmara Municipal de Lisboa"
+   "licence": null
   },
-  "permits/Waltham Forest": {
-   "key": "25791,-6",
+  "permits/Madrid": {
+   "key": "20208,-1852",
    "status": "ok",
-   "count": 7,
-   "fetched": 8,
+   "count": 203,
+   "fetched": 316,
+   "named": 1.0,
+   "total": 6586,
+   "seconds": 3.4,
+   "tile": {
+    "status": "ok",
+    "count": 203,
+    "named": 1.0,
+    "source": "Madrid"
+   }
+  },
+  "permits/Oslo": {
+   "key": "29957,5374",
+   "status": "ok",
+   "count": 103,
+   "fetched": 157,
+   "named": 1.0,
+   "seconds": 1.5,
+   "tile": {
+    "status": "ok",
+    "count": 103,
+    "named": 1.0,
+    "source": "Oslo"
+   },
+   "licence": "Copyright Plan- og bygningsetaten i Oslo kommune"
+  },
+  "permits/Redbridge": {
+   "key": "25788,13",
+   "status": "ok",
+   "count": 12,
+   "fetched": 13,
    "named": 1.0,
    "total": 51,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "tile": {
     "status": "ok",
-    "count": 7,
+    "count": 12,
     "named": 1.0,
-    "source": "Waltham Forest"
+    "source": "Redbridge"
    }
   },
-  "permits/Westminster": {
-   "key": "25756,-66",
+  "permits/Harrow": {
+   "key": "25790,-167",
    "status": "ok",
-   "count": 177,
-   "fetched": 277,
+   "count": 13,
+   "fetched": 14,
    "named": 0.0,
-   "total": 874,
-   "seconds": 0.4,
+   "total": 49,
+   "seconds": 0.5,
    "tile": {
     "status": "ok",
-    "count": 177,
+    "count": 13,
     "named": 0.0,
-    "source": "Westminster"
+    "source": "Harrow"
    }
   },
-  "permits/Lambeth": {
-   "key": "25731,-69",
+  "permits/Islington": {
+   "key": "25762,-54",
    "status": "ok",
-   "count": 4,
-   "fetched": 4,
+   "count": 17,
+   "fetched": 18,
    "named": 0.0,
-   "total": 9,
-   "seconds": 0.4,
+   "total": 55,
+   "seconds": 0.6,
    "tile": {
     "status": "ok",
-    "count": 4,
+    "count": 17,
     "named": 0.0,
-    "source": "Lambeth"
+    "source": "Islington"
    }
   },
-  "permits/La Rochelle": {
-   "key": "23079,-575",
+  "permits/Nitra": {
+   "key": "24153,9043",
+   "status": "skipped",
+   "error": "wired 2026-12-18, before its permits run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "HTTP 404"
+   },
+   "licence": null
+  },
+  "permits/Gothenburg": {
+   "key": "28849,5975",
    "status": "ok",
-   "count": 319,
-   "fetched": 455,
-   "named": 0.984,
-   "total": 573,
-   "seconds": 0.9,
+   "count": 32,
+   "fetched": 43,
+   "named": 1.0,
+   "total": 440,
+   "seconds": 1.7,
    "tile": {
     "status": "ok",
-    "count": 319,
-    "named": 0.991,
-    "source": "La Rochelle"
+    "count": 32,
+    "named": 1.0,
+    "source": "Gothenburg"
    }
   },
-  "permits/Kensington and Chelsea": {
-   "key": "25749,-99",
-   "status": "ok",
-   "count": 0,
-   "fetched": 0,
-   "named": 0.0,
-   "seconds": 1.1,
+  "permits/Stockholm": {
+   "key": "29667,9037",
+   "status": "dead",
+   "error": "SourceError: openstreetgs.stockholm.se: JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "seconds": 133.0,
    "tile": {
     "status": "ok",
     "count": 0,
     "named": 0.0,
-    "source": "Kensington and Chelsea"
+    "source": "Stockholm"
    },
    "licence": null
   },
-  "permits/Pittsburgh": {
-   "key": "20220,-40001",
+  "permits/Detroit": {
+   "key": "21165,-41523",
    "status": "ok",
-   "count": 12,
-   "fetched": 12,
+   "count": 22,
+   "fetched": 32,
    "named": 0.0,
-   "seconds": 0.3,
+   "seconds": 16.3,
    "tile": {
     "status": "ok",
-    "count": 12,
+    "count": 22,
     "named": 0.0,
-    "source": "Pittsburgh"
+    "source": "Detroit"
    },
    "licence": null
   },
-  "permits/Hong Kong": {
-   "key": "11190,57136",
+  "permits/Philadelphia": {
+   "key": "19975,-37583",
    "status": "ok",
-   "count": 38,
-   "fetched": 38,
+   "count": 34,
+   "fetched": 51,
    "named": 1.0,
-   "seconds": 0.9,
+   "total": 324,
+   "seconds": 0.2,
    "tile": {
     "status": "ok",
-    "count": 38,
+    "count": 34,
     "named": 1.0,
-    "source": "Hong Kong"
-   },
-   "licence": null
-  },
-  "buildings/Yarra": {
-   "key": "-18902,72489",
-   "status": "timeout",
-   "error": "no answer in 25 min",
-   "seconds": 1500.0,
-   "tile": {
-    "status": "ok",
-    "count": 662,
-    "height": 0.992,
-    "with_height": 657,
-    "source": "Yarra+OSM"
+    "source": "Philadelphia"
    }
   },
-  "buildings/Rijswijk": {
-   "key": "26024,2165",
-   "status": "ok",
-   "count": 735,
-   "fetched": 1109,
-   "height": 0.999,
-   "seconds": 0.8,
+  "permits/St. Louis": {
+   "key": "19313,-45099",
+   "status": "skipped",
+   "error": "wired 2026-12-18, before its permits run: delete this entry and run check_data.py pick after it",
    "tile": {
     "status": "ok",
-    "count": 735,
+    "count": 6,
+    "named": 1.0,
+    "source": "St. Louis"
+   }
+  },
+  "buildings/Haarlem": {
+   "key": "26207,2326",
+   "status": "ok",
+   "count": 3086,
+   "fetched": 4108,
+   "height": 1.0,
+   "seconds": 1.5,
+   "tile": {
+    "status": "ok",
+    "count": 3086,
     "height": 1.0,
-    "with_height": 735,
-    "source": "Rijswijk"
+    "with_height": 3086,
+    "source": "Haarlem"
    },
    "licence": null
   },
-  "buildings/Lancy": {
-   "key": "23092,3061",
+  "buildings/The Hague": {
+   "key": "26026,2157",
    "status": "ok",
-   "count": 201,
-   "fetched": 280,
-   "height": 0.985,
-   "seconds": 0.7,
+   "count": 2417,
+   "fetched": 2952,
+   "height": 1.0,
+   "seconds": 1.9,
    "tile": {
-    "status": "ok",
-    "count": 201,
-    "height": 0.985,
-    "with_height": 198,
-    "source": "Lancy"
+    "status": "HTTP 404",
+    "source": "The Hague"
    },
    "licence": null
   },
-  "buildings/Chêne-Bougeries": {
-   "key": "23098,3093",
+  "buildings/Nijmegen": {
+   "key": "25923,2932",
    "status": "ok",
-   "count": 314,
-   "fetched": 498,
-   "height": 0.984,
+   "count": 861,
+   "fetched": 1155,
+   "height": 0.992,
    "seconds": 1.7,
    "tile": {
     "status": "ok",
-    "count": 314,
-    "height": 0.984,
-    "with_height": 309,
-    "source": "Chêne-Bougeries"
+    "count": 861,
+    "height": 1.0,
+    "with_height": 861,
+    "source": "Nijmegen"
    },
    "licence": null
   },
-  "buildings/Wrocław": {
-   "key": "25570,8523",
-   "status": "dead",
-   "error": "SourceError: gis.um.wroc.pl: URLError: <urlopen error 195.182.9.47: [Errno 111] Connection refused; AF_INET6: [Errno -5] No address associated with hostname>",
-   "seconds": 155.4,
+  "buildings/Leeuwarden": {
+   "key": "26600,2899",
+   "status": "ok",
+   "count": 1146,
+   "fetched": 1430,
+   "height": 0.998,
+   "seconds": 2.1,
+   "tile": {
+    "status": "ok",
+    "count": 1146,
+    "height": 1.0,
+    "with_height": 1146,
+    "source": "Leeuwarden"
+   }
+  },
+  "buildings/Vernier": {
+   "key": "23107,3042",
+   "status": "ok",
+   "count": 270,
+   "fetched": 329,
+   "height": 0.97,
+   "seconds": 1.2,
+   "tile": {
+    "status": "ok",
+    "count": 270,
+    "height": 0.97,
+    "with_height": 262,
+    "source": "Vernier"
+   },
+   "licence": null
+  },
+  "buildings/Le Grand-Saconnex": {
+   "key": "23117,3063",
+   "status": "ok",
+   "count": 396,
+   "fetched": 471,
+   "height": 0.992,
+   "seconds": 1.9,
+   "tile": {
+    "status": "ok",
+    "count": 396,
+    "height": 0.992,
+    "with_height": 393,
+    "source": "Le Grand-Saconnex"
+   },
+   "licence": null
+  },
+  "buildings/São Paulo": {
+   "key": "-11803,-23321",
+   "status": "ok",
+   "count": 2259,
+   "fetched": 2851,
+   "height": 0.99,
+   "seconds": 3.4,
    "tile": {
     "status": "HTTP 404",
-    "source": "Wrocław"
+    "source": "São Paulo"
    },
-   "licence": null
+   "licence": "NONE"
   },
-  "buildings/Petah Tikva": {
-   "key": "16045,17441",
+  "buildings/Netanya": {
+   "key": "16164,17426",
    "status": "ok",
-   "count": 431,
-   "fetched": 563,
-   "height": 0.919,
-   "seconds": 1.3,
+   "count": 322,
+   "fetched": 405,
+   "height": 0.981,
+   "seconds": 0.8,
    "tile": {
     "status": "ok",
-    "count": 431,
-    "height": 1.0,
-    "with_height": 431,
-    "source": "Petah Tikva"
+    "count": 322,
+    "height": 0.96,
+    "with_height": 309,
+    "source": "Netanya"
    }
   },
-  "buildings/Seville": {
-   "key": "18694,-2996",
+  "buildings/Larnaca": {
+   "key": "17456,16818",
    "status": "ok",
-   "count": 5831,
-   "fetched": 7567,
-   "height": 0.887,
-   "seconds": 170.6,
-   "tile": {
-    "status": "ok",
-    "count": 5813,
-    "height": 0.998,
-    "with_height": 5803,
-    "source": "Seville"
-   }
-  },
-  "buildings/Sant Adrià de Besòs": {
-   "key": "20715,1108",
-   "status": "ok",
-   "count": 3016,
-   "fetched": 3850,
-   "height": 0.859,
-   "seconds": 488.6,
-   "tile": {
-    "status": "ok",
-    "count": 3010,
-    "height": 0.994,
-    "with_height": 2991,
-    "source": "Sant Adrià de Besòs"
-   }
-  },
-  "buildings/Sant Feliu de Llobregat": {
-   "key": "20690,1022",
-   "status": "ok",
-   "count": 2805,
-   "fetched": 3320,
-   "height": 0.943,
-   "seconds": 0.1,
-   "tile": {
-    "status": "ok",
-    "count": 2802,
-    "height": 1.0,
-    "with_height": 2802,
-    "source": "Sant Feliu de Llobregat"
-   }
-  },
-  "buildings/Ripollet": {
-   "key": "20748,1076",
-   "status": "ok",
-   "count": 1183,
-   "fetched": 1669,
-   "height": 0.964,
-   "seconds": 0.0,
-   "tile": {
-    "status": "ok",
-    "count": 1181,
-    "height": 1.0,
-    "with_height": 1181,
-    "source": "Ripollet"
-   }
-  },
-  "buildings/Valencia": {
-   "key": "19736,-187",
-   "status": "ok",
-   "count": 5363,
-   "fetched": 6800,
-   "height": 0.791,
-   "seconds": 219.3,
-   "tile": {
-    "status": "ok",
-    "count": 5264,
-    "height": 0.997,
-    "with_height": 5249,
-    "source": "Valencia"
-   }
-  },
-  "buildings/Villanueva de Gállego": {
-   "key": "20883,-410",
-   "status": "ok",
-   "count": 836,
-   "fetched": 1211,
-   "height": 0.978,
-   "seconds": 185.1,
+   "count": 368,
+   "fetched": 542,
+   "height": 0.995,
+   "seconds": 2.8,
    "tile": {
     "status": "HTTP 404",
     "source": null
    }
   },
-  "buildings/Málaga": {
-   "key": "18361,-2216",
+  "buildings/L'Hospitalet de Llobregat": {
+   "key": "20685,1060",
    "status": "ok",
-   "count": 3681,
-   "fetched": 4599,
-   "height": 0.922,
-   "seconds": 116.6,
+   "count": 5497,
+   "fetched": 7048,
+   "height": 0.833,
+   "seconds": 555.0,
    "tile": {
     "status": "ok",
-    "count": 3655,
+    "count": 5489,
+    "height": 0.999,
+    "with_height": 5482,
+    "source": "L'Hospitalet de Llobregat"
+   }
+  },
+  "buildings/Sant Boi de Llobregat": {
+   "key": "20673,1021",
+   "status": "ok",
+   "count": 2578,
+   "fetched": 3302,
+   "height": 0.939,
+   "seconds": 0.1,
+   "tile": {
+    "status": "ok",
+    "count": 2540,
+    "height": 1.0,
+    "with_height": 2540,
+    "source": "Sant Boi de Llobregat"
+   }
+  },
+  "buildings/Sant Joan Despí": {
+   "key": "20683,1027",
+   "status": "ok",
+   "count": 2145,
+   "fetched": 2671,
+   "height": 0.866,
+   "seconds": 0.0,
+   "tile": {
+    "status": "HTTP 404",
+    "source": null
+   }
+  },
+  "buildings/Montcada i Reixac": {
+   "key": "20740,1093",
+   "status": "ok",
+   "count": 1816,
+   "fetched": 2067,
+   "height": 0.9,
+   "seconds": 0.0,
+   "tile": {
+    "status": "ok",
+    "count": 1807,
+    "height": 1.0,
+    "with_height": 1807,
+    "source": "Montcada i Reixac"
+   }
+  },
+  "buildings/Cuarte de Huerva": {
+   "key": "20795,-466",
+   "status": "ok",
+   "count": 1327,
+   "fetched": 1796,
+   "height": 0.846,
+   "seconds": 225.9,
+   "tile": {
+    "status": "ok",
+    "count": 1310,
+    "height": 1.0,
+    "with_height": 1310,
+    "source": "Cuarte de Huerva"
+   }
+  },
+  "buildings/La Muela": {
+   "key": "20790,-559",
+   "status": "ok",
+   "count": 2102,
+   "fetched": 2431,
+   "height": 0.999,
+   "seconds": 0.0,
+   "tile": {
+    "status": "ok",
+    "count": 2073,
+    "height": 1.0,
+    "with_height": 2073,
+    "source": "La Muela"
+   }
+  },
+  "buildings/Palma": {
+   "key": "19785,1325",
+   "status": "ok",
+   "count": 7942,
+   "fetched": 10247,
+   "height": 0.795,
+   "seconds": 153.1,
+   "tile": {
+    "status": "ok",
+    "count": 7838,
+    "height": 0.998,
+    "with_height": 7826,
+    "source": "Palma"
+   }
+  },
+  "buildings/Granada": {
+   "key": "18588,-1799",
+   "status": "ok",
+   "count": 3773,
+   "fetched": 5050,
+   "height": 0.858,
+   "seconds": 133.2,
+   "tile": {
+    "status": "ok",
+    "count": 3753,
     "height": 0.996,
-    "with_height": 3640,
-    "source": "Málaga"
+    "with_height": 3737,
+    "source": "Granada"
+   }
+  },
+  "buildings/Burgos": {
+   "key": "21170,-1849",
+   "status": "ok",
+   "count": 2064,
+   "fetched": 2798,
+   "height": 0.781,
+   "seconds": 46.7,
+   "tile": {
+    "status": "ok",
+    "count": 2046,
+    "height": 0.991,
+    "with_height": 2028,
+    "source": "Burgos"
+   }
+  },
+  "buildings/Jerez de la Frontera": {
+   "key": "18343,-3068",
+   "status": "ok",
+   "count": 2320,
+   "fetched": 3203,
+   "height": 0.959,
+   "seconds": 218.9,
+   "tile": {
+    "status": "ok",
+    "count": 2319,
+    "height": 1.0,
+    "with_height": 2319,
+    "source": "Jerez de la Frontera"
+   }
+  },
+  "buildings/Alcalá de Henares": {
+   "key": "20241,-1680",
+   "status": "ok",
+   "count": 1399,
+   "fetched": 2099,
+   "height": 0.929,
+   "seconds": 87.6,
+   "tile": {
+    "status": "HTTP 404"
    }
   },
   "buildings/Valladolid": {
@@ -2945,7 +3257,7 @@
    "count": 4338,
    "fetched": 5406,
    "height": 0.809,
-   "seconds": 98.4,
+   "seconds": 128.0,
    "tile": {
     "status": "ok",
     "count": 4259,
@@ -2960,7 +3272,7 @@
    "count": 1574,
    "fetched": 1993,
    "height": 0.985,
-   "seconds": 1.7,
+   "seconds": 2.1,
    "tile": {
     "status": "ok",
     "count": 1574,
@@ -2976,7 +3288,7 @@
    "count": 518,
    "fetched": 666,
    "height": 1.0,
-   "seconds": 0.8,
+   "seconds": 1.8,
    "tile": {
     "status": "ok",
     "count": 518,
@@ -2985,90 +3297,662 @@
     "source": "Burnaby"
    }
   },
-  "buildings/Hamburg": {
-   "key": "26796,5035",
-   "status": "dead",
-   "error": "SourceError: api.hamburg.de: TimeoutError: The read operation timed out",
-   "seconds": 371.7,
+  "buildings/Kelowna": {
+   "key": "24943,-59747",
+   "status": "ok",
+   "count": 70,
+   "fetched": 102,
+   "height": 1.0,
+   "seconds": 1.7,
    "tile": {
-    "status": "HTTP 404",
-    "source": "Hamburg"
+    "status": "ok",
+    "count": 70,
+    "height": 1.0,
+    "with_height": 70,
+    "source": "Kelowna"
    }
   },
-  "buildings/Anaheim": {
-   "key": "16917,-58954",
+  "buildings/Lugano": {
+   "key": "23002,4476",
    "status": "ok",
-   "count": 394,
-   "fetched": 509,
-   "height": 0.85,
+   "count": 6100,
+   "fetched": 7664,
+   "height": 1.0,
+   "seconds": 188.3,
+   "tile": {
+    "status": "ok",
+    "count": 5005,
+    "height": 1.0,
+    "with_height": 5005,
+    "source": "Lugano"
+   }
+  },
+  "buildings/Fribourg": {
+   "key": "23403,3581",
+   "status": "ok",
+   "count": 6730,
+   "fetched": 8802,
+   "height": 0.993,
+   "seconds": 54.8,
+   "tile": {
+    "status": "HTTP 404"
+   }
+  },
+  "buildings/Düsseldorf": {
+   "key": "25608,3423",
+   "status": "ok",
+   "count": 2200,
+   "fetched": 2764,
+   "height": 1.0,
+   "seconds": 7.9,
+   "tile": {
+    "status": "HTTP 404",
+    "source": "Düsseldorf"
+   }
+  },
+  "buildings/Honolulu": {
+   "key": "10653,-78929",
+   "status": "skipped",
+   "error": "USGS 3DEP lidar wired 2026-12-14, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 74,
+    "height": 0.986,
+    "with_height": 73,
+    "source": "Honolulu+OSM"
+   }
+  },
+  "buildings/Memphis": {
+   "key": "17571,-45025",
+   "status": "ok",
+   "count": 74,
+   "fetched": 104,
+   "height": 1.0,
+   "seconds": 0.4,
+   "tile": {
+    "status": "ok",
+    "count": 74,
+    "height": 1.0,
+    "with_height": 74,
+    "source": "Memphis"
+   }
+  },
+  "buildings/Fort Worth": {
+   "key": "16393,-48676",
+   "status": "ok",
+   "count": 290,
+   "fetched": 383,
+   "height": 1.0,
+   "seconds": 0.3,
+   "tile": {
+    "status": "ok",
+    "count": 342,
+    "height": 0.798,
+    "with_height": 273,
+    "source": "Fort Worth+OSM"
+   }
+  },
+  "buildings/Raleigh": {
+   "key": "17891,-39316",
+   "status": "ok",
+   "count": 279,
+   "fetched": 357,
+   "height": 1.0,
    "seconds": 0.6,
+   "tile": {
+    "status": "ok",
+    "count": 379,
+    "height": 0.718,
+    "with_height": 272,
+    "source": "Raleigh+OSM"
+   }
+  },
+  "buildings/Tulsa": {
+   "key": "18073,-47981",
+   "status": "ok",
+   "count": 261,
+   "fetched": 362,
+   "height": 1.0,
+   "seconds": 0.8,
+   "tile": {
+    "status": "ok",
+    "count": 399,
+    "height": 0.624,
+    "with_height": 249,
+    "source": "Tulsa+OSM"
+   }
+  },
+  "buildings/Minneapolis": {
+   "key": "22487,-46636",
+   "status": "skipped",
+   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 87,
+    "height": 0.977,
+    "with_height": 85,
+    "source": "Minneapolis+OSM"
+   }
+  },
+  "buildings/San Juan": {
+   "key": "9228,-33035",
+   "status": "skipped",
+   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 170,
+    "height": 0.994,
+    "with_height": 169,
+    "source": "San Juan+OSM"
+   }
+  },
+  "buildings/Boulder": {
+   "key": "20006,-52640",
+   "status": "ok",
+   "count": 266,
+   "fetched": 2396,
+   "height": 0.996,
+   "seconds": 295.8,
    "tile": {
     "status": "HTTP 404",
     "source": null
    }
   },
-  "buildings/Phoenix": {
-   "key": "16724,-56037",
+  "buildings/Charleston": {
+   "key": "16388,-39965",
    "status": "ok",
-   "count": 332,
-   "fetched": 419,
-   "height": 0.997,
-   "seconds": 0.3,
+   "count": 626,
+   "fetched": 3006,
+   "height": 1.0,
+   "seconds": 101.4,
    "tile": {
     "status": "ok",
-    "count": 332,
+    "count": 628,
+    "height": 0.998,
+    "with_height": 627,
+    "source": "Charleston+OSM"
+   }
+  },
+  "buildings/St. Louis": {
+   "key": "19313,-45099",
+   "status": "ok",
+   "count": 67,
+   "fetched": 528,
+   "height": 1.0,
+   "seconds": 147.9,
+   "tile": {
+    "status": "ok",
+    "count": 73,
+    "height": 0.918,
+    "with_height": 67,
+    "source": "St. Louis+OSM"
+   }
+  },
+  "buildings/Dublin": {
+   "key": "26674,-3127",
+   "status": "skipped",
+   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 388,
+    "height": 0.997,
+    "with_height": 387,
+    "source": "Dublin+OSM"
+   }
+  },
+  "buildings/Leuven": {
+   "key": "25439,2350",
+   "status": "ok",
+   "count": 1001,
+   "fetched": 7327,
+   "height": 0.986,
+   "seconds": 320.8,
+   "tile": {
+    "status": "ok",
+    "count": 1001,
     "height": 1.0,
-    "with_height": 332,
-    "source": "Phoenix"
+    "with_height": 1001,
+    "source": "Leuven+OSM"
    }
   },
-  "buildings/Dallas": {
-   "key": "16397,-48400",
+  "buildings/Liège": {
+   "key": "25322,2787",
    "status": "ok",
-   "count": 205,
-   "fetched": 248,
+   "count": 1851,
+   "fetched": 2555,
+   "height": 0.989,
+   "seconds": 7.9,
+   "tile": {
+    "status": "HTTP 404"
+   }
+  },
+  "buildings/Seattle": {
+   "key": "23807,-61172",
+   "status": "ok",
+   "count": 206,
+   "fetched": 259,
    "height": 1.0,
-   "seconds": 0.4,
+   "seconds": 1.4,
    "tile": {
     "status": "ok",
-    "count": 205,
-    "height": 0.868,
-    "with_height": 178,
-    "source": "Dallas+OSM"
+    "count": 168,
+    "height": 0.917,
+    "with_height": 154,
+    "source": "Seattle+OSM"
    }
   },
-  "buildings/Decatur": {
-   "key": "16883,-42151",
+  "buildings/Dresden": {
+   "key": "25525,6868",
    "status": "ok",
-   "count": 299,
-   "fetched": 389,
+   "count": 338,
+   "fetched": 502,
    "height": 1.0,
-   "seconds": 0.6,
+   "seconds": 12.4,
    "tile": {
     "status": "ok",
-    "count": 471,
-    "height": 0.58,
-    "with_height": 273,
-    "source": "Decatur+OSM"
+    "count": 335,
+    "height": 1.0,
+    "with_height": 335,
+    "source": "Dresden"
    }
   },
-  "buildings/Miami": {
-   "key": "12880,-40110",
+  "buildings/Dortmund": {
+   "key": "25756,3732",
+   "status": "ok",
+   "count": 659,
+   "fetched": 868,
+   "height": 0.998,
+   "seconds": 12.6,
+   "tile": {
+    "status": "ok",
+    "count": 654,
+    "height": 1.0,
+    "with_height": 654,
+    "source": "Dortmund"
+   }
+  },
+  "buildings/Hannover": {
+   "key": "26185,4866",
+   "status": "ok",
+   "count": 688,
+   "fetched": 876,
+   "height": 0.997,
+   "seconds": 7.6,
+   "tile": {
+    "status": "ok",
+    "count": 687,
+    "height": 1.0,
+    "with_height": 687,
+    "source": "Hannover"
+   }
+  },
+  "buildings/Plzeň": {
+   "key": "24873,6688",
+   "status": "ok",
+   "count": 437,
+   "fetched": 2431,
+   "height": 0.998,
+   "seconds": 643.2,
+   "tile": {
+    "status": "ok",
+    "count": 461,
+    "height": 0.959,
+    "with_height": 442,
+    "source": "Plzeň+OSM"
+   }
+  },
+  "buildings/Zlín": {
+   "key": "24613,8835",
+   "status": "ok",
+   "count": 442,
+   "fetched": 2448,
+   "height": 0.989,
+   "seconds": 488.5,
+   "tile": {
+    "status": "HTTP 404"
+   }
+  },
+  "buildings/Münster": {
+   "key": "25980,3814",
+   "status": "ok",
+   "count": 1174,
+   "fetched": 1516,
+   "height": 0.998,
+   "seconds": 8.7,
+   "tile": {
+    "status": "ok",
+    "count": 1164,
+    "height": 0.998,
+    "with_height": 1162,
+    "source": "Münster"
+   }
+  },
+  "buildings/Wiesbaden": {
+   "key": "25041,4120",
+   "status": "ok",
+   "count": 2113,
+   "fetched": 2747,
+   "height": 0.996,
+   "seconds": 84.0,
+   "tile": {
+    "status": "ok",
+    "count": 2110,
+    "height": 1.0,
+    "with_height": 2110,
+    "source": "Wiesbaden"
+   }
+  },
+  "buildings/Braunschweig": {
+   "key": "26131,5261",
+   "status": "ok",
+   "count": 1725,
+   "fetched": 2287,
+   "height": 0.998,
+   "seconds": 15.0,
+   "tile": {
+    "status": "ok",
+    "count": 1688,
+    "height": 1.0,
+    "with_height": 1688,
+    "source": "Braunschweig"
+   }
+  },
+  "buildings/Kassel": {
+   "key": "25656,4746",
+   "status": "ok",
+   "count": 1290,
+   "fetched": 1590,
+   "height": 0.998,
+   "seconds": 63.7,
+   "tile": {
+    "status": "ok",
+    "count": 1284,
+    "height": 1.0,
+    "with_height": 1284,
+    "source": "Kassel"
+   }
+  },
+  "buildings/Oberhausen": {
+   "key": "25736,3426",
    "status": "ok",
    "count": 553,
-   "fetched": 723,
+   "fetched": 877,
+   "height": 0.993,
+   "seconds": 7.0,
+   "tile": {
+    "status": "ok",
+    "count": 555,
+    "height": 1.0,
+    "with_height": 555,
+    "source": "Oberhausen"
+   }
+  },
+  "buildings/Gdańsk": {
+   "key": "27174,9326",
+   "status": "ok",
+   "count": 509,
+   "fetched": 626,
+   "height": 0.984,
+   "seconds": 45.5,
+   "tile": {
+    "status": "ok",
+    "count": 509,
+    "height": 1.0,
+    "with_height": 509,
+    "source": "Gdańsk"
+   }
+  },
+  "buildings/Radom": {
+   "key": "25700,10578",
+   "status": "ok",
+   "count": 322,
+   "fetched": 441,
+   "height": 0.997,
+   "seconds": 25.8,
+   "tile": {
+    "status": "ok",
+    "count": 322,
+    "height": 1.0,
+    "with_height": 322,
+    "source": "Radom"
+   }
+  },
+  "buildings/Kielce": {
+   "key": "25435,10313",
+   "status": "ok",
+   "count": 289,
+   "fetched": 402,
    "height": 1.0,
+   "seconds": 19.9,
+   "tile": {
+    "status": "HTTP 404"
+   }
+  },
+  "buildings/Espoo": {
+   "key": "30087,12402",
+   "status": "ok",
+   "count": 78,
+   "fetched": 96,
+   "height": 0.949,
+   "seconds": 1.2,
+   "tile": {
+    "status": "ok",
+    "count": 78,
+    "height": 0.949,
+    "with_height": 74,
+    "source": "Espoo"
+   }
+  },
+  "buildings/Christchurch": {
+   "key": "-21765,86318",
+   "status": "ok",
+   "count": 166,
+   "fetched": 190,
+   "height": 0.97,
+   "seconds": 1.4,
+   "tile": {
+    "status": "ok",
+    "count": 165,
+    "height": 0.97,
+    "with_height": 160,
+    "source": "Christchurch"
+   }
+  },
+  "buildings/Belgrade": {
+   "key": "22400,10237",
+   "status": "ok",
+   "count": 1018,
+   "fetched": 1368,
+   "height": 0.999,
+   "seconds": 9.3,
+   "tile": {
+    "status": "ok",
+    "count": 1018,
+    "height": 1.0,
+    "with_height": 1018,
+    "source": "Belgrade"
+   }
+  },
+  "buildings/Bratislava": {
+   "key": "24085,8567",
+   "status": "ok",
+   "count": 562,
+   "fetched": 677,
+   "height": 0.998,
    "seconds": 0.7,
    "tile": {
     "status": "ok",
-    "count": 659,
-    "height": 0.998,
-    "with_height": 658,
-    "source": "Miami+OSM"
+    "count": 1055,
+    "height": 0.5,
+    "with_height": 527,
+    "source": "Bratislava+OSM"
+   },
+   "licence": null
+  },
+  "buildings/Winnipeg": {
+   "key": "24949,-48569",
+   "status": "ok",
+   "count": 91,
+   "fetched": 116,
+   "height": 1.0,
+   "seconds": 1.1,
+   "tile": {
+    "status": "ok",
+    "count": 91,
+    "height": 1.0,
+    "with_height": 91,
+    "source": "Winnipeg"
    }
   },
-  "buildings/Albuquerque": {
-   "key": "17548,-53335",
+  "buildings/Trafford": {
+   "key": "26729,-1143",
+   "status": "ok",
+   "count": 90,
+   "fetched": 1823,
+   "height": 0.989,
+   "seconds": 238.6,
+   "tile": {
+    "status": "ok",
+    "count": 93,
+    "height": 0.968,
+    "with_height": 90,
+    "source": "Trafford+OSM"
+   }
+  },
+  "buildings/Leeds": {
+   "key": "26899,-774",
+   "status": "ok",
+   "count": 68,
+   "fetched": 576,
+   "height": 1.0,
+   "seconds": 84.9,
+   "tile": {
+    "status": "ok",
+    "count": 272,
+    "height": 1.0,
+    "with_height": 272,
+    "source": "Leeds+OSM"
+   }
+  },
+  "buildings/Nottingham": {
+   "key": "26476,-575",
+   "status": "skipped",
+   "error": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 527,
+    "height": 0.981,
+    "with_height": 517,
+    "source": "Nottingham+OSM"
+   }
+  },
+  "buildings/Brighton and Hove": {
+   "key": "25410,-70",
+   "status": "ok",
+   "count": 708,
+   "fetched": 5681,
+   "height": 0.997,
+   "seconds": 68.2,
+   "tile": {
+    "status": "ok",
+    "count": 713,
+    "height": 1.0,
+    "with_height": 713,
+    "source": "Brighton and Hove+OSM"
+   }
+  },
+  "buildings/Bournemouth": {
+   "key": "25360,-939",
+   "status": "ok",
+   "count": 281,
+   "fetched": 1557,
+   "height": 0.989,
+   "seconds": 55.4,
+   "tile": {
+    "status": "HTTP 404"
+   }
+  },
+  "buildings/Derby": {
+   "key": "26461,-738",
+   "status": "ok",
+   "count": 433,
+   "fetched": 3222,
+   "height": 0.995,
+   "seconds": 75.0,
+   "tile": {
+    "status": "HTTP 404"
+   }
+  },
+  "buildings/Oldenburg": {
+   "key": "26570,4107",
+   "status": "ok",
+   "count": 1705,
+   "fetched": 2070,
+   "height": 0.992,
+   "seconds": 6.4,
+   "tile": {
+    "status": "HTTP 404"
+   }
+  },
+  "buildings/Belfast": {
+   "key": "27298,-2965",
+   "status": "skipped",
+   "error": "wired 2026-12-08, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 307,
+    "height": 0.98,
+    "with_height": 301,
+    "source": "Belfast+OSM"
+   }
+  },
+  "buildings/Linz": {
+   "key": "24152,7143",
+   "status": "ok",
+   "count": 542,
+   "fetched": 2974,
+   "height": 0.989,
+   "seconds": 673.1,
+   "tile": {
+    "status": "ok",
+    "count": 543,
+    "height": 0.998,
+    "with_height": 542,
+    "source": "Linz+OSM"
+   }
+  },
+  "buildings/Saint-Denis (La Réunion)": {
+   "key": "-10439,27723",
+   "status": "ok",
+   "count": 654,
+   "fetched": 875,
+   "height": 0.901,
+   "seconds": 1.0,
+   "tile": {
+    "status": "ok",
+    "count": 654,
+    "height": 0.901,
+    "with_height": 589,
+    "source": "Saint-Denis (La Réunion)"
+   }
+  },
+  "buildings/Reggio Emilia": {
+   "key": "22348,5315",
+   "status": "ok",
+   "count": 738,
+   "fetched": 1048,
+   "height": 0.874,
+   "seconds": 2.9,
+   "tile": {
+    "status": "ok",
+    "count": 738,
+    "height": 1.0,
+    "with_height": 738,
+    "source": "Reggio Emilia"
+   }
+  },
+  "buildings/Auckland": {
+   "key": "-18424,87381",
    "status": "skipped",
    "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
    "tile": {
@@ -3076,321 +3960,150 @@
     "count": 271,
     "height": 0.993,
     "with_height": 269,
-    "source": "Albuquerque+OSM"
+    "source": "Auckland+OSM"
    }
   },
-  "buildings/Fresno": {
-   "key": "18368,-59894",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "HTTP 404",
-    "source": null
-   }
-  },
-  "buildings/Hong Kong": {
-   "key": "11140,57079",
+  "buildings/Laval": {
+   "key": "22783,-36842",
    "status": "ok",
-   "count": 265,
-   "fetched": 381,
-   "height": 0.891,
-   "seconds": 1.5,
-   "tile": {
-    "status": "ok",
-    "count": 265,
-    "height": 0.891,
-    "with_height": 236,
-    "source": "Hong Kong"
-   }
-  },
-  "buildings/Riverside": {
-   "key": "16990,-58687",
-   "status": "ok",
-   "count": 137,
-   "fetched": 179,
+   "count": 522,
+   "fetched": 687,
    "height": 1.0,
-   "seconds": 0.5,
+   "seconds": 2.1,
    "tile": {
     "status": "ok",
-    "count": 137,
+    "count": 522,
     "height": 1.0,
-    "with_height": 137,
-    "source": "Riverside"
+    "with_height": 522,
+    "source": "Laval"
    }
   },
-  "buildings/Stuttgart": {
-   "key": "24388,4589",
-   "status": "ok",
-   "count": 561,
-   "fetched": 774,
-   "height": 0.998,
-   "seconds": 41.9,
-   "tile": {
-    "status": "ok",
-    "count": 558,
-    "height": 0.998,
-    "with_height": 557,
-    "source": "Stuttgart"
-   }
-  },
-  "buildings/Bochum": {
-   "key": "25740,3608",
-   "status": "ok",
-   "count": 1483,
-   "fetched": 2035,
-   "height": 0.993,
-   "seconds": 12.3,
-   "tile": {
-    "status": "ok",
-    "count": 1478,
-    "height": 1.0,
-    "with_height": 1478,
-    "source": "Bochum"
-   }
-  },
-  "buildings/Munich": {
-   "key": "24065,5743",
-   "status": "ok",
-   "count": 1203,
-   "fetched": 1591,
-   "height": 1.0,
-   "seconds": 14.2,
-   "tile": {
-    "status": "ok",
-    "count": 1203,
-    "height": 1.0,
-    "with_height": 1203,
-    "source": "Munich"
-   }
-  },
-  "buildings/Bydgoszcz": {
-   "key": "26561,9000",
-   "status": "ok",
-   "count": 467,
-   "fetched": 575,
-   "height": 0.994,
-   "seconds": 26.5,
-   "tile": {
-    "status": "ok",
-    "count": 467,
-    "height": 1.0,
-    "with_height": 467,
-    "source": "Bydgoszcz"
-   }
-  },
-  "buildings/Poznań": {
-   "key": "26181,8441",
-   "status": "ok",
-   "count": 735,
-   "fetched": 990,
-   "height": 1.0,
-   "seconds": 42.0,
-   "tile": {
-    "status": "ok",
-    "count": 735,
-    "height": 1.0,
-    "with_height": 735,
-    "source": "Poznań"
-   }
-  },
-  "buildings/Riga": {
-   "key": "28475,12068",
-   "status": "ok",
-   "count": 768,
-   "fetched": 1017,
-   "height": 0.852,
-   "seconds": 1.0,
-   "tile": {
-    "status": "ok",
-    "count": 768,
-    "height": 0.852,
-    "with_height": 654,
-    "source": "Riga"
-   }
-  },
-  "buildings/Zagreb": {
-   "key": "22898,7965",
-   "status": "ok",
-   "count": 2248,
-   "fetched": 2712,
-   "height": 1.0,
-   "seconds": 1.8,
-   "tile": {
-    "status": "ok",
-    "count": 2248,
-    "height": 1.0,
-    "with_height": 2247,
-    "source": "Zagreb"
-   },
-   "licence": null
-  },
-  "buildings/Sofia": {
-   "key": "21347,11635",
-   "status": "ok",
-   "count": 1714,
-   "fetched": 2041,
-   "height": 1.0,
-   "seconds": 2.7,
-   "tile": {
-    "status": "HTTP 404",
-    "source": "Sofia"
-   },
-   "licence": null
-  },
-  "buildings/London (Canada)": {
-   "key": "21492,-40622",
-   "status": "ok",
-   "count": 82,
-   "fetched": 114,
-   "height": 1.0,
-   "seconds": 2.0,
-   "tile": {
-    "status": "ok",
-    "count": 82,
-    "height": 1.0,
-    "with_height": 82,
-    "source": "London (Canada)"
-   }
-  },
-  "buildings/Salford": {
-   "key": "26755,-1169",
-   "status": "ok",
-   "count": 51,
-   "fetched": 198,
-   "height": 0.98,
-   "seconds": 277.3,
-   "tile": {
-    "status": "ok",
-    "count": 51,
-    "height": 1.0,
-    "with_height": 51,
-    "source": "Salford+OSM"
-   }
-  },
-  "buildings/Bristol": {
-   "key": "25727,-1293",
-   "status": "ok",
-   "count": 232,
-   "fetched": 3141,
-   "height": 0.987,
-   "seconds": 131.5,
-   "tile": {
-    "status": "ok",
-    "count": 236,
-    "height": 0.996,
-    "with_height": 235,
-    "source": "Bristol+OSM"
-   }
-  },
-  "buildings/Newcastle upon Tyne": {
-   "key": "27486,-806",
-   "status": "skipped",
-   "error": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 173,
-    "height": 1.0,
-    "with_height": 173,
-    "source": "Newcastle upon Tyne+OSM"
-   }
-  },
-  "buildings/Coventry": {
-   "key": "26204,-755",
-   "status": "skipped",
-   "error": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 215,
-    "height": 0.926,
-    "with_height": 199,
-    "source": "Coventry+OSM"
-   }
-  },
-  "buildings/Edinburgh": {
-   "key": "27971,-1638",
-   "status": "ok",
-   "count": 1294,
-   "fetched": 6977,
-   "height": 1.0,
-   "seconds": 819.3,
-   "tile": {
-    "status": "ok",
-    "count": 1300,
-    "height": 0.995,
-    "with_height": 1294,
-    "source": "Edinburgh+OSM"
-   }
-  },
-  "buildings/Toronto": {
-   "key": "21841,-39724",
-   "status": "ok",
-   "count": 327,
-   "fetched": 416,
-   "height": 1.0,
-   "seconds": 4.4,
-   "tile": {
-    "status": "ok",
-    "count": 327,
-    "height": 1.0,
-    "with_height": 327,
-    "source": "Toronto"
-   }
-  },
-  "buildings/Tokyo": {
-   "key": "17846,69851",
+  "buildings/Kawasaki": {
+   "key": "17765,69851",
    "status": "ok",
    "count": 872,
-   "fetched": 1136,
-   "height": 0.971,
-   "seconds": 82.4,
+   "fetched": 1221,
+   "height": 0.922,
+   "seconds": 21.1,
    "tile": {
     "status": "ok",
-    "count": 868,
-    "height": 0.972,
-    "with_height": 844,
-    "source": "Tokyo"
+    "count": 872,
+    "height": 0.922,
+    "with_height": 804,
+    "source": "Kawasaki"
    }
   },
-  "buildings/Ficarazzi": {
-   "key": "19043,6731",
+  "buildings/Hiroshima": {
+   "key": "17192,66227",
    "status": "ok",
-   "count": 487,
-   "fetched": 628,
-   "height": 0.998,
-   "seconds": 1.4,
+   "count": 621,
+   "fetched": 850,
+   "height": 0.995,
+   "seconds": 4.0,
    "tile": {
     "status": "ok",
-    "count": 486,
-    "height": 1.0,
-    "with_height": 486,
-    "source": "Ficarazzi"
+    "count": 621,
+    "height": 0.995,
+    "with_height": 618,
+    "source": "Hiroshima"
    }
   },
-  "buildings/Palermo": {
-   "key": "19056,6680",
+  "buildings/Sagamihara": {
+   "key": "17785,69686",
    "status": "ok",
-   "count": 1220,
-   "fetched": 1641,
-   "height": 0.993,
-   "seconds": 4.9,
+   "count": 678,
+   "fetched": 996,
+   "height": 0.981,
+   "seconds": 4.1,
    "tile": {
     "status": "ok",
-    "count": 1220,
-    "height": 1.0,
-    "with_height": 1220,
-    "source": "Palermo"
+    "count": 678,
+    "height": 0.981,
+    "with_height": 665,
+    "source": "Sagamihara"
    }
   },
-  "buildings/Gold Coast": {
-   "key": "-14003,76714",
+  "buildings/Matsuyama": {
+   "key": "16919,66382",
+   "status": "ok",
+   "count": 620,
+   "fetched": 903,
+   "height": 0.973,
+   "seconds": 28.0,
+   "tile": {
+    "status": "ok",
+    "count": 505,
+    "height": 0.966,
+    "with_height": 488,
+    "source": "Matsuyama"
+   }
+  },
+  "buildings/Misilmeri": {
+   "key": "19017,6725",
+   "status": "ok",
+   "count": 953,
+   "fetched": 1155,
+   "height": 0.997,
+   "seconds": 4.1,
+   "tile": {
+    "status": "ok",
+    "count": 953,
+    "height": 1.0,
+    "with_height": 953,
+    "source": "Misilmeri"
+   }
+  },
+  "buildings/Isola delle Femmine": {
+   "key": "19098,6624",
+   "status": "ok",
+   "count": 819,
+   "fetched": 970,
+   "height": 1.0,
+   "seconds": 2.2,
+   "tile": {
+    "status": "ok",
+    "count": 809,
+    "height": 1.0,
+    "with_height": 809,
+    "source": "Isola delle Femmine"
+   }
+  },
+  "buildings/Logan City": {
+   "key": "-13819,76554",
    "status": "skipped",
    "error": "wired 2026-12-08, before its buildings run: delete this entry and run check_data.py pick after it",
    "tile": {
     "status": "ok",
-    "count": 172,
-    "height": 1.0,
-    "with_height": 172,
-    "source": "Gold Coast"
+    "count": 45,
+    "height": 0.6,
+    "with_height": 27,
+    "source": "Overture+OSM"
+   }
+  },
+  "buildings/Wollongong": {
+   "key": "-17212,75446",
+   "status": "dead",
+   "error": "ModuleNotFoundError: No module named 'duckdb'",
+   "seconds": 0.0,
+   "tile": {
+    "status": "ok",
+    "count": 288,
+    "height": 0.747,
+    "with_height": 215,
+    "source": "Overture+OSM"
+   }
+  },
+  "buildings/Pisa": {
+   "key": "21861,5198",
+   "status": "dead",
+   "error": "ModuleNotFoundError: No module named 'duckdb'",
+   "seconds": 0.0,
+   "tile": {
+    "status": "ok",
+    "count": 302,
+    "height": 0.321,
+    "with_height": 97,
+    "source": "OSM"
    }
   },
   "buildings/Kolkata": {
@@ -3429,1729 +4142,6 @@
     "source": "GoogleOpenBuildings+OSM"
    }
   },
-  "buildings/Tijuana": {
-   "key": "16264,-58513",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 587,
-    "height": 1.0,
-    "with_height": 587,
-    "source": "GoogleOpenBuildings+OSM"
-   }
-  },
-  "buildings/Mazatlán": {
-   "key": "11621,-53224",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 39,
-    "height": 0.974,
-    "with_height": 38,
-    "source": "GoogleOpenBuildings+OSM"
-   }
-  },
-  "permits/Rouen": {
-   "key": "24720,546",
-   "status": "ok",
-   "count": 181,
-   "fetched": 267,
-   "named": 1.0,
-   "seconds": 0.6,
-   "tile": {
-    "status": "ok",
-    "count": 181,
-    "named": 1.0,
-    "source": "Rouen"
-   },
-   "licence": "Licence Ouverte v2.0"
-  },
-  "permits/New York": {
-   "key": "20365,-37000",
-   "status": "ok",
-   "count": 96,
-   "fetched": 142,
-   "named": 1.0,
-   "seconds": 1.3,
-   "tile": {
-    "status": "ok",
-    "count": 0,
-    "named": 0.0,
-    "source": "New York"
-   },
-   "licence": null
-  },
-  "permits/Madrid": {
-   "key": "20208,-1852",
-   "status": "ok",
-   "count": 203,
-   "fetched": 316,
-   "named": 1.0,
-   "total": 6583,
-   "seconds": 5.1,
-   "tile": {
-    "status": "ok",
-    "count": 203,
-    "named": 1.0,
-    "source": "Madrid"
-   }
-  },
-  "permits/Oslo": {
-   "key": "29957,5374",
-   "status": "dead",
-   "error": "SourceError: od2.pbe.oslo.kommune.no: JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-   "seconds": 141.1,
-   "tile": {
-    "status": "ok",
-    "count": 103,
-    "named": 1.0,
-    "source": "Oslo"
-   },
-   "licence": "Copyright Plan- og bygningsetaten i Oslo kommune"
-  },
-  "permits/Redbridge": {
-   "key": "25788,13",
-   "status": "ok",
-   "count": 12,
-   "fetched": 13,
-   "named": 1.0,
-   "total": 51,
-   "seconds": 0.1,
-   "tile": {
-    "status": "ok",
-    "count": 12,
-    "named": 1.0,
-    "source": "Redbridge"
-   }
-  },
-  "permits/Harrow": {
-   "key": "25790,-167",
-   "status": "ok",
-   "count": 13,
-   "fetched": 14,
-   "named": 0.0,
-   "total": 49,
-   "seconds": 0.3,
-   "tile": {
-    "status": "ok",
-    "count": 13,
-    "named": 0.0,
-    "source": "Harrow"
-   }
-  },
-  "permits/Toronto": {
-   "key": "21822,-39698",
-   "status": "ok",
-   "count": 68,
-   "fetched": 88,
-   "named": 1.0,
-   "total": 1378,
-   "seconds": 0.3,
-   "tile": {
-    "status": "ok",
-    "count": 68,
-    "named": 1.0,
-    "source": "Toronto"
-   },
-   "licence": "open-government-licence-toronto"
-  },
-  "permits/Helsinki": {
-   "key": "30084,12473",
-   "status": "ok",
-   "count": 16,
-   "fetched": 23,
-   "named": 1.0,
-   "seconds": 0.8,
-   "tile": {
-    "status": "ok",
-    "count": 16,
-    "named": 1.0,
-    "source": "Helsinki"
-   },
-   "licence": "NONE"
-  },
-  "permits/Los Angeles": {
-   "key": "17023,-59119",
-   "status": "ok",
-   "count": 21,
-   "fetched": 24,
-   "named": 1.0,
-   "seconds": 0.9,
-   "tile": {
-    "status": "ok",
-    "count": 21,
-    "named": 1.0,
-    "source": "Los Angeles"
-   },
-   "licence": null
-  },
-  "permits/Long Beach": {
-   "key": "16884,-59096",
-   "status": "ok",
-   "count": 8,
-   "fetched": 9,
-   "named": 1.0,
-   "seconds": 0.3,
-   "tile": {
-    "status": "ok",
-    "count": 0,
-    "named": 0.0,
-    "source": "Los Angeles"
-   },
-   "licence": null
-  },
-  "permits/Málaga": {
-   "key": "18360,-2210",
-   "status": "ok",
-   "count": 351,
-   "fetched": 411,
-   "named": 1.0,
-   "total": 1665,
-   "seconds": 4.9,
-   "tile": {
-    "status": "ok",
-    "count": 351,
-    "named": 1.0,
-    "source": "Málaga"
-   }
-  },
-  "buildings/Amstelveen": {
-   "key": "26154,2427",
-   "status": "ok",
-   "count": 1858,
-   "fetched": 2310,
-   "height": 1.0,
-   "seconds": 1.1,
-   "tile": {
-    "status": "ok",
-    "count": 1858,
-    "height": 1.0,
-    "with_height": 1858,
-    "source": "Amstelveen"
-   },
-   "licence": null
-  },
-  "buildings/Rotterdam": {
-   "key": "25945,2251",
-   "status": "ok",
-   "count": 3132,
-   "fetched": 3996,
-   "height": 1.0,
-   "seconds": 2.0,
-   "tile": {
-    "status": "ok",
-    "count": 3132,
-    "height": 1.0,
-    "with_height": 3132,
-    "source": "Rotterdam"
-   },
-   "licence": null
-  },
-  "buildings/Meyrin": {
-   "key": "23116,3040",
-   "status": "ok",
-   "count": 163,
-   "fetched": 210,
-   "height": 0.969,
-   "seconds": 0.9,
-   "tile": {
-    "status": "ok",
-    "count": 163,
-    "height": 0.969,
-    "with_height": 158,
-    "source": "Meyrin"
-   },
-   "licence": null
-  },
-  "buildings/Geneva": {
-   "key": "23101,3079",
-   "status": "ok",
-   "count": 660,
-   "fetched": 820,
-   "height": 0.988,
-   "seconds": 1.8,
-   "tile": {
-    "status": "ok",
-    "count": 659,
-    "height": 0.989,
-    "with_height": 652,
-    "source": "Geneva"
-   },
-   "licence": null
-  },
-  "buildings/Ramat Gan": {
-   "key": "16036,17411",
-   "status": "ok",
-   "count": 552,
-   "fetched": 741,
-   "height": 0.996,
-   "seconds": 0.5,
-   "tile": {
-    "status": "ok",
-    "count": 551,
-    "height": 0.991,
-    "with_height": 546,
-    "source": "Ramat Gan"
-   },
-   "licence": null
-  },
-  "buildings/Tel Aviv": {
-   "key": "16025,17395",
-   "status": "skipped",
-   "error": "answers only from Israel (HTTP 571 elsewhere), as make_tiles.py notes",
-   "tile": {
-    "status": "ok",
-    "count": 1777,
-    "height": 1.0,
-    "with_height": 1777,
-    "source": "Tel Aviv"
-   }
-  },
-  "buildings/L'Hospitalet de Llobregat": {
-   "key": "20685,1060",
-   "status": "ok",
-   "count": 5497,
-   "fetched": 7048,
-   "height": 0.833,
-   "seconds": 571.0,
-   "tile": {
-    "status": "ok",
-    "count": 5489,
-    "height": 0.999,
-    "with_height": 5482,
-    "source": "L'Hospitalet de Llobregat"
-   }
-  },
-  "buildings/Sant Boi de Llobregat": {
-   "key": "20673,1021",
-   "status": "ok",
-   "count": 2578,
-   "fetched": 3302,
-   "height": 0.939,
-   "seconds": 0.1,
-   "tile": {
-    "status": "ok",
-    "count": 2540,
-    "height": 1.0,
-    "with_height": 2540,
-    "source": "Sant Boi de Llobregat"
-   }
-  },
-  "buildings/Sant Joan Despí": {
-   "key": "20683,1027",
-   "status": "ok",
-   "count": 2145,
-   "fetched": 2671,
-   "height": 0.866,
-   "seconds": 0.1,
-   "tile": {
-    "status": "HTTP 404",
-    "source": null
-   }
-  },
-  "buildings/Montcada i Reixac": {
-   "key": "20740,1093",
-   "status": "ok",
-   "count": 1816,
-   "fetched": 2067,
-   "height": 0.9,
-   "seconds": 0.1,
-   "tile": {
-    "status": "ok",
-    "count": 1807,
-    "height": 1.0,
-    "with_height": 1807,
-    "source": "Montcada i Reixac"
-   }
-  },
-  "buildings/Cuarte de Huerva": {
-   "key": "20795,-466",
-   "status": "ok",
-   "count": 1327,
-   "fetched": 1796,
-   "height": 0.846,
-   "seconds": 212.2,
-   "tile": {
-    "status": "ok",
-    "count": 1310,
-    "height": 1.0,
-    "with_height": 1310,
-    "source": "Cuarte de Huerva"
-   }
-  },
-  "buildings/La Muela": {
-   "key": "20790,-559",
-   "status": "ok",
-   "count": 2102,
-   "fetched": 2431,
-   "height": 0.999,
-   "seconds": 0.0,
-   "tile": {
-    "status": "ok",
-    "count": 2073,
-    "height": 1.0,
-    "with_height": 2073,
-    "source": "La Muela"
-   }
-  },
-  "buildings/Palma": {
-   "key": "19785,1325",
-   "status": "ok",
-   "count": 7942,
-   "fetched": 10247,
-   "height": 0.795,
-   "seconds": 144.3,
-   "tile": {
-    "status": "ok",
-    "count": 7838,
-    "height": 0.998,
-    "with_height": 7826,
-    "source": "Palma"
-   }
-  },
-  "buildings/Vigo": {
-   "key": "21115,-4353",
-   "status": "ok",
-   "count": 3936,
-   "fetched": 5176,
-   "height": 0.878,
-   "seconds": 128.8,
-   "tile": {
-    "status": "ok",
-    "count": 3889,
-    "height": 0.997,
-    "with_height": 3879,
-    "source": "Vigo"
-   }
-  },
-  "buildings/Turin": {
-   "key": "22535,3804",
-   "status": "ok",
-   "count": 560,
-   "fetched": 692,
-   "height": 0.995,
-   "seconds": 1.4,
-   "tile": {
-    "status": "ok",
-    "count": 556,
-    "height": 0.995,
-    "with_height": 553,
-    "source": "Turin"
-   },
-   "licence": null
-  },
-  "buildings/Vancouver": {
-   "key": "24614,-61531",
-   "status": "ok",
-   "count": 788,
-   "fetched": 948,
-   "height": 1.0,
-   "seconds": 0.3,
-   "tile": {
-    "status": "HTTP 404",
-    "source": "Vancouver"
-   },
-   "licence": "Open Government Licence - Vancouver"
-  },
-  "buildings/Philadelphia": {
-   "key": "19959,-37581",
-   "status": "ok",
-   "count": 2909,
-   "fetched": 3867,
-   "height": 1.0,
-   "seconds": 2.1,
-   "tile": {
-    "status": "HTTP 404",
-    "source": "Philadelphia"
-   },
-   "licence": null
-  },
-  "buildings/Las Vegas": {
-   "key": "18083,-57572",
-   "status": "ok",
-   "count": 401,
-   "fetched": 517,
-   "height": 1.0,
-   "seconds": 1.3,
-   "tile": {
-    "status": "ok",
-    "count": 399,
-    "height": 1.0,
-    "with_height": 399,
-    "source": "Las Vegas"
-   }
-  },
-  "buildings/Omaha": {
-   "key": "20628,-47967",
-   "status": "ok",
-   "count": 222,
-   "fetched": 302,
-   "height": 0.995,
-   "seconds": 0.5,
-   "tile": {
-    "status": "ok",
-    "count": 220,
-    "height": 1.0,
-    "with_height": 220,
-    "source": "Omaha"
-   }
-  },
-  "buildings/Jacksonville": {
-   "key": "15157,-40844",
-   "status": "ok",
-   "count": 395,
-   "fetched": 538,
-   "height": 1.0,
-   "seconds": 0.5,
-   "tile": {
-    "status": "ok",
-    "count": 479,
-    "height": 0.758,
-    "with_height": 363,
-    "source": "Jacksonville+OSM"
-   }
-  },
-  "buildings/Atlanta": {
-   "key": "16875,-42176",
-   "status": "ok",
-   "count": 342,
-   "fetched": 417,
-   "height": 1.0,
-   "seconds": 0.5,
-   "tile": {
-    "status": "ok",
-    "count": 598,
-    "height": 0.615,
-    "with_height": 368,
-    "source": "Atlanta+OSM"
-   }
-  },
-  "buildings/Tampa": {
-   "key": "13979,-41217",
-   "status": "ok",
-   "count": 187,
-   "fetched": 237,
-   "height": 1.0,
-   "seconds": 0.6,
-   "tile": {
-    "status": "ok",
-    "count": 245,
-    "height": 0.971,
-    "with_height": 238,
-    "source": "Tampa+OSM"
-   }
-  },
-  "buildings/Mesa": {
-   "key": "16707,-55915",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 86,
-    "height": 1.0,
-    "with_height": 86,
-    "source": "Mesa+OSM"
-   }
-  },
-  "buildings/Milwaukee": {
-   "key": "21519,-43951",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 104,
-    "height": 0.99,
-    "with_height": 103,
-    "source": "Milwaukee+OSM"
-   }
-  },
-  "buildings/Antwerp": {
-   "key": "25609,2201",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 1417,
-    "height": 0.996,
-    "with_height": 1412,
-    "source": "Antwerp+OSM"
-   }
-  },
-  "buildings/Portland": {
-   "key": "22759,-61339",
-   "status": "ok",
-   "count": 161,
-   "fetched": 216,
-   "height": 0.938,
-   "seconds": 1.4,
-   "tile": {
-    "status": "ok",
-    "count": 161,
-    "height": 0.938,
-    "with_height": 151,
-    "source": "Portland"
-   }
-  },
-  "buildings/Copenhagen": {
-   "key": "27838,6284",
-   "status": "ok",
-   "count": 619,
-   "fetched": 858,
-   "height": 0.997,
-   "seconds": 0.7,
-   "tile": {
-    "status": "ok",
-    "count": 365,
-    "height": 0.677,
-    "with_height": 247,
-    "source": "Copenhagen+OSM"
-   },
-   "licence": "NONE"
-  },
-  "buildings/Bielefeld": {
-   "key": "26010,4267",
-   "status": "ok",
-   "count": 1086,
-   "fetched": 1552,
-   "height": 0.991,
-   "seconds": 6.5,
-   "tile": {
-    "status": "ok",
-    "count": 1078,
-    "height": 1.0,
-    "with_height": 1078,
-    "source": "Bielefeld"
-   }
-  },
-  "buildings/Prague": {
-   "key": "25043,7210",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 413,
-    "height": 0.995,
-    "with_height": 411,
-    "source": "Prague+OSM"
-   }
-  },
-  "buildings/Gdańsk": {
-   "key": "27174,9326",
-   "status": "ok",
-   "count": 509,
-   "fetched": 626,
-   "height": 0.984,
-   "seconds": 35.6,
-   "tile": {
-    "status": "ok",
-    "count": 509,
-    "height": 1.0,
-    "with_height": 509,
-    "source": "Gdańsk"
-   }
-  },
-  "buildings/Radom": {
-   "key": "25700,10578",
-   "status": "ok",
-   "count": 322,
-   "fetched": 441,
-   "height": 0.997,
-   "seconds": 25.9,
-   "tile": {
-    "status": "HTTP 404"
-   }
-  },
-  "buildings/Espoo": {
-   "key": "30087,12402",
-   "status": "ok",
-   "count": 78,
-   "fetched": 96,
-   "height": 0.949,
-   "seconds": 0.9,
-   "tile": {
-    "status": "ok",
-    "count": 78,
-    "height": 0.949,
-    "with_height": 74,
-    "source": "Espoo"
-   }
-  },
-  "buildings/Belgrade": {
-   "key": "22400,10237",
-   "status": "ok",
-   "count": 1018,
-   "fetched": 1368,
-   "height": 0.999,
-   "seconds": 9.8,
-   "tile": {
-    "status": "ok",
-    "count": 1018,
-    "height": 1.0,
-    "with_height": 1018,
-    "source": "Belgrade"
-   }
-  },
-  "buildings/Bratislava": {
-   "key": "24085,8567",
-   "status": "ok",
-   "count": 562,
-   "fetched": 677,
-   "height": 0.998,
-   "seconds": 0.5,
-   "tile": {
-    "status": "ok",
-    "count": 1055,
-    "height": 0.5,
-    "with_height": 527,
-    "source": "Bratislava+OSM"
-   },
-   "licence": null
-  },
-  "buildings/Winnipeg": {
-   "key": "24949,-48569",
-   "status": "ok",
-   "count": 91,
-   "fetched": 116,
-   "height": 1.0,
-   "seconds": 1.2,
-   "tile": {
-    "status": "ok",
-    "count": 91,
-    "height": 1.0,
-    "with_height": 91,
-    "source": "Winnipeg"
-   }
-  },
-  "buildings/Trafford": {
-   "key": "26729,-1143",
-   "status": "ok",
-   "count": 90,
-   "fetched": 1825,
-   "height": 0.989,
-   "seconds": 378.3,
-   "tile": {
-    "status": "ok",
-    "count": 93,
-    "height": 0.968,
-    "with_height": 90,
-    "source": "Trafford+OSM"
-   }
-  },
-  "buildings/Leeds": {
-   "key": "26899,-774",
-   "status": "ok",
-   "count": 68,
-   "fetched": 576,
-   "height": 1.0,
-   "seconds": 213.2,
-   "tile": {
-    "status": "ok",
-    "count": 272,
-    "height": 1.0,
-    "with_height": 272,
-    "source": "Leeds+OSM"
-   }
-  },
-  "buildings/Nottingham": {
-   "key": "26476,-575",
-   "status": "skipped",
-   "error": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 527,
-    "height": 0.981,
-    "with_height": 517,
-    "source": "Nottingham+OSM"
-   }
-  },
-  "buildings/Mississauga": {
-   "key": "21771,-39862",
-   "status": "ok",
-   "count": 849,
-   "fetched": 1062,
-   "height": 1.0,
-   "seconds": 10.6,
-   "tile": {
-    "status": "ok",
-    "count": 842,
-    "height": 1.0,
-    "with_height": 842,
-    "source": "Mississauga"
-   }
-  },
-  "buildings/Glasgow": {
-   "key": "27940,-2175",
-   "status": "ok",
-   "count": 696,
-   "fetched": 2734,
-   "height": 1.0,
-   "seconds": 1368.7,
-   "tile": {
-    "status": "ok",
-    "count": 696,
-    "height": 1.0,
-    "with_height": 696,
-    "source": "Glasgow+OSM"
-   }
-  },
-  "buildings/Laval": {
-   "key": "22783,-36842",
-   "status": "ok",
-   "count": 522,
-   "fetched": 687,
-   "height": 1.0,
-   "seconds": 1.6,
-   "tile": {
-    "status": "ok",
-    "count": 522,
-    "height": 1.0,
-    "with_height": 522,
-    "source": "Laval"
-   }
-  },
-  "buildings/Osaka": {
-   "key": "17352,67748",
-   "status": "ok",
-   "count": 403,
-   "fetched": 542,
-   "height": 0.97,
-   "seconds": 4.9,
-   "tile": {
-    "status": "ok",
-    "count": 400,
-    "height": 0.97,
-    "with_height": 388,
-    "source": "Osaka"
-   }
-  },
-  "buildings/Capaci": {
-   "key": "19085,6619",
-   "status": "ok",
-   "count": 1035,
-   "fetched": 1211,
-   "height": 0.998,
-   "seconds": 3.5,
-   "tile": {
-    "status": "ok",
-    "count": 1033,
-    "height": 0.998,
-    "with_height": 1031,
-    "source": "Capaci"
-   }
-  },
-  "buildings/Buenos Aires": {
-   "key": "-17292,-29189",
-   "status": "ok",
-   "count": 3567,
-   "fetched": 4080,
-   "height": 0.998,
-   "seconds": 570.6,
-   "tile": {
-    "status": "HTTP 404",
-    "source": "Buenos Aires"
-   },
-   "licence": "CC-BY-2.5-AR"
-  },
-  "buildings/Bangkok": {
-   "key": "6861,50264",
-   "status": "skipped",
-   "error": "wired 2026-12-08, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 288,
-    "height": 0.222,
-    "with_height": 64,
-    "source": "OSM"
-   }
-  },
-  "buildings/Mumbai": {
-   "key": "9527,36416",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 455,
-    "height": 0.958,
-    "with_height": 436,
-    "source": "GoogleOpenBuildings+OSM"
-   }
-  },
-  "buildings/Mexico City": {
-   "key": "9709,-49580",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 610,
-    "height": 0.987,
-    "with_height": 602,
-    "source": "GoogleOpenBuildings+OSM"
-   }
-  },
-  "buildings/San Pedro Tlaquepaque": {
-   "key": "10319,-51655",
-   "status": "skipped",
-   "error": "wired 2026-12-10, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 14,
-    "height": 0.929,
-    "with_height": 13,
-    "source": "GoogleOpenBuildings+OSM"
-   }
-  },
-  "buildings/Toluca": {
-   "key": "9646,-49826",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 78,
-    "height": 1.0,
-    "with_height": 78,
-    "source": "GoogleOpenBuildings+OSM"
-   }
-  },
-  "permits/Lorient": {
-   "key": "23873,-1681",
-   "status": "ok",
-   "count": 77,
-   "fetched": 82,
-   "named": 0.0,
-   "seconds": 0.9,
-   "tile": {
-    "status": "ok",
-    "count": 77,
-    "named": 0.0,
-    "source": "Lorient"
-   },
-   "licence": "Licence Ouverte v2.0 (Etalab)"
-  },
-  "permits/Chicago": {
-   "key": "20945,-43815",
-   "status": "ok",
-   "count": 65,
-   "fetched": 92,
-   "named": 1.0,
-   "seconds": 5.3,
-   "tile": {
-    "status": "ok",
-    "count": 65,
-    "named": 1.0,
-    "source": "Chicago"
-   },
-   "licence": "See Terms of Use"
-  },
-  "permits/Basel": {
-   "key": "23777,3793",
-   "status": "ok",
-   "count": 235,
-   "fetched": 286,
-   "named": 0.894,
-   "seconds": 1.3,
-   "tile": {
-    "status": "ok",
-    "count": 235,
-    "named": 0.894,
-    "source": "Basel"
-   },
-   "licence": "CC BY 4.0 + OpenStreetMap"
-  },
-  "permits/Barcelona": {
-   "key": "20695,1079",
-   "status": "ok",
-   "count": 213,
-   "fetched": 351,
-   "named": 0.0,
-   "total": 6942,
-   "seconds": 4.8,
-   "tile": {
-    "status": "ok",
-    "count": 213,
-    "named": 0.0,
-    "source": "Barcelona"
-   },
-   "licence": "Creative Commons Attribution 4.0"
-  },
-  "permits/Southwark": {
-   "key": "25752,-47",
-   "status": "ok",
-   "count": 26,
-   "fetched": 31,
-   "named": 0.0,
-   "total": 89,
-   "seconds": 5.3,
-   "tile": {
-    "status": "ok",
-    "count": 26,
-    "named": 0.0,
-    "source": "Southwark"
-   }
-  },
-  "permits/City of London": {
-   "key": "25757,-49",
-   "status": "ok",
-   "count": 42,
-   "fetched": 73,
-   "named": 0.0,
-   "total": 197,
-   "seconds": 0.1,
-   "tile": {
-    "status": "ok",
-    "count": 42,
-    "named": 0.0,
-    "source": "City of London"
-   }
-  },
-  "permits/Riga": {
-   "key": "28474,12054",
-   "status": "ok",
-   "count": 22,
-   "fetched": 22,
-   "named": 1.0,
-   "seconds": 1.2,
-   "tile": {
-    "status": "ok",
-    "count": 21,
-    "named": 1.0,
-    "source": "Riga"
-   },
-   "licence": null
-  },
-  "permits/Gothenburg": {
-   "key": "28849,5975",
-   "status": "ok",
-   "count": 32,
-   "fetched": 43,
-   "named": 1.0,
-   "total": 440,
-   "seconds": 1.7,
-   "tile": {
-    "status": "ok",
-    "count": 32,
-    "named": 1.0,
-    "source": "Gothenburg"
-   }
-  },
-  "permits/Stockholm": {
-   "key": "29667,9037",
-   "status": "dead",
-   "error": "SourceError: openstreetgs.stockholm.se: JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-   "seconds": 132.9,
-   "tile": {
-    "status": "ok",
-    "count": 0,
-    "named": 0.0,
-    "source": "Stockholm"
-   },
-   "licence": null
-  },
-  "permits/Detroit": {
-   "key": "21165,-41523",
-   "status": "ok",
-   "count": 22,
-   "fetched": 32,
-   "named": 0.0,
-   "seconds": 0.6,
-   "tile": {
-    "status": "ok",
-    "count": 22,
-    "named": 0.0,
-    "source": "Detroit"
-   },
-   "licence": null
-  },
-  "permits/Philadelphia": {
-   "key": "19975,-37583",
-   "status": "ok",
-   "count": 0,
-   "fetched": 0,
-   "named": 0.0,
-   "total": 0,
-   "seconds": 0.2,
-   "tile": {
-    "status": "ok",
-    "count": 34,
-    "named": 1.0,
-    "source": "Philadelphia"
-   }
-  },
-  "buildings/Haarlem": {
-   "key": "26207,2326",
-   "status": "ok",
-   "count": 3086,
-   "fetched": 4108,
-   "height": 1.0,
-   "seconds": 1.6,
-   "tile": {
-    "status": "ok",
-    "count": 3086,
-    "height": 1.0,
-    "with_height": 3086,
-    "source": "Haarlem"
-   },
-   "licence": null
-  },
-  "buildings/The Hague": {
-   "key": "26026,2157",
-   "status": "ok",
-   "count": 2417,
-   "fetched": 2952,
-   "height": 1.0,
-   "seconds": 2.2,
-   "tile": {
-    "status": "HTTP 404",
-    "source": "The Hague"
-   },
-   "licence": null
-  },
-  "buildings/Carouge": {
-   "key": "23092,3070",
-   "status": "ok",
-   "count": 715,
-   "fetched": 867,
-   "height": 0.971,
-   "seconds": 1.4,
-   "tile": {
-    "status": "ok",
-    "count": 714,
-    "height": 0.971,
-    "with_height": 693,
-    "source": "Carouge"
-   },
-   "licence": null
-  },
-  "buildings/Aurora": {
-   "key": "19854,-52414",
-   "status": "ok",
-   "count": 155,
-   "fetched": 223,
-   "height": 1.0,
-   "seconds": 0.2,
-   "tile": {
-    "status": "ok",
-    "count": 213,
-    "height": 0.718,
-    "with_height": 153,
-    "source": "Aurora+OSM"
-   }
-  },
-  "buildings/Be'er Sheva": {
-   "key": "15630,17391",
-   "status": "ok",
-   "count": 372,
-   "fetched": 1332,
-   "height": 0.997,
-   "seconds": 249.0,
-   "tile": {
-    "status": "ok",
-    "count": 377,
-    "height": 0.987,
-    "with_height": 372,
-    "source": "Be'er Sheva+OSM"
-   }
-  },
-  "buildings/Jerusalem": {
-   "key": "15889,17615",
-   "status": "ok",
-   "count": 2160,
-   "fetched": 2544,
-   "height": 1.0,
-   "seconds": 2.4,
-   "tile": {
-    "status": "ok",
-    "count": 2159,
-    "height": 1.0,
-    "with_height": 2159,
-    "source": "Jerusalem"
-   },
-   "licence": null
-  },
-  "buildings/Badalona": {
-   "key": "20725,1125",
-   "status": "ok",
-   "count": 5775,
-   "fetched": 7236,
-   "height": 0.925,
-   "seconds": 600.8,
-   "tile": {
-    "status": "ok",
-    "count": 5741,
-    "height": 1.0,
-    "with_height": 5741,
-    "source": "Badalona"
-   }
-  },
-  "buildings/El Prat de Llobregat": {
-   "key": "20665,1046",
-   "status": "ok",
-   "count": 1935,
-   "fetched": 2538,
-   "height": 0.943,
-   "seconds": 0.1,
-   "tile": {
-    "status": "ok",
-    "count": 1932,
-    "height": 1.0,
-    "with_height": 1932,
-    "source": "El Prat de Llobregat"
-   }
-  },
-  "buildings/Sant Just Desvern": {
-   "key": "20693,1037",
-   "status": "ok",
-   "count": 1477,
-   "fetched": 1938,
-   "height": 0.968,
-   "seconds": 0.0,
-   "tile": {
-    "status": "ok",
-    "count": 1469,
-    "height": 1.0,
-    "with_height": 1469,
-    "source": "Sant Just Desvern"
-   }
-  },
-  "buildings/Barcelona": {
-   "key": "20687,1061",
-   "status": "ok",
-   "count": 4422,
-   "fetched": 6017,
-   "height": 0.885,
-   "seconds": 0.1,
-   "tile": {
-    "status": "ok",
-    "count": 4409,
-    "height": 0.996,
-    "with_height": 4392,
-    "source": "Barcelona"
-   }
-  },
-  "buildings/Cadrete": {
-   "key": "20777,-479",
-   "status": "ok",
-   "count": 1167,
-   "fetched": 1335,
-   "height": 0.999,
-   "seconds": 228.1,
-   "tile": {
-    "status": "ok",
-    "count": 1162,
-    "height": 1.0,
-    "with_height": 1162,
-    "source": "Cadrete"
-   }
-  },
-  "buildings/María de Huerva": {
-   "key": "20768,-498",
-   "status": "ok",
-   "count": 1537,
-   "fetched": 1940,
-   "height": 0.997,
-   "seconds": 0.0,
-   "tile": {
-    "status": "ok",
-    "count": 1533,
-    "height": 1.0,
-    "with_height": 1533,
-    "source": "María de Huerva"
-   }
-  },
-  "buildings/Las Palmas": {
-   "key": "14075,-7713",
-   "status": "ok",
-   "count": 6001,
-   "fetched": 7732,
-   "height": 0.943,
-   "seconds": 98.5,
-   "tile": {
-    "status": "ok",
-    "count": 5941,
-    "height": 1.0,
-    "with_height": 5941,
-    "source": "Las Palmas"
-   }
-  },
-  "buildings/Gijón": {
-   "key": "21770,-2831",
-   "status": "ok",
-   "count": 4453,
-   "fetched": 5361,
-   "height": 0.792,
-   "seconds": 84.6,
-   "tile": {
-    "status": "ok",
-    "count": 4365,
-    "height": 0.999,
-    "with_height": 4359,
-    "source": "Gijón"
-   }
-  },
-  "buildings/New York": {
-   "key": "20342,-36909",
-   "status": "ok",
-   "count": 2004,
-   "fetched": 2562,
-   "height": 1.0,
-   "seconds": 12.4,
-   "tile": {
-    "status": "HTTP 404",
-    "source": "New York"
-   },
-   "licence": null
-  },
-  "buildings/Zurich": {
-   "key": "23685,4271",
-   "status": "dead",
-   "error": "SourceError: www.ogd.stadt-zuerich.ch: URLError: <urlopen error 194.56.34.175: timed out; AF_INET6: [Errno -5] No address associated with hostname>",
-   "seconds": 371.4,
-   "tile": {
-    "status": "ok",
-    "count": 1047,
-    "height": 1.0,
-    "with_height": 1047,
-    "source": "Zurich"
-   },
-   "licence": null
-  },
-  "buildings/Düsseldorf": {
-   "key": "25608,3423",
-   "status": "ok",
-   "count": 2200,
-   "fetched": 2764,
-   "height": 1.0,
-   "seconds": 8.3,
-   "tile": {
-    "status": "HTTP 404",
-    "source": "Düsseldorf"
-   }
-  },
-  "buildings/Honolulu": {
-   "key": "10653,-78929",
-   "status": "ok",
-   "count": 100,
-   "fetched": 144,
-   "height": 0.89,
-   "seconds": 0.4,
-   "tile": {
-    "status": "ok",
-    "count": 97,
-    "height": 0.887,
-    "with_height": 86,
-    "source": "Honolulu"
-   }
-  },
-  "buildings/Memphis": {
-   "key": "17571,-45025",
-   "status": "ok",
-   "count": 74,
-   "fetched": 104,
-   "height": 1.0,
-   "seconds": 0.3,
-   "tile": {
-    "status": "ok",
-    "count": 74,
-    "height": 1.0,
-    "with_height": 74,
-    "source": "Memphis"
-   }
-  },
-  "buildings/Fort Worth": {
-   "key": "16393,-48676",
-   "status": "ok",
-   "count": 290,
-   "fetched": 383,
-   "height": 1.0,
-   "seconds": 0.4,
-   "tile": {
-    "status": "ok",
-    "count": 342,
-    "height": 0.798,
-    "with_height": 273,
-    "source": "Fort Worth+OSM"
-   }
-  },
-  "buildings/Raleigh": {
-   "key": "17891,-39316",
-   "status": "ok",
-   "count": 279,
-   "fetched": 357,
-   "height": 1.0,
-   "seconds": 0.3,
-   "tile": {
-    "status": "ok",
-    "count": 379,
-    "height": 0.718,
-    "with_height": 272,
-    "source": "Raleigh+OSM"
-   }
-  },
-  "buildings/Tulsa": {
-   "key": "18073,-47981",
-   "status": "ok",
-   "count": 261,
-   "fetched": 362,
-   "height": 1.0,
-   "seconds": 0.3,
-   "tile": {
-    "status": "ok",
-    "count": 399,
-    "height": 0.624,
-    "with_height": 249,
-    "source": "Tulsa+OSM"
-   }
-  },
-  "buildings/Minneapolis": {
-   "key": "22487,-46636",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 87,
-    "height": 0.977,
-    "with_height": 85,
-    "source": "Minneapolis+OSM"
-   }
-  },
-  "buildings/San Juan": {
-   "key": "9228,-33035",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 170,
-    "height": 0.994,
-    "with_height": 169,
-    "source": "San Juan+OSM"
-   }
-  },
-  "buildings/Ghent": {
-   "key": "25527,1858",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 1009,
-    "height": 0.996,
-    "with_height": 1005,
-    "source": "Ghent+OSM"
-   }
-  },
-  "buildings/Bremen": {
-   "key": "26537,4403",
-   "status": "ok",
-   "count": 481,
-   "fetched": 631,
-   "height": 0.992,
-   "seconds": 15.8,
-   "tile": {
-    "status": "ok",
-    "count": 480,
-    "height": 1.0,
-    "with_height": 480,
-    "source": "Bremen"
-   }
-  },
-  "buildings/Essen": {
-   "key": "25727,3505",
-   "status": "ok",
-   "count": 878,
-   "fetched": 1207,
-   "height": 1.0,
-   "seconds": 13.2,
-   "tile": {
-    "status": "ok",
-    "count": 868,
-    "height": 1.0,
-    "with_height": 868,
-    "source": "Essen"
-   }
-  },
-  "buildings/Bonn": {
-   "key": "25368,3549",
-   "status": "ok",
-   "count": 2117,
-   "fetched": 2715,
-   "height": 0.994,
-   "seconds": 18.3,
-   "tile": {
-    "status": "ok",
-    "count": 2109,
-    "height": 1.0,
-    "with_height": 2109,
-    "source": "Bonn"
-   }
-  },
-  "buildings/Offenbach am Main": {
-   "key": "25052,4380",
-   "status": "ok",
-   "count": 1475,
-   "fetched": 2048,
-   "height": 0.99,
-   "seconds": 33.1,
-   "tile": {
-    "status": "ok",
-    "count": 1463,
-    "height": 1.0,
-    "with_height": 1463,
-    "source": "Offenbach am Main"
-   }
-  },
-  "buildings/Szczecin": {
-   "key": "26721,7256",
-   "status": "ok",
-   "count": 761,
-   "fetched": 1012,
-   "height": 1.0,
-   "seconds": 29.5,
-   "tile": {
-    "status": "ok",
-    "count": 761,
-    "height": 1.0,
-    "with_height": 761,
-    "source": "Szczecin"
-   }
-  },
-  "buildings/Białystok": {
-   "key": "26567,11586",
-   "status": "ok",
-   "count": 283,
-   "fetched": 412,
-   "height": 0.989,
-   "seconds": 22.6,
-   "tile": {
-    "status": "ok",
-    "count": 283,
-    "height": 1.0,
-    "with_height": 283,
-    "source": "Białystok"
-   }
-  },
-  "buildings/Tallinn": {
-   "key": "29718,12372",
-   "status": "ok",
-   "count": 436,
-   "fetched": 532,
-   "height": 0.995,
-   "seconds": 35.4,
-   "tile": {
-    "status": "ok",
-    "count": 436,
-    "height": 1.0,
-    "with_height": 436,
-    "source": "Tallinn"
-   }
-  },
-  "buildings/San José": {
-   "key": "4960,-42037",
-   "status": "ok",
-   "count": 2228,
-   "fetched": 2878,
-   "height": 1.0,
-   "seconds": 2.8,
-   "tile": {
-    "status": "ok",
-    "count": 2225,
-    "height": 1.0,
-    "with_height": 2225,
-    "source": "San José"
-   },
-   "licence": "Municipalidad de San José de Costa Rica"
-  },
-  "buildings/Oakland": {
-   "key": "18896,-61124",
-   "status": "ok",
-   "count": 347,
-   "fetched": 422,
-   "height": 1.0,
-   "seconds": 0.5,
-   "tile": {
-    "status": "ok",
-    "count": 700,
-    "height": 0.393,
-    "with_height": 275,
-    "source": "Oakland+OSM"
-   },
-   "licence": null
-  },
-  "buildings/Québec": {
-   "key": "23406,-35603",
-   "status": "ok",
-   "count": 90,
-   "fetched": 124,
-   "height": 0.989,
-   "seconds": 1.5,
-   "tile": {
-    "status": "ok",
-    "count": 90,
-    "height": 1.0,
-    "with_height": 90,
-    "source": "Québec"
-   }
-  },
-  "buildings/Gateshead": {
-   "key": "27479,-801",
-   "status": "ok",
-   "count": 113,
-   "fetched": 1559,
-   "height": 1.0,
-   "seconds": 261.3,
-   "tile": {
-    "status": "ok",
-    "count": 113,
-    "height": 1.0,
-    "with_height": 113,
-    "source": "Gateshead+OSM"
-   }
-  },
-  "buildings/Liverpool": {
-   "key": "26702,-1495",
-   "status": "ok",
-   "count": 186,
-   "fetched": 1257,
-   "height": 0.989,
-   "seconds": 233.1,
-   "tile": {
-    "status": "ok",
-    "count": 188,
-    "height": 0.995,
-    "with_height": 187,
-    "source": "Liverpool+OSM"
-   }
-  },
-  "buildings/Leicester": {
-   "key": "26317,-565",
-   "status": "skipped",
-   "error": "wired 2026-12-06, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 314,
-    "height": 1.0,
-    "with_height": 314,
-    "source": "Leicester+OSM"
-   }
-  },
-  "buildings/Washington DC": {
-   "key": "19444,-38497",
-   "status": "ok",
-   "count": 1395,
-   "fetched": 8395,
-   "height": 0.999,
-   "seconds": 146.8,
-   "tile": {
-    "status": "ok",
-    "count": 1397,
-    "height": 0.999,
-    "with_height": 1396,
-    "source": "Washington DC+OSM"
-   }
-  },
-  "buildings/Cardiff": {
-   "key": "25740,-1589",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 348,
-    "height": 0.986,
-    "with_height": 343,
-    "source": "Cardiff+OSM"
-   }
-  },
-  "buildings/Montréal": {
-   "key": "22760,-36788",
-   "status": "ok",
-   "count": 120,
-   "fetched": 163,
-   "height": 0.975,
-   "seconds": 1.5,
-   "tile": {
-    "status": "ok",
-    "count": 120,
-    "height": 1.0,
-    "with_height": 120,
-    "source": "Montréal"
-   }
-  },
-  "buildings/Bagheria": {
-   "key": "19039,6755",
-   "status": "ok",
-   "count": 1009,
-   "fetched": 1359,
-   "height": 0.996,
-   "seconds": 4.0,
-   "tile": {
-    "status": "ok",
-    "count": 1009,
-    "height": 0.996,
-    "with_height": 1005,
-    "source": "Bagheria"
-   }
-  },
-  "buildings/Belmonte Mezzagno": {
-   "key": "19024,6695",
-   "status": "ok",
-   "count": 1595,
-   "fetched": 1949,
-   "height": 0.999,
-   "seconds": 4.0,
-   "tile": {
-    "status": "HTTP 404",
-    "source": null
-   }
-  },
-  "buildings/Milan": {
-   "key": "22742,4615",
-   "status": "dead",
-   "error": "SourceError: https://gisportal.comune.milano.it/download/area_download/SIT/DBT2020/DBT_2020.zip: HTTPError: HTTP Error 403: Forbidden",
-   "seconds": 133.7,
-   "tile": {
-    "status": "ok",
-    "count": 1751,
-    "height": 1.0,
-    "with_height": 1751,
-    "source": "Milan"
-   },
-   "licence": "Creative Commons Attribution"
-  },
-  "buildings/Jakarta": {
-   "key": "-3095,53410",
-   "status": "skipped",
-   "error": "wired 2026-12-08, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 881,
-    "height": 0.056,
-    "with_height": 49,
-    "source": "Jakarta+OSM"
-   }
-  },
-  "buildings/Bangalore": {
-   "key": "6487,38802",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 249,
-    "height": 0.972,
-    "with_height": 242,
-    "source": "GoogleOpenBuildings+OSM"
-   }
-  },
-  "buildings/Ho Chi Minh City": {
-   "key": "5388,53350",
-   "status": "skipped",
-   "error": "wired 2026-12-07, before its buildings run: delete this entry and run check_data.py pick after it",
-   "tile": {
-    "status": "ok",
-    "count": 184,
-    "height": 0.973,
-    "with_height": 179,
-    "source": "GoogleOpenBuildings+OSM"
-   }
-  },
   "buildings/Zapopan": {
    "key": "10360,-51695",
    "status": "skipped",
@@ -5175,13 +4165,48 @@
     "with_height": 74,
     "source": "GoogleOpenBuildings+OSM"
    }
+  },
+  "buildings/Mendoza": {
+   "key": "-16444,-34422",
+   "status": "ok",
+   "count": 1416,
+   "fetched": 2056,
+   "height": 0.999,
+   "seconds": 2.0,
+   "tile": {
+    "status": "ok",
+    "count": 1416,
+    "height": 0.999,
+    "with_height": 1415,
+    "source": "Mendoza"
+   }
+  },
+  "buildings/Rosario": {
+   "key": "-16473,-30315",
+   "status": "skipped",
+   "error": "wired 2026-12-18, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "ok",
+    "count": 273,
+    "height": 0.945,
+    "with_height": 258,
+    "source": "OvertureFootprints+GoogleOpenBuildings+OSM"
+   }
+  },
+  "buildings/Florianópolis": {
+   "key": "-13798,-24274",
+   "status": "skipped",
+   "error": "wired 2026-12-18, before its buildings run: delete this entry and run check_data.py pick after it",
+   "tile": {
+    "status": "HTTP 404"
+   }
   }
  },
  "feed": {
-  "updated": "2026-12-14",
-  "seed": 51,
-  "checked": 1896,
-  "mismatches": 0,
-  "missing": 1270
+  "updated": "2026-12-21",
+  "seed": 52,
+  "checked": 2316,
+  "mismatches": 1,
+  "missing": 1606
  }
 }
