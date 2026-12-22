@@ -530,7 +530,7 @@
    "name": "bangkok-heights",
    "layers": "buildings",
    "only": "Bangkok",
-   "why": "Bangkok's building server (cpudgiapp.bangkok.go.th) reset every connection and failed 41% of cells (survey4, 2026-12-11). Re-check it on 2026-12-15: if it answers, move this line into entries; if not, move Bangkok onto estimated heights."
+   "why": "held: Bangkok's building server (cpudgiapp.bangkok.go.th) reset every connection and failed 41% of cells (survey4, 2026-12-11). Re-checked 2026-12-22: every request now gets a 403 bot challenge (\"Just a moment...\"), which a build can't pass. Re-check it on 2027-01-12: if it answers plain JSON, move this line into entries; if not, Bangkok stays on OSM heights."
   }
  ]
 }
