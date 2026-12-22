@@ -2798,3 +2798,19 @@ try:
 finally:
     net.urllib.request.urlopen, net.WAITS = saved
 print("ok (a host timing out every range is skipped)")
+
+# A host answering 404 is alive: absent files (CLSS sheets outside its survey, Maribor 2026-12-22) never skip it.
+# A fresh copy of net.py: the fakes above replace get() wherever it is held.
+import importlib.util
+spec = importlib.util.spec_from_file_location("net_fresh", "builder/net.py"); fresh = importlib.util.module_from_spec(spec); spec.loader.exec_module(fresh)
+asked = []
+def absent(request, timeout=None, context=None): asked.append(request.full_url); raise fresh.urllib.error.HTTPError(request.full_url, 404, "Not Found", {}, None)
+fresh.urllib.request.urlopen, saved = absent, urllib.request.urlopen
+try:
+    for k in range(fresh.DEAD_AFTER + 2):
+        try: fresh.get(f"https://absent.invalid/{k}.tif", waits=(), gap=0); raise AssertionError("answered")
+        except fresh.SourceError as e: assert "HTTP 404" in str(e), (k, e)
+    assert len(asked) == fresh.DEAD_AFTER + 2, asked
+finally:
+    urllib.request.urlopen = saved
+print("ok (a host answering 404 is never skipped)")
