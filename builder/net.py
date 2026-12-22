@@ -89,7 +89,9 @@ def get(url, data=None, parse=None, waits=WAITS, context=None, headers=None, gap
                     return result
                 except Exception:  # noqa: BLE001 — not an answer, then
                     pass
-            if e.code in (400, 401, 404, 405, 410, 414): break  # a wrong request stays wrong
+            if e.code in (400, 401, 404, 405, 410, 414):  # a wrong request stays wrong; the host answered, so it is alive
+                _last[host], _dead[host] = time.monotonic(), 0   # (Maribor, 2026-12-22: three absent CLSS sheets in a row
+                raise SourceError(f"{host}: {error}")           # skipped the store for the rest of the run)
         except Exception as e:  # noqa: BLE001 — IncompleteRead, resets, timeouts, bad JSON: all worth another try
             error = f"{type(e).__name__}: {e}"[:200]
         _last[host] = time.monotonic()
