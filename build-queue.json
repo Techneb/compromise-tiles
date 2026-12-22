@@ -422,6 +422,12 @@
    "only": "Arequipa,São Bernardo do Campo,La Plata,Santo André,Cochabamba,Asunción,Niterói,Concepción"
   },
   {
+   "name": "retry-maribor-3",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Maribor",
+   "why": "retry-maribor-2 2026-12-22: the same 47 cells failed, because absent CLSS sheets (404) marked the store dead; fixed in #350"
+  },
+  {
    "name": "mix-21",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Kołobrzeg,Kielce,Rzeszów,Pardubice,Zlín,Karlovy Vary,Pärnu,Split"
