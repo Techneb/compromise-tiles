@@ -1,6 +1,6 @@
 """Building feeds in CityGML and its relatives (Hamburg, Gipuzkoa, Espoo, Estonia, PLATEAU, Hesse, swisstopo, Luxembourg)."""
 import gzip, io, json, math, os, re, urllib.error, urllib.parse, urllib.request, xml.etree.ElementTree as ET, zipfile
-from builder.net import download, get, get_json, Ranged, RANGE_CHUNK, SourceError
+from builder.net import download, get, get_json, log, Ranged, RANGE_CHUNK, SourceError
 from builder.buildings_measured import kept
 from builder.projections import cs92_to_wgs84, GK25, lcc3301_to_wgs84, luref_to_wgs84, lv95_to_wgs84, tm_to_wgs84, utm_to_wgs84, wgs84_to_tm, wgs84_to_utm
 from builder.shapes import building, from_floors, number, triangles_outline, vertex
@@ -335,10 +335,22 @@ def lod1_archive(url, reader=lod1_buildings):
     def fetch(rect):
         s, w, n, e = rect
         if url not in _citygml:
-            with zipfile.ZipFile(download(url, os.path.join("extracts", "citygml"), max_days=30)) as z:
+            with zipfile.ZipFile(lod1_zip(url)) as z:
                 _citygml[url] = [b for m in z.namelist() if m.lower().endswith(".gml") for b in reader(z.open(m))]
         return [b for b in _citygml[url] if any(s <= p["latitude"] <= n and w <= p["longitude"] <= e for p in b["outline"])]
     return fetch
+
+# The store's copy of GUGiK's zips (2026-12-23): opendata.geoportal.gov.pl times out from GitHub's runners (mix-21 and
+# mix-22, six Polish cities stopped at the cap) and answers from a Mac, which copied each zip to the store once.
+GUGIK = "https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD1/"
+GUGIK_COPY = "https://tiles.alephb.uk/sources/gugik-lod1/"
+
+def lod1_zip(url):
+    folder = os.path.join("extracts", "citygml")
+    if url.startswith(GUGIK):
+        try: return download(GUGIK_COPY + url.removeprefix(GUGIK), folder, max_days=30)
+        except SourceError as missing: log(f"  {missing}; GUGiK itself instead")
+    return download(url, folder, max_days=30)
 
 # swisstopo's swissBUILDINGS3D 3.0 Beta (Basel, 2026-12-14): LoD2 CityGML in LV95 (EPSG:2056), one zip per quarter of
 # a 1:25,000 sheet (~130 MB, 1.3 GB of GML), from the STAC items of ch.swisstopo.swissbuildings3d_3_0. Each Building

@@ -78,3 +78,18 @@ probes = json.load(open("probes.json"))
 for city, (lat, lon) in HALL.items():
     assert probes[f"buildings/{city}"] == {"key": f"{int(lat * 500)},{int(lon * 500)}", "picked": "2026-12-13"}, city
 print("ok (the new heights rows)")
+
+# GUGiK's zips come from the store's copy first (2026-12-23), GUGiK itself only when the store has none.
+import builder.buildings_citygml as bc
+from builder.net import SourceError
+asked = []
+def fake(url, folder, max_days=6, headers=None):
+    asked.append(url)
+    if "tiles.alephb.uk" in url and "0663" in url: raise SourceError("404")
+    return url
+bc.download, real = fake, bc.download
+assert bc.lod1_zip(LOD1 + "22/2264.zip") == "https://tiles.alephb.uk/sources/gugik-lod1/2024/22/2264.zip"
+assert bc.lod1_zip(LOD1 + "06/0663.zip") == LOD1 + "06/0663.zip" and len(asked) == 3
+assert bc.lod1_zip("https://example.org/ee.zip") == "https://example.org/ee.zip"
+bc.download = real
+print("ok (the store's copy first)")
