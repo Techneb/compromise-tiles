@@ -545,8 +545,8 @@
   {
    "name": "retry-mix-25",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Alcalá de Henares,Bournemouth,Albacete,Lleida,Jaén,Logroño",
-   "why": "mix-25's short ones (2026-12-23): Spain's Catastro timed out from runners and the Mac; Geofabrik refused Bournemouth's Dorset extract. Last, so Catastro has time to come back. Jaén and Logroño moved here from mix-27 (Catastro still timing out when it was sent)."
+   "only": "Alcalá de Henares,Bournemouth,Albacete,Lleida,Jaén,Logroño,Lugo,Marbella,Torrevieja,Wakefield",
+   "why": "mix-25's short ones (2026-12-23): Spain's Catastro timed out from runners and the Mac; Geofabrik refused Bournemouth's Dorset extract. Last, so Catastro has time to come back. Jaén and Logroño moved here from mix-27 (Catastro still timing out when it was sent). mix-26's short ones joined: Lugo, Marbella, Torrevieja (Catastro), Wakefield (runner shut down mid-build, as Bournemouth)."
   },
   {
    "name": "southampton-lidar",
