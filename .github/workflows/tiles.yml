@@ -261,10 +261,13 @@ jobs:
           FILE: ${{ steps.extract.outputs.path }}
           GEOFABRIK_INDEX: index-v1.json
         # Cropped to the cities it holds (crop(), 2026-12-05): a job whose city the crop lacks fetches the whole file.
+        # The build reads the crop too, as it reads the store's copy: openstreetmap.fr's copy of a county is all England
+        # (2 GB), and the build's OSM reads of it peaked at 13.4 GB, the runner's 16 GB gone (Bournemouth, Wakefield,
+        # 2026-12-23; 4 GB on the crop). A crop short of the city is dropped by geofabrik() for the whole file.
         run: |
           python3 -c 'import json, os, make_tiles as m; m.crop(os.environ["FILE"], m.extract_areas(os.environ["URL"], json.load(open("cities.json"))), "crop.pbf")'
           aws s3 cp crop.pbf "s3://${{ secrets.R2_BUCKET }}/${{ steps.extract.outputs.key }}" --endpoint-url "$ENDPOINT" --only-show-errors
-          rm crop.pbf
+          mv crop.pbf "$FILE"
       # GUGiK's LoD1 zips (Polish heights) time out from GitHub's runners and answer from a Mac (mix-21, mix-22, 2026-12-23).
       # The Mac copied each to the store's private/ prefix, which the public host blocks (we credit GUGiK, we don't
       # republish its zips); fetched here with the store's keys, the build finds the zip already kept and never asks GUGiK.
