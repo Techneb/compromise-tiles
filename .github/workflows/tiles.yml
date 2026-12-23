@@ -265,6 +265,23 @@ jobs:
           python3 -c 'import json, os, make_tiles as m; m.crop(os.environ["FILE"], m.extract_areas(os.environ["URL"], json.load(open("cities.json"))), "crop.pbf")'
           aws s3 cp crop.pbf "s3://${{ secrets.R2_BUCKET }}/${{ steps.extract.outputs.key }}" --endpoint-url "$ENDPOINT" --only-show-errors
           rm crop.pbf
+      # GUGiK's LoD1 zips (Polish heights) time out from GitHub's runners and answer from a Mac (mix-21, mix-22, 2026-12-23).
+      # The Mac copied each to the store's private/ prefix, which the public host blocks (we credit GUGiK, we don't
+      # republish its zips); fetched here with the store's keys, the build finds the zip already kept and never asks GUGiK.
+      # ponytail: the city's zips read off its building_row lines; a lookup in buildings_table if a row ever spans more.
+      - name: Private copies of sources
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          CITY: ${{ matrix.city }}
+        run: |
+          for k in $(grep -A1 -F "building_row(\"$CITY\"" builder/buildings_table.py | grep -o 'Budynki3D/LOD1/[^"]*\.zip' | sed 's|Budynki3D/LOD1/||'); do
+            mkdir -p extracts/citygml
+            aws s3 cp "s3://${{ secrets.R2_BUCKET }}/private/gugik-lod1/$k" "extracts/citygml/${k##*/}" --endpoint-url "$ENDPOINT" --only-show-errors \
+              && touch "extracts/citygml/${k##*/}"   # kept() goes by mtime, and cp sets the object's date
+          done
       # --store: a sources/ tile keeps the published tile's field this run does not build (a terraces run
       # keeps "buildings", a buildings run "permits"), read from the store's public host (no credentials).
       # Capped below the job's limit so a long build (Spain's cadastre answers slowly) still
