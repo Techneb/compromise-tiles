@@ -460,15 +460,15 @@
    "only": "Košice,Prešov,Banja Luka,Mostar,Durrës,Shkodër,Timișoara,Brașov"
   },
   {
+   "name": "mix-24",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Rijeka,Dubrovnik,Kaunas,Valletta,Podgorica"
+  },
+  {
    "name": "retry-poland-6",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Kołobrzeg,Kielce,Rzeszów,Gorzów Wielkopolski,Sopot,Gliwice",
    "why": "mix-21 and mix-22 2026-12-23: GUGiK's LOD1 zips time out from GitHub, so six cities stopped at the 290-minute cap; the builder now reads the store's copy (sources/gugik-lod1), copied from the Mac"
-  },
-  {
-   "name": "mix-24",
-   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Rijeka,Dubrovnik,Kaunas,Valletta,Podgorica"
   },
   {
    "name": "mix-25",
