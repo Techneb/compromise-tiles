@@ -541,6 +541,12 @@
    "only": "Singapore",
    "rebuild_before": "2026-12-22",
    "why": "HDB's floor counts on the public housing blocks, Google's raster on the rest (tiles #349)."
+  },
+  {
+   "name": "retry-mix-25",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Alcalá de Henares,Bournemouth,Albacete,Lleida",
+   "why": "mix-25's short ones (2026-12-23): Spain's Catastro timed out from runners and the Mac; Geofabrik refused Bournemouth's Dorset extract. Last, so Catastro has time to come back."
   }
  ],
  "held": [
