@@ -449,6 +449,12 @@
    "only": "Gorzów Wielkopolski,Sopot,Gliwice,Žilina,Nitra,Novi Sad,Piraeus,Cluj-Napoca"
   },
   {
+   "name": "retry-mix-21",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Kołobrzeg,Kielce,Rzeszów",
+   "why": "mix-21 2026-12-23: all three hit the 290-minute cap waiting on GUGiK's LOD1 zips (timed out from GitHub) and Geofabrik (connection refused); both answer from the Mac at 01:40 UTC"
+  },
+  {
    "name": "mix-23",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Košice,Prešov,Banja Luka,Mostar,Durrës,Shkodër,Timișoara,Brașov"
