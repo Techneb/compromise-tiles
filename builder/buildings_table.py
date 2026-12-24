@@ -223,8 +223,10 @@ CITY_BUILDINGS = [
     building_row("Henley-on-Thames", (51.4594, 51.8138), (-1.2903, -0.87), boundary=boundary("south-oxfordshire"), combine="metres", fetch=lidar),
     building_row("Torrelles de Llobregat", (41.3333, 41.376), (1.9435, 2.0032), boundary=boundary("torrelles-de-llobregat"), fetch=catastro),
     building_row("Pozuelo de Alarcón", (40.392, 40.4664), (-3.8632, -3.7707), boundary=boundary("pozuelo-de-alarcon"), fetch=catastro),
+    # Sheet 1127-12 (the outline's north-west corner) has no CityGML file in any year, only DWG and GDB (2026-12-24):
+    # that corner keeps the other sheets' buildings with a vertex in it.
     building_row("Derendingen", (47.1741, 47.2132), (7.5748, 7.6057), boundary=boundary("derendingen"), fetch=swissbuildings3d([SWISSBUILDINGS3D.format(year, sheet) for year, sheet in (
-        ("2018", "1127-12"), ("2024", "1127-14"), ("2024", "1127-21"), ("2024", "1127-23"))])),
+        ("2024", "1127-14"), ("2024", "1127-21"), ("2024", "1127-23"))])),
     building_row("Vyšší Brod", (48.5518, 48.681), (14.219, 14.3937), boundary=boundary("vyssi-brod"), combine="metres", fetch=czechia),
     building_row("Volders", (47.1708, 47.3005), (11.5403, 11.5949), boundary=boundary("volders"), combine="metres", fetch=austria),
     building_row("San Pietro Clarenza", (37.5493, 37.5845), (15.0096, 15.0393), boundary=boundary("san-pietro-clarenza"), fetch=sitr_dbtrs(45)),
