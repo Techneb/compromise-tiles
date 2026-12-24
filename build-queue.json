@@ -543,12 +543,6 @@
    "why": "HDB's floor counts on the public housing blocks, Google's raster on the rest (tiles #349)."
   },
   {
-   "name": "retry-mix-25",
-   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Alcalá de Henares,Albacete,Lleida,Jaén,Logroño,Lugo,Marbella,Torrevieja",
-   "why": "Catastro (www.catastro.hacienda.gob.es) timed out from runners and the Mac, 2026-12-23: mix-25's Alcalá, Albacete, Lleida; Jaén and Logroño taken out of mix-27; mix-26's Lugo, Marbella, Torrevieja. Last, so Catastro has time to come back."
-  },
-  {
    "name": "retry-uk-lidar",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Bournemouth,Wakefield,Hagen,Narbonne,Mülheim an der Ruhr,Schwentinental,Barsbüttel,Derendingen",
@@ -574,6 +568,12 @@
    "layers": "buildings",
    "only": "Bangkok",
    "why": "held: Bangkok's building server (cpudgiapp.bangkok.go.th) reset every connection and failed 41% of cells (survey4, 2026-12-11). Re-checked 2026-12-22: every request now gets a 403 bot challenge (\"Just a moment...\"), which a build can't pass. Re-check it on 2027-01-12: if it answers plain JSON, move this line into entries; if not, Bangkok stays on OSM heights."
+  },
+  {
+   "name": "retry-mix-25",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Alcalá de Henares,Albacete,Lleida,Jaén,Logroño,Lugo,Marbella,Torrevieja",
+   "why": "Catastro (www.catastro.hacienda.gob.es) timed out from runners and the Mac, 2026-12-23: mix-25's Alcalá, Albacete, Lleida; Jaén and Logroño taken out of mix-27; mix-26's Lugo, Marbella, Torrevieja. Last, so Catastro has time to come back. Held 2026-12-24: Catastro (www.catastro.hacienda.gob.es) refuses TLS from the Mac too; back into entries when a probe passes, or after the holidays."
   }
  ]
 }
