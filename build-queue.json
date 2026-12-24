@@ -551,8 +551,8 @@
   {
    "name": "retry-uk-lidar",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Bournemouth,Wakefield",
-   "why": "mix-25's Bournemouth and mix-26's Wakefield: the runner shut down about 1.5 min after 'buildings for N cells' (lidar heights), after Geofabrik refused and openstreetmap.fr's copy was used. Being looked into before this runs."
+   "only": "Bournemouth,Wakefield,Hagen",
+   "why": "mix-25's Bournemouth and mix-26's Wakefield: the runner shut down about 1.5 min after 'buildings for N cells' (lidar heights), after Geofabrik refused and openstreetmap.fr's copy was used. Being looked into before this runs. Hagen joined (mix-28: opengeodata.nrw.de timed out from the runner for all 555 building cells; it answered from the Mac 2026-12-24)."
   },
   {
    "name": "southampton-lidar",
