@@ -557,9 +557,9 @@
   {
    "name": "southampton-lidar",
    "layers": "buildings",
-   "only": "Southampton",
+   "only": "Southampton,Plymouth",
    "rebuild_before": "2026-12-24",
-   "why": "mix-25 (2026-12-23): the Environment Agency's lidar WCS answered 429, so most of Southampton's cells kept OSM heights (row C). Re-cut its buildings, then re-measure the row."
+   "why": "mix-25 (2026-12-23): the Environment Agency's lidar WCS answered 429, so most of Southampton's cells kept OSM heights (row C). Re-cut its buildings, then re-measure the row. Plymouth joined (mix-27, same 429: the centre and the Barbican kept OSM heights, row C)."
   }
  ],
  "held": [
