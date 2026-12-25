@@ -560,6 +560,12 @@
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Henley-on-Thames",
    "why": "Henley-on-Thames stopped at the 290-minute cap on EA lidar in missing-w-3 (2026-12-24), its finished cells kept. Its run as retry-mix-26 was cancelled before starting, 2026-12-25: its two Catastro towns moved to the held retry-mix-25."
+  },
+  {
+   "name": "retry-henley-2",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Henley-on-Thames",
+   "why": "retry-henley (2026-12-25) hit the 290-minute cap at 13,921 of South Oxfordshire's 22,035 cells (the EA WCS still 429, the 5 km lidar files instead); a second run skips the cells already there."
   }
  ],
  "held": [
