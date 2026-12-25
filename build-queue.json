@@ -574,6 +574,12 @@
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Alcalá de Henares,Albacete,Lleida,Jaén,Logroño,Lugo,Marbella,Torrevieja",
    "why": "Catastro (www.catastro.hacienda.gob.es) timed out from runners and the Mac, 2026-12-23: mix-25's Alcalá, Albacete, Lleida; Jaén and Logroño taken out of mix-27; mix-26's Lugo, Marbella, Torrevieja. Last, so Catastro has time to come back. Held 2026-12-24: Catastro (www.catastro.hacienda.gob.es) refuses TLS from the Mac too; back into entries when a probe passes, or after the holidays."
+  },
+  {
+   "name": "retry-de-states",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Hagen,Mülheim an der Ruhr,Schwentinental,Barsbüttel",
+   "why": "retry-uk-lidar (2026-12-25) failed every cell of these four: opengeodata.nrw.de and geodaten.schleswig-holstein.de time out from GitHub's runners and answer from the Mac. Retry after the holidays; if they fail again, give NRW's and Schleswig-Holstein's LoD2 tiles a store copy as Trieste's CTRN has (FVG_COPY)."
   }
  ]
 }
