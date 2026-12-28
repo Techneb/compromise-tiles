@@ -107,5 +107,5 @@ for city, dataset, name, oid in [("Žilina", "terasy_v20_11_2025/FeatureServer/0
     c, box = permit[city], entries[names.index(city)]["box"]
     assert c["dataset"] == dataset and c["name"] == name and c["shape"] == "arcgis" and c.get("oid", "OBJECTID") == oid, city
     assert (c["lat"], c["lon"]) == ((box[0], box[2]), (box[1], box[3])) and "filter" not in c, city
-    assert probes[f"permits/{city}"].get("skip"), city
+    assert probes[f"permits/{city}"].get("key") and not probes[f"permits/{city}"].get("skip"), city   # built: probed
 print("ok (the terrace registers)")
