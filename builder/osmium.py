@@ -11,6 +11,7 @@ _regions = None
 # from Geofabrik, its mirror or the day before's. 2026-11-19/20: Geofabrik refused every connection from part of GitHub's
 # runners (~170 city jobs lost, the plan job's index among them).
 STORE_COPY = "https://tiles.alephb.uk/"
+FRESH_COPY_DAYS = 1    # a copy younger than this is taken without asking Geofabrik; check_data.py takes any it may use
 STALE_COPY_DAYS = 30   # the oldest copy taken when Geofabrik refuses: a week-old extract beats a city with no tiles
 
 # openstreetmap.fr's extracts: the same ODbL OSM data, cut by its own region polygons, renewed every 1 to 4 days. Its
@@ -173,7 +174,7 @@ def fetched(url, folder, max_days, rect=None, store=True):
     if kept(file, max_days): return file, "disk"
     copy = STORE_COPY + store_key(url)
     age = copy_age(copy) if store else None
-    if age is not None and age < 1: return download(copy, folder, max_days), "store"
+    if age is not None and age < FRESH_COPY_DAYS: return download(copy, folder, max_days), "store"
     try: return download(url, folder, max_days), "geofabrik"
     except SourceError as refused:
         previous = previous_extract(url)
