@@ -221,8 +221,11 @@ def probe(layer, row, cell):
             out.update(count=len(near), fetched=len(items), named=named(near))
             if row["city"] in mt._whole: out["total"] = len(mt._whole[row["city"]])
         else:
-            items = mt.unique(row["fetch"](mt.padded(cell.rect, mt.BUILDING_PAD)))
+            items = mt.unique((mt.FETCH_BUILDINGS[row["city"]] if row["combine"] else row["fetch"])(mt.padded(cell.rect, mt.BUILDING_PAD)))
             near = mt.near_buildings(cell, items)
+            if row["combine"]:   # the footprints the city's heights reached; those standing on OpenStreetMap's own, counted apart
+                out["osm_own"] = sum(1 for b in near if not b.get("city") and not b.get("guessed"))
+                near = [b for b in near if b.get("city")]
             out.update(count=len(near), fetched=len(items), height=with_height(near))
     except Timeout as e:
         out.update(status="timeout", error=str(e))
@@ -274,14 +277,17 @@ def flags(layer, now, previous=None, probe=None):
     if now.get("status") != "ok": return [("dead", now.get("error", now.get("status", "?")))]
     tile = now.get("tile") or {}
     measure = "named" if layer == "permits" else "height"
-    # A combine row's probe returns only the footprints the city gave a height: the tile's with-height count is its match.
-    tile_count = tile.get("with_height") if layer == "buildings" and probe and probe.get("combine") else tile.get("count")
+    # A combine row's probe counts only the footprints the city gave a height. The tile doesn't say whose a height is, so
+    # OpenStreetMap's own, as the probe found them, come off its with-height count (Santa Fe, 2026-12-28: 25 of 80 the city's).
+    combine = layer == "buildings" and probe and probe.get("combine")
+    tile_count = max(0, (tile.get("with_height") or 0) - now.get("osm_own", 0)) if combine else tile.get("count")
+    if combine and ("osm_own" in now) != ("osm_own" in previous): previous = {k: v for k, v in previous.items() if k != "count"}   # counted another way until 2026-12-28
     for label, ref_count, ref_share in (("the last run", previous.get("count") if previous.get("status") == "ok" else None, previous.get(measure)),
                                         ("the published tile", tile_count if tile.get("status") == "ok" else None, tile.get(measure))):
         if ref_count and now["count"] < HALF * ref_count:
             out.append(("count", f"{now['count']} near the cell, {ref_count} in {label}")); break
     for label, ref in (("the last run", previous.get(measure) if previous.get("status") == "ok" else None),
-                       ("the published tile", tile.get(measure) if tile.get("status") == "ok" and not (layer == "buildings" and probe and probe.get("combine")) else None)):
+                       ("the published tile", tile.get(measure) if tile.get("status") == "ok" and not combine else None)):
         if ref and now.get(measure, 0) < HALF * ref and now.get("count"):
             out.append(("share", f"{measure} {now[measure]:.0%}, {ref:.0%} in {label}")); break
     if previous.get("licence") and now.get("licence") and previous["licence"] != now["licence"]:

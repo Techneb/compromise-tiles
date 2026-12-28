@@ -51,6 +51,12 @@ combine = {"key": "1,1", "combine": True}
 london = ok(120, "height", 1.0, tile=tile(400, "height", 0.35, "London+OSM", with_height=140))
 assert flags("buildings", london, None, combine) == []
 assert [k for k, _ in flags("buildings", ok(60, "height", 1.0, tile=london["tile"]), None, combine)] == ["count"]
+# The heights OpenStreetMap gave are taken off the tile's (Santa Fe: 25 the city's, 55 OSM's); the city's own falling still flags.
+santa_fe = dict(ok(25, "height", 1.0, tile=tile(203, "height", 0.394, "Santa Fe+OSM", with_height=80)), osm_own=55)
+assert flags("buildings", santa_fe, None, combine) == []
+assert [k for k, _ in flags("buildings", dict(santa_fe, count=0), None, combine)] == ["count"]
+assert flags("buildings", santa_fe, ok(400, "height", 1.0), combine) == []                 # last run counted another way
+assert [k for k, _ in flags("buildings", santa_fe, dict(ok(400, "height", 1.0), osm_own=55), combine)] == ["count"]
 
 # The licence string changed; an unknown one (the metadata API down) does not flag.
 assert flags("permits", dict(now, licence="CC BY 4.0"), prev) == [("licence", "was “ODbL”, now “CC BY 4.0”")]
