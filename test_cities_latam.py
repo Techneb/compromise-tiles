@@ -67,7 +67,7 @@ for city, _, country, *_, (lat, lon) in NEW:
 print("ok (the new counts)")
 
 # Heights: a row each, named after the city, the box the entry's, held to its outline; the city hall's cell asks it, and a
-# probe cell sits there (the estimated rows skipped until their first buildings run).
+# probe cell of its own, probed since its first buildings run (check_data.py pick).
 row = {b["city"]: b for b in mt.CITY_BUILDINGS}
 probes = json.load(open("probes.json"))
 spot = lambda lat, lon: mt.cells_in(lat, lon, lat, lon)[0]
@@ -76,14 +76,14 @@ for city, _, _, heights, _, (lat, lon) in NEW:
     assert b["boundary"] == outline[city], city
     assert (b["lat"], b["lon"]) == ((e["box"][0], e["box"][2]), (e["box"][1], e["box"][3])), city
     assert mt.building_source(spot(lat, lon)) == city, city
-    probe = {"key": spot(lat, lon).key, "picked": "2026-12-18"}
     if heights == "city":
         assert b["combine"] is None and mt.CREDIT[city] == city and city in mt.SURVEY, city
     else:
         assert b["combine"] == "floors" and mt.CREDIT[city] == "GoogleOpenBuildings" and city not in mt.SURVEY, city
         assert (b["footprints"] is not None) == (heights == "footprints"), city
-        probe.update(combine=True, skip="wired 2026-12-18, before its buildings run: delete this entry and run check_data.py pick after it")
-    assert probes[f"buildings/{city}"] == probe, city
+    probe = probes[f"buildings/{city}"]
+    assert mt.building_source(mt.Cell(*map(int, probe["key"].split(",")))) == city and not probe.get("skip"), city
+    assert bool(probe.get("combine")) == (heights != "city"), city
 
 # The three city rows: each asks its layer for the box, with its filter, and reads metres or floors × 3 m.
 import builder.buildings_table as bt
@@ -109,8 +109,8 @@ print("ok (the new heights rows)")
 # no name (the field holds the holder's company name).
 providencia = next(c for c in PERMIT_CITIES if c["city"] == "Providencia")
 assert permit_city(spot(-33.4263, -70.617), None) is providencia and permit_city(spot(-33.4378, -70.6505), None) is not providencia
-assert probes["permits/Providencia"] == {"key": spot(-33.4278, -70.6197).key, "picked": "2026-12-18",
-                                         "skip": "wired 2026-12-18, before its permits run: delete this entry and run check_data.py pick after it"}
+probe = probes["permits/Providencia"]
+assert permit_city(mt.Cell(*map(int, probe["key"].split(","))), None) is providencia and not probe.get("skip")
 asked = []
 def fake_get(url, data=None, parse=None, **k):
     asked.append(urllib.parse.unquote_plus(url))

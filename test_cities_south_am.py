@@ -64,7 +64,7 @@ for city, _, country, *_, (lat, lon) in NEW:
 print("ok (the new counts)")
 
 # Heights: a row each, named after the city, the box the entry's, held to its outline; the city hall's cell asks it, and a
-# probe cell sits there, skipped until the first buildings run.
+# probe cell of its own, probed since its first buildings run (check_data.py pick).
 row = {b["city"]: b for b in mt.CITY_BUILDINGS}
 probes = json.load(open("probes.json"))
 spot = lambda lat, lon: mt.cells_in(lat, lon, lat, lon)[0]
@@ -75,8 +75,9 @@ for city, _, _, heights, _, (lat, lon) in NEW:
     assert mt.building_source(spot(lat, lon)) == city, city
     assert b["combine"] == "floors" and mt.CREDIT[city] == "GoogleOpenBuildings" and city not in mt.SURVEY, city
     assert (b["footprints"] is not None) == (heights == "footprints"), city
-    assert probes[f"buildings/{city}"] == {"key": spot(lat, lon).key, "picked": "2026-12-21", "combine": True,
-                                           "skip": "wired 2026-12-21, before its buildings run: delete this entry and run check_data.py pick after it"}, city
+    probe = probes[f"buildings/{city}"]
+    assert mt.building_source(mt.Cell(*map(int, probe["key"].split(",")))) == city, city
+    assert probe.get("combine") and not probe.get("skip"), city
 print("ok (the new heights rows)")
 
 # São Paulo's row holds São Paulo's cells only: its box takes in Osasco, Guarulhos and the ABC, which GeoSampa does not
