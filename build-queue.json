@@ -588,6 +588,13 @@
    "why": "whole 5 km squares built 2026-12-12 to 25 without lidar heights: the Environment Agency's files answered a passing 404, read as no survey (fixed in #353). At most three cities a run, for its server."
   },
   {
+   "name": "england-lost-heights-sheffield",
+   "layers": "buildings",
+   "only": "Sheffield",
+   "rebuild_before": "2026-12-29",
+   "why": "Rebuilt on 2026-12-28 with the code before #353: about 216 cells lost their lidar heights."
+  },
+  {
    "name": "england-lost-heights-3",
    "layers": "buildings",
    "only": "Kingston upon Hull,Wirral,Norwich",
