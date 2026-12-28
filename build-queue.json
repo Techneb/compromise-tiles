@@ -572,6 +572,20 @@
    "layers": "buildings",
    "only": "Johannesburg,Sefton,Sheffield",
    "why": "their feeds answer again (weekly data check of 2026-12-28; watched since 2026-12-14)."
+  },
+  {
+   "name": "england-lost-heights-1",
+   "layers": "buildings",
+   "only": "Wakefield,Milton Keynes,Plymouth,York,Bournemouth",
+   "rebuild_before": "2026-12-28",
+   "why": "whole 5 km squares built 2026-12-18 to 25 without lidar heights: the Environment Agency's files answered a passing 404, read as no survey (fixed in #353)."
+  },
+  {
+   "name": "england-lost-heights-2",
+   "layers": "buildings",
+   "only": "Henley-on-Thames,Kingston upon Hull,Gateshead,Wirral,Bradford,Norwich",
+   "rebuild_before": "2026-12-28",
+   "why": "as england-lost-heights-1. Henley may need a second run (290-minute cap); the tiles written since the date are kept."
   }
  ],
  "held": [
