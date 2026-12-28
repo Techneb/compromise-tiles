@@ -2222,9 +2222,7 @@
   "combine": true
  },
  "permits/Tartu": {
-  "key": "29190,13361",
-  "picked": "2026-12-16",
-  "skip": "wired 2026-12-16, before its permits run: delete this entry and run check_data.py pick after it"
+  "skip": "gis.tartulv.ee answers scripts with a Cloudflare challenge (2026-12-28): no permit in the published tiles; delete this entry and run check_data.py pick once it answers"
  },
  "buildings/Victoria": {
   "key": "24214,-61682",
