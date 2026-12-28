@@ -19,7 +19,7 @@ published tile of the same cell:
            Techneb/compromise's tools/coverage/check_feed.py, ported: that repository is private)
 
   python3 check_data.py pick [--coverage coverage.json]              # choose a probe cell for each row without one
-  python3 check_data.py probe --part 1/6 --write part-1.json          # one shard of the rows (the workflow's matrix)
+  python3 check_data.py probe --part 1/12 --write part-1.json          # one shard of the rows (the workflow's matrix)
   python3 check_data.py probe --only Paris,Barcelona --write p.json   # a few rows, by hand
   python3 check_data.py feed --write feed.json [--per-area 2]         # the coverage feed against the store
   python3 check_data.py report --parts part-*.json --feed feed.json --previous data-check.json \\
@@ -234,8 +234,9 @@ def probe(layer, row, cell):
     return out
 
 
-def probe_rows(probes, ids, only=None):
-    """{id: record} for the rows named: the probe, the published tile and the licence."""
+def probe_rows(probes, ids, only=None, save=lambda records: None):
+    """{id: record} for the rows named: the probe, the published tile and the licence. `save` gets the records
+    after each row, so a shard stopped at its time limit keeps what it asked."""
     patch(osm_buildings=osm_buildings)
     records = {}
     for rid, layer, row in rows():
@@ -259,6 +260,7 @@ def probe_rows(probes, ids, only=None):
         if source: record["licence"] = licence(*source)
         records[rid] = record
         mt.log(f"{rid}: {json.dumps(record, ensure_ascii=False)}")
+        save(records)
     return records
 
 
@@ -445,10 +447,13 @@ def main():
     elif args.command == "probe":
         ids = part_of([rid for rid, _, _ in rows()], args.part)
         only = {x.strip() for x in args.only.split(",") if x.strip()}
-        records = probe_rows(probes, set(ids), only)
-        out = {"run": datetime.date.today().isoformat(), "part": args.part, "rows": records}
-        if args.write:
-            with open(args.write, "w") as f: json.dump(out, f, ensure_ascii=False, indent=1)
+        def save(records):
+            if not args.write: return
+            out = {"run": datetime.date.today().isoformat(), "part": args.part, "rows": records}
+            with open(args.write + ".tmp", "w") as f: json.dump(out, f, ensure_ascii=False, indent=1)
+            os.replace(args.write + ".tmp", args.write)   # whole or not at all: the shard may be killed at any moment
+        records = probe_rows(probes, set(ids), only, save)
+        save(records)
         print(f"{len(records)} rows probed, {sum(1 for r in records.values() if r.get('status') == 'ok')} answered")
 
     elif args.command == "feed":

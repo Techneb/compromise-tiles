@@ -73,7 +73,7 @@ assert verdicts["permits/Paris"] == [("missing", "not probed: its shard did not 
 assert all(v == [] for rid, v in verdicts.items() if rid != "permits/Paris")
 
 # Shards: every row in exactly one part, the Catastro run of rows spread out.
-parts = [part_of(ids, f"{k}/6") for k in range(1, 7)]
+parts = [part_of(ids, f"{k}/12") for k in range(1, 13)]
 assert sorted(sum(parts, [])) == sorted(ids) and max(len(p) for p in parts) - min(len(p) for p in parts) <= 1
 catastro = [rid for rid, _, b in rows() if b.get("fetch") is cd.mt.catastro]
 assert len(catastro) == 75 and all(any(r in p for r in catastro) for p in parts)
@@ -162,3 +162,17 @@ assert cd.back({"buildings/X": {"status": "dead"}}, {}, w, "2026-12-28") == {}  
 assert cd.back({"buildings/X": {"status": "ok"}}, {"buildings/X": [("count", "")]}, w, "2026-12-28") == {}  # still short
 assert all(rid in json.load(open("probes.json")) for rid in json.load(open("watch.json"))["rows"])
 print("ok (watch.json)")
+
+# A shard keeps its rows as it goes (2026-12-28: three shards hit the time limit and lost all of theirs).
+saved, real = [], (cd.rows, cd.patch)
+cd.rows, cd.patch = lambda: [("permits/A", "permits", {"city": "A"}), ("permits/B", "permits", {"city": "B"})], lambda **k: None
+real += (cd.probe, cd.published, cd.licence_source)
+def second_dies(layer, row, cell):
+    if row["city"] == "B": raise KeyboardInterrupt
+    return {"status": "ok"}
+cd.probe, cd.published, cd.licence_source = second_dies, lambda *a: {}, lambda *a: None
+try: cd.probe_rows({"permits/A": {"key": "1,1"}, "permits/B": {"key": "1,1"}}, {"permits/A", "permits/B"}, save=lambda r: saved.append(list(r)))
+except KeyboardInterrupt: pass
+cd.rows, cd.patch, cd.probe, cd.published, cd.licence_source = real
+assert saved == [["permits/A"]]
+print("ok (a stopped shard keeps its rows)")
