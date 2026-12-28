@@ -1,7 +1,7 @@
 """Building heights measured from elevation: lidar and other heights grids (London, Washington DC, Naples, Florence, Belfast, Kobe,
 Flanders, Prague; COGs read by range for Wales, Austria and New Zealand), USGS ground, Seattle, Virginia Beach, Yarra's
 meshes."""
-import array, csv, functools, html, http.cookiejar, io, json, math, os, re, struct, sys, urllib.error, urllib.parse, urllib.request, zipfile, zlib
+import array, csv, functools, html, http.cookiejar, io, json, math, os, re, struct, sys, time, urllib.error, urllib.parse, urllib.request, zipfile, zlib
 from builder import ROOT
 from builder.cells import contains, padded
 from builder.net import download, get, get_json, get_range, log, Ranged, redact, SECRET_ENVS, SourceError, with_intermediate
@@ -112,12 +112,15 @@ def osm_footprints(rect): return osm_buildings(rect, True)   # a combine row's f
 # The same composite as files (2026-12-11): on 2026-12-11 the WCS answered HTTP 429 to every GetCoverage, one small
 # window included, while DEFRA's survey download, on the same host, served the 2022 composite's 5 km squares (a zip
 # holding a 5000 px LZW float32 GeoTIFF, ~65 MB, OGL v3). A run turns to the files for good at the WCS's first 429
-# or once net.get gives the host up; a square the download does not have (the sea) is no data.
+# or once net.get gives the host up. A square the download has neither file for (the sea, unsurveyed ground) is no data;
+# "not found" is believed only when asked again (2026-12-28: a file answered 404 once and came moments later), and a square
+# with one file of the two fails its cells, whose published tiles stay.
 EA_FILE = "https://environment.data.gov.uk/tiles/collections/survey/{}/2022/1/{}"
 EA_FILES = {"dsm": "lidar_composite_first_return_dsm", "dtm": "lidar_composite_dtm"}
 EA_SQUARE = 5000     # metres a file's side
 EA_KEPT = 6          # squares held (50 MB each as decimetres)
-_ea, _wcs_refused = {}, []
+EA_ASK_AGAIN = (10, 30)   # seconds before a "not found" file is asked a second and a third time
+_ea, _ea_without, _wcs_refused = {}, {}, []   # squares held; {corner: why it fails, None for no survey}, kept for the run
 
 def ea_square(e0, n0):
     """The download's name for the 5 km square whose south-west corner is (e0, n0): SJ7595 for SJ79NE."""
@@ -131,19 +134,26 @@ def tif_in_zip(raw):
         return z.read(names[0])
 
 def ea_file(kind, e0, n0):
-    """One square of the DSM or the DTM as geotiff() answers it; None where the download has no file."""
-    try: return get(EA_FILE.format(EA_FILES[kind], ea_square(e0, n0)), parse=lambda raw: geotiff(tif_in_zip(raw)))
-    except SourceError as e:
-        if "HTTP 404" in str(e): return None
-        raise
+    """One square of the DSM or the DTM as geotiff() answers it; None where the download has no file, each time asked."""
+    for wait in (0, *EA_ASK_AGAIN):
+        time.sleep(wait)
+        try: return get(EA_FILE.format(EA_FILES[kind], ea_square(e0, n0)), parse=lambda raw: geotiff(tif_in_zip(raw)))
+        except SourceError as e:
+            if "HTTP 404" not in str(e): raise
+    return None
 
 def ea_chunk(e0, n0):
     """Heights above ground in one 5 km square, decimetres: lidar_chunk's rule on the downloaded files."""
     def read():
-        surface, ground = ea_file("dsm", e0, n0), ea_file("dtm", e0, n0)
-        if surface is None or ground is None: return array.array("h", [VOID]) * (EA_SQUARE * EA_SQUARE)
-        on_grid("EA survey files", (surface, ground), e0, n0, EA_SQUARE)
-        return surface_less_ground(surface, ground)
+        if (e0, n0) not in _ea_without:
+            surface, ground = ea_file("dsm", e0, n0), ea_file("dtm", e0, n0)
+            if surface is not None and ground is not None:
+                on_grid("EA survey files", (surface, ground), e0, n0, EA_SQUARE)
+                return surface_less_ground(surface, ground)
+            _ea_without[(e0, n0)] = None if surface is ground else \
+                f"EA survey files: {ea_square(e0, n0)} has no {'surface' if surface is None else 'ground'} file, only the other"
+        if _ea_without[(e0, n0)]: raise SourceError(_ea_without[(e0, n0)])
+        return array.array("h", [VOID]) * (EA_SQUARE * EA_SQUARE)
     return kept(_ea, (e0, n0), read, EA_KEPT)
 
 def wcs_refusing(error):

@@ -149,7 +149,35 @@ assert sorted(downloads) == ["https://environment.data.gov.uk/tiles/collections/
                              "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_first_return_dsm/2022/1/TQ3788"]
 assert bm.ea_square(375000, 395000) == "SJ7595" and bm.wcs_refusing("environment.data.gov.uk: skipped, failed 3 requests in a row")
 assert not bm.wcs_refusing("environment.data.gov.uk: HTTP 500")
-patch(get=real_get, EA_SQUARE=5000, lidar_tiff=lidar_tiff); bm._wcs_refused.clear(); bm._ea.clear()
+# "Not found" is asked again before it is believed (2026-12-28). Once missing, then there: the heights come. Neither file: no
+# survey there (the sea), no heights. One file of the two: the square fails, so the cells keep their published tiles.
+def square(missing):
+    """One EA square's chunk with `missing` {kind: how many times it answers 404}, and how many requests it took."""
+    left, before = dict(missing), len(downloads)
+    def answer(url, parse):
+        kind = "dsm" if "first_return_dsm" in url else "dtm"
+        if left.get(kind, 0) > 0:
+            left[kind] -= 1; downloads.append(url)
+            raise bm.SourceError("environment.data.gov.uk: HTTP 404")
+        return survey_get(url, parse)
+    patch(get=answer); bm._ea.clear(); bm._ea_without.clear()
+    try: chunk = bm.ea_chunk(537280, 188864)
+    except bm.SourceError as e: chunk = str(e)
+    return chunk, len(downloads) - before
+patch(EA_ASK_AGAIN=(0, 0))
+whole, _ = square({})
+assert any(h != bm.VOID for h in whole) and square({"dtm": 1}) == (whole, 3) == square({"dsm": 1})
+sea, requests = square({"dsm": 9, "dtm": 9})
+assert set(sea) == {bm.VOID} and requests == 6
+bm._ea.clear(); count = len(downloads)
+assert set(bm.ea_chunk(537280, 188864)) == {bm.VOID} and len(downloads) == count   # remembered, not asked again
+for alone in ("dsm", "dtm"):
+    failed, _ = square({alone: 9}); assert "TQ3788 has no" in failed, failed
+    count = len(downloads)
+    try: bm.ea_chunk(537280, 188864); raise AssertionError("a square with one file answered")
+    except bm.SourceError: assert len(downloads) == count   # its other cells fail at once
+bm._ea_without.clear()
+patch(get=real_get, EA_SQUARE=5000, EA_ASK_AGAIN=(10, 30), lidar_tiff=lidar_tiff); bm._wcs_refused.clear(); bm._ea.clear()
 # The same outline on both sides matches whatever its shape: an L whose centre lies outside it.
 ell = {"outline": [{"latitude": a / 1e4, "longitude": o / 1e4} for a, o in ((0, 0), (0, 3), (1, 3), (1, 1), (3, 1), (3, 0))],
        "height": 15.0}
