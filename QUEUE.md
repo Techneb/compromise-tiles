@@ -26,8 +26,8 @@ names, the layers and that every city in `only` is in `cities.json`). Queue a ci
 that adds it is merged: the run builds from master. The new layer string for a whole new city is
 `buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources`.
 
-An entry may go ahead of others only if everything before it has been sent: the queue takes the first entry after the last
-one that has a run, so one put above that is never built.
+An urgent entry may go ahead of the waiting ones, but below the last one sent: the queue takes the first entry after the
+last one that has a run, so one put above that is never built.
 
 ## Checks after a build
 
