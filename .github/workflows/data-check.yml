@@ -64,7 +64,7 @@ jobs:
   # check_data.py rather than checked out with a token): two cells per area recounted from the store.
   feed:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 120   # about 45 minutes; over an hour on 2026-12-28, and nothing was reported
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: python3 check_data.py feed --write feed.json

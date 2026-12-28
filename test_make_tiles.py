@@ -2403,6 +2403,9 @@ MIRROR = "https://download.openstreetmap.fr/extracts/asia/indonesia-latest.osm.p
 assert fetched(0.2, refused=False) == (COPY, "store", [COPY])         # another job fetched it today: Geofabrik not asked
 assert fetched(3, refused=False) == (URL, "geofabrik", [URL])         # an older copy: Geofabrik first
 assert fetched(None, refused=False) == (URL, "geofabrik", [URL])
+osmium.FRESH_COPY_DAYS = osmium.STALE_COPY_DAYS                       # as the data check sets it: any usable copy first
+assert fetched(3, refused=False) == (COPY, "store", [COPY])
+osmium.FRESH_COPY_DAYS = 1
 assert fetched(7, refused=True) == (COPY, "store", [URL, MIRROR, COPY])   # refused: last week's copy beats no tiles
 assert fetched(0, refused=False, on_disk=True) == ("", "disk", [])
 for age in (None, osmium.STALE_COPY_DAYS + 1):

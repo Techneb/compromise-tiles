@@ -202,8 +202,8 @@ def osm_buildings(rect, tagged=False):
     lat, lon = (rect[0] + rect[2]) / 2, (rect[1] + rect[3]) / 2
     key = (round(lat, 2), round(lon, 2))
     if key not in _osm_areas:
-        pbf = mt.geofabrik_pbf(lat, lon)
-        _osm_areas[key] = mt.OSM(mt.download(pbf, "extracts"), mt.padded(rect, 600))
+        area = mt.padded(rect, 600)   # geofabrik(), not download(): the store's copy and the mirror when Geofabrik refuses
+        _osm_areas[key] = mt.OSM(mt.geofabrik(mt.geofabrik_pbf(lat, lon), "extracts", rect=area)[0], area)
     return _osm_areas[key].buildings(rect, tagged)
 
 
@@ -240,7 +240,9 @@ def probe(layer, row, cell):
 def probe_rows(probes, ids, only=None, save=lambda records: None):
     """{id: record} for the rows named: the probe, the published tile and the licence. `save` gets the records
     after each row, so a shard stopped at its time limit keeps what it asked."""
-    patch(osm_buildings=osm_buildings)
+    # The footprints only carry the city's heights here, so a copy weeks old does; Geofabrik refuses some runners, and
+    # its retries cost 4 to 5 minutes a row (three shards ran out of time on 2026-12-28).
+    patch(osm_buildings=osm_buildings, FRESH_COPY_DAYS=mt.STALE_COPY_DAYS)
     records = {}
     for rid, layer, row in rows():
         if rid not in ids or (only and row["city"] not in only): continue
