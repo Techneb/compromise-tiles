@@ -576,16 +576,51 @@
   {
    "name": "england-lost-heights-1",
    "layers": "buildings",
-   "only": "Wakefield,Milton Keynes,Plymouth,York,Bournemouth",
+   "only": "Wakefield,Milton Keynes,Plymouth",
    "rebuild_before": "2026-12-28",
-   "why": "whole 5 km squares built 2026-12-18 to 25 without lidar heights: the Environment Agency's files answered a passing 404, read as no survey (fixed in #353)."
+   "why": "whole 5 km squares built 2026-12-12 to 25 without lidar heights: the Environment Agency's files answered a passing 404, read as no survey (fixed in #353). At most three cities a run, for its server."
   },
   {
    "name": "england-lost-heights-2",
    "layers": "buildings",
-   "only": "Henley-on-Thames,Kingston upon Hull,Gateshead,Wirral,Bradford,Norwich",
+   "only": "York,Bournemouth,Gateshead",
    "rebuild_before": "2026-12-28",
-   "why": "as england-lost-heights-1. Henley may need a second run (290-minute cap); the tiles written since the date are kept."
+   "why": "whole 5 km squares built 2026-12-12 to 25 without lidar heights: the Environment Agency's files answered a passing 404, read as no survey (fixed in #353). At most three cities a run, for its server."
+  },
+  {
+   "name": "england-lost-heights-3",
+   "layers": "buildings",
+   "only": "Kingston upon Hull,Wirral,Norwich",
+   "rebuild_before": "2026-12-28",
+   "why": "whole 5 km squares built 2026-12-12 to 25 without lidar heights: the Environment Agency's files answered a passing 404, read as no survey (fixed in #353). At most three cities a run, for its server."
+  },
+  {
+   "name": "england-lost-heights-4",
+   "layers": "buildings",
+   "only": "Henley-on-Thames,Bradford",
+   "rebuild_before": "2026-12-28",
+   "why": "whole 5 km squares built 2026-12-12 to 25 without lidar heights: the Environment Agency's files answered a passing 404, read as no survey (fixed in #353). At most three cities a run, for its server. Henley may need a second run (290-minute cap); the tiles written since the date are kept."
+  },
+  {
+   "name": "england-old-heights-1",
+   "layers": "buildings",
+   "only": "Newcastle upon Tyne",
+   "rebuild_before": "2026-12-28",
+   "why": "cells built 2026-11-25 without the lidar heights later cells have. At most two cities a run, for the Environment Agency's server."
+  },
+  {
+   "name": "england-old-heights-2",
+   "layers": "buildings",
+   "only": "Nottingham,Leicester",
+   "rebuild_before": "2026-12-28",
+   "why": "cells built 2026-11-25 without the lidar heights later cells have. At most two cities a run, for the Environment Agency's server."
+  },
+  {
+   "name": "england-old-heights-3",
+   "layers": "buildings",
+   "only": "Reading,Manchester",
+   "rebuild_before": "2026-12-28",
+   "why": "cells built 2026-11-25 without the lidar heights later cells have. At most two cities a run, for the Environment Agency's server."
   }
  ],
  "held": [
