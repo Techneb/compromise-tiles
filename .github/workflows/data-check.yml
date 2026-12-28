@@ -25,25 +25,31 @@ permissions:
   issues: write     # and opens, updates or closes the "Weekly data check" issue
 
 env:
-  PARTS: 6
+  PARTS: 12
 
 jobs:
-  # The rows in six shards: Catastro parses a whole municipality for its first cell, so one job over all
-  # 88 rows would run for hours; every kth row goes to one shard, which spreads the fourteen Spanish rows.
+  # The rows in twelve shards (six until 2026-12-28, when three of them hit the job's three hours and lost every row
+  # they had asked): 658 rows take about 20 hours in all while a few national servers are down, each dead row up to
+  # 15 minutes. Every kth row goes to one shard, which spreads the Spanish and Polish rows. Twelve of the account's
+  # twenty runners: a tiles run keeps the rest.
   probe:
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4, 5, 6]
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # London's lidar row measures on OpenStreetMap's footprints: the extract is cut with osmium.
       - run: for i in 1 2 3; do timeout 300 sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=60 -o Acquire::https::Timeout=60 update -q; timeout 600 sudo apt-get install -yq osmium-tool=1.16.0-1build1 && break; [ $i = 3 ] && exit 1; sleep 30; done
       # The lidar point-cloud rows (Dublin, the 3DEP cities) read LAZ with numpy, laspy and lazrs (requirements.txt).
       - run: python3 -m pip install --user --break-system-packages -q -r requirements.txt
-      - env:
+      # Overture's buildings (the rows that read them), as tiles.yml installs it.
+      - run: python3 -m pip install --user --break-system-packages -q 'duckdb>=2.0,<3'
+      # Under the job's limit, so a slow shard fails here and still uploads the rows it asked.
+      - timeout-minutes: 165
+        env:
           STOCKHOLM_API_KEY: ${{ secrets.STOCKHOLM_API_KEY }}   # Stockholm's permit WFS; unset, its row is skipped
           ONLY: ${{ inputs.only }}   # through env, not the script's text: a quote in it would run as shell
         run: python3 check_data.py probe --part "${{ matrix.part }}/${{ env.PARTS }}" --only "$ONLY" --write "part-${{ matrix.part }}.json"
