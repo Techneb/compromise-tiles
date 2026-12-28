@@ -566,6 +566,12 @@
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Henley-on-Thames",
    "why": "retry-henley (2026-12-25) hit the 290-minute cap at 13,921 of South Oxfordshire's 22,035 cells (the EA WCS still 429, the 5 km lidar files instead); a second run skips the cells already there."
+  },
+  {
+   "name": "back-johannesburg-sefton-sheffield",
+   "layers": "buildings",
+   "only": "Johannesburg,Sefton,Sheffield",
+   "why": "their feeds answer again (weekly data check of 2026-12-28; watched since 2026-12-14)."
   }
  ],
  "held": [

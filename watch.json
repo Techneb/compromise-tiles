@@ -41,16 +41,6 @@
     "only": "Wrocław"
    }
   },
-  "buildings/Johannesburg": {
-   "since": "2026-12-14",
-   "retry": "2026-12-21",
-   "why": "ags.joburg.org.za closes the connection",
-   "rebuild": {
-    "name": "back-johannesburg",
-    "layers": "buildings",
-    "only": "Johannesburg"
-   }
-  },
   "buildings/Yarra": {
    "since": "2026-12-14",
    "retry": "2026-12-21",
@@ -69,26 +59,6 @@
     "name": "back-naples",
     "layers": "buildings",
     "only": "Naples"
-   }
-  },
-  "buildings/Sefton": {
-   "since": "2026-12-14",
-   "retry": "2026-12-21",
-   "why": "Geofabrik refused (transient)",
-   "rebuild": {
-    "name": "back-sefton",
-    "layers": "buildings",
-    "only": "Sefton"
-   }
-  },
-  "buildings/Sheffield": {
-   "since": "2026-12-14",
-   "retry": "2026-12-21",
-   "why": "Geofabrik refused (transient)",
-   "rebuild": {
-    "name": "back-sheffield",
-    "layers": "buildings",
-    "only": "Sheffield"
    }
   },
   "permits/Seville": {
