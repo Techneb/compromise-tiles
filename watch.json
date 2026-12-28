@@ -51,16 +51,6 @@
     "only": "Yarra"
    }
   },
-  "buildings/Naples": {
-   "since": "2026-12-14",
-   "retry": "2026-12-21",
-   "why": "Geofabrik refused (transient)",
-   "rebuild": {
-    "name": "back-naples",
-    "layers": "buildings",
-    "only": "Naples"
-   }
-  },
   "permits/Seville": {
    "since": "2026-12-14",
    "retry": "2026-12-21",
@@ -81,16 +71,6 @@
     "only": "Anglet"
    }
   },
-  "permits/Oslo": {
-   "since": "2026-12-14",
-   "retry": "2026-12-21",
-   "why": "the API answers no JSON",
-   "rebuild": {
-    "name": "back-oslo",
-    "layers": "terraces-v2",
-    "only": "Oslo"
-   }
-  },
   "permits/Stockholm": {
    "since": "2026-12-14",
    "retry": "2026-12-21",
@@ -99,26 +79,6 @@
     "name": "back-stockholm",
     "layers": "terraces-v2",
     "only": "Stockholm"
-   }
-  },
-  "permits/Philadelphia": {
-   "since": "2026-12-14",
-   "retry": "2026-12-21",
-   "why": "0 permits near the probe, 34 in the tile",
-   "rebuild": {
-    "name": "back-philadelphia",
-    "layers": "terraces-v2",
-    "only": "Philadelphia"
-   }
-  },
-  "buildings/Houston": {
-   "since": "2026-12-14",
-   "retry": "2026-12-21",
-   "why": "38 buildings near the probe, 129 in the tile",
-   "rebuild": {
-    "name": "back-houston",
-    "layers": "buildings",
-    "only": "Houston"
    }
   },
   "buildings/Leeds": {
