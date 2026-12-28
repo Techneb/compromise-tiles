@@ -11,7 +11,7 @@ from builder.buildings_vector import mississauga, oakland, PALERMO_CTC
 from builder.overture import overture_footprints, overture_heights
 from builder.open_buildings import gob_height, open_buildings
 from builder.buildings_measured import on_osm, osm_footprints, singapore_hdb_height, auckland, austria, bolzano, clss, DGT_LOGIN, portugal, dunedin, tauranga, hamilton_nz, napier_hastings, beer_sheva, belfast, czechia, flanders, florence, gwr, kobe, lidar, naples, norway, scotland, seattle, virginia_beach, wales, washington_dc, yarra
-from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_BURNABY, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_LAKE_ERIE_2018, NRCAN_LAKE_ERIE_FALL_2017, NRCAN_REGINA, NRCAN_SASKATOON, NRCAN_SASKATCHEWAN_RIVER, NRCAN_SURREY, NRCAN_OKANAGAN, NRCAN_QC_PARTIE_NO, NRCAN_QUEBEC, NRCAN_VANCOUVER_ISLAND, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
+from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, calgary, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_BURNABY, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_LAKE_ERIE_2018, NRCAN_LAKE_ERIE_FALL_2017, NRCAN_REGINA, NRCAN_SASKATOON, NRCAN_SASKATCHEWAN_RIVER, NRCAN_SURREY, NRCAN_OKANAGAN, NRCAN_QC_PARTIE_NO, NRCAN_QUEBEC, NRCAN_VANCOUVER_ISLAND, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
 
 SWISSBUILDINGS3D = ("https://data.geo.admin.ch/ch.swisstopo.swissbuildings3d_3_0/swissbuildings3d_3_0_{0}_{1}/"
                     "swissbuildings3d_3_0_{0}_{1}_2056_5728.citygml.zip")
@@ -487,10 +487,7 @@ CITY_BUILDINGS = [
     building_row("San Francisco", (37.70, 37.83), (-122.52, -122.35), socrata_buildings(
         "data.sf.gov", "ynuv-fyni", "shape", "hgt_median_m", lambda h: h)),
     # Roof elevation minus the lowest ground point, metres (Open Government Licence – City of Calgary).
-    building_row("Calgary", (50.84, 51.22), (-114.32, -113.86), lambda r: footprints(socrata(
-        "data.calgary.ca", "cchr-krqg", intersects("polygon", r), "rooftop_elev_z,grd_elev_min_z,polygon"),
-        lambda p: None if number(p.get("rooftop_elev_z")) is None or number(p.get("grd_elev_min_z")) is None
-        else number(p["rooftop_elev_z"]) - number(p["grd_elev_min_z"]))),
+    building_row("Calgary", (50.84, 51.22), (-114.32, -113.86), calgary),
     # 2026-12-10 (owner): Burnaby, tiled whole, on NRCan's Automatically Extracted Buildings, Burnaby's own file (Open
     # Government Licence – Canada; 26 of 30 sampled cells built, all with heights, Metrotown's towers to 150 m), held to
     # its census subdivision; before Vancouver's row, whose box reaches Burnaby's western edge.

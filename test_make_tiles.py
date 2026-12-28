@@ -2814,3 +2814,12 @@ try:
 finally:
     urllib.request.urlopen = saved
 print("ok (a host answering 404 is never skipped)")
+
+# Calgary (2026-12-18): a building's polygon is text, its roof as facets. Two triangles make one square outline.
+from builder.buildings_vector import facets_outline
+def facet(*ring): return "MULTILINESTRING Z (" + ",".join(f"({a[0]} {a[1]} 9,{b[0]} {b[1]} 9)" for a, b in zip(ring, ring[1:] + ring[:1])) + ")"
+a, b, c, d = (-114.06, 51.05), (-114.0598, 51.05), (-114.0598, 51.0502), (-114.06, 51.0502)
+square = facets_outline(f"GEOMETRYCOLLECTION Z ({facet(a, b, c)}, {facet(a, c, d)})")
+assert square["type"] == "Polygon" and len(square["coordinates"]) == 1 and {tuple(round(v, 6) for v in p) for p in square["coordinates"][0]} >= {a, b, c, d}, square
+assert facets_outline("GEOMETRYCOLLECTION Z EMPTY") is None
+print("ok (Calgary's roof facets)")

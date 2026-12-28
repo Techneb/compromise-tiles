@@ -2,8 +2,8 @@
 import csv, json, math, os, re, struct, time, urllib.error, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from builder.cells import _overlaps, bounds, contains, index, metres, padded
 from builder.net import download, get, log, SourceError
-from builder.projections import lambert72_to_wgs84, mercator_to_wgs84, utm_to_wgs84, wgs84_to_lambert72
-from builder.shapes import building, footprints, from_floors, number, outer_rings, plan_area, triangle_rings, triangles_outline, vertex
+from builder.projections import lambert72_to_wgs84, mercator_to_wgs84, tm_constants, to_tm, utm_to_wgs84, wgs84_to_lambert72
+from builder.shapes import building, difference, footprints, from_floors, number, outer_rings, plan_area, triangle_rings, triangles_outline, vertex
 from builder.formats import _atom_entries, Dbf, zip_layer
 from builder.apis import arcgis, intersects, socrata, wfs
 
@@ -55,6 +55,33 @@ def socrata_buildings(host, dataset, geometry, field, height):
         return footprints(socrata(host, dataset, intersects(geometry, rect), f"{field},{geometry}"),
                           lambda p: height(number(p.get(field))))
     return fetch
+
+# Calgary: the City's 3D Buildings (Socrata cchr-krqg, "See Terms of Use"). Since 2026-12-18 `polygon` is text, a
+# building's roof as facets (GEOMETRYCOLLECTION Z of one MULTILINESTRING Z a facet, its segments in ring order), so no
+# spatial query answers: the rows are asked by their lowest ground point, in EPSG:3776's metres, and the outline is the
+# facets' union (161 of 161 within 0.3 % of the feed's own footprint_area).
+CALGARY_TM = tm_constants(6_378_137.0, 1 / 298.257222101, -114, 0.9999, 0, 0, 0)
+CALGARY_REACH = 150   # metres past the rect: a building is found by one ground point, its outline may reach in
+
+def facets_outline(wkt):
+    """The outline of a roof given as facets: a GeoJSON geometry, None when no facet has an area."""
+    import shapely   # here, not at the top: every other row needs none
+    rings = []
+    for facet in wkt.split("MULTILINESTRING")[1:]:
+        ring = [tuple(map(float, segment.split(",")[0].split()[:2])) for segment in re.findall(r"\(([^()]+)\)", facet)]
+        if len(ring) >= 3: rings.append(shapely.Polygon(ring).buffer(0))
+    outline = shapely.unary_union(rings, grid_size=1e-7)   # about a centimetre: the facets' shared edges meet
+    return None if outline.is_empty else shapely.geometry.mapping(outline)
+
+def calgary(rect):
+    s, w, n, e = rect
+    corners = [to_tm(CALGARY_TM, lat, lon) for lat in (s, n) for lon in (w, e)]
+    (x0, x1), (y0, y1) = ((min(v) - CALGARY_REACH, max(v) + CALGARY_REACH) for v in zip(*corners))
+    rows = socrata("data.calgary.ca", "cchr-krqg",
+                   f"grd_elev_min_x between {x0:.0f} and {x1:.0f} and grd_elev_min_y between {y0:.0f} and {y1:.0f}",
+                   "rooftop_elev_z,grd_elev_min_z,polygon")
+    return footprints([{"properties": p, "geometry": facets_outline(p["polygon"])} for p in (f["properties"] for f in rows) if p.get("polygon")],
+                      lambda p: difference(p, "rooftop_elev_z", "grd_elev_min_z"))
 
 CATASTRO_FEED = "https://www.catastro.hacienda.gob.es/INSPIRE/buildings/ES.SDGC.bu.atom.xml"
 _catastro = {"provinces": None, "feeds": {}, "loaded": set(), "grid": {}}
