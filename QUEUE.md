@@ -26,8 +26,15 @@ names, the layers and that every city in `only` is in `cities.json`). Queue a ci
 that adds it is merged: the run builds from master. The new layer string for a whole new city is
 `buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources`.
 
+An entry may go ahead of others only if everything before it has been sent: the queue takes the first entry after the last
+one that has a run, so one put above that is never built.
+
 ## Checks after a build
 
+- After a new row's first build, delete its `skip` entry in `probes.json` and run `check_data.py pick`: the data check
+  passes over the row until then (105 rows had stayed off, 2026-12-28).
+- After a rebuild for heights, compare the share of buildings with a height, and the cells that went down, with a
+  `coverage.json` saved before it: a green run can still have lost some (Sheffield, 2026-12-28).
 - After the first build of new neighbours, check the probes of new building rows; re-pick a hand-placed probe that
   lands under half cover.
 - After a build that fails on more than 5 % of its cells, read the job's Failures. A source server that refused
