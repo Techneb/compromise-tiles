@@ -626,6 +626,18 @@
    "why": "Both stopped at the 290-minute cap in refresh-all-2 (52436331482); a second run resumes where they stopped."
   },
   {
+   "name": "refresh-buildings-1b",
+   "layers": "buildings,sources",
+   "only": "London,Istanbul,Prague,Seoul,Belgrade,Riga,Seattle,Dhaka,Nîmes,San Francisco,Chisinau,Karachi,Skopje,Panama City,Halifax,Tel Aviv,Guatemala City,Nice,Mumbai,Avignon,Tirana,Montpellier,Tegucigalpa,Lviv,Cairo,Toulon,Odesa,Cleveland,Rennes,Mesa,Malmö,Canberra,Kryvyi Rih,Bilbao,San Juan,Monterrey,Iași,Bayonne,Lagos,Almada,Basel,Mazatlán,Villeurbanne,Swansea,Naucalpan de Juárez,Riyadh,Woluwe-Saint-Pierre,Jette",
+   "why": "refresh-buildings-1 (52506809168) cancelled minutes after its start, to run on #359 (one commune past the crop kept every cell)."
+  },
+  {
+   "name": "retry-refresh-all-2b",
+   "layers": "buildings,streets,streets-main,places,boundaries,sources",
+   "only": "Leeds,Auckland,Austin",
+   "why": "retry-refresh-all-2 (52565113398) cancelled while it waited, to run on #359. Leeds and Auckland resume after the 290-minute cap; Austin's source gave an internal error on 2026-12-29."
+  },
+  {
    "name": "refresh-buildings-2",
    "layers": "buildings,sources",
    "only": "Liverpool,Delhi,Tokyo,New York,Paris,Helsinki,Frankfurt,Osaka,Lima,Tehran,Lisbon,Palermo,Varna,Florence,Limoges,Bucharest,Toulouse,Turin,Besançon,Indianapolis,Annecy,Le Mans,Reims,Le Havre,Clermont-Ferrand,Dnipro,Lille,Atlanta,Jacksonville,La Rochelle,New Orleans,Santo Domingo,Zapopan,Plovdiv,Bari,Lexington,Versailles,Constanța,Newcastle,Cancún,Holguín,Grenoble,Aurora,Tulsa,Berchem-Sainte-Agathe,Oklahoma City,Ganshoren,Jakarta",
@@ -648,6 +660,12 @@
    "layers": "streets,streets-main,places,boundaries",
    "only": "Abu Gosh,Alicante,Be'er Sheva,Beitar Ilit,Bielefeld,Bnei Brak,Bochum,Bonn,Bremen,Bydgoszcz,Cologne,Cupertino,Córdoba,Dortmund,Duisburg,Düsseldorf,Essen,Gdańsk,Gijón,Giv'at Ze'ev,Givatayim,Gold Coast,Graz,Haifa,Har Adar,L'Union,Las Vegas,Logan City,Lublin,Mevaseret Zion,Murcia,Netanya,Palma,Poznań,Quint-Fonsegrives,Ramat Gan,Rishon LeZion,Sheffield,Szczecin,Valladolid,Vigo,Wrocław,Wuppertal,Zurich,Łódź",
    "why": "October and November's streets; the buildings are current, or their source is down (held: refresh-sources-down)."
+  },
+  {
+   "name": "retry-vienna-melbourne",
+   "layers": "buildings,streets,streets-main,places,boundaries,sources",
+   "only": "Vienna,Melbourne",
+   "why": "refresh-all-3 (52455793668): data.wien.gv.at refused, and data.gov.au answered 503 until the 290-minute cap."
   },
   {
    "name": "england-lost-heights-sheffield-2",
