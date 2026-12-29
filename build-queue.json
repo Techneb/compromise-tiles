@@ -664,8 +664,8 @@
   {
    "name": "retry-vienna-melbourne",
    "layers": "buildings,streets,streets-main,places,boundaries,sources",
-   "only": "Vienna,Melbourne",
-   "why": "refresh-all-3 (52455793668): data.wien.gv.at refused, and data.gov.au answered 503 until the 290-minute cap."
+   "only": "Vienna,Melbourne,Dhaka",
+   "why": "refresh-all-3 (52455793668): data.wien.gv.at refused, and data.gov.au answered 503 until the 290-minute cap. Dhaka: refresh-buildings-1b (52566608122), Geofabrik refused the connections."
   },
   {
    "name": "england-lost-heights-sheffield-2",
