@@ -2255,6 +2255,10 @@ assert keys == {c.key for c in cells if make_tiles.contains(village, c.lat, c.lo
 fake.venues_in = lambda rect: []                                                                   # the edge commune has none
 assert small_place_keys(cells, (48.69, 2.54, 48.73, 2.57)) == keys | {c.key for c in cells if make_tiles.contains(edge, c.lat, c.lon)}
 def broken(rect): raise make_tiles.SourceError("osmium: no space")
+fake.venues_in = broken                                                # past the crop: that commune alone is kept
+assert small_place_keys(cells, (48.69, 2.54, 48.73, 2.57)) == keys | {c.key for c in cells if make_tiles.contains(edge, c.lat, c.lon)}
+fake.venues = table([v for vs in fake.venues.values() for v in vs] + [venue(48.721, 2.551 + i / 1000) for i in range(SMALL_PLACE_VENUES)])
+assert small_place_keys(cells, (48.69, 2.54, 48.73, 2.57)) == keys   # five venues inside the box: not small, nothing to read past it
 fake.areas = broken
 assert small_place_keys(cells, (48.69, 2.54, 48.73, 2.57)) is None   # communes not read: the caller keeps every cell
 patch(_osm=None)

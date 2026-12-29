@@ -197,23 +197,24 @@ def small_place_keys(cells, rect):
             if b["admin_level"] != SMALL_PLACE_LEVEL or not (g := b["geometry"]): continue
             keys = {c.key for k in cells_in(*bounds(g)) if (c := by_key.get(k.key)) and contains(g, c.lat, c.lon)}
             if keys: held.append((g, keys))
-        # A commune reaching past the area's box (Saint-Germain-en-Laye past the petite couronne's) has venues the box left
-        # out: those communes' venues are read again from the whole extract, at once.
-        s, w, n, e = extract._osm.box
-        far = [g for g, _ in held if not (s <= (x := bounds(g))[0] and w <= x[1] and x[2] <= n and x[3] <= e)]
-        far_venues = {}
-        if far:
-            boxes = [bounds(g) for g in far]
-            for v in extract._osm.venues_in((min(x[0] for x in boxes), min(x[1] for x in boxes), max(x[2] for x in boxes), max(x[3] for x in boxes))):
-                lat, lon = v["coordinate"]["latitude"], v["coordinate"]["longitude"]
-                far_venues.setdefault(buckets(lat, lon, lat, lon)[0], []).append(v)
     except SourceError as e:
         log(f"    communes not read ({e}); every cell keeps its buildings"); return None
+    def few(g, venues):
+        inside = (v for v in venues if contains(g, v["coordinate"]["latitude"], v["coordinate"]["longitude"]))
+        return sum(1 for _ in zip(range(SMALL_PLACE_VENUES), inside)) < SMALL_PLACE_VENUES
+    s, w, n, e = extract._osm.box
     small = set()
     for g, keys in held:
-        table = far_venues if any(g is f for f in far) else extract._osm.venues
-        inside = (v for v in extract._osm.near(table, bounds(g)) if contains(g, v["coordinate"]["latitude"], v["coordinate"]["longitude"]))
-        if sum(1 for _ in zip(range(SMALL_PLACE_VENUES), inside)) < SMALL_PLACE_VENUES: small |= keys
+        x = bounds(g)
+        if not few(g, extract._osm.near(extract._osm.venues, x)): continue
+        # A commune reaching past the area's box (Saint-Germain-en-Laye past the petite couronne's) has venues the box left
+        # out: read again from the whole extract. Past the extract's crop too, it is taken for small, alone (Phoenix,
+        # 2026-12-29: one such commune kept all 32,662 cells).
+        if not (s <= x[0] and w <= x[1] and x[2] <= n and x[3] <= e):
+            try:
+                if not few(g, extract._osm.venues_in(x)): continue
+            except SourceError as err: log(f"    a commune of {len(keys)} cells not counted ({err}); it keeps its buildings")
+        small |= keys
     return small
 
 def shaded_keys(cells, out, rect):

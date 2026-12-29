@@ -690,7 +690,7 @@ import importlib, builder.apis
 apis = importlib.reload(builder.apis)   # the tests above patched its socrata
 apis.get_json = lambda *a, **k: {"code": "throttled", "message": "Too many requests"}
 try: apis.socrata("data.oaklandca.gov", "iqfp-6kz5", "1=1", "nostory"); raise AssertionError("no raise")
-except RuntimeError as e: assert "throttled" in str(e), e
+except apis.SourceError as e: assert "throttled" in str(e) and "HTTP " in str(e), e   # its block alone, not the job
 apis.get_json = lambda *a, **k: {"type": "FeatureCollection", "features": []}
 assert apis.socrata("data.oaklandca.gov", "iqfp-6kz5", "1=1", "nostory") == []
 print("ok (a Socrata error is not an empty area)")
