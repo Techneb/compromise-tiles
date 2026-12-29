@@ -592,7 +592,8 @@
    "layers": "buildings",
    "only": "Sheffield",
    "rebuild_before": "2026-12-29",
-   "why": "Rebuilt on 2026-12-28 with the code before #353: about 216 cells lost their lidar heights."
+   "why": "Rebuilt on 2026-12-28 with the code before #353: about 216 cells lost their lidar heights.",
+   "run": 52419440835
   },
   {
    "name": "refresh-all-1",
@@ -641,6 +642,13 @@
    "layers": "streets,streets-main,places,boundaries",
    "only": "Abu Gosh,Alicante,Be'er Sheva,Beitar Ilit,Bielefeld,Bnei Brak,Bochum,Bonn,Bremen,Bydgoszcz,Cologne,Cupertino,Córdoba,Dortmund,Duisburg,Düsseldorf,Essen,Gdańsk,Gijón,Giv'at Ze'ev,Givatayim,Gold Coast,Graz,Haifa,Har Adar,L'Union,Las Vegas,Logan City,Lublin,Mevaseret Zion,Murcia,Netanya,Palma,Poznań,Quint-Fonsegrives,Ramat Gan,Rishon LeZion,Sheffield,Szczecin,Valladolid,Vigo,Wrocław,Wuppertal,Zurich,Łódź",
    "why": "October and November's streets; the buildings are current, or their source is down (held: refresh-sources-down)."
+  },
+  {
+   "name": "england-lost-heights-sheffield-2",
+   "layers": "buildings",
+   "only": "Sheffield",
+   "rebuild_before": "2026-12-29",
+   "why": "Rebuilt on 2026-12-28 with the code before #353: about 216 cells lost their lidar heights. Its first entry was cancelled before starting, to let the refresh go first."
   },
   {
    "name": "england-lost-heights-3",
