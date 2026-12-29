@@ -181,7 +181,8 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 8
+      # 16 for a queued run (GitHub gives the account 20 jobs); 8 on the weekly run of every city, for the sources' servers.
+      max-parallel: ${{ github.event_name == 'schedule' && 8 || 16 }}
       matrix:
         city: ${{ fromJson(needs.plan.outputs.cities_a) }}
     steps: &build-steps
