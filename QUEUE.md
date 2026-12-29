@@ -30,6 +30,10 @@ names, the layers and that every city in `only` is in `cities.json`). Queue a ci
 that adds it is merged: the run builds from master. The new layer string for a whole new city is
 `buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources`.
 
+A queued run builds 16 cities at once (the weekly one 8), so a large batch of cities ends sooner than the same cities in small
+runs. England's lidar rows stay at three cities a run. A waiting run keeps the code it was sent with: after a change to
+the build, cancel it and send it again under the same label.
+
 An urgent entry may go ahead of the waiting ones, but below the last one sent: the queue takes the first entry after the
 last one that has a run, so one put above that is never built.
 
