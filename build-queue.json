@@ -595,6 +595,54 @@
    "why": "Rebuilt on 2026-12-28 with the code before #353: about 216 cells lost their lidar heights."
   },
   {
+   "name": "refresh-all-1",
+   "layers": "buildings,streets,streets-main,places,boundaries,sources",
+   "only": "Birmingham,Hong Kong,Zagreb,Edmonton,Vancouver,Denver,Washington DC,Boston,Ottawa,Manila,Antwerp,Taipei,Eindhoven,Rotterdam,Dresden,Brno,Winnipeg,Nashville,Detroit,Hamilton,Augsburg,Mississauga,Petah Tikva,Cincinnati,San Salvador,Vilnius,Wellington,Holon,Markham,Antibes,Ramallah,Bat Yam,Givat Shmuel,Beit Sahur,Honolulu,Maale Adumim",
+   "why": "Refresh of the buildings cut before 2026-11-20 or lacking the survey flag, and of October and November's streets (owner, 2026-12-29: now)."
+  },
+  {
+   "name": "refresh-all-2",
+   "layers": "buildings,streets,streets-main,places,boundaries,sources",
+   "only": "Leeds,Toronto,Christchurch,Auckland,São Paulo,Philadelphia,Calgary,Gothenburg,Sydney,Nuremberg,Houston,San Diego,Portland,Perpignan,Hannover,Columbus,Tallinn,Adelaide,Mannheim,Baltimore,Québec,Espoo,Memphis,Pau,San Jose,Mulhouse,Riverside,Anaheim,Vaughan,Albireh,Carcassonne,Or Yehuda,Bethlehem,Kiryat Ono,Johannesburg,Lourdes",
+   "why": "Refresh of the buildings cut before 2026-11-20 or lacking the survey flag, and of October and November's streets (owner, 2026-12-29: now)."
+  },
+  {
+   "name": "refresh-all-3",
+   "layers": "buildings,streets,streets-main,places,boundaries,sources",
+   "only": "Newcastle upon Tyne,Bristol,Sofia,Cape Town,Vienna,Rome,Bratislava,Minneapolis,Stuttgart,Austin,Glasgow,Oakland,Ghent,Phoenix,Leipzig,Brisbane,Perth,Genoa,Omaha,Anglet,Louisville,Tucson,London (Canada),Pittsburgh,Catania,Orlando,Melbourne,Herzliya,Oslo,Long Beach,Arles,Saint-Malo,Ramat HaSharon,Managua,Azor,Colmar",
+   "why": "Refresh of the buildings cut before 2026-11-20 or lacking the survey flag, and of October and November's streets (owner, 2026-12-29: now)."
+  },
+  {
+   "name": "refresh-buildings-1",
+   "layers": "buildings,sources",
+   "only": "London,Istanbul,Prague,Seoul,Belgrade,Riga,Seattle,Dhaka,Nîmes,San Francisco,Chisinau,Karachi,Skopje,Panama City,Halifax,Tel Aviv,Guatemala City,Nice,Mumbai,Avignon,Tirana,Montpellier,Tegucigalpa,Lviv,Cairo,Toulon,Odesa,Cleveland,Rennes,Mesa,Malmö,Canberra,Kryvyi Rih,Bilbao,San Juan,Monterrey,Iași,Bayonne,Lagos,Almada,Basel,Mazatlán,Villeurbanne,Swansea,Naucalpan de Juárez,Riyadh,Woluwe-Saint-Pierre,Jette",
+   "why": "Refresh of the buildings cut before 2026-11-20 or lacking the survey flag (owner, 2026-12-29: now)."
+  },
+  {
+   "name": "refresh-buildings-2",
+   "layers": "buildings,sources",
+   "only": "Liverpool,Delhi,Tokyo,New York,Paris,Helsinki,Frankfurt,Osaka,Lima,Tehran,Lisbon,Palermo,Varna,Florence,Limoges,Bucharest,Toulouse,Turin,Besançon,Indianapolis,Annecy,Le Mans,Reims,Le Havre,Clermont-Ferrand,Dnipro,Lille,Atlanta,Jacksonville,La Rochelle,New Orleans,Santo Domingo,Zapopan,Plovdiv,Bari,Lexington,Versailles,Constanța,Newcastle,Cancún,Holguín,Grenoble,Aurora,Tulsa,Berchem-Sainte-Agathe,Oklahoma City,Ganshoren,Jakarta",
+   "why": "Refresh of the buildings cut before 2026-11-20 or lacking the survey flag (owner, 2026-12-29: now)."
+  },
+  {
+   "name": "refresh-buildings-3",
+   "layers": "buildings,sources",
+   "only": "Coventry,Los Angeles,Berlin,Chicago,Budapest,Munich,Bogotá,Marseille,Aix-en-Provence,Mexico City,Bangalore,Miami,Ho Chi Minh City,Bologna,Utrecht,Ajaccio,The Hague,Havana,Nantes,San Luis Potosí,San José,Amiens,Brest,Angers,Dijon,San Sebastián,Pristina,Kansas City,Tours,Tampa,Caen,Porto,Vinnytsia,Thessaloníki,Puebla,Cannes,Tijuana,Nancy,Toluca,San Pedro Sula,Santiago de Cuba,Athens,Cardiff,Albuquerque,Woluwe-Saint-Lambert,Auderghem,Vantaa",
+   "why": "Refresh of the buildings cut before 2026-11-20 or lacking the survey flag (owner, 2026-12-29: now)."
+  },
+  {
+   "name": "refresh-buildings-4",
+   "layers": "buildings,sources",
+   "only": "Preston,Kyiv,Fort Worth,Montréal,Singapore,Edinburgh,Stockholm,Amsterdam,Kuala Lumpur,Kinshasa,Dublin,Jerusalem,Dubai,Rio de Janeiro,Brussels,Dallas,San Antonio,Buenos Aires,Saint-Étienne,Rouen,Strasbourg,Kharkiv,Charlotte,Metz,Sarajevo,Lorient,Colorado Springs,Mérida,Lahore,Orléans,Raleigh,Bordeaux,Zaporizhzhia,Saint Paul,Lyon,Veracruz,Villa Nueva,Kolkata,Luanda,Xalapa de Enríquez,Oeiras,Anderlecht,Milwaukee,Biarritz,Uccle,Heidelberg,Saint-Gilles (Gard)",
+   "why": "Refresh of the buildings cut before 2026-11-20 or lacking the survey flag (owner, 2026-12-29: now)."
+  },
+  {
+   "name": "refresh-streets",
+   "layers": "streets,streets-main,places,boundaries",
+   "only": "Abu Gosh,Alicante,Be'er Sheva,Beitar Ilit,Bielefeld,Bnei Brak,Bochum,Bonn,Bremen,Bydgoszcz,Cologne,Cupertino,Córdoba,Dortmund,Duisburg,Düsseldorf,Essen,Gdańsk,Gijón,Giv'at Ze'ev,Givatayim,Gold Coast,Graz,Haifa,Har Adar,L'Union,Las Vegas,Logan City,Lublin,Mevaseret Zion,Murcia,Netanya,Palma,Poznań,Quint-Fonsegrives,Ramat Gan,Rishon LeZion,Sheffield,Szczecin,Valladolid,Vigo,Wrocław,Wuppertal,Zurich,Łódź",
+   "why": "October and November's streets; the buildings are current, or their source is down (held: refresh-sources-down)."
+  },
+  {
    "name": "england-lost-heights-3",
    "layers": "buildings",
    "only": "Kingston upon Hull,Wirral,Norwich",
@@ -631,7 +679,7 @@
   },
   {
    "name": "back-naples-houston",
-   "layers": "buildings",
+   "layers": "buildings,sources",
    "only": "Naples,Houston",
    "why": "Both feeds answer again (data check of 2026-12-28)."
   },
@@ -660,6 +708,12 @@
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Hagen,Mülheim an der Ruhr,Schwentinental,Barsbüttel",
    "why": "retry-uk-lidar (2026-12-25) failed every cell of these four: opengeodata.nrw.de and geodaten.schleswig-holstein.de time out from GitHub's runners and answer from the Mac. Retry after the holidays; if they fail again, give NRW's and Schleswig-Holstein's LoD2 tiles a store copy as Trieste's CTRN has (FVG_COPY)."
+  },
+  {
+   "name": "refresh-sources-down",
+   "layers": "buildings,sources",
+   "only": "Alicante,Barcelona,Bielefeld,Bochum,Bonn,Bremen,Bydgoszcz,Cologne,Copenhagen,Córdoba,Dortmund,Duisburg,Düsseldorf,Essen,Gdańsk,Gdynia,Gelsenkirchen,Geneva,Gijón,Hamburg,Kraków,Krefeld,Las Palmas,Lublin,Madrid,Milan,Murcia,Málaga,Oberhausen,Palma,Poznań,Seville,Sopot,Szczecin,Valencia,Valladolid,Vigo,Warsaw,Wrocław,Wuppertal,Zaragoza,Zurich,Łódź",
+   "why": "The same refresh, for the cities whose building source was dead on 2026-12-28 (Catastro, GUGiK, NRW, SITG, Milan, Zurich, Hamburg, Bremen, Wrocław, Copenhagen): requeue each group once the data check finds it answering."
   }
  ]
 }
