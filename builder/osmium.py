@@ -206,8 +206,8 @@ def fetched(url, folder, max_days, rect=None, store=True):
 # meet merged into theirs. The pad holds what a build reads past its box: the venue cells and the 600 m reach, streets
 # and buildings padded 500 m. The smart strategy keeps whole every boundary, multipolygon and route relation with a
 # member inside, so areas() and transit() read them as from the whole file (a line's far stops included).
-# ponytail: a small commune reaching more than CROP_PAD past its box is not counted (venues_in raises, every cell keeps
-# its buildings); widen CROP_PAD if a log says so.
+# ponytail: a small commune reaching more than CROP_PAD past its box is not counted (venues_in raises, its cells keep
+# their buildings); widen CROP_PAD if a log says so.
 CROP_PAD = 10_000   # metres
 CROP_MARK = "compromise-crop "   # the crop's header generator: the mark, then its boxes as JSON
 

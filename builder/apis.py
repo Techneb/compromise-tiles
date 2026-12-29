@@ -1,6 +1,6 @@
 """The open-data APIs the feeds speak: WFS, ArcGIS, Opendatasoft, Socrata."""
 import datetime, json, urllib.error, urllib.parse, urllib.request
-from builder.net import get, get_json
+from builder.net import get, get_json, SourceError
 
 def wfs(url, params, rect, cap=5000, depth=0):
     """A WFS 2.0 GetFeature over a box (latitude first, EPSG:4326 URN); a box that hits the cap is split in four."""
@@ -65,7 +65,8 @@ def socrata(host, dataset, where, select):
         doc = get_json(f"https://{host}/resource/{dataset}.geojson?" + q)
         # A reply with no features list means an error, never "no buildings": read as empty, it would drop the city's heights unseen.
         if not isinstance(doc, dict) or not isinstance(doc.get("features"), list):
-            raise RuntimeError(f"Socrata {host}/{dataset}: {str(doc)[:300]}")
+            # A SourceError, so only its block is asked again, cell by cell ("HTTP ": gather), not a crash of the job (Austin, 2026-12-29).
+            raise SourceError(f"{host}: HTTP answer with no features list, {dataset}: {str(doc)[:200]}")
         page = doc["features"]
         out += page
         if len(page) < 2000: return out
