@@ -12,7 +12,8 @@ replaces a queue a cloud session kept in its own container, whose restarts left 
   (`retry-<what>`, only the cities that failed), with a name not used before.
 - An entry may add `rebuild_before` (a date): the stored `buildings-v2/` tiles of its cities older than that date are
   built again, for a new height source; a run cut by the time limit is retried with the same date and resumes.
-- It stops with an error, dispatching nothing, when `tiles/` in the store passes 8.5 GB (R2's free 10 GB).
+- It stops with an error, dispatching nothing, when `tiles/` in the store passes 8.5 GB (R2's free 10 GB); the size is listed once a week
+  (`stats.py`), so it can be a week old.
 - Any error (that one, a refused request) opens the one issue titled "Build queue stalled", or comments on it while it
   lasts; the next clean run closes it.
 - With every entry sent it does nothing. The job summary of each Queue run shows the whole queue, with each
@@ -20,6 +21,9 @@ replaces a queue a cloud session kept in its own container, whose restarts left 
 - A held line waits, with its reason, until someone moves it into the entries.
 
 ## Adding a build
+
+R2 bills writes and listings together past a million a month: a weekly run makes some 145,000, a new city about four a cell
+(December 2026's new cities: 11.8 million). Spread a run that rewrites many tiles over several months.
 
 Append an entry to `build-queue.json` on master, with a name not used before (`test_build_queue.py` checks the
 names, the layers and that every city in `only` is in `cities.json`). Queue a city's build only once the pull request
