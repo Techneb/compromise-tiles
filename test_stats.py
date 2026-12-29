@@ -1,7 +1,7 @@
 """python3 test_stats.py — the store's numbers on a made-up bucket served on localhost, no R2 or GitHub needed."""
 import datetime, json, os, tempfile, threading, urllib.parse
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from stats import Bucket, builds, cuts, list_all, sign, stats
+from stats import Bucket, builds, cuts, fresh, list_all, sign, stats
 
 # The signature: AWS's own S3 examples (GET Object with a Range, and ListObjects), same keys and time.
 KEY, SECRET = "AKIAIOSFODNN7EXAMPLE", "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
@@ -74,5 +74,12 @@ from storage import LAYER_SCALE
 from stats import ROWS, cuts
 assert set(LAYER_SCALE.values()) <= set(ROWS), (LAYER_SCALE, ROWS)
 assert cuts(list(LAYER_SCALE), [{"city": "Paris", "box": [48.8, 2.2, 48.9, 2.4]}])
+# The sizes stand for a week; stats without the date they were listed on (before 2026-12-29), or none, are listed again.
+now = datetime.datetime(2026, 12, 29, 12, tzinfo=datetime.timezone.utc)
+assert fresh({"listed": "2026-12-23T12:00:00Z"}, now) and not fresh({"listed": "2026-12-22T11:00:00Z"}, now)
+assert not fresh({"updated": "2026-12-29T00:00:00Z"}, now) and not fresh({}, now)
+# Other fields of a listed object, for listing.py.
+both = Bucket(bucket.base.rsplit("/", 1)[0], "bucket", "id", "secret", page=3, fields=lambda f: (f["Key"], f["Size"], "x"))
+assert both.range("tiles/sources/24400,", "tiles/sources/24404,~") == [(f"tiles/sources/{24400 + i},1167.json", "10", "x") for i in range(5)] and both.requests == 2
 server.shutdown()
 print("ok")

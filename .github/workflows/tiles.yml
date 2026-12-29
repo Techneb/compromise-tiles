@@ -18,7 +18,7 @@ run-name: ${{ inputs.label && format('Tiles · {0}', inputs.label) || 'Tiles' }}
 on:
   schedule:
     - cron: "17 3 * * 1"   # Mondays 03:17 UTC
-    - cron: "41 4 2 1 *"   # 2 January 04:41 UTC
+    - cron: "41 4 2 6 *"   # 2 June 04:41 UTC (2 January until 2026-12-29: most cities were built from October to December 2026, and each tile written is billed)
   workflow_dispatch:
     inputs:
       layers:
@@ -99,7 +99,7 @@ jobs:
       - id: plan
         env:
           ONLY: ${{ inputs.only }}
-          LAYERS: ${{ inputs.layers || (github.event.schedule == '41 4 2 1 *' && 'buildings,streets,streets-main,places,boundaries' || 'terraces-v2,venues') }}
+          LAYERS: ${{ inputs.layers || (github.event.schedule == '41 4 2 6 *' && 'buildings,streets,streets-main,places,boundaries' || 'terraces-v2,venues') }}
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os, sys
@@ -145,41 +145,26 @@ jobs:
             extracts.json
           retention-days: 1
 
-  # The store's keys and ETags under every layer this run writes, listed once for all the cities
-  # (one Class A request per 1,000 keys). If the listing fails, the build jobs upload every tile.
+  # The store's keys and ETags where this run's cities are, under every layer it writes, listed once for all of them
+  # (listing.py: one billed request per 1,000 keys). A listing that fails stops the run: without it every build job would
+  # upload every tile, each a billed write.
   remote:
     needs: plan
     if: ${{ !inputs.repo_tiles && needs.plan.outputs.cities != '[]' }}
     runs-on: ubuntu-24.04
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: List the store
-        continue-on-error: true
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          CITIES: ${{ needs.plan.outputs.cities }}
           LAYERS: ${{ needs.plan.outputs.layers }}
           REBUILD_BEFORE: ${{ inputs.rebuild_before }}
         run: |
-          # sources/ is written beside the layers asked for, numbers/ beside streets/ (2026-10-10); the store holds buildings-v2/
-          # for buildings (2026-10-08); communes/ is never uploaded, so not listed.
-          # A terraces-v2 run lists buildings-v2/ too: it builds the buildings of the cells a new venue or terrace reaches.
-          layers=$(echo "$LAYERS,sources" | sed 's/terraces-v2/terraces-v2,buildings/' | tr ',' '\n' | grep -vx communes | sed 's/^buildings$/buildings-v2/; s/^streets$/streets\nnumbers/' | sort -u | tr '\n' ' ')
-          pids=""
-          for l in $layers; do
-            aws s3api list-objects-v2 --bucket "${{ secrets.R2_BUCKET }}" --prefix "tiles/$l/" --endpoint-url "$ENDPOINT" \
-              --query 'Contents[].[Key,ETag]' --output text > "remote-$l.tsv" & pids="$pids $!"
-          done
-          for p in $pids; do wait "$p"; done
-          # rebuild_before: buildings-v2/ keeps only the tiles written since that date (ISO times sort as text), so the build
-          # re-cuts the older ones and changed.py uploads them as new (Oakland's lidar, 2026-12-15).
-          if [ -n "$REBUILD_BEFORE" ] && [ -f remote-buildings-v2.tsv ]; then
-            aws s3api list-objects-v2 --bucket "${{ secrets.R2_BUCKET }}" --prefix "tiles/buildings-v2/" --endpoint-url "$ENDPOINT" \
-              --query 'Contents[].[Key,ETag,LastModified]' --output text | awk -F'\t' -v d="$REBUILD_BEFORE" '$3 >= d {print $1 "\t" $2}' > remote-buildings-v2.tsv
-            echo "rebuild_before $REBUILD_BEFORE: $(grep -c . remote-buildings-v2.tsv || true) buildings-v2 tiles kept as built" | tee -a "$GITHUB_STEP_SUMMARY"
-          fi
-          cat remote-*.tsv > remote.tsv
-          n=$(grep -c . remote.tsv || true)
-          echo "Listed $n keys under: $layers (about $(( n / 1000 + $(echo $layers | wc -w) )) list requests)" | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 listing.py --bucket "${{ secrets.R2_BUCKET }}" --endpoint "$ENDPOINT" --layers "$LAYERS" --cities "$CITIES" \
+            --rebuild-before "$REBUILD_BEFORE" --write remote.tsv | tee -a "$GITHUB_STEP_SUMMARY"
+          exit "${PIPESTATUS[0]}"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ hashFiles('remote.tsv') != '' }}
         with:
@@ -528,7 +513,7 @@ jobs:
           aws s3 cp slim/summary.json "s3://${{ secrets.R2_BUCKET }}/summary.json" --only-show-errors --endpoint-url "$ENDPOINT" \
             --content-type application/json --cache-control "public, max-age=300"
       # The store's numbers for the site's overview page: size and file count per layer (the whole bucket listed in
-      # parallel ranges: 13.4 M objects in about 16,000 requests, ~3 min on 2026-12-18) and this run's build durations per
+      # parallel ranges once a week, some 18,000 billed requests) and this run's build durations per
       # city. Never fails the feed. The feed job took 45-50 min until 2026-12-18: clip() tested every cell against the whole
       # boundary, here and in coverage.py; it now cuts each boundary once a row (builder/cells.py crossings).
       - name: Stats

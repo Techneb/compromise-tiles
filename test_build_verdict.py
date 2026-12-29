@@ -35,6 +35,11 @@ def test_clean_run():
     assert ok and "0 of 40" in text
 
 
+def test_store_not_listed():
+    ok, text = v.verdict([job("remote", "failure"), job("build (${{ matrix.city }})", "skipped")], 0.05)
+    assert not ok and "listed" in text
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_"):
