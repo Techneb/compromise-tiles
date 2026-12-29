@@ -620,6 +620,12 @@
    "why": "Refresh of the buildings cut before 2026-11-20 or lacking the survey flag (owner, 2026-12-29: now)."
   },
   {
+   "name": "retry-refresh-all-2",
+   "layers": "buildings,streets,streets-main,places,boundaries,sources",
+   "only": "Leeds,Auckland",
+   "why": "Both stopped at the 290-minute cap in refresh-all-2 (52436331482); a second run resumes where they stopped."
+  },
+  {
    "name": "refresh-buildings-2",
    "layers": "buildings,sources",
    "only": "Liverpool,Delhi,Tokyo,New York,Paris,Helsinki,Frankfurt,Osaka,Lima,Tehran,Lisbon,Palermo,Varna,Florence,Limoges,Bucharest,Toulouse,Turin,Besançon,Indianapolis,Annecy,Le Mans,Reims,Le Havre,Clermont-Ferrand,Dnipro,Lille,Atlanta,Jacksonville,La Rochelle,New Orleans,Santo Domingo,Zapopan,Plovdiv,Bari,Lexington,Versailles,Constanța,Newcastle,Cancún,Holguín,Grenoble,Aurora,Tulsa,Berchem-Sainte-Agathe,Oklahoma City,Ganshoren,Jakarta",
