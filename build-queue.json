@@ -720,6 +720,12 @@
    "layers": "terraces-v2",
    "only": "Oslo,Philadelphia",
    "why": "Both permit feeds answer again (data check of 2026-12-28)."
+  },
+  {
+   "name": "survey-flags",
+   "layers": "sources",
+   "only": "Brussels,Anderlecht,Auderghem,Berchem-Sainte-Agathe,Forest,Molenbeek-Saint-Jean,Watermael-Boitsfort,Leeds,Birmingham,Minneapolis,Marseille,Aix-en-Provence,Prague,Jerusalem,Tel Aviv,Rio de Janeiro",
+   "why": "Their buildings are current, but some cells' sources/ lack the survey flag: a skipped (already built) cell never got one."
   }
  ],
  "held": [
