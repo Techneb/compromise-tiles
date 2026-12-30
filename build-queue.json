@@ -726,6 +726,12 @@
    "layers": "sources",
    "only": "Brussels,Anderlecht,Auderghem,Berchem-Sainte-Agathe,Forest,Molenbeek-Saint-Jean,Watermael-Boitsfort,Leeds,Birmingham,Minneapolis,Marseille,Aix-en-Provence,Prague,Jerusalem,Tel Aviv,Rio de Janeiro",
    "why": "Their buildings are current, but some cells' sources/ lack the survey flag: a skipped (already built) cell never got one."
+  },
+  {
+   "name": "retry-vienna",
+   "layers": "buildings,streets,streets-main,places,boundaries,sources",
+   "only": "Vienna",
+   "why": "retry-vienna-melbourne (52730729257): data.wien.gv.at answered HTTP 500, then timed out, 3,876 of 12,650 cells failed. On 2026-12-30 16:20 UTC its building layer answered two requests in three: last, so it has time to recover."
   }
  ],
  "held": [
@@ -752,6 +758,12 @@
    "layers": "buildings,sources",
    "only": "Alicante,Barcelona,Bielefeld,Bochum,Bonn,Bremen,Bydgoszcz,Cologne,Copenhagen,Córdoba,Dortmund,Duisburg,Düsseldorf,Essen,Gdańsk,Gdynia,Gelsenkirchen,Geneva,Gijón,Hamburg,Kraków,Krefeld,Las Palmas,Lublin,Madrid,Milan,Murcia,Málaga,Oberhausen,Palma,Poznań,Seville,Sopot,Szczecin,Valencia,Valladolid,Vigo,Warsaw,Wrocław,Wuppertal,Zaragoza,Zurich,Łódź",
    "why": "The same refresh, for the cities whose building source was dead on 2026-12-28 (Catastro, GUGiK, NRW, SITG, Milan, Zurich, Hamburg, Bremen, Wrocław, Copenhagen): requeue each group once the data check finds it answering."
+  },
+  {
+   "name": "retry-melbourne",
+   "layers": "buildings,streets,streets-main,places,boundaries,sources",
+   "only": "Melbourne",
+   "why": "data.gov.au (City of Yarra's 3D buildings) answers 503 since 2026-12-29: refresh-all-3 and retry-vienna-melbourne both ran to the 290-minute cap. Move into entries when it answers; look with the data check of 2027-01-04."
   }
  ]
 }
