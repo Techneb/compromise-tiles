@@ -46,13 +46,13 @@ def on_grid(name, grids, e0, n0, size):
     if any(g[:4] != (e0, n0 + size, size, size) for g in grids):
         raise SourceError(f"{name}: chunk {e0},{n0} came back on another grid ({[g[:4] for g in grids]})")
 
-def placed(name, grid, e0, n0, size):
+def placed(name, grid, e0, n0, size, off=0.1):
     """A grid set on its chunk where its corner says, the rest no data: a coastal tile cut short (the sea's rows or
-    columns left out), or one reaching past the chunk (its overlap kept). A corner within 0.1 m of the metre is the
+    columns left out), or one reaching past the chunk (its overlap kept). A corner within `off` of the metre is the
     metre's; one further off is on another grid."""
     west, north, width, height, values = grid
     x0, y0 = west - e0, n0 + size - north
-    if abs(x0 - round(x0)) > 0.1 or abs(y0 - round(y0)) > 0.1:
+    if abs(x0 - round(x0)) > off or abs(y0 - round(y0)) > off:
         raise SourceError(f"{name}: chunk {e0},{n0} came back on another grid ({grid[:4]})")
     x0, y0 = round(x0), round(y0)
     if (x0, y0, width, height) == (0, 0, size, size): return e0, n0 + size, size, size, values
@@ -725,7 +725,8 @@ auckland, dunedin, tauranga, hamilton_nz, napier_hastings = (nz_lidar(s) for s i
 
 # The Città Metropolitana di Napoli's 2009 LiDAR (its SIT; no licence stated): a DSM and a DTM, 1 m Esri ASCII grids
 # in WGS84 / UTM 33N, 500 m tiles laid from 327 E, 244 N over Naples (the province's other two grids lie off the
-# city). Each layer's WFS tile index gives a tile's URL by its corner; the two layers number their tiles apart. The
+# city). A few tiles sit up to 0.46 m off the metre (2026-12-30): each pixel is taken as the nearest metre's, under
+# half a pixel away. Each layer's WFS tile index gives a tile's URL by its corner; the two layers number their tiles apart. The
 # server sends its certificate without Sectigo's intermediate.
 NAPLES_INDEX = ("https://sit.cittametropolitana.na.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature"
                 "&typeNames=sit:quadro_unione_lidar_{}&propertyName=geom,url&outputFormat=application/json")
@@ -755,7 +756,7 @@ def naples_chunk(e0, n0):
     def read():
         surface, ground = naples_tile("dsm", e0, n0), naples_tile("dtm", e0, n0)
         if not surface or not ground: return array.array("h", [VOID]) * (NAPLES_TILE * NAPLES_TILE)
-        return surface_less_ground(*(placed("Naples lidar", g, e0, n0, NAPLES_TILE) for g in (surface, ground)))
+        return surface_less_ground(*(placed("Naples lidar", g, e0, n0, NAPLES_TILE, off=0.5) for g in (surface, ground)))
     return kept(_naples, (e0, n0), read, NAPLES_KEPT)
 
 def naples_height(outline):
