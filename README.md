@@ -264,7 +264,7 @@ none, this says so rather than guessing.
 **Building footprints and heights**
 - France: IGN BD TOPO, Licence Ouverte 2.0.
 - Amsterdam, Rotterdam, The Hague, Utrecht, Amstelveen, Haarlem, Schiedam, Delft, Rijswijk, Groningen, Tilburg, Almere,
-  Breda, Nijmegen, Arnhem, Maastricht, Leiden, 's-Hertogenbosch, Amersfoort, Leeuwarden, Alkmaar, Zwolle, Enschede, Dordrecht, Weert, Nederweert, Sneek: © 3DBAG by tudelft3d and 3DGI (https://docs.3dbag.nl/en/copyright/),
+  Breda, Nijmegen, Arnhem, Maastricht, Leiden, 's-Hertogenbosch, Amersfoort, Leeuwarden, Alkmaar, Zwolle, Enschede, Dordrecht, Weert, Nederweert, Sneek, Nieuwkoop: © 3DBAG by tudelft3d and 3DGI (https://docs.3dbag.nl/en/copyright/),
   CC BY 4.0.
 - Berlin: Geoportal Berlin, Gebäudehöhen 2022, Datenlizenz Deutschland –
   Zero 2.0.
@@ -398,7 +398,7 @@ none, this says so rather than guessing.
   Aerial Laser and Photogrammetry Survey of Dublin City, 2015, New York
   University (CC BY 4.0); heights on OpenStreetMap's footprints.
 - Canberra, Wollongong, Venice, Verona, Padua, Brescia, Modena, Pisa, Livorno, Trento, Cagliari, Vicenza, Torri di
-  Quartesolo, Lonigo, Preganziol, Paese, Zero Branco, Carate Brianza, Port Phillip, Stonnington, Merri-bek, Darebin,
+  Quartesolo, Lonigo, Preganziol, Paese, Zero Branco, Carate Brianza, Inverigo, Port Phillip, Stonnington, Merri-bek, Darebin,
   Maribyrnong, Moonee Valley, Boroondara, Glen Eira, Bayside, Monash, Whitehorse, Hobsons Bay, Kingston (Victoria),
   Manningham, Banyule, Brimbank, Maroondah, Knox, Greater Dandenong, Frankston, Wyndham, Casey, Hume, Whittlesea,
   Melton, Mornington Peninsula, Cardinia, Nillumbik, Yarra Ranges (estimated heights):
@@ -445,7 +445,8 @@ none, this says so rather than guessing.
   with the credits given above for Lima and the others. Recife, Campinas, Callao, Guayaquil,
   La Plata (building footprints where OpenStreetMap has none): Overture Maps Foundation,
   Overture Maps buildings, with the credits given above for San Pedro Tlaquepaque and the others.
-- Graz, Linz, Salzburg, Innsbruck, Klagenfurt, Villach, Wels, Volders: Bundesamt für Eich- und Vermessungswesen (BEV), ALS-DOM and ALS-DGM
+- Graz, Linz, Salzburg, Innsbruck, Klagenfurt, Villach, Wels, Volders,
+  Klosterneuburg, St. Andrä-Wördern, Biedermannsdorf, Laxenburg, Achau, Münchendorf, Hornstein, Sierndorf, Göllersdorf, Hallwang, Kössen, Bregenz, Rankweil, Göfis, Feldkirch: Bundesamt für Eich- und Vermessungswesen (BEV), ALS-DOM and ALS-DGM
   Höhenraster 1 m (Stichtag 15.09.2025), CC BY 4.0; heights on OpenStreetMap's
   footprints.
 - Auckland: Toitū Te Whenua Land Information New Zealand, Auckland Part 1 and
@@ -515,21 +516,21 @@ none, this says so rather than guessing.
   Oberhausen, Mönchengladbach, Krefeld, Hagen, Mülheim an der Ruhr: Geobasis
   NRW, 3D-Gebäudemodell LoD2 (Datenlizenz Deutschland –
   Zero – Version 2.0).
-- Nuremberg, Augsburg, Munich, Regensburg, Würzburg, Erlangen: Datenquelle: Bayerische Vermessungsverwaltung –
+- Nuremberg, Augsburg, Munich, Regensburg, Würzburg, Erlangen, Schwabhausen, Jettingen-Scheppach, Langdorf: Datenquelle: Bayerische Vermessungsverwaltung –
   www.geodaten.bayern.de, 3D-Gebäudemodelle LoD2 (CC BY 4.0).
-- Leipzig, Dresden, Chemnitz: GeoSN, 3D-Gebäudemodell LoD2 (Datenlizenz Deutschland –
+- Leipzig, Dresden, Chemnitz, Tharandt: GeoSN, 3D-Gebäudemodell LoD2 (Datenlizenz Deutschland –
   Namensnennung – Version 2.0).
-- Mannheim, Stuttgart, Freiburg, Heidelberg, Karlsruhe, Ulm, Konstanz, Heilbronn, Wangen im Allgäu, Eriskirch, Oberkochen: LGL Baden-Württemberg, 3D-Gebäudemodell LoD2
+- Mannheim, Stuttgart, Freiburg, Heidelberg, Karlsruhe, Ulm, Konstanz, Heilbronn, Wangen im Allgäu, Eriskirch, Oberkochen, Murrhardt: LGL Baden-Württemberg, 3D-Gebäudemodell LoD2
   (Datenlizenz Deutschland – Namensnennung – Version 2.0).
-- Mainz, Koblenz: ©GeoBasis-DE / LVermGeoRP 2026, dl-de/by-2-0, www.lvermgeo.rlp.de, 3D-Gebäudemodell LoD2 [Daten bearbeitet].
+- Mainz, Koblenz, Preist, Eisenach (Eifel), Ralingen, Gimbweiler: ©GeoBasis-DE / LVermGeoRP 2026, dl-de/by-2-0, www.lvermgeo.rlp.de, 3D-Gebäudemodell LoD2 [Daten bearbeitet].
 - Kiel, Lübeck, Barsbüttel, Schwentinental: Landesamt für Vermessung und Geoinformation Schleswig-Holstein (LVermGeo SH), 3D-Gebäudemodell
   LOD2, CC BY 4.0 (http://creativecommons.org/licenses/by/4.0), data changed (processed into footprints and heights).
 - Rostock: © GeoBasis-DE/M-V 2026, 3D-Gebäudedaten LoD2 (CC BY 4.0).
 - Halle (Saale), Magdeburg: © GeoBasis-DE / LVermGeo ST 2026, dl-de/by-2-0, 3D-Gebäudemodell LoD2 [Daten bearbeitet].
 - Potsdam: GeoBasis-DE / LGB 2026, 3D-Gebäudemodell LoD2 (Datenlizenz Deutschland – Namensnennung – Version 2.0),
   data changed (processed into footprints and heights).
-- Saarbrücken: © GeoBasis DE/LVGL-SL 2026, dl-de/by-2-0, www.lvgl.saarland.de, Gebäude 3D LoD2 [Daten bearbeitet].
-- Frankfurt, Offenbach am Main, Wiesbaden, Kassel, Darmstadt: Hessische Verwaltung für Bodenmanagement und Geoinformation
+- Saarbrücken, Nohfelden: © GeoBasis DE/LVGL-SL 2026, dl-de/by-2-0, www.lvgl.saarland.de, Gebäude 3D LoD2 [Daten bearbeitet].
+- Frankfurt, Offenbach am Main, Wiesbaden, Kassel, Darmstadt, Siegbach: Hessische Verwaltung für Bodenmanagement und Geoinformation
   (HVBG), 3D-Gebäudemodelle LoD2, bearbeitet (processed into footprints and
   heights). HVBG's terms allow any use without restriction or condition;
   credited as Datenlizenz Deutschland – Namensnennung – Version 2.0 asks.
@@ -682,8 +683,11 @@ none, this says so rather than guessing.
 - Liège, Namur, Mons, Tubize: SPF Finances - AGDP, Limites administratives wallonnes (through the SPW), CC BY 4.0.
 - Luxembourg, Esch-sur-Alzette: Administration du Cadastre et de la Topographie, Limites administratives, CC0.
 - Ljubljana, Maribor: Geodetska uprava Republike Slovenije, Register prostorskih enot, občine (CC BY 4.0).
-- Poitiers, Dunkerque, Quimper, Saint-Nazaire, Chambéry, Vannes, Valenciennes, Saint-Denis (La Réunion), Saint-Pierre (La Réunion), Chalon-sur-Saône, Belfort, Narbonne, Meaux, Castres, Torcy, Sélestat, Le Pecq, Montesson, Figeac, Grenade, Jouy-en-Josas, Castelnau-d'Estrétefonds, Nègrepelisse, Saint-Mathieu-de-Tréviers, Bièvres, Les Molières, Dieupentale, Giroussens, Triguères, Kogenheim, Berry-Bouy, Técou, Castelnau-de-Montmiral, Bruch, Montalzat, Montaut, Bolsenheim, Anzême, Cronat, Rouvroy, Saint-Michel-de-Volangis: Etalab geo API (IGN Admin Express), Licence Ouverte 2.0.
-- 's-Hertogenbosch, Amersfoort, Leeuwarden, Alkmaar, Zwolle, Enschede, Dordrecht, Weert, Nederweert, Sneek (Súdwest-Fryslân): CBS, Wijken en buurten 2025 (gemeenten, through PDOK), CC BY 4.0.
+- Poitiers, Dunkerque, Quimper, Saint-Nazaire, Chambéry, Vannes, Valenciennes, Saint-Denis (La Réunion), Saint-Pierre (La Réunion), Chalon-sur-Saône, Belfort, Narbonne, Meaux, Castres, Torcy, Sélestat, Le Pecq, Montesson, Figeac, Grenade, Jouy-en-Josas, Castelnau-d'Estrétefonds, Nègrepelisse, Saint-Mathieu-de-Tréviers, Bièvres, Les Molières, Dieupentale, Giroussens, Triguères, Kogenheim, Berry-Bouy, Técou, Castelnau-de-Montmiral, Bruch, Montalzat, Montaut, Bolsenheim, Anzême, Cronat, Rouvroy, Saint-Michel-de-Volangis,
+  Bellevigne-en-Layon, Vibraye, Saint-Germain-de-la-Grange, Thiverval-Grignon, Plaisir, Lugny-Champagne, Sancergues, Verneuil, Champvert, Guern, Bosmoreau-les-Mines: Etalab geo API (IGN Admin Express), Licence Ouverte 2.0.
+- 's-Hertogenbosch, Amersfoort, Leeuwarden, Alkmaar, Zwolle, Enschede, Dordrecht, Weert, Nederweert, Sneek (Súdwest-Fryslân), Nieuwkoop: CBS, Wijken en buurten 2025 (gemeenten, through PDOK), CC BY 4.0.
+- Selkirk (the settlement): National Records of Scotland, Settlement Boundaries, © Crown copyright and database right,
+  Open Government Licence v3.0.
 - Leuven, Mechelen, Ostend, Hasselt, Kortrijk, Bruges, Zaventem: Digitaal Vlaanderen, Voorlopig referentiebestand gemeentegrenzen (VRBG),
   Modellicentie Gratis Hergebruik.
 - A Coruña, Santiago de Compostela, Santander, Oviedo, Salamanca, Burgos, Cádiz, Tarragona, Santa Cruz de Tenerife,
@@ -694,7 +698,8 @@ none, this says so rather than guessing.
   (CC BY 4.0).
 - Kołobrzeg, Kielce, Rzeszów, Gorzów Wielkopolski, Sopot, Gliwice: Główny Urząd Geodezji i Kartografii (GUGiK),
   Państwowy Rejestr Granic (Sopot less Gdańsk's and Gdynia's tiled areas).
-- Linz, Salzburg, Innsbruck, Klagenfurt, Villach, Wels: Statistik Austria, Gliederung Österreichs in Gemeinden
+- Linz, Salzburg, Innsbruck, Klagenfurt, Villach, Wels,
+  Klosterneuburg, St. Andrä-Wördern, Biedermannsdorf, Laxenburg, Achau, Münchendorf, Hornstein, Sierndorf, Göllersdorf, Hallwang, Kössen, Bregenz, Rankweil, Göfis, Feldkirch: Statistik Austria, Gliederung Österreichs in Gemeinden
   2026-01-01, CC BY 4.0.
 - Venice, Verona, Padua, Trieste, Bergamo, Brescia, Parma, Modena, Reggio Emilia, Pisa, Prato,
   Livorno, Trento, Bolzano, Cagliari, Udine: ISTAT, Confini delle unità amministrative a fini
@@ -842,7 +847,7 @@ none, this says so rather than guessing.
 - Braunschweig, Göttingen, Chemnitz, Halle (Saale), Magdeburg, Potsdam, Kassel, Darmstadt, Saarbrücken, Ulm, Konstanz,
   Gelsenkirchen, Oberhausen, Mönchengladbach, Krefeld, Osnabrück, Oldenburg, Wolfsburg, Hagen, Erlangen, Heilbronn,
   Koblenz, Wangen im Allgäu, Eriskirch, Oberkochen, Barsbüttel, Schwentinental, Bad Langensalza,
-  Mülheim an der Ruhr: © BKG (2026) CC BY 4.0, Verwaltungsgebiete 1:25 000 (VG25),
+  Mülheim an der Ruhr, Siegbach, Murrhardt, Schwabhausen, Jettingen-Scheppach, Langdorf, Tharandt, Preist, Eisenach (Eifel), Ralingen, Gimbweiler, Nohfelden: © BKG (2026) CC BY 4.0, Verwaltungsgebiete 1:25 000 (VG25),
   Datenquellen: https://sg.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg25.pdf (each municipality).
 - Vantaa: Helsingin seudun kunnat and HSY, Seutukartta (Helsinki Region Map), kuntarajat,
   version of 2023-12-09, through Helsinki's open data; Seudullinen avoimen tietoaineiston
@@ -1036,7 +1041,7 @@ none, this says so rather than guessing.
 - Pärnu, Žilina, Nitra, Košice, Prešov, Split, Rijeka, Dubrovnik, Novi Sad, Piraeus, Cluj-Napoca, Timișoara, Brașov,
   Banja Luka, Mostar, Podgorica, Valletta (the Port and Eastern regions), Durrës, Shkodër, Kaunas, Craiova, Kfar Saba, Volders,
   Vicenza, Torri di Quartesolo, Lonigo, Preganziol, Paese, Zero Branco, Carate Brianza, San Pietro Clarenza,
-  Alessandria della Rocca: © OpenStreetMap
+  Alessandria della Rocca, Ásotthalom, Rača, Rovišće, Inverigo: © OpenStreetMap
   contributors, ODbL (each one's administrative boundary).
 - Aarhus, Odense, Aalborg, Tampere, Turku, Bergen, Trondheim, Tartu, Uppsala: © OpenStreetMap
   contributors, ODbL (each municipality's administrative boundary, cut to land with the OSM land polygons from

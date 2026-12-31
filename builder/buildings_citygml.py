@@ -238,7 +238,7 @@ def citygml_archive(url, name, km):
 HESSEN_LISTING = "https://gds.hessen.de/INTERSHOP/rest/WFS/HLBG-Geodaten-Site/-/downloadcenter?path={}&page={}"
 HESSEN_FILES = "https://gds.hessen.de"
 HESSEN_KEPT = 12
-_hessen_index = {}   # folder → [(zip file, GML member, (west, south, east, north) in UTM metres)]
+_hessen_index = {}   # (folder, file) → [(zip file, GML member, (west, south, east, north) in UTM metres)]
 _hessen = {}         # (zip file, GML member) → its buildings
 
 def hessen_listing(folder):
@@ -258,17 +258,20 @@ def citygml_extent(head):
     (west, south), (east, north) = (tuple(float(v) for v in c.group(1).split()[:2]) for c in corners)
     return west, south, east, north
 
-def hessen_files(folder):
-    """Each file of the folder, downloaded (kept a month), with its GML member and that member's extent."""
-    if folder not in _hessen_index:
+def hessen_files(folder, name=None):
+    """Each file of the folder (`name`: that one alone), downloaded (kept a month), with its GML member and that
+    member's extent."""
+    if (folder, name) not in _hessen_index:
         index = []
-        for url in hessen_listing(folder):
+        urls = [u for u in hessen_listing(folder) if name in (None, u.rsplit("/", 1)[1])]
+        if name and not urls: raise SourceError(f"{folder}: no {name} in the listing")
+        for url in urls:
             file = download(url, os.path.join("extracts", "citygml", "hessen"), max_days=30)
             with zipfile.ZipFile(file) as z:
                 member = next(m for m in z.namelist() if m.lower().endswith(".gml"))
                 with z.open(member) as f: index.append((file, member, citygml_extent(f.read(4096))))
-        _hessen_index[folder] = index
-    return _hessen_index[folder]
+        _hessen_index[folder, name] = index
+    return _hessen_index[folder, name]
 
 def hessen_buildings(file, member):
     """One Stadtteil's buildings, parsed once and held (the HESSEN_KEPT most recent)."""
@@ -276,19 +279,20 @@ def hessen_buildings(file, member):
         with zipfile.ZipFile(file) as z: return citygml_buildings(z.read(member))
     return kept(_hessen, (file, member), read, HESSEN_KEPT)
 
-def hessen_lod2(folder):
-    """A fetch over one folder of HVBG's LoD2 files (a Kreisfreie Stadt's Stadtteile): the buildings of each file whose
+def hessen_lod2(folder, name=None):
+    """A fetch over one folder of HVBG's LoD2 files (a Kreisfreie Stadt's Stadtteile; a Landkreis's Gemeinden, `name`
+    the one file read): the buildings of each file whose
     extent meets the box, those with a vertex in it."""
     def fetch(rect):
         s, w, n, e = rect
         xs, ys = zip(*(wgs84_to_utm(la, lo, 32) for la in (s, n) for lo in (w, e)))
         out = []
-        for file, member, (west, south, east, north) in hessen_files(folder):
+        for file, member, (west, south, east, north) in hessen_files(folder, name):
             if west > max(xs) or east < min(xs) or south > max(ys) or north < min(ys): continue
             out += [b for b in hessen_buildings(file, member)
                     if any(s <= p["latitude"] <= n and w <= p["longitude"] <= e for p in b["outline"])]
         return out
-    fetch.source = ("hessen", folder)
+    fetch.source = ("hessen", folder) + ((name,) if name else ())
     return fetch
 
 def lod1_buildings(raw, to_wgs84=cs92_to_wgs84):

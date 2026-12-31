@@ -479,6 +479,13 @@ patch(hessen_listing=lambda folder: ["https://h/Frankfurt%20Bezirk%201-LoD2.zip"
 fetch = mt.hessen_lod2("Frankfurt")
 assert sorted(b["height"] for b in fetch((50.1105, 8.6735, 50.1115, 8.6745))) == [224.5, 261.8]
 assert fetch((50.1700, 8.6700, 50.1710, 8.6710)) == [] and len(mt._hessen) == 1
+# A Landkreis's folder holds a file a Gemeinde: the named one alone is downloaded, and one no longer listed is an error.
+taken = []
+patch(hessen_listing=lambda folder: ["https://h/Haiger-LoD2.zip", "https://h/Siegbach-LoD2.zip"],
+      download=lambda url, folder, max_days=6, headers=None: taken.append(url) or os.path.join(FIXTURES, "frankfurt-bezirk-1-lod2.zip"))
+assert len(mt.hessen_lod2("Lahn-Dill-Kreis", "Siegbach-LoD2.zip")((50.1105, 8.6735, 50.1115, 8.6745))) == 2 and taken == ["https://h/Siegbach-LoD2.zip"]
+try: mt.hessen_lod2("Lahn-Dill-Kreis", "Gone-LoD2.zip")((50.1105, 8.6735, 50.1115, 8.6745)); raise AssertionError("a missing file passed")
+except mt.SourceError as e: assert "Gone-LoD2.zip" in str(e)
 assert mt.citygml_extent(b'<gml:lowerCorner srsDimension="3">1 2 3</gml:lowerCorner><gml:upperCorner>4 5 6</gml:upperCorner>') == (1, 2, 4, 5)
 assert at(50.1103, 8.6743) == "Frankfurt" and at(50.1000, 8.7700) != "Frankfurt"   # Offenbach, inside the box
 assert next(b for b in mt.CITY_BUILDINGS if b["city"] == "Frankfurt")["combine"] is None
