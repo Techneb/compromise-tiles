@@ -2,7 +2,7 @@
 import gzip, json, os, re
 from builder.net import download, log, SourceError
 from builder.cells import boundary, in_feed, in_france
-from builder.shapes import combined, difference, footprints, from_floors, number, plan_area, with_added
+from builder.shapes import building, combined, difference, footprints, from_floors, number, plan_area, with_added
 from builder.formats import geopackage, shapefile
 from builder.extract import osm_buildings
 from builder.apis import arcgis, in_bbox, intersects, ogc_features, opendatasoft, socrata, wfs
@@ -188,6 +188,15 @@ def newest_lidar(lat0, *projects):
     return fetch
 
 def outline_key(b): return tuple((p["latitude"], p["longitude"]) for p in b["outline"])
+
+def then_estimated(measured):
+    """A combine row's fetch ("metres"): `measured`'s heights, then Overture's estimates on the OSM footprints left at the
+    15 m guess only, so that neither a mapper's `height` or `building:levels` nor a measured height gives way to one."""
+    def fetch(rect):
+        city = measured(rect)
+        left = [b for b in combined(osm_footprints(rect), city, True) if b.get("guessed")]
+        return city + [building(b["outline"], b["height"]) for b in combined(left, overture_heights(rect)) if b.get("city")]
+    return fetch
 
 def estimated_row(name, lat, lon, boundary=None, footprints=None):
     """A city with no official heights, on Overture's (owner, 2026-12-07: a grade below B, "estimated heights"): the
@@ -1024,10 +1033,12 @@ CITY_BUILDINGS = [
     # Copenhagen (2026-11-24): the city's own k101:bygning (the permits' WFS; no licence stated, credited as unstated),
     # tagrendehoejde_estimat (eaves height, metres) on 96 % of the centre's buildings, else antaletager × 3 m. On OSM's
     # footprints: the layer stops at the city limit, and Frederiksberg, inside the boundary, is not in it.
+    # 2026-12-31: Overture's estimates where neither the layer nor OSM gives a height (Frederiksberg, the outbuildings).
     building_row("Copenhagen", (55.6129, 55.7327), (12.453, 12.7342), boundary=boundary("copenhagen"), combine="metres",
-                 fetch=lambda r: footprints(wfs("https://wfs-kbhkort.kk.dk/k101/ows", {"TYPENAMES": "k101:bygning",
+                 credit="Copenhagen+Overture", fetch=then_estimated(lambda r: footprints(wfs("https://wfs-kbhkort.kk.dk/k101/ows", {"TYPENAMES": "k101:bygning",
                  "OUTPUTFORMAT": "json", "SRSNAME": "EPSG:4326", "PROPERTYNAME": "wkb_geometry,tagrendehoejde_estimat,antaletager"}, r),
-                 lambda p: number(p.get("tagrendehoejde_estimat")) or from_floors(number(p.get("antaletager"))), guess=False)),
+                 lambda p: number(p.get("tagrendehoejde_estimat")) or from_floors(number(p.get("antaletager"))), guess=False))),
+    estimated_row("Gentofte", (55.7218, 55.7795), (12.4986, 12.6034), boundary=boundary("gentofte")),
     # Aarhus (2026-12-16, tiled whole): Aarhus Kommune's geokodede BBR-bygninger (Open Data DK, CC BY 4.0), which hold no
     # floor count: the building's total floor area over its built area, × 3 m (Rådhuset's box: 1 to 6 floors, 2 the
     # most common). On OSM's footprints, as Copenhagen's. Odense and Aalborg publish no heights keyless (Datafordeler and
@@ -1235,6 +1246,8 @@ CITY_BUILDINGS = [
                      "544_156 544_157 544_158 544_159 544_160 544_161 544_162 544_163 544_164 544_165 544_166")})),
     # Beoland's central-Belgrade model (no licence stated; Beograđanka 99.8 m). The box is the layer's.
     building_row("Belgrade", (44.797, 44.824), (20.438, 20.485), beoland),
+    # The rest of Belgrade (2026-12-31): estimated heights, a row of its own after the model's box.
+    estimated_row("Belgrade outside the centre", (44.688, 44.9427), (20.2213, 20.6233), boundary=boundary("belgrade")),
     # One polygon per floor slab: the ground floor's, CantPisos × 3.5 m (each slab's ALTURA). The box is the layer's.
     building_row("San José", (9.9005, 9.9658), (-84.1499, -84.0472), lambda r: footprints(arcgis(
         "https://services5.arcgis.com/0ZvuJDanWVJc4vYr/arcgis/rest/services/SIG_SER_3D_Edificaciones/FeatureServer/0", r,
@@ -1452,6 +1465,10 @@ CITY_BUILDINGS = [
     building_row("Braga", (41.4637, 41.6172), (-8.5261, -8.2954), boundary=boundary("braga"), combine="metres", fetch=portugal, login=DGT_LOGIN),
     building_row("Coimbra", (40.0989, 40.3521), (-8.5917, -8.3129), boundary=boundary("coimbra"), combine="metres", fetch=portugal, login=DGT_LOGIN),
     building_row("Faro", (36.9617, 37.1458), (-8.0065, -7.8093), boundary=boundary("faro"), combine="metres", fetch=portugal, login=DGT_LOGIN),
+    # Lisbon, Almada, Oeiras (2026-12-31): the same; Lisbon's last, its outline holds Almada's centre.
+    building_row("Almada", (38.5503, 38.6885), (-9.263, -9.1285), boundary=boundary("almada"), combine="metres", fetch=portugal, login=DGT_LOGIN),
+    building_row("Oeiras", (38.6731, 38.752), (-9.3297, -9.2112), boundary=boundary("oeiras"), combine="metres", fetch=portugal, login=DGT_LOGIN),
+    building_row("Lisbon", (38.65, 38.7968), (-9.244, -9.0899), boundary=boundary("lisbon"), combine="metres", fetch=portugal, login=DGT_LOGIN),
     # Auckland (2026-12-07): LINZ's Auckland Part 1 and Part 2 LiDAR 1m DSM minus DEM (2024, CC BY 4.0), read by range
     # from the nz-elevation bucket's 1:10k COGs, on OSM's footprints; the Sky Tower reads 298.0 m (328 m to its tip),
     # the PwC Tower 157.4 m (180 m). Held to the tiled city (auckland.geojson, LINZ's NZ Suburbs and Localities).
@@ -1848,7 +1865,9 @@ def combined_name(source, heights=True, added=False):
 
 # The sources whose word on a cell is a survey's: every row but the estimated-height ones (a `credit`: Overture's,
 # Google's), and IGN. OSM alone is not. The one place that says so: sources/ carries it to the app as "survey".
-SURVEY = {b["city"] for b in CITY_BUILDINGS if not b["credit"]} | {"IGN"}
+# A row crediting its own city and an estimate ("Copenhagen+Overture") is a survey's too.
+def surveyed(row): return not row["credit"] or row["credit"].startswith(row["city"] + "+")
+SURVEY = {n for b in CITY_BUILDINGS if surveyed(b) for n in (b["city"], CREDIT[b["city"]])} | {"IGN"}
 
 def from_survey(name):
     """Whether a sources/ building name ("Berlin", "IGN", "London+OSM"; not "OSM", "Overture+OSM") is a survey's."""
