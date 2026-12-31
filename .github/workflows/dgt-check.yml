@@ -11,11 +11,14 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: python3 -m pip install --user --break-system-packages -q -r requirements.txt
-      - run: python3 dgt_check.py
+      - run: sudo apt-get update -q && sudo apt-get install -yq osmium-tool && curl -sL --retry 3 -o /tmp/pt.osm.pbf https://download.geofabrik.de/europe/portugal-latest.osm.pbf
+      - run: python3 dgt_measure.py pt
         env:
+          REPO: ${{ github.workspace }}
+          PBF: /tmp/pt.osm.pbf
           DGT_USERNAME: ${{ secrets.DGT_USERNAME }}
           DGT_PASSWORD: ${{ secrets.DGT_PASSWORD }}
