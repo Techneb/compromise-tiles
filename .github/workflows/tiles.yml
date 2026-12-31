@@ -133,8 +133,8 @@ jobs:
           print("cities_b=" + json.dumps(names[255:]))
           print("layers=" + os.environ["LAYERS"])
           print("overture=" + json.dumps(sorted({e["city"] for e in entries if e.get("overture") is True})))   # DuckDB for these
-          from builder.buildings_table import CITY_BUILDINGS, overture_heights   # DuckDB for these too: Overture's heights or footprints
-          print("overture_heights=" + json.dumps(sorted({b["city"] for b in CITY_BUILDINGS if b["fetch"] is overture_heights or b["footprints"]})))
+          from builder.buildings_table import OVERTURE   # DuckDB for these too: Overture's heights or footprints
+          print("overture_heights=" + json.dumps(sorted(OVERTURE)))
           PY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ hashFiles('extracts.json') != '' }}

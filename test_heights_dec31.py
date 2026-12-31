@@ -5,7 +5,7 @@ from builder import patch
 from builder.shapes import building
 import make_tiles as mt
 from builder.buildings_measured import DGT_LOGIN, portugal
-from builder.buildings_table import from_survey, then_estimated
+from builder.buildings_table import OVERTURE, from_survey, overture_heights, then_estimated
 
 row = {b["city"]: b for b in mt.CITY_BUILDINGS}
 at = lambda lat, lon: mt.building_source(mt.cells_in(lat, lon, lat, lon)[0])
@@ -19,6 +19,9 @@ for k, v in before.items(): os.environ.pop(k) if v is None else os.environ.updat
 assert at(55.7310, 12.5770) == "Gentofte" and row["Gentofte"]["credit"] == "Overture"
 assert at(55.6761, 12.5683) == "Copenhagen" == at(55.6780, 12.5320)
 assert mt.combined_name("Copenhagen") == "Copenhagen+Overture+OSM" and from_survey("Copenhagen+Overture+OSM") and from_survey("Copenhagen+OSM")
+# DuckDB is installed for every row that reads Overture (heights-dk failed without it, 2026-12-31), and for no other.
+assert {"Copenhagen", "Gentofte"} <= OVERTURE and "Lisbon" not in OVERTURE
+assert OVERTURE >= {b["city"] for b in mt.CITY_BUILDINGS if b["fetch"] is overture_heights or b["footprints"]}
 assert not from_survey("Overture+OSM") and not from_survey("HDB+GoogleOpenBuildings+OSM")
 
 # Five squares in a row: a mapper's height, a mapper's levels, one the city measures, one only Overture knows, one nobody does.
