@@ -1246,8 +1246,6 @@ CITY_BUILDINGS = [
                      "544_156 544_157 544_158 544_159 544_160 544_161 544_162 544_163 544_164 544_165 544_166")})),
     # Beoland's central-Belgrade model (no licence stated; Beograđanka 99.8 m). The box is the layer's.
     building_row("Belgrade", (44.797, 44.824), (20.438, 20.485), beoland),
-    # The rest of Belgrade (2026-12-31): estimated heights, a row of its own after the model's box.
-    estimated_row("Belgrade outside the centre", (44.688, 44.9427), (20.2213, 20.6233), boundary=boundary("belgrade")),
     # One polygon per floor slab: the ground floor's, CantPisos × 3.5 m (each slab's ALTURA). The box is the layer's.
     building_row("San José", (9.9005, 9.9658), (-84.1499, -84.0472), lambda r: footprints(arcgis(
         "https://services5.arcgis.com/0ZvuJDanWVJc4vYr/arcgis/rest/services/SIG_SER_3D_Edificaciones/FeatureServer/0", r,
