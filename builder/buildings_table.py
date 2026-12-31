@@ -1453,6 +1453,37 @@ CITY_BUILDINGS = [
     # Wollongong (2026-12-16, owner): 46 % of a 1 km box at its centre (Microsoft's), held to its built-up area (ABS Urban
     # Centre Wollongong in the City of Wollongong, ASGS 2021). Hobart's 21 % stays OSM's.
     estimated_row("Wollongong", (-34.553, -34.2513), (150.7439, 150.9739), boundary=boundary("wollongong")),
+    # Greater Melbourne around the Cities of Melbourne and Yarra (2026-12-31): no open official heights found; each held to
+    # its outline (Vicmap Admin, CC BY 4.0; the nine largest less the land outside the urban growth boundary).
+    estimated_row("Port Phillip", (-37.8918, -37.8258), (144.9124, 145.0106), boundary=boundary("port-phillip")),
+    estimated_row("Stonnington", (-37.893, -37.8296), (144.9833, 145.0922), boundary=boundary("stonnington")),
+    estimated_row("Merri-bek", (-37.7803, -37.6908), (144.8861, 144.9887), boundary=boundary("merri-bek")),
+    estimated_row("Darebin", (-37.7857, -37.6909), (144.9703, 145.0755), boundary=boundary("darebin")),
+    estimated_row("Maribyrnong", (-37.827, -37.7558), (144.8391, 144.9165), boundary=boundary("maribyrnong")),
+    estimated_row("Moonee Valley", (-37.7897, -37.7092), (144.8461, 144.9404), boundary=boundary("moonee-valley")),
+    estimated_row("Boroondara", (-37.876, -37.7768), (144.9992, 145.1067), boundary=boundary("boroondara")),
+    estimated_row("Glen Eira", (-37.9387, -37.8602), (144.9967, 145.0852), boundary=boundary("glen-eira")),
+    estimated_row("Bayside", (-37.9967, -37.8832), (144.9826, 145.0553), boundary=boundary("bayside")),
+    estimated_row("Monash", (-37.9403, -37.8533), (145.0741, 145.2202), boundary=boundary("monash")),
+    estimated_row("Whitehorse", (-37.8652, -37.7923), (145.0951, 145.2136), boundary=boundary("whitehorse")),
+    estimated_row("Hobsons Bay", (-37.9001, -37.8138), (144.7514, 144.9156), boundary=boundary("hobsons-bay")),
+    estimated_row("Kingston (Victoria)", (-38.0851, -37.9239), (145.0343, 145.1563), boundary=boundary("kingston-vic")),
+    estimated_row("Manningham", (-37.8119, -37.7024), (145.0672, 145.294), boundary=boundary("manningham")),
+    estimated_row("Banyule", (-37.7851, -37.6826), (145.0278, 145.1438), boundary=boundary("banyule")),
+    estimated_row("Brimbank", (-37.8229, -37.6629), (144.7443, 144.8885), boundary=boundary("brimbank")),
+    estimated_row("Maroondah", (-37.844, -37.7618), (145.2133, 145.3188), boundary=boundary("maroondah")),
+    estimated_row("Knox", (-37.964, -37.8329), (145.1908, 145.3477), boundary=boundary("knox")),
+    estimated_row("Greater Dandenong", (-38.0775, -37.9246), (145.129, 145.2521), boundary=boundary("greater-dandenong")),
+    estimated_row("Frankston", (-38.2006, -38.0674), (145.06, 145.2394), boundary=boundary("frankston")),
+    estimated_row("Wyndham", (-37.9773, -37.7992), (144.5625, 144.8275), boundary=boundary("wyndham")),
+    estimated_row("Casey", (-38.2498, -37.9491), (145.2265, 145.4317), boundary=boundary("casey")),
+    estimated_row("Hume", (-37.7124, -37.5044), (144.6708, 144.9778), boundary=boundary("hume")),
+    estimated_row("Whittlesea", (-37.7, -37.4421), (144.9464, 145.1469), boundary=boundary("whittlesea")),
+    estimated_row("Melton", (-37.8105, -37.5965), (144.5196, 144.7681), boundary=boundary("melton")),
+    estimated_row("Mornington Peninsula", (-38.4871, -38.1624), (144.6985, 145.2631), boundary=boundary("mornington-peninsula")),
+    estimated_row("Cardinia", (-38.2817, -37.9354), (145.3641, 145.7426), boundary=boundary("cardinia")),
+    estimated_row("Nillumbik", (-37.7418, -37.5145), (145.0677, 145.2825), boundary=boundary("nillumbik")),
+    estimated_row("Yarra Ranges", (-37.93, -37.5249), (145.2895, 146.145), boundary=boundary("yarra-ranges")),
     # 2026-12-16 (owner): Venice, Verona and Padua, each tiled whole, on Overture's estimates: the Regione del Veneto's
     # buildings (Edifici del Veneto, the WFS of idt2-geoserver.regione.veneto.it) did not answer on 2026-12-16 (port 443
     # closed). Venice is the whole comune, its lagoon included: a cell with no venue gets no building tile. Each held to
