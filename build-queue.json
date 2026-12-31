@@ -803,6 +803,12 @@
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "São Gonçalo,Duque de Caxias,São João de Meriti,Nilópolis,Nova Iguaçu,Mesquita,Belford Roxo",
    "why": "New: seven municipalities round Rio de Janeiro."
+  },
+  {
+   "name": "metro-am-3",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Dorval,Pointe-Claire,Dollard-des-Ormeaux,Kirkland,Beaconsfield,Sainte-Anne-de-Bellevue,Montréal-Est,Saint-Lambert,Brossard,Boucherville,Saint-Bruno-de-Montarville,La Prairie,Candiac,Delson,Sainte-Catherine,Repentigny",
+   "why": "New: the cities of Montréal's island and near south shore, each whole."
   }
  ],
  "held": [
