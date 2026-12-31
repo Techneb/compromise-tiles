@@ -3848,5 +3848,10 @@
   "picked": "2026-12-31",
   "combine": true,
   "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Longueuil": {
+  "key": "22768,-36754",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
  }
 }

@@ -292,6 +292,7 @@ CITY_BUILDINGS = [
     # neighbour's), on NRCan's files of the metropolitan lidar of 2023 and 2024 (Open Government Licence – Canada): every
     # footprint has a height, and every city holds footprints throughout. Before Montréal's 2015 row, whose outline
     # holds the island.
+    building_row("Longueuil", (45.4329, 45.5889), (-73.527, -73.3388), boundary=boundary("longueuil"), fetch=montreal_metro),
     building_row("Dorval", (45.4305, 45.4944), (-73.7947, -73.7083), boundary=boundary("dorval-qc"), fetch=montreal_metro),
     building_row("Pointe-Claire", (45.4249, 45.483), (-73.8464, -73.7786), boundary=boundary("pointe-claire-qc"), fetch=montreal_metro),
     building_row("Dollard-des-Ormeaux", (45.4625, 45.5061), (-73.8573, -73.7683), boundary=boundary("dollard-des-ormeaux-qc"), fetch=montreal_metro),
@@ -1411,8 +1412,8 @@ CITY_BUILDINGS = [
     # the villes liées included, which the file covers like the arrondissements), so Laval and Longueuil take none of its cells.
     # 2026-12-10 (owner): Laval, tiled whole, on NRCan's file of the 2017-18 lidar north and east of Montréal ("600017-31
     # Partie NO", Open Government Licence – Canada: every 0.01° square of Laval holds footprints but its eastern farmland,
-    # all with heights), held to its census subdivision; before Montréal's row, whose box holds it. Longueuil has no row:
-    # that file holds four fifths of it, the rest another file's.
+    # all with heights), held to its census subdivision; before Montréal's row, whose box holds it. Longueuil, of
+    # which that file holds four fifths, is on the metropolitan lidar of 2023 and 2024 since 2026-12-31 (first rows).
     building_row("Laval", (45.5121, 45.6996), (-73.8902, -73.5291), boundary=boundary("laval"),
                  fetch=geopackage(NRCAN_QC_PARTIE_NO, "heightmax")),
     building_row("Montréal", (45.3933, 45.7044), (-73.9762, -73.4732), boundary=boundary("montreal"),
