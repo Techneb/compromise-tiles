@@ -177,12 +177,13 @@ def lidar_then_floors(lidar, floors):
 
 def outline_key(b): return tuple((p["latitude"], p["longitude"]) for p in b["outline"])
 
-def estimated_row(name, lat, lon, boundary=None):
+def estimated_row(name, lat, lon, boundary=None, footprints=None):
     """A city with no official heights, on Overture's (owner, 2026-12-07: a grade below B, "estimated heights"): the
     heights Overture's buildings take from a source other than OSM, landed on OSM's footprints. "floors": a mapper's
     `height` and `building:levels` stay, an estimate fills only what OSM leaves to the 15 m guess (downtown Mesa: a
-    building of 8 levels in OSM reads 12.0 m in Microsoft's estimate). The tiles credit "Overture+OSM"."""
-    return building_row(name, lat, lon, overture_heights, boundary=boundary, combine="floors", credit="Overture")
+    building of 8 levels in OSM reads 12.0 m in Microsoft's estimate). The tiles credit "Overture+OSM".
+    `footprints`: osm_and_overture where OSM draws too few (Greater Sydney, 2026-12-31)."""
+    return building_row(name, lat, lon, overture_heights, boundary=boundary, combine="floors", credit="Overture", footprints=footprints)
 
 def google_row(name, lat, lon, boundary=None):
     """A city with no official heights where Overture holds none from a source other than OSM (owner, 2026-12-07, the
@@ -1559,6 +1560,36 @@ CITY_BUILDINGS = [
     # USGS 3DEP's measured point clouds (point_cloud rows above), which a city's measured heights outrank; Logan City and
     # Brisbane the same day for Queensland's measured outlines (above).
     estimated_row("Canberra", (-35.4755, -35.1587), (148.992, 149.1921), boundary=boundary("canberra")),
+    # Greater Sydney (2026-12-31): the councils around the City of Sydney's tiles, each held to its outline (NSW Spatial
+    # Services), then Sydney's own box. OSM draws a third of the buildings there (4,500 of 52,000 in Cumberland), so
+    # Overture's outlines are added, most with an estimated height. No open measured source: NSW's lidar is in a
+    # requester-pays bucket, Geoscape's Buildings are licensed.
+    estimated_row("Parramatta", (-33.857, -33.757), (150.9475, 151.0984), boundary=boundary("parramatta"), footprints=osm_and_overture),
+    estimated_row("Blacktown", (-33.8341, -33.6463), (150.7596, 150.9654), boundary=boundary("blacktown"), footprints=osm_and_overture),
+    estimated_row("Cumberland", (-33.8883, -33.7852), (150.9124, 151.0706), boundary=boundary("cumberland"), footprints=osm_and_overture),
+    estimated_row("Fairfield", (-33.9143, -33.8207), (150.8114, 150.9906), boundary=boundary("fairfield"), footprints=osm_and_overture),
+    estimated_row("Canterbury-Bankstown", (-33.9838, -33.8639), (150.966, 151.1553), boundary=boundary("canterbury-bankstown"), footprints=osm_and_overture),
+    estimated_row("Strathfield", (-33.9096, -33.8499), (151.0569, 151.0947), boundary=boundary("strathfield"), footprints=osm_and_overture),
+    estimated_row("Burwood", (-33.9037, -33.867), (151.0889, 151.1207), boundary=boundary("burwood"), footprints=osm_and_overture),
+    estimated_row("Canada Bay", (-33.8742, -33.8228), (151.078, 151.1648), boundary=boundary("canada-bay"), footprints=osm_and_overture),
+    estimated_row("Inner West", (-33.9338, -33.8459), (151.1123, 151.1966), boundary=boundary("inner-west"), footprints=osm_and_overture),
+    estimated_row("Georges River", (-34.0079, -33.9388), (151.0328, 151.1381), boundary=boundary("georges-river"), footprints=osm_and_overture),
+    estimated_row("Bayside (New South Wales)", (-34.0102, -33.9192), (151.1007, 151.2317), boundary=boundary("bayside-nsw"), footprints=osm_and_overture),
+    estimated_row("Randwick", (-34.0015, -33.8894), (151.2071, 151.272), boundary=boundary("randwick"), footprints=osm_and_overture),
+    estimated_row("Sutherland Shire", (-34.1724, -33.9712), (150.9222, 151.2323), boundary=boundary("sutherland-shire"), footprints=osm_and_overture),
+    estimated_row("Northern Beaches", (-33.8239, -33.5717), (151.1605, 151.3439), boundary=boundary("northern-beaches"), footprints=osm_and_overture),
+    estimated_row("Mosman", (-33.8534, -33.8033), (151.2283, 151.2689), boundary=boundary("mosman"), footprints=osm_and_overture),
+    estimated_row("Willoughby", (-33.8248, -33.7785), (151.1434, 151.233), boundary=boundary("willoughby"), footprints=osm_and_overture),
+    estimated_row("Lane Cove", (-33.8434, -33.803), (151.1421, 151.1983), boundary=boundary("lane-cove"), footprints=osm_and_overture),
+    estimated_row("Ryde", (-33.8417, -33.7611), (151.065, 151.1588), boundary=boundary("ryde"), footprints=osm_and_overture),
+    estimated_row("Ku-ring-gai", (-33.7945, -33.6599), (151.0897, 151.2075), boundary=boundary("ku-ring-gai"), footprints=osm_and_overture),
+    estimated_row("Hornsby", (-33.7655, -33.3792), (150.9719, 151.2848), boundary=boundary("hornsby"), footprints=osm_and_overture),
+    estimated_row("The Hills", (-33.7743, -33.377), (150.8695, 151.05), boundary=boundary("the-hills"), footprints=osm_and_overture),
+    estimated_row("Liverpool (New South Wales)", (-34.0411, -33.8639), (150.6177, 150.994), boundary=boundary("liverpool-nsw"), footprints=osm_and_overture),
+    estimated_row("Campbelltown", (-34.1897, -33.9582), (150.7371, 150.9409), boundary=boundary("campbelltown"), footprints=osm_and_overture),
+    estimated_row("Camden", (-34.0934, -33.9388), (150.6278, 150.8226), boundary=boundary("camden-nsw"), footprints=osm_and_overture),
+    estimated_row("Penrith", (-33.8832, -33.6122), (150.5883, 150.8235), boundary=boundary("penrith"), footprints=osm_and_overture),
+    estimated_row("Sydney", (-33.937, -33.818), (151.1274, 151.285), footprints=osm_and_overture),
     # Wollongong (2026-12-16, owner): 46 % of a 1 km box at its centre (Microsoft's), held to its built-up area (ABS Urban
     # Centre Wollongong in the City of Wollongong, ASGS 2021). Hobart's 21 % stays OSM's.
     estimated_row("Wollongong", (-34.553, -34.2513), (150.7439, 150.9739), boundary=boundary("wollongong")),

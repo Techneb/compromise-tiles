@@ -937,6 +937,11 @@
   "key": "22783,-36842",
   "picked": "2026-12-11"
  },
+ "buildings/Longueuil": {
+  "key": "22768,-36754",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
  "buildings/Montréal": {
   "key": "22760,-36788",
   "picked": "2026-10-05"
@@ -3849,9 +3854,134 @@
   "combine": true,
   "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
  },
- "buildings/Longueuil": {
-  "key": "22768,-36754",
+ "buildings/Sydney": {
+  "key": "-16934,75604",
   "picked": "2026-12-31",
-  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+  "combine": true
+ },
+ "buildings/Parramatta": {
+  "key": "-16908,75501",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Blacktown": {
+  "key": "-16884,75453",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Cumberland": {
+  "key": "-16917,75494",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Fairfield": {
+  "key": "-16946,75468",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Canterbury-Bankstown": {
+  "key": "-16958,75517",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Strathfield": {
+  "key": "-16936,75546",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Burwood": {
+  "key": "-16938,75552",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Canada Bay": {
+  "key": "-16931,75550",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Inner West": {
+  "key": "-16949,75587",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Georges River": {
+  "key": "-16983,75551",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Bayside (New South Wales)": {
+  "key": "-16976,75569",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Randwick": {
+  "key": "-16957,75620",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Sutherland Shire": {
+  "key": "-17017,75550",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Northern Beaches": {
+  "key": "-16898,75642",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Mosman": {
+  "key": "-16914,75622",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Willoughby": {
+  "key": "-16898,75591",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Lane Cove": {
+  "key": "-16907,75584",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Ryde": {
+  "key": "-16907,75552",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Ku-ring-gai": {
+  "key": "-16878,75577",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Hornsby": {
+  "key": "-16852,75549",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/The Hills": {
+  "key": "-16865,75502",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Liverpool (New South Wales)": {
+  "key": "-16960,75461",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Campbelltown": {
+  "key": "-17032,75407",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Camden": {
+  "key": "-17027,75348",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Penrith": {
+  "key": "-16875,75347",
+  "picked": "2026-12-31",
+  "combine": true
  }
 }

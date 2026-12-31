@@ -16299,5 +16299,342 @@
       -98.6828
     ],
     "boundary": "boundaries/chalco.geojson"
+  },
+  {
+    "city": "Parramatta",
+    "streets": true,
+    "overture": true,
+    "district": "Parramatta (whole municipality)",
+    "box": [
+      -33.857,
+      150.9475,
+      -33.757,
+      151.0984
+    ],
+    "boundary": "boundaries/parramatta.geojson"
+  },
+  {
+    "city": "Blacktown",
+    "streets": true,
+    "overture": true,
+    "district": "Blacktown (whole municipality)",
+    "box": [
+      -33.8341,
+      150.7596,
+      -33.6463,
+      150.9654
+    ],
+    "boundary": "boundaries/blacktown.geojson"
+  },
+  {
+    "city": "Cumberland",
+    "streets": true,
+    "overture": true,
+    "district": "Cumberland (whole municipality)",
+    "box": [
+      -33.8883,
+      150.9124,
+      -33.7852,
+      151.0706
+    ],
+    "boundary": "boundaries/cumberland.geojson"
+  },
+  {
+    "city": "Fairfield",
+    "streets": true,
+    "overture": true,
+    "district": "Fairfield (whole municipality)",
+    "box": [
+      -33.9143,
+      150.8114,
+      -33.8207,
+      150.9906
+    ],
+    "boundary": "boundaries/fairfield.geojson"
+  },
+  {
+    "city": "Canterbury-Bankstown",
+    "streets": true,
+    "overture": true,
+    "district": "Canterbury-Bankstown (whole municipality)",
+    "box": [
+      -33.9838,
+      150.966,
+      -33.8639,
+      151.1553
+    ],
+    "boundary": "boundaries/canterbury-bankstown.geojson"
+  },
+  {
+    "city": "Strathfield",
+    "streets": true,
+    "overture": true,
+    "district": "Strathfield (whole municipality)",
+    "box": [
+      -33.9096,
+      151.0569,
+      -33.8499,
+      151.0947
+    ],
+    "boundary": "boundaries/strathfield.geojson"
+  },
+  {
+    "city": "Burwood",
+    "streets": true,
+    "overture": true,
+    "district": "Burwood (whole municipality)",
+    "box": [
+      -33.9037,
+      151.0889,
+      -33.867,
+      151.1207
+    ],
+    "boundary": "boundaries/burwood.geojson"
+  },
+  {
+    "city": "Canada Bay",
+    "streets": true,
+    "overture": true,
+    "district": "Canada Bay (whole municipality)",
+    "box": [
+      -33.8742,
+      151.078,
+      -33.8228,
+      151.1648
+    ],
+    "boundary": "boundaries/canada-bay.geojson"
+  },
+  {
+    "city": "Inner West",
+    "streets": true,
+    "overture": true,
+    "district": "Inner West (whole municipality)",
+    "box": [
+      -33.9338,
+      151.1123,
+      -33.8459,
+      151.1966
+    ],
+    "boundary": "boundaries/inner-west.geojson"
+  },
+  {
+    "city": "Georges River",
+    "streets": true,
+    "overture": true,
+    "district": "Georges River (whole municipality)",
+    "box": [
+      -34.0079,
+      151.0328,
+      -33.9388,
+      151.1381
+    ],
+    "boundary": "boundaries/georges-river.geojson"
+  },
+  {
+    "city": "Bayside (New South Wales)",
+    "streets": true,
+    "overture": true,
+    "district": "Bayside (whole municipality)",
+    "box": [
+      -34.0102,
+      151.1007,
+      -33.9192,
+      151.2317
+    ],
+    "boundary": "boundaries/bayside-nsw.geojson"
+  },
+  {
+    "city": "Randwick",
+    "streets": true,
+    "overture": true,
+    "district": "Randwick (whole municipality)",
+    "box": [
+      -34.0015,
+      151.2071,
+      -33.8894,
+      151.272
+    ],
+    "boundary": "boundaries/randwick.geojson"
+  },
+  {
+    "city": "Sutherland Shire",
+    "streets": true,
+    "overture": true,
+    "district": "Sutherland Shire (whole municipality)",
+    "box": [
+      -34.1724,
+      150.9222,
+      -33.9712,
+      151.2323
+    ],
+    "boundary": "boundaries/sutherland-shire.geojson"
+  },
+  {
+    "city": "Northern Beaches",
+    "streets": true,
+    "overture": true,
+    "district": "Northern Beaches (whole municipality)",
+    "box": [
+      -33.8239,
+      151.1605,
+      -33.5717,
+      151.3439
+    ],
+    "boundary": "boundaries/northern-beaches.geojson"
+  },
+  {
+    "city": "Mosman",
+    "streets": true,
+    "overture": true,
+    "district": "Mosman (whole municipality)",
+    "box": [
+      -33.8534,
+      151.2283,
+      -33.8033,
+      151.2689
+    ],
+    "boundary": "boundaries/mosman.geojson"
+  },
+  {
+    "city": "Willoughby",
+    "streets": true,
+    "overture": true,
+    "district": "Willoughby (whole municipality)",
+    "box": [
+      -33.8248,
+      151.1434,
+      -33.7785,
+      151.233
+    ],
+    "boundary": "boundaries/willoughby.geojson"
+  },
+  {
+    "city": "Lane Cove",
+    "streets": true,
+    "overture": true,
+    "district": "Lane Cove (whole municipality)",
+    "box": [
+      -33.8434,
+      151.1421,
+      -33.803,
+      151.1983
+    ],
+    "boundary": "boundaries/lane-cove.geojson"
+  },
+  {
+    "city": "Ryde",
+    "streets": true,
+    "overture": true,
+    "district": "Ryde (whole municipality)",
+    "box": [
+      -33.8417,
+      151.065,
+      -33.7611,
+      151.1588
+    ],
+    "boundary": "boundaries/ryde.geojson"
+  },
+  {
+    "city": "Ku-ring-gai",
+    "streets": true,
+    "overture": true,
+    "district": "Ku-ring-gai (whole municipality)",
+    "box": [
+      -33.7945,
+      151.0897,
+      -33.6599,
+      151.2075
+    ],
+    "boundary": "boundaries/ku-ring-gai.geojson"
+  },
+  {
+    "city": "Hornsby",
+    "streets": true,
+    "overture": true,
+    "district": "Hornsby (whole municipality)",
+    "box": [
+      -33.7655,
+      150.9719,
+      -33.3792,
+      151.2848
+    ],
+    "boundary": "boundaries/hornsby.geojson"
+  },
+  {
+    "city": "The Hills",
+    "streets": true,
+    "overture": true,
+    "district": "The Hills (whole municipality)",
+    "box": [
+      -33.7743,
+      150.8695,
+      -33.377,
+      151.05
+    ],
+    "boundary": "boundaries/the-hills.geojson"
+  },
+  {
+    "city": "Liverpool (New South Wales)",
+    "streets": true,
+    "overture": true,
+    "district": "Liverpool (whole municipality)",
+    "box": [
+      -34.0411,
+      150.6177,
+      -33.8639,
+      150.994
+    ],
+    "boundary": "boundaries/liverpool-nsw.geojson"
+  },
+  {
+    "city": "Campbelltown",
+    "streets": true,
+    "overture": true,
+    "district": "Campbelltown (whole municipality)",
+    "box": [
+      -34.1897,
+      150.7371,
+      -33.9582,
+      150.9409
+    ],
+    "boundary": "boundaries/campbelltown.geojson"
+  },
+  {
+    "city": "Camden",
+    "streets": true,
+    "overture": true,
+    "district": "Camden (whole municipality)",
+    "box": [
+      -34.0934,
+      150.6278,
+      -33.9388,
+      150.8226
+    ],
+    "boundary": "boundaries/camden-nsw.geojson"
+  },
+  {
+    "city": "Penrith",
+    "streets": true,
+    "overture": true,
+    "district": "Penrith (whole municipality)",
+    "box": [
+      -33.8832,
+      150.5883,
+      -33.6122,
+      150.8235
+    ],
+    "boundary": "boundaries/penrith.geojson"
+  },
+  {
+    "city": "Coleambally",
+    "streets": true,
+    "overture": true,
+    "district": "Coleambally (the town and the farms around it)",
+    "box": [
+      -34.85,
+      145.83,
+      -34.75,
+      145.94
+    ]
   }
 ]

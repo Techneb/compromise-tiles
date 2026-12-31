@@ -764,6 +764,25 @@
    "why": "new: Yarra, whole. Its buildings wait for data.gov.au (503): most of its cells hold them already, the few that hold none fail until it answers."
   },
   {
+   "name": "places-au-1",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Parramatta,Blacktown,Cumberland,Fairfield,Canterbury-Bankstown,Northern Beaches,The Hills,Sutherland Shire,Bayside (New South Wales),Liverpool (New South Wales),Campbelltown,Camden,Canada Bay,Strathfield,Ryde,Coleambally",
+   "why": "new: fifteen of Greater Sydney's councils, each whole, and Coleambally"
+  },
+  {
+   "name": "places-au-2",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Burwood,Inner West,Georges River,Randwick,Mosman,Willoughby,Lane Cove,Ku-ring-gai,Hornsby,Penrith",
+   "why": "new: Greater Sydney's ten other councils, each whole"
+  },
+  {
+   "name": "places-au-3",
+   "layers": "buildings,sources",
+   "only": "Sydney",
+   "rebuild_before": "2026-12-31",
+   "why": "Overture's outlines and estimated heights in Sydney's own box, as its councils' (#368)"
+  },
+  {
    "name": "london-barnet-2",
    "layers": "terraces-v2",
    "only": "London"
