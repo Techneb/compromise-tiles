@@ -350,7 +350,11 @@ none, this says so rather than guessing.
 - Gold Coast, Logan City, Brisbane, Cairns, Sunshine Coast: © State of Queensland (Department of Natural
   Resources and Mines, Manufacturing, and Regional and Rural Development),
   Building outlines [generated], CC BY 4.0.
-- Vaughan, Toronto, Montréal, Markham, Hamilton, London (Ontario), Winnipeg, Québec, Halifax, Ottawa, Burnaby, Laval, Victoria, Kitchener, Regina, Saskatoon, Surrey, Kelowna: Natural Resources Canada, Automatically
+- Vaughan, Toronto, Montréal, Markham, Hamilton, London (Ontario), Winnipeg, Québec, Halifax, Ottawa, Burnaby, Laval, Victoria, Kitchener, Regina, Saskatoon, Surrey, Kelowna,
+  Dorval, Pointe-Claire, Dollard-des-Ormeaux, Kirkland, Beaconsfield, Sainte-Anne-de-Bellevue, Montréal-Est,
+  Saint-Lambert, Brossard, Boucherville, Saint-Bruno-de-Montarville, Sainte-Julie, La Prairie, Candiac,
+  Delson, Sainte-Catherine, Saint-Constant, Châteauguay, Repentigny, Terrebonne, Rosemère, Sainte-Thérèse,
+  Boisbriand, Blainville, Saint-Eustache, Deux-Montagnes: Natural Resources Canada, Automatically
   Extracted Buildings. Contains information licensed under the Open
   Government Licence – Canada.
 - Bogotá: Unidad Administrativa Especial de Catastro Distrital – UAECD
@@ -395,7 +399,7 @@ none, this says so rather than guessing.
 - Oakland: U.S. Geological Survey, 3D Elevation Program, lidar point clouds
   (public domain), and where they read none, City of Oakland, BuildingFootprints
   (licence not stated by the publisher); heights on OpenStreetMap's footprints.
-- Athens (Georgia), Ithaca: U.S. Geological Survey, 3D Elevation Program,
+- Athens (Georgia), Ithaca, Glenview, Winnetka, Calumet City: U.S. Geological Survey, 3D Elevation Program,
   lidar point clouds (public domain); heights on OpenStreetMap's footprints.
 - Dublin: Laefer, D. F., Abuwarda, S., Vo, A.-V., Truong-Hong, L., Gharibi, H.,
   Aerial Laser and Photogrammetry Survey of Dublin City, 2015, New York
@@ -450,6 +454,13 @@ none, this says so rather than guessing.
   with the credits given above for Lima and the others. Recife, Campinas, Callao, Guayaquil,
   La Plata (building footprints where OpenStreetMap has none): Overture Maps Foundation,
   Overture Maps buildings, with the credits given above for San Pedro Tlaquepaque and the others.
+- São Gonçalo, Duque de Caxias, São João de Meriti, Nilópolis, Nova Iguaçu, Mesquita, Belford Roxo,
+  Tlalnepantla de Baz, Ecatepec de Morelos, Huixquilucan, Atizapán de Zaragoza, Cuautitlán Izcalli,
+  Cuautitlán, Coacalco de Berriozábal, Tultitlán, Chimalhuacán, Los Reyes La Paz, Chicoloapan, Ixtapaluca,
+  Valle de Chalco Solidaridad, Chalco
+  (estimated heights, and building footprints where OpenStreetMap has none): Google, Open Buildings 2.5D Temporal
+  Dataset, under CC BY 4.0, with the credits given above for Lima and the others; Overture Maps Foundation, Overture
+  Maps buildings, with the credits given above for San Pedro Tlaquepaque and the others.
 - Graz, Linz, Salzburg, Innsbruck, Klagenfurt, Villach, Wels, Volders: Bundesamt für Eich- und Vermessungswesen (BEV), ALS-DOM and ALS-DGM
   Höhenraster 1 m (Stichtag 15.09.2025), CC BY 4.0; heights on OpenStreetMap's
   footprints.
@@ -562,7 +573,9 @@ none, this says so rather than guessing.
 - Houston, Orlando, San Antonio, Dallas, Jacksonville, Fort Worth, Charlotte,
   Indianapolis, Oklahoma City, Atlanta, Raleigh, Kansas City, Miami, Tampa,
   Tulsa, Cleveland, New Orleans, Aurora, Colorado Springs, Decatur, Miami Beach,
-  Coral Gables, Boise, Santa Fe: Oak Ridge National
+  Coral Gables, Boise, Santa Fe,
+  Cicero, Berwyn, Riverside (Illinois), River Forest, Skokie, Maywood, Franklin Park, Des Plaines, Burbank
+  (Illinois), La Grange, Oak Lawn, Calumet Park, Elmhurst: Oak Ridge National
   Laboratory (ORNL) and FEMA Geospatial Response
   Office, USA Structures (CC BY 4.0), combined with OpenStreetMap's footprints.
 - San Salvador: Ministerio de Turismo (MITUR), Altura de las edificaciones, made by
@@ -657,6 +670,10 @@ none, this says so rather than guessing.
   are these districts too: Office for National Statistics, Local Authority Districts
   (December 2025) Boundaries UK BFC, Open Government Licence v3.0. Contains
   OS data © Crown copyright and database right 2025.
+- Cicero, Berwyn, Riverside (Illinois), River Forest, Glenview, Skokie, Winnetka, Maywood, Franklin Park, Des
+  Plaines, Burbank (Illinois), La Grange, Oak Lawn, Calumet Park, Elmhurst, Calumet City (each the township
+  or city; Des Plaines's with Norwood Park's part past Chicago): U.S. Census Bureau, TIGER/Line county subdivisions
+  (TIGERweb), public domain.
 - Sunnyvale, Mountain View, Elizabeth (each the city), Garden City (the village), Plainview (the
   census-designated place): U.S. Census Bureau, TIGER/Line places (TIGERweb), public domain.
 - Virginia Beach (`virginia-beach.geojson`, the city less its water of 1 km²
@@ -978,7 +995,12 @@ none, this says so rather than guessing.
   buffer zone): Department of Lands and Surveys (Cyprus), Administrative Boundaries of
   Municipalities and Communities (August 2024), CC BY 4.0; the buffer zone and the areas
   north of it, and the coastline: © OpenStreetMap contributors, ODbL.
-- Laval, Longueuil, Burnaby, Victoria, Kitchener, Regina, Saskatoon, Surrey, Kelowna: Statistics Canada, 2026 Census cartographic
+- Laval, Longueuil, Burnaby, Victoria, Kitchener, Regina, Saskatoon, Surrey, Kelowna,
+  Dorval (with L'Île-Dorval), Pointe-Claire, Dollard-des-Ormeaux, Kirkland, Beaconsfield (with Baie-D'Urfé),
+  Sainte-Anne-de-Bellevue (with Senneville), Montréal-Est, Saint-Lambert, Brossard, Boucherville, Saint-Bruno-
+  de-Montarville, Sainte-Julie, La Prairie, Candiac, Delson, Sainte-Catherine, Saint-Constant, Châteauguay,
+  Repentigny (with Charlemagne), Terrebonne, Rosemère (with Lorraine and Bois-des-Filion), Sainte-Thérèse,
+  Boisbriand, Blainville, Saint-Eustache, Deux-Montagnes: Statistics Canada, 2026 Census cartographic
   boundary files, census subdivisions, Open Government Licence – Canada.
 - Ho Chi Minh City, Karachi, Mexico City, Dubai, Tijuana, Zapopan, Mérida,
   Cancún, San Luis Potosí, Mazatlán, Tegucigalpa, San Pedro Sula, Gold Coast,
@@ -998,6 +1020,10 @@ none, this says so rather than guessing.
   San Luis Potosí, Mazatlán (each municipio): Instituto Nacional de
   Estadística y Geografía (INEGI), administrative boundaries through OCHA
   (COD-AB), CC BY-IGO.
+- Tlalnepantla de Baz, Ecatepec de Morelos, Huixquilucan, Atizapán de Zaragoza, Cuautitlán Izcalli,
+  Cuautitlán, Coacalco de Berriozábal, Tultitlán, Chimalhuacán, Los Reyes La Paz, Chicoloapan, Ixtapaluca,
+  Valle de Chalco Solidaridad, Chalco (each municipio):
+  Instituto Nacional de Estadística y Geografía (INEGI), administrative boundaries through OCHA (COD-AB), CC BY-IGO.
 - Tegucigalpa (the Distrito Central), San Pedro Sula (each municipio): Sistema
   Nacional de Información Territorial (Honduras), administrative boundaries
   through OCHA (COD-AB), CC BY-IGO.
@@ -1097,6 +1123,9 @@ none, this says so rather than guessing.
 - Salvador, Fortaleza, Recife, Campinas, Niterói (each município), Belém, São Bernardo do Campo,
   Santo André (the urban part of each município): Instituto Brasileiro de Geografia e Estatística
   (IBGE), Malhas territoriais (licence not stated by the publisher).
+- São João de Meriti, Nilópolis, Belford Roxo (each município), São Gonçalo, Duque de Caxias,
+  Nova Iguaçu, Mesquita (the built-up part of each município): Instituto Brasileiro de Geografia e Estatística
+  (IBGE), Malhas territoriais and Áreas Urbanizadas do Brasil 2022 (licence not stated by the publisher).
 - La Plata (the urban part of the partido): Instituto Geográfico Nacional (Argentina), Municipios
   (its WFS: free reuse and redistribution under Article 2 of Law 27.275).
 - Callao (the Constitutional Province), Arequipa (the built-up part of its province), Asunción (the

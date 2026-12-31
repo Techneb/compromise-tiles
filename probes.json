@@ -3496,5 +3496,357 @@
   "key": "19377,-4480",
   "picked": "2026-12-31",
   "combine": true
+ },
+ "buildings/Cicero": {
+  "key": "20922,-43879",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Berwyn": {
+  "key": "20918,-43894",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Riverside (Illinois)": {
+  "key": "20913,-43908",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/River Forest": {
+  "key": "20947,-43908",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Glenview": {
+  "key": "21035,-43897",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Skokie": {
+  "key": "21017,-43866",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Winnetka": {
+  "key": "21052,-43867",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Maywood": {
+  "key": "20942,-43922",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Franklin Park": {
+  "key": "20966,-43935",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Des Plaines": {
+  "key": "21020,-43943",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Burbank (Illinois)": {
+  "key": "20874,-43885",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/La Grange": {
+  "key": "20906,-43935",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Oak Lawn": {
+  "key": "20859,-43874",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Calumet Park": {
+  "key": "20831,-43831",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Elmhurst": {
+  "key": "20947,-43970",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Calumet City": {
+  "key": "20807,-43772",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Dorval": {
+  "key": "22719,-36867",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Pointe-Claire": {
+  "key": "22724,-36908",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Dollard-des-Ormeaux": {
+  "key": "22745,-36910",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Kirkland": {
+  "key": "22725,-36933",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Beaconsfield": {
+  "key": "22715,-36932",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Sainte-Anne-de-Bellevue": {
+  "key": "22703,-36972",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Montréal-Est": {
+  "key": "22816,-36753",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Saint-Lambert": {
+  "key": "22750,-36754",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Brossard": {
+  "key": "22730,-36732",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Boucherville": {
+  "key": "22796,-36718",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Saint-Bruno-de-Montarville": {
+  "key": "22765,-36671",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Sainte-Julie": {
+  "key": "22791,-36666",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/La Prairie": {
+  "key": "22709,-36749",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Candiac": {
+  "key": "22691,-36758",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Delson": {
+  "key": "22687,-36772",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Sainte-Catherine": {
+  "key": "22701,-36788",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Saint-Constant": {
+  "key": "22685,-36785",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Châteauguay": {
+  "key": "22680,-36874",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Repentigny": {
+  "key": "22871,-36725",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Terrebonne": {
+  "key": "22846,-36816",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Rosemère": {
+  "key": "22818,-36899",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Sainte-Thérèse": {
+  "key": "22819,-36914",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Boisbriand": {
+  "key": "22806,-36919",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Blainville": {
+  "key": "22835,-36940",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Saint-Eustache": {
+  "key": "22782,-36952",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Deux-Montagnes": {
+  "key": "22769,-36950",
+  "picked": "2026-12-31",
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/São Gonçalo": {
+  "key": "-11413,-21526",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Duque de Caxias": {
+  "key": "-11392,-21655",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/São João de Meriti": {
+  "key": "-11401,-21686",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Nilópolis": {
+  "key": "-11403,-21706",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Nova Iguaçu": {
+  "key": "-11379,-21725",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Mesquita": {
+  "key": "-11391,-21715",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Belford Roxo": {
+  "key": "-11382,-21699",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Tlalnepantla de Baz": {
+  "key": "9770,-49597",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Ecatepec de Morelos": {
+  "key": "9800,-49525",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Huixquilucan": {
+  "key": "9698,-49641",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Atizapán de Zaragoza": {
+  "key": "9779,-49625",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Cuautitlán Izcalli": {
+  "key": "9823,-49605",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Cuautitlán": {
+  "key": "9835,-49589",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Coacalco de Berriozábal": {
+  "key": "9816,-49547",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Tultitlán": {
+  "key": "9822,-49584",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Chimalhuacán": {
+  "key": "9708,-49477",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Los Reyes La Paz": {
+  "key": "9680,-49490",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Chicoloapan": {
+  "key": "9707,-49450",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Ixtapaluca": {
+  "key": "9659,-49441",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Valle de Chalco Solidaridad": {
+  "key": "9645,-49469",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Chalco": {
+  "key": "9632,-49448",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
  }
 }
