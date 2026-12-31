@@ -44,6 +44,7 @@ With --cities it also writes summary.json there: one record per city of cities.j
 """
 import argparse, bisect, datetime, http.client, json, math, os, re, time, urllib.request
 from make_tiles import CITY_BUILDINGS, PERMIT_CITIES, Cell, cells_in, guessed_height, in_box
+from builder.buildings_table import surveyed
 from builder.cells import crossings
 from storage import COARSE, FINE, MAIN, areas, owners
 
@@ -69,7 +70,7 @@ def city_height_cells(box, keys, survey):
     cells with a buildings tile. Only the rows whose box meets the area's are asked."""
     s, w, n, e = box
     rows = [b for b in CITY_BUILDINGS if b["lat"][0] <= n and b["lat"][1] >= s and b["lon"][0] <= e and b["lon"][1] >= w]
-    if not any(not b["credit"] for b in rows): return 0
+    if not any(surveyed(b) for b in rows): return 0
     cuts = {}
     def holds(i, b, ky, lat, lon):
         if not in_box(b, lat, lon): return False
@@ -82,7 +83,7 @@ def city_height_cells(box, keys, survey):
         if survey.get(f"{ky},{kx}") == 0: continue
         cell = Cell(ky, kx)
         row = next((b for i, b in enumerate(rows) if holds(i, b, ky, cell.lat, cell.lon)), None)
-        found += row is not None and not row["credit"]
+        found += row is not None and surveyed(row)
     return found
 
 
