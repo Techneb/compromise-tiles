@@ -14967,5 +14967,581 @@
       145.0453
     ],
     "boundary": "boundaries/yarra.geojson"
+  },
+  {
+    "city": "Hvidovre",
+    "streets": true,
+    "district": "Hvidovre (whole municipality)",
+    "box": [
+      55.5977,
+      12.4259,
+      55.6662,
+      12.5067
+    ],
+    "boundary": "boundaries/hvidovre.geojson"
+  },
+  {
+    "city": "R\u00f8dovre",
+    "streets": true,
+    "district": "R\u00f8dovre (whole municipality)",
+    "box": [
+      55.6647,
+      12.4229,
+      55.715,
+      12.4786
+    ],
+    "boundary": "boundaries/rodovre.geojson"
+  },
+  {
+    "city": "T\u00e5rnby",
+    "streets": true,
+    "district": "T\u00e5rnby (whole municipality)",
+    "box": [
+      55.5724,
+      12.5087,
+      55.6727,
+      12.7983
+    ],
+    "boundary": "boundaries/tarnby.geojson"
+  },
+  {
+    "city": "Gladsaxe",
+    "streets": true,
+    "district": "Gladsaxe (whole municipality)",
+    "box": [
+      55.7168,
+      12.4161,
+      55.7768,
+      12.5215
+    ],
+    "boundary": "boundaries/gladsaxe.geojson"
+  },
+  {
+    "city": "Herlev",
+    "streets": true,
+    "district": "Herlev (whole municipality)",
+    "box": [
+      55.7075,
+      12.3933,
+      55.7599,
+      12.4588
+    ],
+    "boundary": "boundaries/herlev.geojson"
+  },
+  {
+    "city": "Ballerup",
+    "streets": true,
+    "district": "Ballerup (whole municipality)",
+    "box": [
+      55.6973,
+      12.2635,
+      55.7635,
+      12.4262
+    ],
+    "boundary": "boundaries/ballerup.geojson"
+  },
+  {
+    "city": "Br\u00f8ndby",
+    "streets": true,
+    "district": "Br\u00f8ndby (whole municipality)",
+    "box": [
+      55.6066,
+      12.3634,
+      55.6716,
+      12.46
+    ],
+    "boundary": "boundaries/brondby.geojson"
+  },
+  {
+    "city": "Glostrup",
+    "streets": true,
+    "district": "Glostrup (whole municipality)",
+    "box": [
+      55.6579,
+      12.3678,
+      55.7095,
+      12.4324
+    ],
+    "boundary": "boundaries/glostrup.geojson"
+  },
+  {
+    "city": "Albertslund",
+    "streets": true,
+    "district": "Albertslund (whole municipality)",
+    "box": [
+      55.6419,
+      12.311,
+      55.7111,
+      12.3963
+    ],
+    "boundary": "boundaries/albertslund.geojson"
+  },
+  {
+    "city": "Lyngby-Taarb\u00e6k",
+    "streets": true,
+    "district": "Lyngby-Taarb\u00e6k (whole municipality)",
+    "box": [
+      55.7595,
+      12.4132,
+      55.8098,
+      12.597
+    ],
+    "boundary": "boundaries/lyngby-taarbaek.geojson"
+  },
+  {
+    "city": "Drag\u00f8r",
+    "streets": true,
+    "district": "Drag\u00f8r (whole municipality)",
+    "box": [
+      55.5547,
+      12.5553,
+      55.6087,
+      12.6821
+    ],
+    "boundary": "boundaries/dragor.geojson"
+  },
+  {
+    "city": "Vallensb\u00e6k",
+    "streets": true,
+    "district": "Vallensb\u00e6k (whole municipality)",
+    "box": [
+      55.6095,
+      12.3413,
+      55.6563,
+      12.405
+    ],
+    "boundary": "boundaries/vallensbaek.geojson"
+  },
+  {
+    "city": "Ish\u00f8j",
+    "streets": true,
+    "district": "Ish\u00f8j (whole municipality)",
+    "box": [
+      55.594,
+      12.2093,
+      55.6376,
+      12.401
+    ],
+    "boundary": "boundaries/ishoj.geojson"
+  },
+  {
+    "city": "H\u00f8je-Taastrup",
+    "streets": true,
+    "district": "H\u00f8je-Taastrup (whole municipality)",
+    "box": [
+      55.6045,
+      12.1504,
+      55.7087,
+      12.3467
+    ],
+    "boundary": "boundaries/hoje-taastrup.geojson"
+  },
+  {
+    "city": "Rudersdal",
+    "streets": true,
+    "district": "Rudersdal (whole municipality)",
+    "box": [
+      55.7951,
+      12.3927,
+      55.8782,
+      12.5824
+    ],
+    "boundary": "boundaries/rudersdal.geojson"
+  },
+  {
+    "city": "Fures\u00f8",
+    "streets": true,
+    "district": "Fures\u00f8 (whole municipality)",
+    "box": [
+      55.7523,
+      12.2933,
+      55.8515,
+      12.439
+    ],
+    "boundary": "boundaries/fureso.geojson"
+  },
+  {
+    "city": "Greve",
+    "streets": true,
+    "district": "Greve (whole municipality)",
+    "box": [
+      55.5532,
+      12.1379,
+      55.6221,
+      12.3633
+    ],
+    "boundary": "boundaries/greve.geojson"
+  },
+  {
+    "city": "H\u00f8rsholm",
+    "streets": true,
+    "district": "H\u00f8rsholm (whole municipality)",
+    "box": [
+      55.8524,
+      12.3975,
+      55.9134,
+      12.5623
+    ],
+    "boundary": "boundaries/horsholm.geojson"
+  },
+  {
+    "city": "Diemen",
+    "streets": true,
+    "district": "Diemen (whole municipality)",
+    "box": [
+      52.3139,
+      4.976,
+      52.3539,
+      5.0353
+    ],
+    "boundary": "boundaries/diemen.geojson"
+  },
+  {
+    "city": "Ouder-Amstel",
+    "streets": true,
+    "district": "Ouder-Amstel (whole municipality)",
+    "box": [
+      52.2507,
+      4.8701,
+      52.31,
+      4.9553
+    ],
+    "boundary": "boundaries/ouder-amstel.geojson"
+  },
+  {
+    "city": "Zaanstad",
+    "streets": true,
+    "district": "Zaanstad (whole municipality)",
+    "box": [
+      52.4166,
+      4.6748,
+      52.5213,
+      4.8629
+    ],
+    "boundary": "boundaries/zaanstad.geojson"
+  },
+  {
+    "city": "Landsmeer",
+    "streets": true,
+    "district": "Landsmeer (whole municipality)",
+    "box": [
+      52.416,
+      4.893,
+      52.4905,
+      4.9509
+    ],
+    "boundary": "boundaries/landsmeer.geojson"
+  },
+  {
+    "city": "Oostzaan",
+    "streets": true,
+    "district": "Oostzaan (whole municipality)",
+    "box": [
+      52.4244,
+      4.8429,
+      52.4799,
+      4.9065
+    ],
+    "boundary": "boundaries/oostzaan.geojson"
+  },
+  {
+    "city": "Haarlemmermeer",
+    "streets": true,
+    "district": "Haarlemmermeer (whole municipality)",
+    "box": [
+      52.2144,
+      4.5504,
+      52.4334,
+      4.8147
+    ],
+    "boundary": "boundaries/haarlemmermeer.geojson"
+  },
+  {
+    "city": "Waterland",
+    "streets": true,
+    "district": "Waterland (whole municipality)",
+    "box": [
+      52.4151,
+      4.9468,
+      52.4948,
+      5.1394
+    ],
+    "boundary": "boundaries/waterland.geojson"
+  },
+  {
+    "city": "Purmerend",
+    "streets": true,
+    "district": "Purmerend (whole municipality)",
+    "box": [
+      52.4703,
+      4.8339,
+      52.6142,
+      5.0247
+    ],
+    "boundary": "boundaries/purmerend.geojson"
+  },
+  {
+    "city": "Aalsmeer",
+    "streets": true,
+    "district": "Aalsmeer (whole municipality)",
+    "box": [
+      52.2163,
+      4.6702,
+      52.3058,
+      4.8239
+    ],
+    "boundary": "boundaries/aalsmeer.geojson"
+  },
+  {
+    "city": "Uithoorn",
+    "streets": true,
+    "district": "Uithoorn (whole municipality)",
+    "box": [
+      52.2065,
+      4.7236,
+      52.2611,
+      4.8522
+    ],
+    "boundary": "boundaries/uithoorn.geojson"
+  },
+  {
+    "city": "Heemstede",
+    "streets": true,
+    "district": "Heemstede (whole municipality)",
+    "box": [
+      52.3222,
+      4.5901,
+      52.3634,
+      4.6411
+    ],
+    "boundary": "boundaries/heemstede.geojson"
+  },
+  {
+    "city": "Bloemendaal",
+    "streets": true,
+    "district": "Bloemendaal (whole municipality)",
+    "box": [
+      52.3093,
+      4.5413,
+      52.4381,
+      4.6317
+    ],
+    "boundary": "boundaries/bloemendaal.geojson"
+  },
+  {
+    "city": "Zandvoort",
+    "streets": true,
+    "district": "Zandvoort (whole municipality)",
+    "box": [
+      52.314,
+      4.494,
+      52.4014,
+      4.5917
+    ],
+    "boundary": "boundaries/zandvoort.geojson"
+  },
+  {
+    "city": "Velsen",
+    "streets": true,
+    "district": "Velsen (whole municipality)",
+    "box": [
+      52.4108,
+      4.5319,
+      52.4894,
+      4.722
+    ],
+    "boundary": "boundaries/velsen.geojson"
+  },
+  {
+    "city": "Beverwijk",
+    "streets": true,
+    "district": "Beverwijk (whole municipality)",
+    "box": [
+      52.4555,
+      4.5813,
+      52.5018,
+      4.708
+    ],
+    "boundary": "boundaries/beverwijk.geojson"
+  },
+  {
+    "city": "Heemskerk",
+    "streets": true,
+    "district": "Heemskerk (whole municipality)",
+    "box": [
+      52.4863,
+      4.5866,
+      52.5318,
+      4.7204
+    ],
+    "boundary": "boundaries/heemskerk.geojson"
+  },
+  {
+    "city": "Wormerland",
+    "streets": true,
+    "district": "Wormerland (whole municipality)",
+    "box": [
+      52.4684,
+      4.7886,
+      52.5427,
+      4.9348
+    ],
+    "boundary": "boundaries/wormerland.geojson"
+  },
+  {
+    "city": "Edam-Volendam",
+    "streets": true,
+    "district": "Edam-Volendam (whole municipality)",
+    "box": [
+      52.4845,
+      4.9493,
+      52.6125,
+      5.0858
+    ],
+    "boundary": "boundaries/edam-volendam.geojson"
+  },
+  {
+    "city": "Gooise Meren",
+    "streets": true,
+    "district": "Gooise Meren (whole municipality)",
+    "box": [
+      52.2558,
+      5.0127,
+      52.3656,
+      5.2304
+    ],
+    "boundary": "boundaries/gooise-meren.geojson"
+  },
+  {
+    "city": "Amadora",
+    "streets": true,
+    "district": "Amadora (whole municipality)",
+    "box": [
+      38.728,
+      -9.2653,
+      38.797,
+      -9.202
+    ],
+    "boundary": "boundaries/amadora.geojson"
+  },
+  {
+    "city": "Odivelas",
+    "streets": true,
+    "district": "Odivelas (whole municipality)",
+    "box": [
+      38.762,
+      -9.2412,
+      38.8306,
+      -9.1498
+    ],
+    "boundary": "boundaries/odivelas.geojson"
+  },
+  {
+    "city": "Loures",
+    "streets": true,
+    "district": "Loures (whole municipality)",
+    "box": [
+      38.7748,
+      -9.246,
+      38.941,
+      -9.0687
+    ],
+    "boundary": "boundaries/loures.geojson"
+  },
+  {
+    "city": "Cascais",
+    "streets": true,
+    "district": "Cascais (whole municipality)",
+    "box": [
+      38.6758,
+      -9.4866,
+      38.769,
+      -9.308
+    ],
+    "boundary": "boundaries/cascais.geojson"
+  },
+  {
+    "city": "Sintra",
+    "streets": true,
+    "district": "Sintra (whole municipality)",
+    "box": [
+      38.7385,
+      -9.5006,
+      38.9325,
+      -9.2206
+    ],
+    "boundary": "boundaries/sintra.geojson"
+  },
+  {
+    "city": "Seixal",
+    "streets": true,
+    "district": "Seixal (whole municipality)",
+    "box": [
+      38.5406,
+      -9.1784,
+      38.655,
+      -9.0477
+    ],
+    "boundary": "boundaries/seixal.geojson"
+  },
+  {
+    "city": "Barreiro",
+    "streets": true,
+    "district": "Barreiro (whole municipality)",
+    "box": [
+      38.5779,
+      -9.0949,
+      38.6902,
+      -8.9971
+    ],
+    "boundary": "boundaries/barreiro.geojson"
+  },
+  {
+    "city": "Moita",
+    "streets": true,
+    "district": "Moita (whole municipality)",
+    "box": [
+      38.6012,
+      -9.0507,
+      38.6969,
+      -8.9448
+    ],
+    "boundary": "boundaries/moita.geojson"
+  },
+  {
+    "city": "Montijo",
+    "streets": true,
+    "district": "Montijo (the part on the Tagus)",
+    "box": [
+      38.6521,
+      -9.0499,
+      38.7276,
+      -8.9103
+    ],
+    "boundary": "boundaries/montijo.geojson"
+  },
+  {
+    "city": "Vila Franca de Xira",
+    "streets": true,
+    "district": "Vila Franca de Xira (west of the Tagus)",
+    "box": [
+      38.7962,
+      -9.1185,
+      39.0172,
+      -8.9448
+    ],
+    "boundary": "boundaries/vila-franca-de-xira.geojson"
+  },
+  {
+    "city": "Alcochete",
+    "streets": true,
+    "district": "Alcochete (west of 8.9\u00b0 W)",
+    "box": [
+      38.6713,
+      -9.0311,
+      38.8262,
+      -8.9
+    ],
+    "boundary": "boundaries/alcochete.geojson"
   }
 ]
