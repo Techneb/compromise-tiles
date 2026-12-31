@@ -2352,6 +2352,26 @@
   "picked": "2026-12-18",
   "combine": true
  },
+ "buildings/Lisbon": {
+  "key": "19356,-4572",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Almada": {
+  "key": "19339,-4579",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Oeiras": {
+  "key": "19346,-4655",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Gentofte": {
+  "key": "27865,6288",
+  "picked": "2026-12-31",
+  "combine": true
+ },
  "buildings/Cagliari": {
   "key": "19608,4557",
   "picked": "2026-12-18",
