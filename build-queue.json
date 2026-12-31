@@ -738,6 +738,12 @@
    "layers": "buildings,streets,streets-main,places,boundaries,sources",
    "only": "Vienna",
    "why": "retry-vienna-melbourne (52730729257): data.wien.gv.at answered HTTP 500, then timed out, 3,876 of 12,650 cells failed. On 2026-12-30 16:20 UTC its building layer answered two requests in three: last, so it has time to recover."
+  },
+  {
+   "name": "london-barnet",
+   "layers": "terraces-v2",
+   "only": "London",
+   "why": "Barnet's pavement licences (#361): the first build with its row."
   }
  ],
  "held": [
