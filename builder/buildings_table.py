@@ -1854,6 +1854,9 @@ FETCH_BUILDINGS = dict({b["city"]: (lambda r, b=b: combined((b["footprints"] or 
                         for b in CITY_BUILDINGS}, IGN=ign_buildings, OSM=osm_buildings)
 COMBINE = {b["city"] for b in CITY_BUILDINGS if b["combine"]}
 CREDIT = {b["city"]: b["credit"] or b["city"] for b in CITY_BUILDINGS}
+# The cities whose rows read Overture's buildings, alone, after the city's own ("Copenhagen+Overture") or as footprints:
+# tiles.yml installs DuckDB for these.
+OVERTURE = {b["city"] for b in CITY_BUILDINGS if "Overture" in (b["credit"] or "") or b["footprints"]}
 
 def combined_name(source, heights=True, added=False):
     """What sources/ names a combine row's cell: "<city>+OSM", or "<credit>+OSM" ("Overture+OSM",
