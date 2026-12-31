@@ -824,6 +824,13 @@
    "why": "New: the other cities round Montréal, each whole."
   },
   {
+   "name": "heights-longueuil",
+   "layers": "buildings,sources",
+   "only": "Longueuil",
+   "rebuild_before": "2026-12-31",
+   "why": "Longueuil's heights from NRCan's metropolitan lidar of 2023 and 2024 (#369)."
+  },
+  {
    "name": "metro-am-4",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Tlalnepantla de Baz,Ecatepec de Morelos,Huixquilucan,Atizapán de Zaragoza,Cuautitlán Izcalli,Cuautitlán,Coacalco de Berriozábal,Tultitlán,Chimalhuacán,Los Reyes La Paz,Chicoloapan,Ixtapaluca,Valle de Chalco Solidaridad,Chalco",
