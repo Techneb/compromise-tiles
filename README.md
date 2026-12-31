@@ -409,6 +409,7 @@ none, this says so rather than guessing.
   University (CC BY 4.0); heights on OpenStreetMap's footprints.
 - Canberra, Wollongong, Venice, Verona, Padua, Brescia, Modena, Pisa, Livorno, Trento, Cagliari, Vicenza, Torri di
   Quartesolo, Lonigo, Preganziol, Paese, Zero Branco, Carate Brianza, Inverigo,
+  Gentofte, Copenhagen (where the city's layer gives none),
   Hvidovre, Rødovre, Tårnby, Gladsaxe, Herlev, Ballerup, Brøndby, Glostrup, Albertslund, Lyngby-Taarbæk,
   Dragør, Vallensbæk, Ishøj, Høje-Taastrup, Rudersdal, Furesø, Greve, Hørsholm, Port Phillip, Stonnington, Merri-bek, Darebin,
   Maribyrnong, Moonee Valley, Boroondara, Glen Eira, Bayside, Monash, Whitehorse, Hobsons Bay, Kingston (Victoria),
@@ -640,7 +641,7 @@ none, this says so rather than guessing.
 - Prato: Comune di Prato, Edifici, CC BY-SA.
 - Bolzano: Provincia autonoma di Bolzano - Alto Adige, Modello digitale della superficie (DSM)
   0,5 m and Modello digitale del terreno (DTM) 0,5 m, CC0; heights on OpenStreetMap's footprints.
-- Braga, Coimbra, Faro,
+- Lisbon, Almada, Oeiras, Braga, Coimbra, Faro,
   Amadora, Odivelas, Loures, Cascais, Sintra, Seixal, Barreiro, Moita, Montijo, Vila Franca de Xira, Alcochete:
   Direção-Geral do Território, LiDAR Modelos Digitais de Superfície and do
   Terreno 50 cm (CC BY 4.0); heights on OpenStreetMap's footprints.
