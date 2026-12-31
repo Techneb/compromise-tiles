@@ -762,6 +762,11 @@
    "layers": "terraces-v2,venues,streets,streets-main,places,transit",
    "only": "Yarra",
    "why": "new: Yarra, whole. Its buildings wait for data.gov.au (503): most of its cells hold them already, the few that hold none fail until it answers."
+  },
+  {
+   "name": "london-barnet-2",
+   "layers": "terraces-v2",
+   "only": "London"
   }
  ],
  "held": [
@@ -794,12 +799,6 @@
    "layers": "buildings,streets,streets-main,places,boundaries,sources",
    "only": "Melbourne",
    "why": "data.gov.au (City of Yarra's 3D buildings) answers 503 since 2026-12-29: refresh-all-3 and retry-vienna-melbourne both ran to the 290-minute cap. Move into entries when it answers; look with the data check of 2027-01-04."
-  },
-  {
-   "name": "london-barnet-2",
-   "why": "London's terraces wait until melbourne-wide-1 is in the entries, then go right after the melbourne-wide entries.",
-   "layers": "terraces-v2",
-   "only": "London"
   }
  ]
 }
