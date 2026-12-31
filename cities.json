@@ -14371,6 +14371,522 @@
     ]
   },
   {
+    "city": "Klosterneuburg",
+    "streets": true,
+    "district": "Klosterneuburg (whole municipality)",
+    "box": [
+      48.2383,
+      16.2015,
+      48.3595,
+      16.3632
+    ],
+    "boundary": "boundaries/klosterneuburg.geojson"
+  },
+  {
+    "city": "St. Andr\u00e4-W\u00f6rdern",
+    "streets": true,
+    "district": "St. Andr\u00e4-W\u00f6rdern (whole municipality)",
+    "box": [
+      48.2678,
+      16.1655,
+      48.3669,
+      16.2705
+    ],
+    "boundary": "boundaries/st-andrae-woerdern.geojson"
+  },
+  {
+    "city": "Biedermannsdorf",
+    "streets": true,
+    "district": "Biedermannsdorf (whole municipality)",
+    "box": [
+      48.0638,
+      16.3294,
+      48.1077,
+      16.375
+    ],
+    "boundary": "boundaries/biedermannsdorf.geojson"
+  },
+  {
+    "city": "Laxenburg",
+    "streets": true,
+    "district": "Laxenburg (whole municipality)",
+    "box": [
+      48.0366,
+      16.3265,
+      48.0781,
+      16.3801
+    ],
+    "boundary": "boundaries/laxenburg.geojson"
+  },
+  {
+    "city": "Achau",
+    "streets": true,
+    "district": "Achau (whole municipality)",
+    "box": [
+      48.0523,
+      16.361,
+      48.1009,
+      16.4155
+    ],
+    "boundary": "boundaries/achau.geojson"
+  },
+  {
+    "city": "M\u00fcnchendorf",
+    "streets": true,
+    "district": "M\u00fcnchendorf (whole municipality)",
+    "box": [
+      48.0032,
+      16.3517,
+      48.0606,
+      16.4169
+    ],
+    "boundary": "boundaries/muenchendorf.geojson"
+  },
+  {
+    "city": "Hornstein",
+    "streets": true,
+    "district": "Hornstein (whole municipality)",
+    "box": [
+      47.8568,
+      16.3826,
+      47.9107,
+      16.5275
+    ],
+    "boundary": "boundaries/hornstein.geojson"
+  },
+  {
+    "city": "Sierndorf",
+    "streets": true,
+    "district": "Sierndorf (whole municipality)",
+    "box": [
+      48.3969,
+      16.0928,
+      48.4932,
+      16.2389
+    ],
+    "boundary": "boundaries/sierndorf.geojson"
+  },
+  {
+    "city": "G\u00f6llersdorf",
+    "streets": true,
+    "district": "G\u00f6llersdorf (whole municipality)",
+    "box": [
+      48.4631,
+      16.0657,
+      48.5574,
+      16.1911
+    ],
+    "boundary": "boundaries/goellersdorf.geojson"
+  },
+  {
+    "city": "Hallwang",
+    "streets": true,
+    "district": "Hallwang (whole municipality)",
+    "box": [
+      47.8272,
+      13.0566,
+      47.8672,
+      13.1238
+    ],
+    "boundary": "boundaries/hallwang.geojson"
+  },
+  {
+    "city": "K\u00f6ssen",
+    "streets": true,
+    "district": "K\u00f6ssen (whole municipality)",
+    "box": [
+      47.5972,
+      12.3191,
+      47.6964,
+      12.5254
+    ],
+    "boundary": "boundaries/koessen.geojson"
+  },
+  {
+    "city": "Bregenz",
+    "streets": true,
+    "district": "Bregenz (whole municipality)",
+    "box": [
+      47.4799,
+      9.6679,
+      47.5341,
+      9.8077
+    ],
+    "boundary": "boundaries/bregenz.geojson"
+  },
+  {
+    "city": "Rankweil",
+    "streets": true,
+    "district": "Rankweil (whole municipality)",
+    "box": [
+      47.239,
+      9.5764,
+      47.3071,
+      9.688
+    ],
+    "boundary": "boundaries/rankweil.geojson"
+  },
+  {
+    "city": "G\u00f6fis",
+    "streets": true,
+    "district": "G\u00f6fis (whole municipality)",
+    "box": [
+      47.2253,
+      9.6007,
+      47.2583,
+      9.6584
+    ],
+    "boundary": "boundaries/goefis.geojson"
+  },
+  {
+    "city": "Feldkirch",
+    "streets": true,
+    "district": "Feldkirch (whole municipality)",
+    "box": [
+      47.2046,
+      9.5308,
+      47.3002,
+      9.6324
+    ],
+    "boundary": "boundaries/feldkirch.geojson"
+  },
+  {
+    "city": "Nieuwkoop",
+    "streets": true,
+    "district": "Nieuwkoop (whole municipality)",
+    "box": [
+      52.1065,
+      4.6812,
+      52.2288,
+      4.8923
+    ],
+    "boundary": "boundaries/nieuwkoop.geojson"
+  },
+  {
+    "city": "Siegbach",
+    "streets": true,
+    "district": "Siegbach (whole municipality)",
+    "box": [
+      50.7128,
+      8.3693,
+      50.7975,
+      8.4593
+    ],
+    "boundary": "boundaries/siegbach.geojson"
+  },
+  {
+    "city": "Murrhardt",
+    "streets": true,
+    "district": "Murrhardt (whole municipality)",
+    "box": [
+      48.9337,
+      9.5195,
+      49.0262,
+      9.6979
+    ],
+    "boundary": "boundaries/murrhardt.geojson"
+  },
+  {
+    "city": "Schwabhausen",
+    "streets": true,
+    "district": "Schwabhausen (whole municipality)",
+    "box": [
+      48.2767,
+      11.2898,
+      48.3478,
+      11.4037
+    ],
+    "boundary": "boundaries/schwabhausen.geojson"
+  },
+  {
+    "city": "Jettingen-Scheppach",
+    "streets": true,
+    "district": "Jettingen-Scheppach (whole municipality)",
+    "box": [
+      48.3489,
+      10.3914,
+      48.4303,
+      10.5486
+    ],
+    "boundary": "boundaries/jettingen-scheppach.geojson"
+  },
+  {
+    "city": "Langdorf",
+    "streets": true,
+    "district": "Langdorf (whole municipality)",
+    "box": [
+      48.9927,
+      13.108,
+      49.069,
+      13.2065
+    ],
+    "boundary": "boundaries/langdorf.geojson"
+  },
+  {
+    "city": "Tharandt",
+    "streets": true,
+    "district": "Tharandt (whole municipality)",
+    "box": [
+      50.9226,
+      13.4284,
+      51.0126,
+      13.6123
+    ],
+    "boundary": "boundaries/tharandt.geojson"
+  },
+  {
+    "city": "Preist",
+    "streets": true,
+    "district": "Preist (whole municipality)",
+    "box": [
+      49.8968,
+      6.6096,
+      49.9235,
+      6.6671
+    ],
+    "boundary": "boundaries/preist.geojson"
+  },
+  {
+    "city": "Eisenach (Eifel)",
+    "streets": true,
+    "district": "Eisenach (whole municipality)",
+    "box": [
+      49.8356,
+      6.4878,
+      49.8633,
+      6.5344
+    ],
+    "boundary": "boundaries/eisenach-eifel.geojson"
+  },
+  {
+    "city": "Ralingen",
+    "streets": true,
+    "district": "Ralingen (whole municipality)",
+    "box": [
+      49.7622,
+      6.475,
+      49.842,
+      6.5708
+    ],
+    "boundary": "boundaries/ralingen.geojson"
+  },
+  {
+    "city": "Gimbweiler",
+    "streets": true,
+    "district": "Gimbweiler (whole municipality)",
+    "box": [
+      49.5753,
+      7.171,
+      49.6048,
+      7.2165
+    ],
+    "boundary": "boundaries/gimbweiler.geojson"
+  },
+  {
+    "city": "Nohfelden",
+    "streets": true,
+    "district": "Nohfelden (whole municipality)",
+    "box": [
+      49.5218,
+      6.9896,
+      49.6394,
+      7.214
+    ],
+    "boundary": "boundaries/nohfelden.geojson"
+  },
+  {
+    "city": "Bellevigne-en-Layon",
+    "streets": true,
+    "district": "Bellevigne-en-Layon (whole commune)",
+    "box": [
+      47.2072,
+      -0.6164,
+      47.3366,
+      -0.4627
+    ],
+    "boundary": "boundaries/bellevigne-en-layon.geojson"
+  },
+  {
+    "city": "Vibraye",
+    "streets": true,
+    "district": "Vibraye (whole commune)",
+    "box": [
+      48.0157,
+      0.6836,
+      48.0822,
+      0.7988
+    ],
+    "boundary": "boundaries/vibraye.geojson"
+  },
+  {
+    "city": "Saint-Germain-de-la-Grange",
+    "streets": true,
+    "district": "Saint-Germain-de-la-Grange (whole commune)",
+    "box": [
+      48.8192,
+      1.8814,
+      48.8502,
+      1.9226
+    ],
+    "boundary": "boundaries/saint-germain-de-la-grange.geojson"
+  },
+  {
+    "city": "Thiverval-Grignon",
+    "streets": true,
+    "district": "Thiverval-Grignon (whole commune)",
+    "box": [
+      48.823,
+      1.8935,
+      48.8608,
+      1.9709
+    ],
+    "boundary": "boundaries/thiverval-grignon.geojson"
+  },
+  {
+    "city": "Plaisir",
+    "streets": true,
+    "district": "Plaisir (whole commune)",
+    "box": [
+      48.788,
+      1.91,
+      48.8378,
+      1.9867
+    ],
+    "boundary": "boundaries/plaisir.geojson"
+  },
+  {
+    "city": "Lugny-Champagne",
+    "streets": true,
+    "district": "Lugny-Champagne (whole commune)",
+    "box": [
+      47.1486,
+      2.7773,
+      47.2042,
+      2.8823
+    ],
+    "boundary": "boundaries/lugny-champagne.geojson"
+  },
+  {
+    "city": "Sancergues",
+    "streets": true,
+    "district": "Sancergues (whole commune)",
+    "box": [
+      47.1282,
+      2.8769,
+      47.1965,
+      2.9325
+    ],
+    "boundary": "boundaries/sancergues.geojson"
+  },
+  {
+    "city": "Verneuil",
+    "streets": true,
+    "district": "Verneuil (whole commune)",
+    "box": [
+      46.82,
+      3.5368,
+      46.8938,
+      3.6261
+    ],
+    "boundary": "boundaries/verneuil-nievre.geojson"
+  },
+  {
+    "city": "Champvert",
+    "streets": true,
+    "district": "Champvert (whole commune)",
+    "box": [
+      46.8096,
+      3.4698,
+      46.8974,
+      3.5911
+    ],
+    "boundary": "boundaries/champvert.geojson"
+  },
+  {
+    "city": "Guern",
+    "streets": true,
+    "district": "Guern (whole commune)",
+    "box": [
+      48.0035,
+      -3.1725,
+      48.073,
+      -3.0169
+    ],
+    "boundary": "boundaries/guern.geojson"
+  },
+  {
+    "city": "Bosmoreau-les-Mines",
+    "streets": true,
+    "district": "Bosmoreau-les-Mines (whole commune)",
+    "box": [
+      45.985,
+      1.7274,
+      46.0219,
+      1.7791
+    ],
+    "boundary": "boundaries/bosmoreau-les-mines.geojson"
+  },
+  {
+    "city": "\u00c1sotthalom",
+    "streets": true,
+    "district": "\u00c1sotthalom (whole municipality)",
+    "box": [
+      46.1277,
+      19.6702,
+      46.2519,
+      19.8781
+    ],
+    "boundary": "boundaries/asotthalom.geojson"
+  },
+  {
+    "city": "Ra\u010da",
+    "streets": true,
+    "district": "Ra\u010da (whole municipality)",
+    "box": [
+      44.1133,
+      20.8046,
+      44.2852,
+      21.0545
+    ],
+    "boundary": "boundaries/raca-rs.geojson"
+  },
+  {
+    "city": "Rovi\u0161\u0107e",
+    "streets": true,
+    "district": "Rovi\u0161\u0107e (whole municipality)",
+    "box": [
+      45.892,
+      16.6979,
+      46.0089,
+      16.8196
+    ],
+    "boundary": "boundaries/rovisce.geojson"
+  },
+  {
+    "city": "Inverigo",
+    "streets": true,
+    "district": "Inverigo (whole municipality)",
+    "box": [
+      45.7168,
+      9.1923,
+      45.7562,
+      9.2573
+    ],
+    "boundary": "boundaries/inverigo.geojson"
+  },
+  {
+    "city": "Selkirk",
+    "streets": true,
+    "district": "Selkirk (the whole town)",
+    "box": [
+      55.5414,
+      -2.8632,
+      55.563,
+      -2.8283
+    ],
+    "boundary": "boundaries/selkirk.geojson"
+  },
+  {
     "city": "Salvador",
     "streets": true,
     "overture": true,
