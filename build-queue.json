@@ -744,6 +744,24 @@
    "layers": "terraces-v2",
    "only": "London",
    "why": "Barnet's pavement licences (#361): the first build with its row."
+  },
+  {
+   "name": "melbourne-wide-1",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Port Phillip,Stonnington,Merri-bek,Darebin,Maribyrnong,Moonee Valley,Boroondara,Glen Eira,Bayside,Monash,Whitehorse,Hobsons Bay,Kingston (Victoria),Manningham,Banyule,Brimbank",
+   "why": "new: Greater Melbourne's inner and middle municipalities, each whole"
+  },
+  {
+   "name": "melbourne-wide-2",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Maroondah,Knox,Greater Dandenong,Frankston,Wyndham,Casey,Hume,Whittlesea,Melton,Mornington Peninsula,Cardinia,Nillumbik,Yarra Ranges",
+   "why": "new: Greater Melbourne's outer municipalities, their urban area"
+  },
+  {
+   "name": "melbourne-wide-3",
+   "layers": "terraces-v2,venues,streets,streets-main,places,transit",
+   "only": "Yarra",
+   "why": "new: Yarra, whole. Its buildings wait for data.gov.au (503): most of its cells hold them already, the few that hold none fail until it answers."
   }
  ],
  "held": [
