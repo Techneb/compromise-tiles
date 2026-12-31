@@ -11,7 +11,7 @@ from builder.buildings_vector import mississauga, oakland, PALERMO_CTC
 from builder.overture import overture_footprints, overture_heights
 from builder.open_buildings import gob_height, open_buildings
 from builder.buildings_measured import on_osm, osm_footprints, singapore_hdb_height, auckland, austria, bolzano, clss, DGT_LOGIN, portugal, dunedin, tauranga, hamilton_nz, napier_hastings, beer_sheva, belfast, czechia, flanders, florence, gwr, kobe, lidar, naples, norway, scotland, seattle, virginia_beach, wales, washington_dc, yarra
-from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, calgary, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_BURNABY, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_LAKE_ERIE_2018, NRCAN_LAKE_ERIE_FALL_2017, NRCAN_REGINA, NRCAN_SASKATOON, NRCAN_SASKATCHEWAN_RIVER, NRCAN_SURREY, NRCAN_OKANAGAN, NRCAN_QC_PARTIE_NO, NRCAN_QUEBEC, NRCAN_VANCOUVER_ISLAND, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
+from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, calgary, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_BURNABY, NRCAN_CMM_2023, NRCAN_CMM_2024, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_LAKE_ERIE_2018, NRCAN_LAKE_ERIE_FALL_2017, NRCAN_REGINA, NRCAN_SASKATOON, NRCAN_SASKATCHEWAN_RIVER, NRCAN_SURREY, NRCAN_OKANAGAN, NRCAN_QC_PARTIE_NO, NRCAN_QUEBEC, NRCAN_VANCOUVER_ISLAND, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
 
 SWISSBUILDINGS3D = ("https://data.geo.admin.ch/ch.swisstopo.swissbuildings3d_3_0/swissbuildings3d_3_0_{0}_{1}/"
                     "swissbuildings3d_3_0_{0}_{1}_2056_5728.citygml.zip")
@@ -207,6 +207,12 @@ CORDOBA_AR_EDIFICACIONES = "https://gis.cordoba.gob.ar/server/rest/services/Cata
 MENDOZA_EDIFICACIONES = "https://webgis.ciudaddemendoza.gob.ar/server/rest/services/Catastro_p%C3%BAblico/FeatureServer/6"
 BRASILIA_EDIFICACAO = "https://www.ide.df.gov.br/server/rest/services/Publico/edificacao/MapServer/0"
 
+# USGS 3DEP's 2017 survey of Cook County, where USA Structures holds no building (2026-12-31).
+COOK_2017 = "USGS_LPC_IL_4County_Cook_2017_LAS_2019"
+
+# The two years' surveys meet inside some cities: 2024's footprints, then 2023's that overlap none of them.
+montreal_metro = lambda r: with_added(geopackage(NRCAN_CMM_2024, "heightmax")(r), geopackage(NRCAN_CMM_2023, "heightmax")(r))
+
 CITY_BUILDINGS = [
     # 2026-12-31: the municipalities around Amsterdam, Copenhagen and Lisbon, each held to its outline, first so that no older row's box
     # (Amsterdam's) takes their cells: 3DBAG; Overture's estimated heights (Denmark's height model and BBR want a Datafordeler
@@ -259,6 +265,79 @@ CITY_BUILDINGS = [
     building_row("Montijo", (38.6521, 38.7276), (-9.0499, -8.9103), boundary=boundary("montijo"), combine="metres", fetch=portugal, login=DGT_LOGIN),
     building_row("Vila Franca de Xira", (38.7962, 39.0172), (-9.1185, -8.9448), boundary=boundary("vila-franca-de-xira"), combine="metres", fetch=portugal, login=DGT_LOGIN),
     building_row("Alcochete", (38.6713, 38.8262), (-9.0311, -8.9), boundary=boundary("alcochete"), combine="metres", fetch=portugal, login=DGT_LOGIN),
+    # 2026-12-31: the municipalities round Rio de Janeiro (the built-up part where the município is largely hills) and
+    # round Mexico City (each municipio whole), held to their outlines, on Google's raster as Niterói and Naucalpan de
+    # Juárez; OSM draws under 600 footprints in the 1 km box at each town hall, so Overture's are added.
+    footprints_row("São Gonçalo", (-22.9092, -22.7582), (-43.1041, -42.9033), boundary=boundary("sao-goncalo")),
+    footprints_row("Duque de Caxias", (-22.8104, -22.5565), (-43.4167, -43.1943), boundary=boundary("duque-de-caxias")),
+    footprints_row("São João de Meriti", (-22.8148, -22.7559), (-43.4107, -43.3292), boundary=boundary("sao-joao-de-meriti")),
+    footprints_row("Nilópolis", (-22.849, -22.7917), (-43.4692, -43.3906), boundary=boundary("nilopolis")),
+    footprints_row("Nova Iguaçu", (-22.8627, -22.5846), (-43.6325, -43.383), boundary=boundary("nova-iguacu")),
+    footprints_row("Mesquita", (-22.8129, -22.7648), (-43.4477, -43.3971), boundary=boundary("mesquita")),
+    footprints_row("Belford Roxo", (-22.7776, -22.6851), (-43.4341, -43.3198), boundary=boundary("belford-roxo")),
+    footprints_row("Tlalnepantla de Baz", (19.4972, 19.5956), (-99.2495, -99.0802), boundary=boundary("tlalnepantla")),
+    footprints_row("Ecatepec de Morelos", (19.4845, 19.6592), (-99.1186, -98.9757), boundary=boundary("ecatepec")),
+    footprints_row("Huixquilucan", (19.3033, 19.4389), (-99.4042, -99.2394), boundary=boundary("huixquilucan")),
+    footprints_row("Atizapán de Zaragoza", (19.5158, 19.6123), (-99.3545, -99.2115), boundary=boundary("atizapan")),
+    footprints_row("Cuautitlán Izcalli", (19.5856, 19.7298), (-99.2897, -99.175), boundary=boundary("cuautitlan-izcalli")),
+    footprints_row("Cuautitlán", (19.6434, 19.7667), (-99.2001, -99.118), boundary=boundary("cuautitlan")),
+    footprints_row("Coacalco de Berriozábal", (19.5884, 19.6641), (-99.1288, -99.0724), boundary=boundary("coacalco")),
+    footprints_row("Tultitlán", (19.5723, 19.6896), (-99.1933, -99.0684), boundary=boundary("tultitlan")),
+    footprints_row("Chimalhuacán", (19.3728, 19.4636), (-98.9906, -98.8942), boundary=boundary("chimalhuacan")),
+    footprints_row("Los Reyes La Paz", (19.333, 19.3945), (-98.9946, -98.898), boundary=boundary("la-paz-mx")),
+    footprints_row("Chicoloapan", (19.3549, 19.436), (-98.9387, -98.7992), boundary=boundary("chicoloapan")),
+    footprints_row("Ixtapaluca", (19.2468, 19.4116), (-98.954, -98.6318), boundary=boundary("ixtapaluca")),
+    footprints_row("Valle de Chalco Solidaridad", (19.2249, 19.3402), (-98.9766, -98.9111), boundary=boundary("valle-de-chalco")),
+    footprints_row("Chalco", (19.1573, 19.3193), (-98.9697, -98.6828), boundary=boundary("chalco")),
+    # 2026-12-31: the cities round Montréal, each tiled whole and held to its census subdivision (the small ones with a
+    # neighbour's), on NRCan's files of the metropolitan lidar of 2023 and 2024 (Open Government Licence – Canada): every
+    # footprint has a height, and every city holds footprints throughout. Before Montréal's 2015 row, whose outline
+    # holds the island.
+    building_row("Dorval", (45.4305, 45.4944), (-73.7947, -73.7083), boundary=boundary("dorval-qc"), fetch=montreal_metro),
+    building_row("Pointe-Claire", (45.4249, 45.483), (-73.8464, -73.7786), boundary=boundary("pointe-claire-qc"), fetch=montreal_metro),
+    building_row("Dollard-des-Ormeaux", (45.4625, 45.5061), (-73.8573, -73.7683), boundary=boundary("dollard-des-ormeaux-qc"), fetch=montreal_metro),
+    building_row("Kirkland", (45.435, 45.4706), (-73.9055, -73.8321), boundary=boundary("kirkland-qc"), fetch=montreal_metro),
+    building_row("Beaconsfield", (45.4029, 45.4456), (-73.934, -73.8313), boundary=boundary("beaconsfield-qc"), fetch=montreal_metro),
+    building_row("Sainte-Anne-de-Bellevue", (45.4021, 45.4506), (-73.9767, -73.901), boundary=boundary("sainte-anne-de-bellevue-qc"), fetch=montreal_metro),
+    building_row("Montréal-Est", (45.6107, 45.6482), (-73.5676, -73.4904), boundary=boundary("montreal-est-qc"), fetch=montreal_metro),
+    building_row("Saint-Lambert", (45.4762, 45.5185), (-73.5242, -73.4745), boundary=boundary("saint-lambert-qc"), fetch=montreal_metro),
+    building_row("Brossard", (45.4132, 45.4856), (-73.5115, -73.3763), boundary=boundary("brossard-qc"), fetch=montreal_metro),
+    building_row("Boucherville", (45.5329, 45.6573), (-73.4939, -73.3597), boundary=boundary("boucherville-qc"), fetch=montreal_metro),
+    building_row("Saint-Bruno-de-Montarville", (45.4793, 45.5735), (-73.3943, -73.2925), boundary=boundary("saint-bruno-de-montarville-qc"), fetch=montreal_metro),
+    building_row("Sainte-Julie", (45.5531, 45.6508), (-73.3835, -73.2763), boundary=boundary("sainte-julie-qc"), fetch=montreal_metro),
+    building_row("La Prairie", (45.3553, 45.434), (-73.5258, -73.3804), boundary=boundary("la-prairie-qc"), fetch=montreal_metro),
+    building_row("Candiac", (45.3373, 45.411), (-73.5384, -73.4784), boundary=boundary("candiac-qc"), fetch=montreal_metro),
+    building_row("Delson", (45.3483, 45.4029), (-73.5688, -73.5197), boundary=boundary("delson-qc"), fetch=montreal_metro),
+    building_row("Sainte-Catherine", (45.3848, 45.4118), (-73.6092, -73.5326), boundary=boundary("sainte-catherine-qc"), fetch=montreal_metro),
+    building_row("Saint-Constant", (45.2961, 45.3953), (-73.6568, -73.5163), boundary=boundary("saint-constant-qc"), fetch=montreal_metro),
+    building_row("Châteauguay", (45.3037, 45.4023), (-73.8143, -73.6757), boundary=boundary("chateauguay-qc"), fetch=montreal_metro),
+    building_row("Repentigny", (45.7016, 45.8194), (-73.5295, -73.3991), boundary=boundary("repentigny-qc"), fetch=montreal_metro),
+    building_row("Terrebonne", (45.67, 45.8269), (-73.8465, -73.4875), boundary=boundary("terrebonne-qc"), fetch=montreal_metro),
+    building_row("Rosemère", (45.6109, 45.6859), (-73.8285, -73.7464), boundary=boundary("rosemere-qc"), fetch=montreal_metro),
+    building_row("Sainte-Thérèse", (45.629, 45.6632), (-73.8808, -73.8122), boundary=boundary("sainte-therese-qc"), fetch=montreal_metro),
+    building_row("Boisbriand", (45.5802, 45.6503), (-73.9314, -73.8092), boundary=boundary("boisbriand-qc"), fetch=montreal_metro),
+    building_row("Blainville", (45.6429, 45.7248), (-73.9257, -73.7889), boundary=boundary("blainville-qc"), fetch=montreal_metro),
+    building_row("Saint-Eustache", (45.5339, 45.6218), (-74.0259, -73.8407), boundary=boundary("saint-eustache-qc"), fetch=montreal_metro),
+    building_row("Deux-Montagnes", (45.53, 45.5592), (-73.9258, -73.8817), boundary=boundary("deux-montagnes-qc"), fetch=montreal_metro),
+    # 2026-12-31: the townships round Chicago, each tiled whole and held to its outline, first so that Chicago's box takes
+    # none of their cells. USA Structures (a HEIGHT on every footprint sampled); New Trier, Northfield and Thornton, where
+    # it holds none, on 3DEP's lidar of the county.
+    building_row("Cicero", (41.8215, 41.8658), (-87.7791, -87.7386), boundary=boundary("cicero-il"), combine="metres", fetch=usa_structures),
+    building_row("Berwyn", (41.8211, 41.8654), (-87.8042, -87.7777), boundary=boundary("berwyn-il"), combine="metres", fetch=usa_structures),
+    building_row("Riverside (Illinois)", (41.8205, 41.8504), (-87.8428, -87.8026), boundary=boundary("riverside-il"), combine="metres", fetch=usa_structures),
+    building_row("River Forest", (41.8791, 41.909), (-87.8348, -87.8049), boundary=boundary("river-forest-il"), combine="metres", fetch=usa_structures),
+    building_row("Glenview", (42.0651, 42.153), (-87.8883, -87.7702), boundary=boundary("glenview-il"), combine="metres", fetch=point_cloud("usgs_3dep", COOK_2017, 42.1)),
+    building_row("Skokie", (41.9973, 42.0656), (-87.8068, -87.7086), boundary=boundary("skokie-il"), combine="metres", fetch=usa_structures),
+    building_row("Winnetka", (42.0646, 42.1525), (-87.7901, -87.6793), boundary=boundary("winnetka-il"), combine="metres", fetch=point_cloud("usgs_3dep", COOK_2017, 42.1)),
+    building_row("Maywood", (41.8185, 41.9086), (-87.9207, -87.8037), boundary=boundary("maywood-il"), combine="metres", fetch=usa_structures),
+    building_row("Franklin Park", (41.9068, 41.9965), (-87.9205, -87.8057), boundary=boundary("franklin-park-il"), combine="metres", fetch=usa_structures),
+    building_row("Des Plaines", (41.9845, 42.0662), (-87.9214, -87.8058), boundary=boundary("des-plaines-il"), combine="metres", fetch=usa_structures),
+    building_row("Burbank (Illinois)", (41.7335, 41.8294), (-87.8027, -87.7409), boundary=boundary("burbank-il"), combine="metres", fetch=usa_structures),
+    building_row("La Grange", (41.7166, 41.8212), (-87.9183, -87.7991), boundary=boundary("la-grange-il"), combine="metres", fetch=usa_structures),
+    building_row("Oak Lawn", (41.6462, 41.7356), (-87.7991, -87.6797), boundary=boundary("oak-lawn-il"), combine="metres", fetch=usa_structures),
+    building_row("Calumet Park", (41.6444, 41.6776), (-87.6807, -87.6172), boundary=boundary("calumet-park-il"), combine="metres", fetch=usa_structures),
+    building_row("Elmhurst", (41.8159, 41.9069), (-88.0344, -87.9182), boundary=boundary("elmhurst-il"), combine="metres", fetch=usa_structures),
+    building_row("Calumet City", (41.5572, 41.6487), (-87.6798, -87.525), boundary=boundary("calumet-city-il"), combine="metres", fetch=point_cloud("usgs_3dep", COOK_2017, 41.6)),
     # 2026-12-21: towns and cities beside the tiled ones, each tiled whole and held to its outline, first so that no
     # older row's box (Hamburg's, San Jose's, New York's) takes their cells; Giza is a box west of the Nile, beside Cairo.
     building_row("Wangen im Allgäu", (47.603, 47.7738), (9.7274, 9.8984), boundary=boundary("wangen-im-allgau"), fetch=citygml_tiles(BW_LOD2, 2, odd_e=True)),

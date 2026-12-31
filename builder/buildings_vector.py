@@ -237,6 +237,9 @@ NRCAN_QUEBEC = "https://ftp.maps.canada.ca/pub/nrcan_rncan/extraction/auto_build
 NRCAN_OTTAWA = "https://ftp.maps.canada.ca/pub/nrcan_rncan/extraction/auto_building/gpkg/Autobuilding_ON_Ottawa_Gatineau_2020_gpkg.zip"
 NRCAN_BURNABY = "https://ftp.maps.canada.ca/pub/nrcan_rncan/extraction/auto_building/gpkg/Autobuilding_BC_VILLE_BURNABY_gpkg.zip"
 NRCAN_QC_PARTIE_NO = "https://ftp.maps.canada.ca/pub/nrcan_rncan/extraction/auto_building/gpkg/Autobuilding_QC_600017-31_Partie_NO_gpkg.zip"
+# The Communauté métropolitaine de Montréal's lidar of 2023 (north shore, west island) and 2024 (south shore, north-west).
+NRCAN_CMM_2023 = "https://ftp.maps.canada.ca/pub/nrcan_rncan/extraction/auto_building/gpkg/Autobuilding_QC_600023_52_CMM_2023_gpkg.zip"
+NRCAN_CMM_2024 = "https://ftp.maps.canada.ca/pub/nrcan_rncan/extraction/auto_building/gpkg/Autobuilding_QC_600023_52_CMM_2024_gpkg.zip"
 NRCAN_VANCOUVER_ISLAND = "https://ftp.maps.canada.ca/pub/nrcan_rncan/extraction/auto_building/gpkg/Autobuilding_BC_Vancouver_Island_Sunshine_Coast_2018_gpkg.zip"
 NRCAN_LAKE_ERIE_2018 = "https://ftp.maps.canada.ca/pub/nrcan_rncan/extraction/auto_building/gpkg/Autobuilding_ON_Lake_Erie_2018_gpkg.zip"
 NRCAN_LAKE_ERIE_FALL_2017 = "https://ftp.maps.canada.ca/pub/nrcan_rncan/extraction/auto_building/gpkg/Autobuilding_ON_Lake_Erie_Fall_2017_gpkg.zip"
