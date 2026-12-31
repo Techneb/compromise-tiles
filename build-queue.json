@@ -728,6 +728,12 @@
    "why": "Their buildings are current, but some cells' sources/ lack the survey flag: a skipped (already built) cell never got one."
   },
   {
+   "name": "retry-naples",
+   "layers": "buildings,sources",
+   "only": "Naples",
+   "why": "back-naples-houston (52842725772): 55 of 966 building cells failed on lidar tiles up to half a metre off the grid, read since #360."
+  },
+  {
    "name": "retry-vienna",
    "layers": "buildings,streets,streets-main,places,boundaries,sources",
    "only": "Vienna",
