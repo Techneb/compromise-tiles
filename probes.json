@@ -3276,6 +3276,227 @@
   "picked": "2026-12-31",
   "combine": true
  },
+ "buildings/Hvidovre": {
+  "key": "27821,6237",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Rødovre": {
+  "key": "27840,6226",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Tårnby": {
+  "key": "27815,6300",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Gladsaxe": {
+  "key": "27866,6244",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Herlev": {
+  "key": "27861,6220",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Ballerup": {
+  "key": "27865,6181",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Brøndby": {
+  "key": "27824,6209",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Glostrup": {
+  "key": "27833,6201",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Albertslund": {
+  "key": "27828,6177",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Lyngby-Taarbæk": {
+  "key": "27885,6251",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Dragør": {
+  "key": "27796,6336",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Vallensbæk": {
+  "key": "27811,6193",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Ishøj": {
+  "key": "27806,6176",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Høje-Taastrup": {
+  "key": "27825,6149",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Rudersdal": {
+  "key": "27907,6237",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Furesø": {
+  "key": "27887,6180",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Greve": {
+  "key": "27792,6149",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Hørsholm": {
+  "key": "27940,6250",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Diemen": {
+  "key": "26173,2491",
+  "picked": "2026-12-31"
+ },
+ "buildings/Ouder-Amstel": {
+  "key": "26147,2459",
+  "picked": "2026-12-31"
+ },
+ "buildings/Zaanstad": {
+  "key": "26219,2413",
+  "picked": "2026-12-31"
+ },
+ "buildings/Landsmeer": {
+  "key": "26215,2457",
+  "picked": "2026-12-31"
+ },
+ "buildings/Oostzaan": {
+  "key": "26219,2437",
+  "picked": "2026-12-31"
+ },
+ "buildings/Haarlemmermeer": {
+  "key": "26151,2345",
+  "picked": "2026-12-31"
+ },
+ "buildings/Waterland": {
+  "key": "26227,2516",
+  "picked": "2026-12-31"
+ },
+ "buildings/Purmerend": {
+  "key": "26252,2479",
+  "picked": "2026-12-31"
+ },
+ "buildings/Aalsmeer": {
+  "key": "26132,2376",
+  "picked": "2026-12-31"
+ },
+ "buildings/Uithoorn": {
+  "key": "26119,2413",
+  "picked": "2026-12-31"
+ },
+ "buildings/Heemstede": {
+  "key": "26175,2310",
+  "picked": "2026-12-31"
+ },
+ "buildings/Bloemendaal": {
+  "key": "26201,2310",
+  "picked": "2026-12-31"
+ },
+ "buildings/Zandvoort": {
+  "key": "26186,2266",
+  "picked": "2026-12-31"
+ },
+ "buildings/Velsen": {
+  "key": "26229,2310",
+  "picked": "2026-12-31"
+ },
+ "buildings/Beverwijk": {
+  "key": "26243,2328",
+  "picked": "2026-12-31"
+ },
+ "buildings/Heemskerk": {
+  "key": "26255,2334",
+  "picked": "2026-12-31"
+ },
+ "buildings/Wormerland": {
+  "key": "26248,2406",
+  "picked": "2026-12-31"
+ },
+ "buildings/Edam-Volendam": {
+  "key": "26248,2535",
+  "picked": "2026-12-31"
+ },
+ "buildings/Gooise Meren": {
+  "key": "26138,2583",
+  "picked": "2026-12-31"
+ },
+ "buildings/Amadora": {
+  "key": "19386,-4610",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Odivelas": {
+  "key": "19396,-4591",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Loures": {
+  "key": "19415,-4584",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Cascais": {
+  "key": "19348,-4710",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Sintra": {
+  "key": "19399,-4694",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Seixal": {
+  "key": "19321,-4552",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Barreiro": {
+  "key": "19331,-4536",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Moita": {
+  "key": "19325,-4495",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Montijo": {
+  "key": "19353,-4487",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Vila Franca de Xira": {
+  "key": "19477,-4495",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Alcochete": {
+  "key": "19377,-4480",
+  "picked": "2026-12-31",
+  "combine": true
+ },
  "buildings/Klosterneuburg": {
   "key": "24152,8161",
   "picked": "2026-12-31",

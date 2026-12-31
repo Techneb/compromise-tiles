@@ -264,7 +264,10 @@ none, this says so rather than guessing.
 **Building footprints and heights**
 - France: IGN BD TOPO, Licence Ouverte 2.0.
 - Amsterdam, Rotterdam, The Hague, Utrecht, Amstelveen, Haarlem, Schiedam, Delft, Rijswijk, Groningen, Tilburg, Almere,
-  Breda, Nijmegen, Arnhem, Maastricht, Leiden, 's-Hertogenbosch, Amersfoort, Leeuwarden, Alkmaar, Zwolle, Enschede, Dordrecht, Weert, Nederweert, Sneek, Nieuwkoop: © 3DBAG by tudelft3d and 3DGI (https://docs.3dbag.nl/en/copyright/),
+  Breda, Nijmegen, Arnhem, Maastricht, Leiden, 's-Hertogenbosch, Amersfoort, Leeuwarden, Alkmaar, Zwolle, Enschede, Dordrecht, Weert, Nederweert, Sneek,
+  Diemen, Ouder-Amstel, Zaanstad, Landsmeer, Oostzaan, Haarlemmermeer, Waterland, Purmerend, Aalsmeer,
+  Uithoorn, Heemstede, Bloemendaal, Zandvoort, Velsen, Beverwijk, Heemskerk, Wormerland, Edam-Volendam,
+  Gooise Meren, Nieuwkoop: © 3DBAG by tudelft3d and 3DGI (https://docs.3dbag.nl/en/copyright/),
   CC BY 4.0.
 - Berlin: Geoportal Berlin, Gebäudehöhen 2022, Datenlizenz Deutschland –
   Zero 2.0.
@@ -398,7 +401,9 @@ none, this says so rather than guessing.
   Aerial Laser and Photogrammetry Survey of Dublin City, 2015, New York
   University (CC BY 4.0); heights on OpenStreetMap's footprints.
 - Canberra, Wollongong, Venice, Verona, Padua, Brescia, Modena, Pisa, Livorno, Trento, Cagliari, Vicenza, Torri di
-  Quartesolo, Lonigo, Preganziol, Paese, Zero Branco, Carate Brianza, Inverigo, Port Phillip, Stonnington, Merri-bek, Darebin,
+  Quartesolo, Lonigo, Preganziol, Paese, Zero Branco, Carate Brianza, Inverigo,
+  Hvidovre, Rødovre, Tårnby, Gladsaxe, Herlev, Ballerup, Brøndby, Glostrup, Albertslund, Lyngby-Taarbæk,
+  Dragør, Vallensbæk, Ishøj, Høje-Taastrup, Rudersdal, Furesø, Greve, Hørsholm, Port Phillip, Stonnington, Merri-bek, Darebin,
   Maribyrnong, Moonee Valley, Boroondara, Glen Eira, Bayside, Monash, Whitehorse, Hobsons Bay, Kingston (Victoria),
   Manningham, Banyule, Brimbank, Maroondah, Knox, Greater Dandenong, Frankston, Wyndham, Casey, Hume, Whittlesea,
   Melton, Mornington Peninsula, Cardinia, Nillumbik, Yarra Ranges (estimated heights):
@@ -614,7 +619,9 @@ none, this says so rather than guessing.
 - Prato: Comune di Prato, Edifici, CC BY-SA.
 - Bolzano: Provincia autonoma di Bolzano - Alto Adige, Modello digitale della superficie (DSM)
   0,5 m and Modello digitale del terreno (DTM) 0,5 m, CC0; heights on OpenStreetMap's footprints.
-- Braga, Coimbra, Faro: Direção-Geral do Território, LiDAR Modelos Digitais de Superfície and do
+- Braga, Coimbra, Faro,
+  Amadora, Odivelas, Loures, Cascais, Sintra, Seixal, Barreiro, Moita, Montijo, Vila Franca de Xira, Alcochete:
+  Direção-Geral do Território, LiDAR Modelos Digitais de Superfície and do
   Terreno 50 cm (CC BY 4.0); heights on OpenStreetMap's footprints.
 - Sofia: Sofiaplan, Сгради 18.12.2009 (licence not stated by the publisher).
 - Spain (Madrid, Seville, Barcelona, Valencia, Zaragoza, Málaga, Palma,
@@ -853,6 +860,16 @@ none, this says so rather than guessing.
   version of 2023-12-09, through Helsinki's open data; Seudullinen avoimen tietoaineiston
   lisenssi 1.0 (less the cells Helsinki's tiled area already holds).
 - Gentofte: © OpenStreetMap contributors, ODbL (the kommune's administrative boundary).
+- Hvidovre, Rødovre, Tårnby, Gladsaxe, Herlev, Ballerup, Brøndby, Glostrup, Albertslund, Lyngby-Taarbæk,
+  Dragør, Vallensbæk, Ishøj, Høje-Taastrup, Rudersdal, Furesø, Greve, Hørsholm:
+  © OpenStreetMap contributors, ODbL (each kommune's administrative boundary, less the cells Copenhagen's and Gentofte's tiled areas already hold).
+- Diemen, Ouder-Amstel, Zaanstad, Landsmeer, Oostzaan, Haarlemmermeer, Waterland, Purmerend, Aalsmeer,
+  Uithoorn, Heemstede, Bloemendaal, Zandvoort, Velsen, Beverwijk, Heemskerk, Wormerland, Edam-Volendam,
+  Gooise Meren:
+  CBS, Wijken en buurten 2025 (gemeenten, through PDOK), CC BY 4.0 (less the cells Amsterdam's tiled area already holds).
+- Amadora, Odivelas, Loures, Cascais, Sintra, Seixal, Barreiro, Moita, Montijo, Vila Franca de Xira, Alcochete:
+  Direção-Geral do Território, Carta Administrativa Oficial de Portugal (CAOP 2025), CC BY 4.0 (less the cells Lisbon's
+  tiled area already holds; Montijo's part on the Tagus, Alcochete's west of 8.9° W, Vila Franca de Xira's west of the Tagus).
 - Peristeri, Kallithea, Nea Smyrni, Zografou, Aigaleo, Nea Ionia, Agioi Anargyroi-Kamatero,
   Vyronas, Galatsi: Hellenic Statistical Authority (ELSTAT), Kallikratis municipalities,
   2021 census digital boundaries (licence not stated by the publisher), each less the

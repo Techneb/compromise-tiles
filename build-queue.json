@@ -767,6 +767,30 @@
    "name": "london-barnet-2",
    "layers": "terraces-v2",
    "only": "London"
+  },
+  {
+   "name": "metro-eu-1",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Hvidovre,Rødovre,Tårnby,Gladsaxe,Herlev,Ballerup,Brøndby,Glostrup,Albertslund,Lyngby-Taarbæk,Dragør,Vallensbæk,Ishøj,Høje-Taastrup,Furesø,Greve",
+   "why": "New: sixteen municipalities around Copenhagen."
+  },
+  {
+   "name": "metro-eu-2",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Amadora,Odivelas,Loures,Cascais,Sintra,Seixal",
+   "why": "New: six municipalities around Lisbon, on DGT's LiDAR; the other five in metro-eu-4, for its server."
+  },
+  {
+   "name": "metro-eu-3",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Diemen,Ouder-Amstel,Zaanstad,Landsmeer,Oostzaan,Haarlemmermeer,Waterland,Purmerend,Aalsmeer,Uithoorn,Heemstede,Bloemendaal,Velsen,Beverwijk,Heemskerk,Wormerland",
+   "why": "New: sixteen municipalities around Amsterdam."
+  },
+  {
+   "name": "metro-eu-4",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Barreiro,Moita,Montijo,Alcochete,Vila Franca de Xira,Rudersdal,Hørsholm,Zandvoort,Edam-Volendam,Gooise Meren",
+   "why": "New: the other five around Lisbon, two around Copenhagen, three around Amsterdam."
   }
  ],
  "held": [
