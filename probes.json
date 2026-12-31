@@ -3501,5 +3501,131 @@
   "key": "22769,-36950",
   "picked": "2026-12-31",
   "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/São Gonçalo": {
+  "key": "-11413,-21526",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Duque de Caxias": {
+  "key": "-11392,-21655",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/São João de Meriti": {
+  "key": "-11401,-21686",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Nilópolis": {
+  "key": "-11403,-21706",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Nova Iguaçu": {
+  "key": "-11379,-21725",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Mesquita": {
+  "key": "-11391,-21715",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Belford Roxo": {
+  "key": "-11382,-21699",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Tlalnepantla de Baz": {
+  "key": "9770,-49597",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Ecatepec de Morelos": {
+  "key": "9800,-49525",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Huixquilucan": {
+  "key": "9698,-49641",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Atizapán de Zaragoza": {
+  "key": "9779,-49625",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Cuautitlán Izcalli": {
+  "key": "9823,-49605",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Cuautitlán": {
+  "key": "9835,-49589",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Coacalco de Berriozábal": {
+  "key": "9816,-49547",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Tultitlán": {
+  "key": "9822,-49584",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Chimalhuacán": {
+  "key": "9708,-49477",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Los Reyes La Paz": {
+  "key": "9680,-49490",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Chicoloapan": {
+  "key": "9707,-49450",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Ixtapaluca": {
+  "key": "9659,-49441",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Valle de Chalco Solidaridad": {
+  "key": "9645,-49469",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
+ },
+ "buildings/Chalco": {
+  "key": "9632,-49448",
+  "picked": "2026-12-31",
+  "combine": true,
+  "skip": "wired 2026-12-31, before its buildings run: delete this entry and run check_data.py pick after it"
  }
 }

@@ -449,6 +449,13 @@ none, this says so rather than guessing.
   with the credits given above for Lima and the others. Recife, Campinas, Callao, Guayaquil,
   La Plata (building footprints where OpenStreetMap has none): Overture Maps Foundation,
   Overture Maps buildings, with the credits given above for San Pedro Tlaquepaque and the others.
+- São Gonçalo, Duque de Caxias, São João de Meriti, Nilópolis, Nova Iguaçu, Mesquita, Belford Roxo,
+  Tlalnepantla de Baz, Ecatepec de Morelos, Huixquilucan, Atizapán de Zaragoza, Cuautitlán Izcalli,
+  Cuautitlán, Coacalco de Berriozábal, Tultitlán, Chimalhuacán, Los Reyes La Paz, Chicoloapan, Ixtapaluca,
+  Valle de Chalco Solidaridad, Chalco
+  (estimated heights, and building footprints where OpenStreetMap has none): Google, Open Buildings 2.5D Temporal
+  Dataset, under CC BY 4.0, with the credits given above for Lima and the others; Overture Maps Foundation, Overture
+  Maps buildings, with the credits given above for San Pedro Tlaquepaque and the others.
 - Graz, Linz, Salzburg, Innsbruck, Klagenfurt, Villach, Wels, Volders: Bundesamt für Eich- und Vermessungswesen (BEV), ALS-DOM and ALS-DGM
   Höhenraster 1 m (Stichtag 15.09.2025), CC BY 4.0; heights on OpenStreetMap's
   footprints.
@@ -996,6 +1003,10 @@ none, this says so rather than guessing.
   San Luis Potosí, Mazatlán (each municipio): Instituto Nacional de
   Estadística y Geografía (INEGI), administrative boundaries through OCHA
   (COD-AB), CC BY-IGO.
+- Tlalnepantla de Baz, Ecatepec de Morelos, Huixquilucan, Atizapán de Zaragoza, Cuautitlán Izcalli,
+  Cuautitlán, Coacalco de Berriozábal, Tultitlán, Chimalhuacán, Los Reyes La Paz, Chicoloapan, Ixtapaluca,
+  Valle de Chalco Solidaridad, Chalco (each municipio):
+  Instituto Nacional de Estadística y Geografía (INEGI), administrative boundaries through OCHA (COD-AB), CC BY-IGO.
 - Tegucigalpa (the Distrito Central), San Pedro Sula (each municipio): Sistema
   Nacional de Información Territorial (Honduras), administrative boundaries
   through OCHA (COD-AB), CC BY-IGO.
@@ -1095,6 +1106,9 @@ none, this says so rather than guessing.
 - Salvador, Fortaleza, Recife, Campinas, Niterói (each município), Belém, São Bernardo do Campo,
   Santo André (the urban part of each município): Instituto Brasileiro de Geografia e Estatística
   (IBGE), Malhas territoriais (licence not stated by the publisher).
+- São João de Meriti, Nilópolis, Belford Roxo (each município), São Gonçalo, Duque de Caxias,
+  Nova Iguaçu, Mesquita (the built-up part of each município): Instituto Brasileiro de Geografia e Estatística
+  (IBGE), Malhas territoriais and Áreas Urbanizadas do Brasil 2022 (licence not stated by the publisher).
 - La Plata (the urban part of the partido): Instituto Geográfico Nacional (Argentina), Municipios
   (its WFS: free reuse and redistribution under Article 2 of Law 27.275).
 - Callao (the Constitutional Province), Arequipa (the built-up part of its province), Asunción (the

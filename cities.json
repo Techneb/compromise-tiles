@@ -15471,5 +15471,257 @@
       -73.8817
     ],
     "boundary": "boundaries/deux-montagnes-qc.geojson"
+  },
+  {
+    "city": "S\u00e3o Gon\u00e7alo",
+    "streets": true,
+    "district": "S\u00e3o Gon\u00e7alo (built-up part of the municipality)",
+    "box": [
+      -22.9092,
+      -43.1041,
+      -22.7582,
+      -42.9033
+    ],
+    "boundary": "boundaries/sao-goncalo.geojson"
+  },
+  {
+    "city": "Duque de Caxias",
+    "streets": true,
+    "district": "Duque de Caxias (built-up part of the municipality)",
+    "box": [
+      -22.8104,
+      -43.4167,
+      -22.5565,
+      -43.1943
+    ],
+    "boundary": "boundaries/duque-de-caxias.geojson"
+  },
+  {
+    "city": "S\u00e3o Jo\u00e3o de Meriti",
+    "streets": true,
+    "district": "S\u00e3o Jo\u00e3o de Meriti (whole municipality)",
+    "box": [
+      -22.8148,
+      -43.4107,
+      -22.7559,
+      -43.3292
+    ],
+    "boundary": "boundaries/sao-joao-de-meriti.geojson"
+  },
+  {
+    "city": "Nil\u00f3polis",
+    "streets": true,
+    "district": "Nil\u00f3polis (whole municipality)",
+    "box": [
+      -22.849,
+      -43.4692,
+      -22.7917,
+      -43.3906
+    ],
+    "boundary": "boundaries/nilopolis.geojson"
+  },
+  {
+    "city": "Nova Igua\u00e7u",
+    "streets": true,
+    "district": "Nova Igua\u00e7u (built-up part of the municipality)",
+    "box": [
+      -22.8627,
+      -43.6325,
+      -22.5846,
+      -43.383
+    ],
+    "boundary": "boundaries/nova-iguacu.geojson"
+  },
+  {
+    "city": "Mesquita",
+    "streets": true,
+    "district": "Mesquita (built-up part of the municipality)",
+    "box": [
+      -22.8129,
+      -43.4477,
+      -22.7648,
+      -43.3971
+    ],
+    "boundary": "boundaries/mesquita.geojson"
+  },
+  {
+    "city": "Belford Roxo",
+    "streets": true,
+    "district": "Belford Roxo (whole municipality)",
+    "box": [
+      -22.7776,
+      -43.4341,
+      -22.6851,
+      -43.3198
+    ],
+    "boundary": "boundaries/belford-roxo.geojson"
+  },
+  {
+    "city": "Tlalnepantla de Baz",
+    "streets": true,
+    "district": "Tlalnepantla de Baz (whole municipality)",
+    "box": [
+      19.4972,
+      -99.2495,
+      19.5956,
+      -99.0802
+    ],
+    "boundary": "boundaries/tlalnepantla.geojson"
+  },
+  {
+    "city": "Ecatepec de Morelos",
+    "streets": true,
+    "district": "Ecatepec de Morelos (whole municipality)",
+    "box": [
+      19.4845,
+      -99.1186,
+      19.6592,
+      -98.9757
+    ],
+    "boundary": "boundaries/ecatepec.geojson"
+  },
+  {
+    "city": "Huixquilucan",
+    "streets": true,
+    "district": "Huixquilucan (whole municipality)",
+    "box": [
+      19.3033,
+      -99.4042,
+      19.4389,
+      -99.2394
+    ],
+    "boundary": "boundaries/huixquilucan.geojson"
+  },
+  {
+    "city": "Atizap\u00e1n de Zaragoza",
+    "streets": true,
+    "district": "Atizap\u00e1n de Zaragoza (whole municipality)",
+    "box": [
+      19.5158,
+      -99.3545,
+      19.6123,
+      -99.2115
+    ],
+    "boundary": "boundaries/atizapan.geojson"
+  },
+  {
+    "city": "Cuautitl\u00e1n Izcalli",
+    "streets": true,
+    "district": "Cuautitl\u00e1n Izcalli (whole municipality)",
+    "box": [
+      19.5856,
+      -99.2897,
+      19.7298,
+      -99.175
+    ],
+    "boundary": "boundaries/cuautitlan-izcalli.geojson"
+  },
+  {
+    "city": "Cuautitl\u00e1n",
+    "streets": true,
+    "district": "Cuautitl\u00e1n (whole municipality)",
+    "box": [
+      19.6434,
+      -99.2001,
+      19.7667,
+      -99.118
+    ],
+    "boundary": "boundaries/cuautitlan.geojson"
+  },
+  {
+    "city": "Coacalco de Berrioz\u00e1bal",
+    "streets": true,
+    "district": "Coacalco de Berrioz\u00e1bal (whole municipality)",
+    "box": [
+      19.5884,
+      -99.1288,
+      19.6641,
+      -99.0724
+    ],
+    "boundary": "boundaries/coacalco.geojson"
+  },
+  {
+    "city": "Tultitl\u00e1n",
+    "streets": true,
+    "district": "Tultitl\u00e1n (whole municipality)",
+    "box": [
+      19.5723,
+      -99.1933,
+      19.6896,
+      -99.0684
+    ],
+    "boundary": "boundaries/tultitlan.geojson"
+  },
+  {
+    "city": "Chimalhuac\u00e1n",
+    "streets": true,
+    "district": "Chimalhuac\u00e1n (whole municipality)",
+    "box": [
+      19.3728,
+      -98.9906,
+      19.4636,
+      -98.8942
+    ],
+    "boundary": "boundaries/chimalhuacan.geojson"
+  },
+  {
+    "city": "Los Reyes La Paz",
+    "streets": true,
+    "district": "Los Reyes La Paz (whole municipality)",
+    "box": [
+      19.333,
+      -98.9946,
+      19.3945,
+      -98.898
+    ],
+    "boundary": "boundaries/la-paz-mx.geojson"
+  },
+  {
+    "city": "Chicoloapan",
+    "streets": true,
+    "district": "Chicoloapan (whole municipality)",
+    "box": [
+      19.3549,
+      -98.9387,
+      19.436,
+      -98.7992
+    ],
+    "boundary": "boundaries/chicoloapan.geojson"
+  },
+  {
+    "city": "Ixtapaluca",
+    "streets": true,
+    "district": "Ixtapaluca (whole municipality)",
+    "box": [
+      19.2468,
+      -98.954,
+      19.4116,
+      -98.6318
+    ],
+    "boundary": "boundaries/ixtapaluca.geojson"
+  },
+  {
+    "city": "Valle de Chalco Solidaridad",
+    "streets": true,
+    "district": "Valle de Chalco Solidaridad (whole municipality)",
+    "box": [
+      19.2249,
+      -98.9766,
+      19.3402,
+      -98.9111
+    ],
+    "boundary": "boundaries/valle-de-chalco.geojson"
+  },
+  {
+    "city": "Chalco",
+    "streets": true,
+    "district": "Chalco (whole municipality)",
+    "box": [
+      19.1573,
+      -98.9697,
+      19.3193,
+      -98.6828
+    ],
+    "boundary": "boundaries/chalco.geojson"
   }
 ]

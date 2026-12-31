@@ -6,8 +6,7 @@ from builder.cells import bounds, contains
 import make_tiles as mt
 from builder.buildings_table import in_feed
 
-# The metropolis: {city: (outline slug, a point in the town, combine kind of its heights row)}. "parent": no row of its
-# own, the named older row holds its cells.
+# The metropolis: {city: (outline slug, a point in the town, the combine of its heights row)}.
 NEW = {
     "Chicago": {
         "Cicero": ("cicero-il", (41.8447, -87.7598), "metres"),
@@ -55,7 +54,31 @@ NEW = {
         "Saint-Eustache": ("saint-eustache-qc", (45.565, -73.905), None),
         "Deux-Montagnes": ("deux-montagnes-qc", (45.538, -73.9), None),
     },
-#NEXT
+    "Rio de Janeiro": {
+        "São Gonçalo": ("sao-goncalo", (-22.8268, -43.0539), "floors"),
+        "Duque de Caxias": ("duque-de-caxias", (-22.7858, -43.3117), "floors"),
+        "São João de Meriti": ("sao-joao-de-meriti", (-22.8039, -43.3722), "floors"),
+        "Nilópolis": ("nilopolis", (-22.8078, -43.4139), "floors"),
+        "Nova Iguaçu": ("nova-iguacu", (-22.7592, -43.4511), "floors"),
+        "Mesquita": ("mesquita", (-22.7828, -43.4317), "floors"),
+        "Belford Roxo": ("belford-roxo", (-22.7642, -43.3995), "floors"),
+    },
+    "Mexico City": {
+        "Tlalnepantla de Baz": ("tlalnepantla", (19.5406, -99.1951), "floors"),
+        "Ecatepec de Morelos": ("ecatepec", (19.6018, -99.0507), "floors"),
+        "Huixquilucan": ("huixquilucan", (19.3965, -99.282), "floors"),
+        "Atizapán de Zaragoza": ("atizapan", (19.5593, -99.251), "floors"),
+        "Cuautitlán Izcalli": ("cuautitlan-izcalli", (19.646, -99.211), "floors"),
+        "Cuautitlán": ("cuautitlan", (19.67, -99.179), "floors"),
+        "Coacalco de Berriozábal": ("coacalco", (19.633, -99.094), "floors"),
+        "Tultitlán": ("tultitlan", (19.645, -99.169), "floors"),
+        "Chimalhuacán": ("chimalhuacan", (19.4168, -98.954), "floors"),
+        "Los Reyes La Paz": ("la-paz-mx", (19.36, -98.98), "floors"),
+        "Chicoloapan": ("chicoloapan", (19.414, -98.901), "floors"),
+        "Ixtapaluca": ("ixtapaluca", (19.3186, -98.8822), "floors"),
+        "Valle de Chalco Solidaridad": ("valle-de-chalco", (19.291, -98.939), "floors"),
+        "Chalco": ("chalco", (19.2645, -98.8975), "floors"),
+    },
 }
 entries = json.load(open("cities.json"))
 names = [e["city"] for e in entries]
@@ -85,9 +108,6 @@ for city, slug, (lat, lon), kind in towns:
     # Its own heights row takes its cells before any older row's box.
     first = next((b for b in mt.CITY_BUILDINGS if in_feed(b, lat, lon)), None)
     rows = [b for b in mt.CITY_BUILDINGS if b["city"] == city]
-    if kind in by:
-        assert not rows and first["city"] == kind, city
-        continue
     assert len(rows) == 1 and first is rows[0] and rows[0]["boundary"] == outline[city], city
     assert rows[0]["combine"] == kind and f"buildings/{city}" in probes, city
 print("ok", len(towns))

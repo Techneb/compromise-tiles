@@ -213,6 +213,30 @@ COOK_2017 = "USGS_LPC_IL_4County_Cook_2017_LAS_2019"
 montreal_metro = lambda r: with_added(geopackage(NRCAN_CMM_2024, "heightmax")(r), geopackage(NRCAN_CMM_2023, "heightmax")(r))
 
 CITY_BUILDINGS = [
+    # 2026-12-31: the municipalities round Rio de Janeiro (the built-up part where the município is largely hills) and
+    # round Mexico City (each municipio whole), held to their outlines, on Google's raster as Niterói and Naucalpan de
+    # Juárez; OSM draws under 600 footprints in the 1 km box at each town hall, so Overture's are added.
+    footprints_row("São Gonçalo", (-22.9092, -22.7582), (-43.1041, -42.9033), boundary=boundary("sao-goncalo")),
+    footprints_row("Duque de Caxias", (-22.8104, -22.5565), (-43.4167, -43.1943), boundary=boundary("duque-de-caxias")),
+    footprints_row("São João de Meriti", (-22.8148, -22.7559), (-43.4107, -43.3292), boundary=boundary("sao-joao-de-meriti")),
+    footprints_row("Nilópolis", (-22.849, -22.7917), (-43.4692, -43.3906), boundary=boundary("nilopolis")),
+    footprints_row("Nova Iguaçu", (-22.8627, -22.5846), (-43.6325, -43.383), boundary=boundary("nova-iguacu")),
+    footprints_row("Mesquita", (-22.8129, -22.7648), (-43.4477, -43.3971), boundary=boundary("mesquita")),
+    footprints_row("Belford Roxo", (-22.7776, -22.6851), (-43.4341, -43.3198), boundary=boundary("belford-roxo")),
+    footprints_row("Tlalnepantla de Baz", (19.4972, 19.5956), (-99.2495, -99.0802), boundary=boundary("tlalnepantla")),
+    footprints_row("Ecatepec de Morelos", (19.4845, 19.6592), (-99.1186, -98.9757), boundary=boundary("ecatepec")),
+    footprints_row("Huixquilucan", (19.3033, 19.4389), (-99.4042, -99.2394), boundary=boundary("huixquilucan")),
+    footprints_row("Atizapán de Zaragoza", (19.5158, 19.6123), (-99.3545, -99.2115), boundary=boundary("atizapan")),
+    footprints_row("Cuautitlán Izcalli", (19.5856, 19.7298), (-99.2897, -99.175), boundary=boundary("cuautitlan-izcalli")),
+    footprints_row("Cuautitlán", (19.6434, 19.7667), (-99.2001, -99.118), boundary=boundary("cuautitlan")),
+    footprints_row("Coacalco de Berriozábal", (19.5884, 19.6641), (-99.1288, -99.0724), boundary=boundary("coacalco")),
+    footprints_row("Tultitlán", (19.5723, 19.6896), (-99.1933, -99.0684), boundary=boundary("tultitlan")),
+    footprints_row("Chimalhuacán", (19.3728, 19.4636), (-98.9906, -98.8942), boundary=boundary("chimalhuacan")),
+    footprints_row("Los Reyes La Paz", (19.333, 19.3945), (-98.9946, -98.898), boundary=boundary("la-paz-mx")),
+    footprints_row("Chicoloapan", (19.3549, 19.436), (-98.9387, -98.7992), boundary=boundary("chicoloapan")),
+    footprints_row("Ixtapaluca", (19.2468, 19.4116), (-98.954, -98.6318), boundary=boundary("ixtapaluca")),
+    footprints_row("Valle de Chalco Solidaridad", (19.2249, 19.3402), (-98.9766, -98.9111), boundary=boundary("valle-de-chalco")),
+    footprints_row("Chalco", (19.1573, 19.3193), (-98.9697, -98.6828), boundary=boundary("chalco")),
     # 2026-12-31: the cities round Montréal, each tiled whole and held to its census subdivision (the small ones with a
     # neighbour's), on NRCan's files of the metropolitan lidar of 2023 and 2024 (Open Government Licence – Canada): every
     # footprint has a height, and every city holds footprints throughout. Before Montréal's 2015 row, whose outline
