@@ -11,7 +11,7 @@ from builder.buildings_vector import mississauga, oakland, PALERMO_CTC
 from builder.overture import overture_footprints, overture_heights
 from builder.open_buildings import gob_height, open_buildings
 from builder.buildings_measured import on_osm, osm_footprints, singapore_hdb_height, auckland, austria, bolzano, clss, DGT_LOGIN, portugal, dunedin, tauranga, hamilton_nz, napier_hastings, beer_sheva, belfast, czechia, flanders, florence, gwr, kobe, lidar, naples, norway, scotland, seattle, virginia_beach, wales, washington_dc, yarra
-from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, calgary, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_BURNABY, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_LAKE_ERIE_2018, NRCAN_LAKE_ERIE_FALL_2017, NRCAN_REGINA, NRCAN_SASKATOON, NRCAN_SASKATCHEWAN_RIVER, NRCAN_SURREY, NRCAN_OKANAGAN, NRCAN_QC_PARTIE_NO, NRCAN_QUEBEC, NRCAN_VANCOUVER_ISLAND, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
+from builder.buildings_vector import bag3d, beoland, BUENOS_AIRES_TEJIDO, calgary, catastro, DBT_FIELDS, dbt_height, ign_buildings, LAZIO_DBGT, lazio_token, liguria, MILAN_DBT, NRCAN_BURNABY, NRCAN_CMM_2023, NRCAN_CMM_2024, NRCAN_GTA, NRCAN_HALIFAX, NRCAN_HAMILTON, NRCAN_LAKE_ERIE, NRCAN_MONTREAL, NRCAN_OTTAWA, NRCAN_LAKE_ERIE_2018, NRCAN_LAKE_ERIE_FALL_2017, NRCAN_REGINA, NRCAN_SASKATOON, NRCAN_SASKATCHEWAN_RIVER, NRCAN_SURREY, NRCAN_OKANAGAN, NRCAN_QC_PARTIE_NO, NRCAN_QUEBEC, NRCAN_VANCOUVER_ISLAND, NRCAN_WINNIPEG, oakland, socrata_buildings, turin, urbis
 
 SWISSBUILDINGS3D = ("https://data.geo.admin.ch/ch.swisstopo.swissbuildings3d_3_0/swissbuildings3d_3_0_{0}_{1}/"
                     "swissbuildings3d_3_0_{0}_{1}_2056_5728.citygml.zip")
@@ -209,7 +209,40 @@ BRASILIA_EDIFICACAO = "https://www.ide.df.gov.br/server/rest/services/Publico/ed
 # USGS 3DEP's 2017 survey of Cook County, where USA Structures holds no building (2026-12-31).
 COOK_2017 = "USGS_LPC_IL_4County_Cook_2017_LAS_2019"
 
+# The two years' surveys meet inside some cities: 2024's footprints, then 2023's that overlap none of them.
+montreal_metro = lambda r: with_added(geopackage(NRCAN_CMM_2024, "heightmax")(r), geopackage(NRCAN_CMM_2023, "heightmax")(r))
+
 CITY_BUILDINGS = [
+    # 2026-12-31: the cities round Montréal, each tiled whole and held to its census subdivision (the small ones with a
+    # neighbour's), on NRCan's files of the metropolitan lidar of 2023 and 2024 (Open Government Licence – Canada): every
+    # footprint has a height, and every city holds footprints throughout. Before Montréal's 2015 row, whose outline
+    # holds the island.
+    building_row("Dorval", (45.4305, 45.4944), (-73.7947, -73.7083), boundary=boundary("dorval-qc"), fetch=montreal_metro),
+    building_row("Pointe-Claire", (45.4249, 45.483), (-73.8464, -73.7786), boundary=boundary("pointe-claire-qc"), fetch=montreal_metro),
+    building_row("Dollard-des-Ormeaux", (45.4625, 45.5061), (-73.8573, -73.7683), boundary=boundary("dollard-des-ormeaux-qc"), fetch=montreal_metro),
+    building_row("Kirkland", (45.435, 45.4706), (-73.9055, -73.8321), boundary=boundary("kirkland-qc"), fetch=montreal_metro),
+    building_row("Beaconsfield", (45.4029, 45.4456), (-73.934, -73.8313), boundary=boundary("beaconsfield-qc"), fetch=montreal_metro),
+    building_row("Sainte-Anne-de-Bellevue", (45.4021, 45.4506), (-73.9767, -73.901), boundary=boundary("sainte-anne-de-bellevue-qc"), fetch=montreal_metro),
+    building_row("Montréal-Est", (45.6107, 45.6482), (-73.5676, -73.4904), boundary=boundary("montreal-est-qc"), fetch=montreal_metro),
+    building_row("Saint-Lambert", (45.4762, 45.5185), (-73.5242, -73.4745), boundary=boundary("saint-lambert-qc"), fetch=montreal_metro),
+    building_row("Brossard", (45.4132, 45.4856), (-73.5115, -73.3763), boundary=boundary("brossard-qc"), fetch=montreal_metro),
+    building_row("Boucherville", (45.5329, 45.6573), (-73.4939, -73.3597), boundary=boundary("boucherville-qc"), fetch=montreal_metro),
+    building_row("Saint-Bruno-de-Montarville", (45.4793, 45.5735), (-73.3943, -73.2925), boundary=boundary("saint-bruno-de-montarville-qc"), fetch=montreal_metro),
+    building_row("Sainte-Julie", (45.5531, 45.6508), (-73.3835, -73.2763), boundary=boundary("sainte-julie-qc"), fetch=montreal_metro),
+    building_row("La Prairie", (45.3553, 45.434), (-73.5258, -73.3804), boundary=boundary("la-prairie-qc"), fetch=montreal_metro),
+    building_row("Candiac", (45.3373, 45.411), (-73.5384, -73.4784), boundary=boundary("candiac-qc"), fetch=montreal_metro),
+    building_row("Delson", (45.3483, 45.4029), (-73.5688, -73.5197), boundary=boundary("delson-qc"), fetch=montreal_metro),
+    building_row("Sainte-Catherine", (45.3848, 45.4118), (-73.6092, -73.5326), boundary=boundary("sainte-catherine-qc"), fetch=montreal_metro),
+    building_row("Saint-Constant", (45.2961, 45.3953), (-73.6568, -73.5163), boundary=boundary("saint-constant-qc"), fetch=montreal_metro),
+    building_row("Châteauguay", (45.3037, 45.4023), (-73.8143, -73.6757), boundary=boundary("chateauguay-qc"), fetch=montreal_metro),
+    building_row("Repentigny", (45.7016, 45.8194), (-73.5295, -73.3991), boundary=boundary("repentigny-qc"), fetch=montreal_metro),
+    building_row("Terrebonne", (45.67, 45.8269), (-73.8465, -73.4875), boundary=boundary("terrebonne-qc"), fetch=montreal_metro),
+    building_row("Rosemère", (45.6109, 45.6859), (-73.8285, -73.7464), boundary=boundary("rosemere-qc"), fetch=montreal_metro),
+    building_row("Sainte-Thérèse", (45.629, 45.6632), (-73.8808, -73.8122), boundary=boundary("sainte-therese-qc"), fetch=montreal_metro),
+    building_row("Boisbriand", (45.5802, 45.6503), (-73.9314, -73.8092), boundary=boundary("boisbriand-qc"), fetch=montreal_metro),
+    building_row("Blainville", (45.6429, 45.7248), (-73.9257, -73.7889), boundary=boundary("blainville-qc"), fetch=montreal_metro),
+    building_row("Saint-Eustache", (45.5339, 45.6218), (-74.0259, -73.8407), boundary=boundary("saint-eustache-qc"), fetch=montreal_metro),
+    building_row("Deux-Montagnes", (45.53, 45.5592), (-73.9258, -73.8817), boundary=boundary("deux-montagnes-qc"), fetch=montreal_metro),
     # 2026-12-31: the townships round Chicago, each tiled whole and held to its outline, first so that Chicago's box takes
     # none of their cells. USA Structures (a HEIGHT on every footprint sampled); New Trier, Northfield and Thornton, where
     # it holds none, on 3DEP's lidar of the county.

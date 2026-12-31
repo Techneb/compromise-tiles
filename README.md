@@ -347,7 +347,11 @@ none, this says so rather than guessing.
 - Gold Coast, Logan City, Brisbane, Cairns, Sunshine Coast: © State of Queensland (Department of Natural
   Resources and Mines, Manufacturing, and Regional and Rural Development),
   Building outlines [generated], CC BY 4.0.
-- Vaughan, Toronto, Montréal, Markham, Hamilton, London (Ontario), Winnipeg, Québec, Halifax, Ottawa, Burnaby, Laval, Victoria, Kitchener, Regina, Saskatoon, Surrey, Kelowna: Natural Resources Canada, Automatically
+- Vaughan, Toronto, Montréal, Markham, Hamilton, London (Ontario), Winnipeg, Québec, Halifax, Ottawa, Burnaby, Laval, Victoria, Kitchener, Regina, Saskatoon, Surrey, Kelowna,
+  Dorval, Pointe-Claire, Dollard-des-Ormeaux, Kirkland, Beaconsfield, Sainte-Anne-de-Bellevue, Montréal-Est,
+  Saint-Lambert, Brossard, Boucherville, Saint-Bruno-de-Montarville, Sainte-Julie, La Prairie, Candiac,
+  Delson, Sainte-Catherine, Saint-Constant, Châteauguay, Repentigny, Terrebonne, Rosemère, Sainte-Thérèse,
+  Boisbriand, Blainville, Saint-Eustache, Deux-Montagnes: Natural Resources Canada, Automatically
   Extracted Buildings. Contains information licensed under the Open
   Government Licence – Canada.
 - Bogotá: Unidad Administrativa Especial de Catastro Distrital – UAECD
@@ -967,7 +971,12 @@ none, this says so rather than guessing.
   buffer zone): Department of Lands and Surveys (Cyprus), Administrative Boundaries of
   Municipalities and Communities (August 2024), CC BY 4.0; the buffer zone and the areas
   north of it, and the coastline: © OpenStreetMap contributors, ODbL.
-- Laval, Longueuil, Burnaby, Victoria, Kitchener, Regina, Saskatoon, Surrey, Kelowna: Statistics Canada, 2026 Census cartographic
+- Laval, Longueuil, Burnaby, Victoria, Kitchener, Regina, Saskatoon, Surrey, Kelowna,
+  Dorval (with L'Île-Dorval), Pointe-Claire, Dollard-des-Ormeaux, Kirkland, Beaconsfield (with Baie-D'Urfé),
+  Sainte-Anne-de-Bellevue (with Senneville), Montréal-Est, Saint-Lambert, Brossard, Boucherville, Saint-Bruno-
+  de-Montarville, Sainte-Julie, La Prairie, Candiac, Delson, Sainte-Catherine, Saint-Constant, Châteauguay,
+  Repentigny (with Charlemagne), Terrebonne, Rosemère (with Lorraine and Bois-des-Filion), Sainte-Thérèse,
+  Boisbriand, Blainville, Saint-Eustache, Deux-Montagnes: Statistics Canada, 2026 Census cartographic
   boundary files, census subdivisions, Open Government Licence – Canada.
 - Ho Chi Minh City, Karachi, Mexico City, Dubai, Tijuana, Zapopan, Mérida,
   Cancún, San Luis Potosí, Mazatlán, Tegucigalpa, San Pedro Sula, Gold Coast,
