@@ -797,6 +797,12 @@
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Cicero,Berwyn,Riverside (Illinois),River Forest,Glenview,Skokie,Winnetka,Maywood,Franklin Park,Des Plaines,Burbank (Illinois),La Grange,Oak Lawn,Calumet Park,Elmhurst,Calumet City",
    "why": "New: the townships and towns round Chicago, each whole."
+  },
+  {
+   "name": "metro-am-2",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "São Gonçalo,Duque de Caxias,São João de Meriti,Nilópolis,Nova Iguaçu,Mesquita,Belford Roxo",
+   "why": "New: seven municipalities round Rio de Janeiro."
   }
  ],
  "held": [
