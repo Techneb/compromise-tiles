@@ -14,6 +14,7 @@ reads whole through the `geojson` shape. Where they come from:
   Harrow: the council's NEC register, current pavement licences, read in Chrome (it turns a script away) into
   "licence|address" lines, no dates shown; Hammersmith and Fulham: the same kind of register, which answers a
   script. These seven keep points only: no name, no address.
+- Barnet: the council's Idox register, read in Chrome as Harrow's (2026-12-31); points only.
 - Islington and Lambeth publish applications under consultation, never the outcome; the owner counts an application
   as a terrace (2026-12-08). Islington: the consultations ended within six months, addresses geocoded, points only.
   Lambeth: the live consultations' own points, added to the snapshot at each read and kept two years.
@@ -380,6 +381,14 @@ BOROUGHS = {
         page="https://assurepp.harrow.gov.uk/NECSWS/ES/Presentation/Public/OnlineLicence",
         kept="current pavement licences (licence type PVL, status Current Licence) on the day of the snapshot; "
              "points only"),
+    # Barnet (2026-12-31): the council's Idox register, read in Chrome as Harrow's (its form carries a bot check), the
+    # references STRPAV with tables and chairs, status Current Licence, less four premises that are no café.
+    "barnet": dict(
+        publisher="London Borough of Barnet", points_only=True, load=lambda args: harrow(open(args.text[0]).read(), "London"),
+        licence="© London Borough of Barnet",
+        page="https://publicaccess.barnet.gov.uk/online-applications/search.do?action=advanced&searchType=Licencing",
+        kept="current pavement licences for tables and chairs (status Current Licence, references of 2025 and 2026) on "
+             "the day of the snapshot; points only"),
     # Outside London (2026-12-16): Oxford's Idox register (no pavement category: the references ending PAVE, status
     # Current Licence, read in Chrome into "licence|address" lines) and Cambridge's licence register (3C Shared
     # Services, the Merton kind, behind an AWS WAF challenge: read in Chrome as Merton's).
@@ -427,7 +436,7 @@ def main():
     a = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     a.add_argument("borough", choices=sorted(BOROUGHS))
     a.add_argument("--html", nargs="+", help="the page (Westminster, City of London: the result pages; Hackney: the CSV), saved; downloaded when absent")
-    a.add_argument("--text", nargs=1, help="Merton, Richmond, Harrow, Oxford, Cambridge (UK): the register read in Chrome (licence|address[|expiry])")
+    a.add_argument("--text", nargs=1, help="Merton, Richmond, Harrow, Barnet, Oxford, Cambridge (UK): the register read in Chrome (licence|address[|expiry])")
     a.add_argument("--out")
     a.add_argument("--cache", help="a JSON file of every answer, so a re-run asks nothing twice")
     args = a.parse_args()

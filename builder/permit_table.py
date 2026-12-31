@@ -128,6 +128,11 @@ PERMIT_CITIES = [
     # and geocoded the same way, points only: a dated snapshot that only a refresh by hand updates. Held to the borough.
     row("Harrow", "", "raw.githubusercontent.com", "Techneb/compromise-tiles/master/permits/harrow.geojson",
         "", [], (51.55, 51.65), (-0.41, -0.26), shape="geojson", boundary=boundary("harrow"), part_of="London"),
+    # Barnet (London), 2026-12-31: the council's Idox register, current pavement licences for tables and chairs, read in
+    # Chrome and geocoded the same way, points only, a dated snapshot. Named in full: an app older than its credit line
+    # shows this name as the credit. Held to OSM's outline of the borough, credited everywhere already.
+    row("London Borough of Barnet", "", "raw.githubusercontent.com", "Techneb/compromise-tiles/master/permits/barnet.geojson",
+        "", [], (51.55, 51.68), (-0.31, -0.12), shape="geojson", boundary=boundary("barnet"), part_of="London"),
     # Cambridge (UK), 2026-12-16: the City Council's register of pavement licences (3C Shared Services), read in Chrome
     # and geocoded the same way, points only, a dated snapshot (no licence stated: credited to the council). Held to the
     # city, the box its outline's.
