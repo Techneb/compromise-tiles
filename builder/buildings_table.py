@@ -175,6 +175,18 @@ def lidar_then_floors(lidar, floors):
     fetch.source = lidar.source
     return fetch
 
+def newest_lidar(lat0, *projects):
+    """A combine row's fetch on several 3DEP projects, the newest first: each footprint takes the first one that reads it
+    (a project's edge crosses the city, or the building stands since the older one)."""
+    surveys = [point_cloud("usgs_3dep", project, lat0) for project in projects]
+    def fetch(rect):
+        read = {}
+        for survey in surveys:
+            for b in survey(rect): read.setdefault(outline_key(b), b)
+        return list(read.values())
+    fetch.source = tuple(survey.source for survey in surveys)
+    return fetch
+
 def outline_key(b): return tuple((p["latitude"], p["longitude"]) for p in b["outline"])
 
 def estimated_row(name, lat, lon, boundary=None, footprints=None):
@@ -212,6 +224,7 @@ COOK_2017 = "USGS_LPC_IL_4County_Cook_2017_LAS_2019"
 
 # The two years' surveys meet inside some cities: 2024's footprints, then 2023's that overlap none of them.
 montreal_metro = lambda r: with_added(geopackage(NRCAN_CMM_2024, "heightmax")(r), geopackage(NRCAN_CMM_2023, "heightmax")(r))
+SOCAL_2018 = "USGS_LPC_CA_SoCal_Wildfires_B1_2018_LAS_2019"   # Orange County but its south-west
 
 CITY_BUILDINGS = [
     # 2026-12-31: the municipalities around Amsterdam, Copenhagen and Lisbon, each held to its outline, first so that no older row's box
@@ -338,6 +351,28 @@ CITY_BUILDINGS = [
     building_row("Calumet Park", (41.6444, 41.6776), (-87.6807, -87.6172), boundary=boundary("calumet-park-il"), combine="metres", fetch=usa_structures),
     building_row("Elmhurst", (41.8159, 41.9069), (-88.0344, -87.9182), boundary=boundary("elmhurst-il"), combine="metres", fetch=usa_structures),
     building_row("Calumet City", (41.5572, 41.6487), (-87.6798, -87.525), boundary=boundary("calumet-city-il"), combine="metres", fetch=point_cloud("usgs_3dep", COOK_2017, 41.6)),
+    # 2026-12-31: towns beside Los Angeles, Anaheim and Oakland, Napoleon (Ohio), Hartford and West Hartford, each whole and
+    # held to its outline, on USGS 3DEP lidar, first so that Los Angeles's and Oakland's boxes do not take their cells.
+    building_row("Napoleon", (41.3625, 41.4247), (-84.1607, -84.084), boundary=boundary("napoleon-oh"), combine="metres",
+                 fetch=point_cloud("usgs_3dep", "USGS_LPC_OH_LowerMaumee_B16_2016_LAS_2017", 41.39)),
+    building_row("La Habra", (33.9064, 33.9461), (-117.9766, -117.9189), boundary=boundary("la-habra"), combine="metres",
+                 fetch=newest_lidar(33.93, "CA_LosAngeles_1_B23", SOCAL_2018)),
+    building_row("Santa Ana", (33.6919, 33.7841), (-117.944, -117.8302), boundary=boundary("santa-ana"), combine="metres",
+                 fetch=newest_lidar(33.74, SOCAL_2018, "CA_OrangeCo_2011")),
+    building_row("Tustin", (33.6934, 33.7737), (-117.8447, -117.7585), boundary=boundary("tustin"), combine="metres",
+                 fetch=newest_lidar(33.74, SOCAL_2018, "CA_OrangeCo_2011")),
+    building_row("North Tustin", (33.7352, 33.7881), (-117.8301, -117.7621), boundary=boundary("north-tustin"), combine="metres",
+                 fetch=newest_lidar(33.76, SOCAL_2018, "CA_OrangeCo_2011")),
+    building_row("Rosemead", (34.0344, 34.0951), (-118.1082, -118.0557), boundary=boundary("rosemead"), combine="metres",
+                 fetch=point_cloud("usgs_3dep", "CA_LosAngeles_1_B23", 34.07)),
+    building_row("Temple City", (34.0853, 34.121), (-118.0814, -118.0284), boundary=boundary("temple-city"), combine="metres",
+                 fetch=point_cloud("usgs_3dep", "CA_LosAngeles_1_B23", 34.1)),
+    building_row("Alameda", (37.7198, 37.7972), (-122.332, -122.2247), boundary=boundary("alameda"), combine="metres",
+                 fetch=newest_lidar(37.76, "CA_AlamedaCo_3_2021", "CA_AlamedaCo_2_2021")),
+    building_row("West Hartford", (41.7183, 41.8066), (-72.8001, -72.7139), boundary=boundary("west-hartford"), combine="metres",
+                 fetch=point_cloud("usgs_3dep", "CT_Statewide_B5_2016", 41.76)),
+    building_row("Hartford", (41.7236, 41.8076), (-72.7182, -72.6434), boundary=boundary("hartford"), combine="metres",
+                 fetch=newest_lidar(41.77, "CT_Statewide_B4_2016", "CT_Statewide_B5_2016", "CT_Statewide_B6_2016")),
     # 2026-12-21: towns and cities beside the tiled ones, each tiled whole and held to its outline, first so that no
     # older row's box (Hamburg's, San Jose's, New York's) takes their cells; Giza is a box west of the Nile, beside Cairo.
     building_row("Wangen im Allgäu", (47.603, 47.7738), (9.7274, 9.8984), boundary=boundary("wangen-im-allgau"), fetch=citygml_tiles(BW_LOD2, 2, odd_e=True)),

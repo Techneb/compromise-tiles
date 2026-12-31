@@ -17152,5 +17152,147 @@
       -34.75,
       145.94
     ]
+  },
+  {
+    "city": "Napoleon",
+    "streets": true,
+    "overture": true,
+    "district": "Napoleon (whole city)",
+    "box": [
+      41.3625,
+      -84.1607,
+      41.4247,
+      -84.084
+    ],
+    "boundary": "boundaries/napoleon-oh.geojson"
+  },
+  {
+    "city": "La Habra",
+    "streets": true,
+    "overture": true,
+    "district": "La Habra (whole city)",
+    "box": [
+      33.9064,
+      -117.9766,
+      33.9461,
+      -117.9189
+    ],
+    "boundary": "boundaries/la-habra.geojson"
+  },
+  {
+    "city": "Santa Ana",
+    "streets": true,
+    "overture": true,
+    "district": "Santa Ana (whole city)",
+    "box": [
+      33.6919,
+      -117.944,
+      33.7841,
+      -117.8302
+    ],
+    "boundary": "boundaries/santa-ana.geojson"
+  },
+  {
+    "city": "Tustin",
+    "streets": true,
+    "overture": true,
+    "district": "Tustin (whole city)",
+    "box": [
+      33.6934,
+      -117.8447,
+      33.7737,
+      -117.7585
+    ],
+    "boundary": "boundaries/tustin.geojson"
+  },
+  {
+    "city": "North Tustin",
+    "streets": true,
+    "overture": true,
+    "district": "North Tustin (whole census-designated place)",
+    "box": [
+      33.7352,
+      -117.8301,
+      33.7881,
+      -117.7621
+    ],
+    "boundary": "boundaries/north-tustin.geojson"
+  },
+  {
+    "city": "Rosemead",
+    "streets": true,
+    "overture": true,
+    "district": "Rosemead (whole city)",
+    "box": [
+      34.0344,
+      -118.1082,
+      34.0951,
+      -118.0557
+    ],
+    "boundary": "boundaries/rosemead.geojson"
+  },
+  {
+    "city": "Temple City",
+    "streets": true,
+    "overture": true,
+    "district": "Temple City (whole city)",
+    "box": [
+      34.0853,
+      -118.0814,
+      34.121,
+      -118.0284
+    ],
+    "boundary": "boundaries/temple-city.geojson"
+  },
+  {
+    "city": "Alameda",
+    "streets": true,
+    "overture": true,
+    "district": "Alameda (the city outside Oakland's entry)",
+    "box": [
+      37.7198,
+      -122.332,
+      37.7972,
+      -122.2247
+    ],
+    "boundary": "boundaries/alameda.geojson"
+  },
+  {
+    "city": "West Hartford",
+    "streets": true,
+    "overture": true,
+    "district": "West Hartford (whole town)",
+    "box": [
+      41.7183,
+      -72.8001,
+      41.8066,
+      -72.7139
+    ],
+    "boundary": "boundaries/west-hartford.geojson"
+  },
+  {
+    "city": "Hartford",
+    "streets": true,
+    "overture": true,
+    "district": "Hartford (whole city)",
+    "box": [
+      41.7236,
+      -72.7182,
+      41.8076,
+      -72.6434
+    ],
+    "boundary": "boundaries/hartford.geojson"
+  },
+  {
+    "city": "\u010cukarica",
+    "streets": true,
+    "district": "\u010cukarica (the municipality outside Belgrade's entry)",
+    "box": [
+      44.6298,
+      20.2875,
+      44.7388,
+      20.4813
+    ],
+    "boundary": "boundaries/cukarica.geojson"
   }
 ]

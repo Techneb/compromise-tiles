@@ -394,6 +394,9 @@ none, this says so rather than guessing.
 - Salt Lake City, St. Louis, Buffalo, New Haven, Rochester (New York),
   El Paso: U.S. Geological Survey, 3D Elevation Program, lidar
   point clouds (public domain); heights on OpenStreetMap's footprints.
+- Napoleon (Ohio), La Habra, Santa Ana, Tustin, North Tustin, Rosemead, Temple City,
+  Alameda, West Hartford, Hartford: U.S. Geological Survey, 3D Elevation Program,
+  lidar point clouds (public domain); heights on OpenStreetMap's footprints.
 - Las Vegas, Honolulu: U.S. Geological Survey, 3D Elevation Program,
   lidar point clouds (public domain); heights on OpenStreetMap's footprints.
 - Oakland: U.S. Geological Survey, 3D Elevation Program, lidar point clouds
@@ -1001,6 +1004,10 @@ none, this says so rather than guessing.
   El Paso, Santa Fe (each the whole city): U.S. Census Bureau,
   TIGER/Line places through TIGERweb, lakes, bays and sea of 1 km² or more left
   out with TIGER's areal hydrography (public domain).
+- Napoleon (Ohio), La Habra, Santa Ana, Tustin, Rosemead, Temple City, Hartford (each the
+  whole city), West Hartford, North Tustin (each the census-designated place), Alameda (less
+  what Oakland's outline holds): U.S. Census Bureau, TIGER/Line places through TIGERweb,
+  water of 1 km² or more left out with TIGER's areal hydrography (public domain).
 - Nicosia, Limassol, Larnaca, Paphos (each the whole municipality; Nicosia's south of the
   buffer zone): Department of Lands and Surveys (Cyprus), Administrative Boundaries of
   Municipalities and Communities (August 2024), CC BY 4.0; the buffer zone and the areas
@@ -1095,6 +1102,7 @@ none, this says so rather than guessing.
   Banja Luka, Mostar, Podgorica, Valletta (the Port and Eastern regions), Durrës, Shkodër, Kaunas, Craiova, Kfar Saba, Volders,
   Vicenza, Torri di Quartesolo, Lonigo, Preganziol, Paese, Zero Branco, Carate Brianza, San Pietro Clarenza,
   Alessandria della Rocca, Ásotthalom, Rača, Rovišće, Inverigo: © OpenStreetMap
+  Alessandria della Rocca, Čukarica (less what Belgrade's outline holds): © OpenStreetMap
   contributors, ODbL (each one's administrative boundary).
 - Aarhus, Odense, Aalborg, Tampere, Turku, Bergen, Trondheim, Tartu, Uppsala: © OpenStreetMap
   contributors, ODbL (each municipality's administrative boundary, cut to land with the OSM land polygons from
