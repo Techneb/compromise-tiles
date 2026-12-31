@@ -820,16 +820,16 @@
    "why": "heights-dk failed on Copenhagen (DuckDB not installed, fixed in #372); Gentofte went through."
   },
   {
-   "name": "brunoy",
-   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Brunoy",
-   "why": "New: the commune beside Mandres-les-Roses and Villecresnes."
-  },
-  {
    "name": "metro-eu-2",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Amadora,Odivelas,Loures,Cascais,Sintra,Seixal",
    "why": "New: six municipalities around Lisbon, on DGT's LiDAR; the other five in metro-eu-4, for its server."
+  },
+  {
+   "name": "brunoy",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Brunoy",
+   "why": "New: the commune beside Mandres-les-Roses and Villecresnes."
   },
   {
    "name": "heights-pt",
