@@ -258,6 +258,7 @@ assert mt.placed("t", cut(4, 4, 4521076), 436935, 4521072, 4) == cut(4, 4, 45210
 # 0.1 m of the metre (436827.059) is the metre's; one further off is another grid.
 assert list(mt.placed("t", cut(2, 2, 4521077), 436935, 4521072, 4)[4]) == [12.0, 12.0] + [float("-inf")] * 14
 assert mt.placed("t", (436935.06, 4521076.0, 4, 4, cut(4, 4, 0)[4]), 436935, 4521072, 4)[:4] == (436935, 4521076, 4, 4)
+assert mt.placed("t", (436934.67, 4521076.46, 4, 4, cut(4, 4, 0)[4]), 436935, 4521072, 4, off=0.5)[:4] == (436935, 4521076, 4, 4)   # Naples
 try: mt.placed("t", (436935.5, 4521076.0, 4, 4, cut(4, 4, 0)[4]), 436935, 4521072, 4); raise AssertionError("half a pixel off")
 except mt.SourceError: pass
 # The tile index: each tile's URL by its south-west corner on the metre grid (the WFS's corners are off by under 0.5 m).
