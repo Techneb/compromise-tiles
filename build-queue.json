@@ -791,6 +791,12 @@
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Barreiro,Moita,Montijo,Alcochete,Vila Franca de Xira,Rudersdal,Hørsholm,Zandvoort,Edam-Volendam,Gooise Meren",
    "why": "New: the other five around Lisbon, two around Copenhagen, three around Amsterdam."
+  },
+  {
+   "name": "metro-am-1",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Cicero,Berwyn,Riverside (Illinois),River Forest,Glenview,Skokie,Winnetka,Maywood,Franklin Park,Des Plaines,Burbank (Illinois),La Grange,Oak Lawn,Calumet Park,Elmhurst,Calumet City",
+   "why": "New: the townships and towns round Chicago, each whole."
   }
  ],
  "held": [
