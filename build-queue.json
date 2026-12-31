@@ -809,6 +809,12 @@
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Dorval,Pointe-Claire,Dollard-des-Ormeaux,Kirkland,Beaconsfield,Sainte-Anne-de-Bellevue,Montréal-Est,Saint-Lambert,Brossard,Boucherville,Saint-Bruno-de-Montarville,La Prairie,Candiac,Delson,Sainte-Catherine,Repentigny",
    "why": "New: the cities of Montréal's island and near south shore, each whole."
+  },
+  {
+   "name": "metro-am-3b",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Terrebonne,Rosemère,Sainte-Thérèse,Boisbriand,Blainville,Saint-Eustache,Deux-Montagnes,Sainte-Julie,Saint-Constant,Châteauguay",
+   "why": "New: the other cities round Montréal, each whole."
   }
  ],
  "held": [
