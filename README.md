@@ -350,7 +350,7 @@ none, this says so rather than guessing.
 - Gold Coast, Logan City, Brisbane, Cairns, Sunshine Coast: © State of Queensland (Department of Natural
   Resources and Mines, Manufacturing, and Regional and Rural Development),
   Building outlines [generated], CC BY 4.0.
-- Vaughan, Toronto, Montréal, Markham, Hamilton, London (Ontario), Winnipeg, Québec, Halifax, Ottawa, Burnaby, Laval, Victoria, Kitchener, Regina, Saskatoon, Surrey, Kelowna,
+- Vaughan, Toronto, Montréal, Markham, Hamilton, London (Ontario), Winnipeg, Québec, Halifax, Ottawa, Burnaby, Laval, Longueuil, Victoria, Kitchener, Regina, Saskatoon, Surrey, Kelowna,
   Dorval, Pointe-Claire, Dollard-des-Ormeaux, Kirkland, Beaconsfield, Sainte-Anne-de-Bellevue, Montréal-Est,
   Saint-Lambert, Brossard, Boucherville, Saint-Bruno-de-Montarville, Sainte-Julie, La Prairie, Candiac,
   Delson, Sainte-Catherine, Saint-Constant, Châteauguay, Repentigny, Terrebonne, Rosemère, Sainte-Thérèse,
