@@ -14577,5 +14577,197 @@
       -72.97
     ],
     "boundary": "boundaries/concepcion-cl.geojson"
+  },
+  {
+    "city": "Cicero",
+    "streets": true,
+    "district": "Cicero (whole town)",
+    "box": [
+      41.8215,
+      -87.7791,
+      41.8658,
+      -87.7386
+    ],
+    "boundary": "boundaries/cicero-il.geojson"
+  },
+  {
+    "city": "Berwyn",
+    "streets": true,
+    "district": "Berwyn (whole city)",
+    "box": [
+      41.8211,
+      -87.8042,
+      41.8654,
+      -87.7777
+    ],
+    "boundary": "boundaries/berwyn-il.geojson"
+  },
+  {
+    "city": "Riverside (Illinois)",
+    "streets": true,
+    "district": "Riverside Township (whole)",
+    "box": [
+      41.8205,
+      -87.8428,
+      41.8504,
+      -87.8026
+    ],
+    "boundary": "boundaries/riverside-il.geojson"
+  },
+  {
+    "city": "River Forest",
+    "streets": true,
+    "district": "River Forest Township (whole)",
+    "box": [
+      41.8791,
+      -87.8348,
+      41.909,
+      -87.8049
+    ],
+    "boundary": "boundaries/river-forest-il.geojson"
+  },
+  {
+    "city": "Glenview",
+    "streets": true,
+    "district": "Northfield Township (whole)",
+    "box": [
+      42.0651,
+      -87.8883,
+      42.153,
+      -87.7702
+    ],
+    "boundary": "boundaries/glenview-il.geojson"
+  },
+  {
+    "city": "Skokie",
+    "streets": true,
+    "district": "Niles Township (whole)",
+    "box": [
+      41.9973,
+      -87.8068,
+      42.0656,
+      -87.7086
+    ],
+    "boundary": "boundaries/skokie-il.geojson"
+  },
+  {
+    "city": "Winnetka",
+    "streets": true,
+    "district": "New Trier Township (whole)",
+    "box": [
+      42.0646,
+      -87.7901,
+      42.1525,
+      -87.6793
+    ],
+    "boundary": "boundaries/winnetka-il.geojson"
+  },
+  {
+    "city": "Maywood",
+    "streets": true,
+    "district": "Proviso Township (whole)",
+    "box": [
+      41.8185,
+      -87.9207,
+      41.9086,
+      -87.8037
+    ],
+    "boundary": "boundaries/maywood-il.geojson"
+  },
+  {
+    "city": "Franklin Park",
+    "streets": true,
+    "district": "Leyden Township (whole)",
+    "box": [
+      41.9068,
+      -87.9205,
+      41.9965,
+      -87.8057
+    ],
+    "boundary": "boundaries/franklin-park-il.geojson"
+  },
+  {
+    "city": "Des Plaines",
+    "streets": true,
+    "district": "Maine Township (whole), with Norwood Park Township past Chicago",
+    "box": [
+      41.9845,
+      -87.9214,
+      42.0662,
+      -87.8058
+    ],
+    "boundary": "boundaries/des-plaines-il.geojson"
+  },
+  {
+    "city": "Burbank (Illinois)",
+    "streets": true,
+    "district": "Stickney Township (whole)",
+    "box": [
+      41.7335,
+      -87.8027,
+      41.8294,
+      -87.7409
+    ],
+    "boundary": "boundaries/burbank-il.geojson"
+  },
+  {
+    "city": "La Grange",
+    "streets": true,
+    "district": "Lyons Township (whole)",
+    "box": [
+      41.7166,
+      -87.9183,
+      41.8212,
+      -87.7991
+    ],
+    "boundary": "boundaries/la-grange-il.geojson"
+  },
+  {
+    "city": "Oak Lawn",
+    "streets": true,
+    "district": "Worth Township (whole)",
+    "box": [
+      41.6462,
+      -87.7991,
+      41.7356,
+      -87.6797
+    ],
+    "boundary": "boundaries/oak-lawn-il.geojson"
+  },
+  {
+    "city": "Calumet Park",
+    "streets": true,
+    "district": "Calumet Township (whole)",
+    "box": [
+      41.6444,
+      -87.6807,
+      41.6776,
+      -87.6172
+    ],
+    "boundary": "boundaries/calumet-park-il.geojson"
+  },
+  {
+    "city": "Elmhurst",
+    "streets": true,
+    "district": "York Township (whole)",
+    "box": [
+      41.8159,
+      -88.0344,
+      41.9069,
+      -87.9182
+    ],
+    "boundary": "boundaries/elmhurst-il.geojson"
+  },
+  {
+    "city": "Calumet City",
+    "streets": true,
+    "district": "Thornton Township (whole)",
+    "box": [
+      41.5572,
+      -87.6798,
+      41.6487,
+      -87.525
+    ],
+    "boundary": "boundaries/calumet-city-il.geojson"
   }
 ]

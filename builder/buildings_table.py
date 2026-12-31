@@ -206,7 +206,29 @@ CORDOBA_AR_EDIFICACIONES = "https://gis.cordoba.gob.ar/server/rest/services/Cata
 MENDOZA_EDIFICACIONES = "https://webgis.ciudaddemendoza.gob.ar/server/rest/services/Catastro_p%C3%BAblico/FeatureServer/6"
 BRASILIA_EDIFICACAO = "https://www.ide.df.gov.br/server/rest/services/Publico/edificacao/MapServer/0"
 
+# USGS 3DEP's 2017 survey of Cook County, where USA Structures holds no building (2026-12-31).
+COOK_2017 = "USGS_LPC_IL_4County_Cook_2017_LAS_2019"
+
 CITY_BUILDINGS = [
+    # 2026-12-31: the townships round Chicago, each tiled whole and held to its outline, first so that Chicago's box takes
+    # none of their cells. USA Structures (a HEIGHT on every footprint sampled); New Trier, Northfield and Thornton, where
+    # it holds none, on 3DEP's lidar of the county.
+    building_row("Cicero", (41.8215, 41.8658), (-87.7791, -87.7386), boundary=boundary("cicero-il"), combine="metres", fetch=usa_structures),
+    building_row("Berwyn", (41.8211, 41.8654), (-87.8042, -87.7777), boundary=boundary("berwyn-il"), combine="metres", fetch=usa_structures),
+    building_row("Riverside (Illinois)", (41.8205, 41.8504), (-87.8428, -87.8026), boundary=boundary("riverside-il"), combine="metres", fetch=usa_structures),
+    building_row("River Forest", (41.8791, 41.909), (-87.8348, -87.8049), boundary=boundary("river-forest-il"), combine="metres", fetch=usa_structures),
+    building_row("Glenview", (42.0651, 42.153), (-87.8883, -87.7702), boundary=boundary("glenview-il"), combine="metres", fetch=point_cloud("usgs_3dep", COOK_2017, 42.1)),
+    building_row("Skokie", (41.9973, 42.0656), (-87.8068, -87.7086), boundary=boundary("skokie-il"), combine="metres", fetch=usa_structures),
+    building_row("Winnetka", (42.0646, 42.1525), (-87.7901, -87.6793), boundary=boundary("winnetka-il"), combine="metres", fetch=point_cloud("usgs_3dep", COOK_2017, 42.1)),
+    building_row("Maywood", (41.8185, 41.9086), (-87.9207, -87.8037), boundary=boundary("maywood-il"), combine="metres", fetch=usa_structures),
+    building_row("Franklin Park", (41.9068, 41.9965), (-87.9205, -87.8057), boundary=boundary("franklin-park-il"), combine="metres", fetch=usa_structures),
+    building_row("Des Plaines", (41.9845, 42.0662), (-87.9214, -87.8058), boundary=boundary("des-plaines-il"), combine="metres", fetch=usa_structures),
+    building_row("Burbank (Illinois)", (41.7335, 41.8294), (-87.8027, -87.7409), boundary=boundary("burbank-il"), combine="metres", fetch=usa_structures),
+    building_row("La Grange", (41.7166, 41.8212), (-87.9183, -87.7991), boundary=boundary("la-grange-il"), combine="metres", fetch=usa_structures),
+    building_row("Oak Lawn", (41.6462, 41.7356), (-87.7991, -87.6797), boundary=boundary("oak-lawn-il"), combine="metres", fetch=usa_structures),
+    building_row("Calumet Park", (41.6444, 41.6776), (-87.6807, -87.6172), boundary=boundary("calumet-park-il"), combine="metres", fetch=usa_structures),
+    building_row("Elmhurst", (41.8159, 41.9069), (-88.0344, -87.9182), boundary=boundary("elmhurst-il"), combine="metres", fetch=usa_structures),
+    building_row("Calumet City", (41.5572, 41.6487), (-87.6798, -87.525), boundary=boundary("calumet-city-il"), combine="metres", fetch=point_cloud("usgs_3dep", COOK_2017, 41.6)),
     # 2026-12-21: towns and cities beside the tiled ones, each tiled whole and held to its outline, first so that no
     # older row's box (Hamburg's, San Jose's, New York's) takes their cells; Giza is a box west of the Nile, beside Cairo.
     building_row("Wangen im Allgäu", (47.603, 47.7738), (9.7274, 9.8984), boundary=boundary("wangen-im-allgau"), fetch=citygml_tiles(BW_LOD2, 2, odd_e=True)),

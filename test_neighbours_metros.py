@@ -1,0 +1,65 @@
+"""python3 test_neighbours_metros.py — the municipalities round four metropolises, each tiled whole or its built-up part
+(2026-12-31), and their heights rows; no network."""
+import json
+from shapely.geometry import shape
+from builder.cells import bounds, contains
+import make_tiles as mt
+from builder.buildings_table import in_feed
+
+# The metropolis: {city: (outline slug, a point in the town, combine kind of its heights row)}. "parent": no row of its
+# own, the named older row holds its cells.
+NEW = {
+    "Chicago": {
+        "Cicero": ("cicero-il", (41.8447, -87.7598), "metres"),
+        "Berwyn": ("berwyn-il", (41.8362, -87.7898), "metres"),
+        "Riverside (Illinois)": ("riverside-il", (41.827, -87.817), "metres"),
+        "River Forest": ("river-forest-il", (41.895, -87.8178), "metres"),
+        "Glenview": ("glenview-il", (42.07, -87.795), "metres"),
+        "Skokie": ("skokie-il", (42.034, -87.733), "metres"),
+        "Winnetka": ("winnetka-il", (42.1058, -87.734), "metres"),
+        "Maywood": ("maywood-il", (41.885, -87.844), "metres"),
+        "Franklin Park": ("franklin-park-il", (41.933, -87.871), "metres"),
+        "Des Plaines": ("des-plaines-il", (42.04, -87.887), "metres"),
+        "Burbank (Illinois)": ("burbank-il", (41.748, -87.77), "metres"),
+        "La Grange": ("la-grange-il", (41.813, -87.87), "metres"),
+        "Oak Lawn": ("oak-lawn-il", (41.719, -87.748), "metres"),
+        "Calumet Park": ("calumet-park-il", (41.663, -87.663), "metres"),
+        "Elmhurst": ("elmhurst-il", (41.895, -87.94), "metres"),
+        "Calumet City": ("calumet-city-il", (41.614, -87.545), "metres"),
+    },
+#NEXT
+}
+entries = json.load(open("cities.json"))
+names = [e["city"] for e in entries]
+by = {e["city"]: e for e in entries}
+probes = json.load(open("probes.json"))
+counts = {c["city"]: c for c in json.load(open("counts-cities.json"))}
+outline = {e["city"]: json.load(open(e["boundary"])) for e in entries if e.get("boundary")}
+towns = [(c, *v) for group in NEW.values() for c, v in group.items()]
+
+def holding(lat, lon):
+    return [e["city"] for e in entries if e.get("boundary") and e["box"][0] <= lat <= e["box"][2]
+            and e["box"][1] <= lon <= e["box"][3] and contains(outline[e["city"]], lat, lon)]
+
+for city, slug, (lat, lon), kind in towns:
+    e = by[city]
+    assert names.count(city) == 1 and e["streets"] is True and e["boundary"] == f"boundaries/{slug}.geojson", city
+    (s, w, n, east), box = bounds(outline[city]), e["box"]
+    assert all(0 <= d < 1.1e-4 for d in (s - box[0], w - box[1], box[2] - n, box[3] - east)), city
+    assert holding(lat, lon) == [city], (city, holding(lat, lon))
+    assert (counts[city]["lat"], counts[city]["lon"]) == (lat, lon), city
+    # No new outline overlaps a tiled one by more than 3e-6 deg² (two surveys' lines meeting).
+    g = shape(outline[city]).buffer(0)
+    for o in entries:
+        b = o["box"]
+        if o["city"] == city or not o.get("boundary") or b[0] > box[2] or b[2] < box[0] or b[1] > box[3] or b[3] < box[1]: continue
+        assert shape(outline[o["city"]]).buffer(0).intersection(g).area < 3e-6, (city, o["city"])
+    # Its own heights row takes its cells before any older row's box.
+    first = next((b for b in mt.CITY_BUILDINGS if in_feed(b, lat, lon)), None)
+    rows = [b for b in mt.CITY_BUILDINGS if b["city"] == city]
+    if kind in by:
+        assert not rows and first["city"] == kind, city
+        continue
+    assert len(rows) == 1 and first is rows[0] and rows[0]["boundary"] == outline[city], city
+    assert rows[0]["combine"] == kind and f"buildings/{city}" in probes, city
+print("ok", len(towns))

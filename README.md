@@ -392,7 +392,7 @@ none, this says so rather than guessing.
 - Oakland: U.S. Geological Survey, 3D Elevation Program, lidar point clouds
   (public domain), and where they read none, City of Oakland, BuildingFootprints
   (licence not stated by the publisher); heights on OpenStreetMap's footprints.
-- Athens (Georgia), Ithaca: U.S. Geological Survey, 3D Elevation Program,
+- Athens (Georgia), Ithaca, Glenview, Winnetka, Calumet City: U.S. Geological Survey, 3D Elevation Program,
   lidar point clouds (public domain); heights on OpenStreetMap's footprints.
 - Dublin: Laefer, D. F., Abuwarda, S., Vo, A.-V., Truong-Hong, L., Gharibi, H.,
   Aerial Laser and Photogrammetry Survey of Dublin City, 2015, New York
@@ -554,7 +554,9 @@ none, this says so rather than guessing.
 - Houston, Orlando, San Antonio, Dallas, Jacksonville, Fort Worth, Charlotte,
   Indianapolis, Oklahoma City, Atlanta, Raleigh, Kansas City, Miami, Tampa,
   Tulsa, Cleveland, New Orleans, Aurora, Colorado Springs, Decatur, Miami Beach,
-  Coral Gables, Boise, Santa Fe: Oak Ridge National
+  Coral Gables, Boise, Santa Fe,
+  Cicero, Berwyn, Riverside (Illinois), River Forest, Skokie, Maywood, Franklin Park, Des Plaines, Burbank
+  (Illinois), La Grange, Oak Lawn, Calumet Park, Elmhurst: Oak Ridge National
   Laboratory (ORNL) and FEMA Geospatial Response
   Office, USA Structures (CC BY 4.0), combined with OpenStreetMap's footprints.
 - San Salvador: Ministerio de Turismo (MITUR), Altura de las edificaciones, made by
@@ -647,6 +649,10 @@ none, this says so rather than guessing.
   are these districts too: Office for National Statistics, Local Authority Districts
   (December 2025) Boundaries UK BFC, Open Government Licence v3.0. Contains
   OS data © Crown copyright and database right 2025.
+- Cicero, Berwyn, Riverside (Illinois), River Forest, Glenview, Skokie, Winnetka, Maywood, Franklin Park, Des
+  Plaines, Burbank (Illinois), La Grange, Oak Lawn, Calumet Park, Elmhurst, Calumet City (each the township
+  or city; Des Plaines's with Norwood Park's part past Chicago): U.S. Census Bureau, TIGER/Line county subdivisions
+  (TIGERweb), public domain.
 - Sunnyvale, Mountain View, Elizabeth (each the city), Garden City (the village), Plainview (the
   census-designated place): U.S. Census Bureau, TIGER/Line places (TIGERweb), public domain.
 - Virginia Beach (`virginia-beach.geojson`, the city less its water of 1 km²

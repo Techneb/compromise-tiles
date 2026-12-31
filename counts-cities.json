@@ -1263,5 +1263,21 @@
 {"city": "Asunción", "country": "Paraguay", "lat": -25.282, "lon": -57.635},
 {"city": "Cochabamba", "country": "Bolivia", "lat": -17.3935, "lon": -66.157},
 {"city": "La Plata", "country": "Argentina", "lat": -34.9214, "lon": -57.9545},
-{"city": "Concepción", "country": "Chile", "lat": -36.827, "lon": -73.0503}
+{"city": "Concepción", "country": "Chile", "lat": -36.827, "lon": -73.0503},
+{"city": "Cicero", "country": "United States", "lat": 41.8447, "lon": -87.7598},
+{"city": "Berwyn", "country": "United States", "lat": 41.8362, "lon": -87.7898},
+{"city": "Riverside (Illinois)", "country": "United States", "lat": 41.827, "lon": -87.817},
+{"city": "River Forest", "country": "United States", "lat": 41.895, "lon": -87.8178},
+{"city": "Glenview", "country": "United States", "lat": 42.07, "lon": -87.795},
+{"city": "Skokie", "country": "United States", "lat": 42.034, "lon": -87.733},
+{"city": "Winnetka", "country": "United States", "lat": 42.1058, "lon": -87.734},
+{"city": "Maywood", "country": "United States", "lat": 41.885, "lon": -87.844},
+{"city": "Franklin Park", "country": "United States", "lat": 41.933, "lon": -87.871},
+{"city": "Des Plaines", "country": "United States", "lat": 42.04, "lon": -87.887},
+{"city": "Burbank (Illinois)", "country": "United States", "lat": 41.748, "lon": -87.77},
+{"city": "La Grange", "country": "United States", "lat": 41.813, "lon": -87.87},
+{"city": "Oak Lawn", "country": "United States", "lat": 41.719, "lon": -87.748},
+{"city": "Calumet Park", "country": "United States", "lat": 41.663, "lon": -87.663},
+{"city": "Elmhurst", "country": "United States", "lat": 41.895, "lon": -87.94},
+{"city": "Calumet City", "country": "United States", "lat": 41.614, "lon": -87.545}
 ]
