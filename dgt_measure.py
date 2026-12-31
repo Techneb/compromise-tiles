@@ -30,7 +30,8 @@ for n,(la,lo) in spots.items():
         patch(overture_heights=lambda r:[]); old=mt.unique(mt.FETCH_BUILDINGS[src](rect)); patch(overture_heights=orig)
     else: old=mt.unique([{k:v for k,v in b.items()} for b in osm])
     if not (row and row['combine']): print(n,src,len(new),sum(not b.get('guessed') for b in new)); continue
-    O={key(b):b for b in old}; N={key(b):b for b in new}
+    u=mt.union(cells); mid=lambda b:(sum(p['latitude'] for p in b['outline'])/len(b['outline']),sum(p['longitude'] for p in b['outline'])/len(b['outline'])); ins=lambda b:u[0]<=mid(b)[0]<=u[2] and u[1]<=mid(b)[1]<=u[3]
+    O={key(b):b for b in old if ins(b)}; N={key(b):b for b in new if ins(b)}
     had=[k for k in O if not O[k].get('guessed')]; has=[k for k in N if not N[k].get('guessed')]
     lost=[k for k in had if k not in N or N[k].get('guessed')]
     tag={key(b):b for b in osm if b.get('tagged')}
