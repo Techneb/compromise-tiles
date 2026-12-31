@@ -775,10 +775,40 @@
    "why": "New: sixteen municipalities around Copenhagen."
   },
   {
+   "name": "metro-am-1",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Cicero,Berwyn,Riverside (Illinois),River Forest,Glenview,Skokie,Winnetka,Maywood,Franklin Park,Des Plaines,Burbank (Illinois),La Grange,Oak Lawn,Calumet Park,Elmhurst,Calumet City",
+   "why": "New: the townships and towns round Chicago, each whole."
+  },
+  {
+   "name": "metro-am-2",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "São Gonçalo,Duque de Caxias,São João de Meriti,Nilópolis,Nova Iguaçu,Mesquita,Belford Roxo",
+   "why": "New: seven municipalities round Rio de Janeiro."
+  },
+  {
    "name": "metro-eu-2",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Amadora,Odivelas,Loures,Cascais,Sintra,Seixal",
    "why": "New: six municipalities around Lisbon, on DGT's LiDAR; the other five in metro-eu-4, for its server."
+  },
+  {
+   "name": "metro-am-3",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Dorval,Pointe-Claire,Dollard-des-Ormeaux,Kirkland,Beaconsfield,Sainte-Anne-de-Bellevue,Montréal-Est,Saint-Lambert,Brossard,Boucherville,Saint-Bruno-de-Montarville,La Prairie,Candiac,Delson,Sainte-Catherine,Repentigny",
+   "why": "New: the cities of Montréal's island and near south shore, each whole."
+  },
+  {
+   "name": "metro-am-3b",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Terrebonne,Rosemère,Sainte-Thérèse,Boisbriand,Blainville,Saint-Eustache,Deux-Montagnes,Sainte-Julie,Saint-Constant,Châteauguay",
+   "why": "New: the other cities round Montréal, each whole."
+  },
+  {
+   "name": "metro-am-4",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Tlalnepantla de Baz,Ecatepec de Morelos,Huixquilucan,Atizapán de Zaragoza,Cuautitlán Izcalli,Cuautitlán,Coacalco de Berriozábal,Tultitlán,Chimalhuacán,Los Reyes La Paz,Chicoloapan,Ixtapaluca,Valle de Chalco Solidaridad,Chalco",
+   "why": "New: fourteen municipalities round Mexico City, each whole."
   },
   {
    "name": "metro-eu-3",
@@ -823,6 +853,12 @@
    "layers": "buildings,streets,streets-main,places,boundaries,sources",
    "only": "Melbourne",
    "why": "data.gov.au (City of Yarra's 3D buildings) answers 503 since 2026-12-29: refresh-all-3 and retry-vienna-melbourne both ran to the 290-minute cap. Move into entries when it answers; look with the data check of 2027-01-04."
+  },
+  {
+   "name": "retry-vienna-2",
+   "layers": "buildings,streets,streets-main,places,boundaries,sources",
+   "only": "Vienna",
+   "why": "data.wien.gv.at answers 500 since 2026-12-29: two runs reached the time limit or 5 % of failed cells. Move into the entries when it answers; look with the data check of 2027-01-04."
   }
  ]
 }
