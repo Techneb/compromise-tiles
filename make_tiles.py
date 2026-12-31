@@ -451,7 +451,9 @@ def run(label, rect, out, block, layers, extracts, departements=None, boundary=N
     log(f"{label}: {len(cells)} cells, {len(coarse)} venue cells, blocks of {block}×{block}")
     try:  # the box every OSM question can reach: venue cells whole, buildings and terraces past the edge
         pbf = extract_of(rect, boundary)
-        reach = union(coarse), padded(rect, 600)
+        reach = [union(coarse), padded(rect, 600)]
+        # A ~4 km cell over the edge is read whole too: two neighbours write the same tile, whichever is built last (2026-12-31).
+        if {"streets-main", "places"} & set(layers): reach.append(union(wide))
         extract._osm = OSM(geofabrik(pbf, extracts, rect=padded(rect, CROP_PAD))[0], (min(r[0] for r in reach), min(r[1] for r in reach),
                                              max(r[2] for r in reach), max(r[3] for r in reach)))
     except SourceError as e:
