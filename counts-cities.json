@@ -1473,5 +1473,16 @@
 {"city": "Campbelltown", "country": "Australia", "lat": -34.065, "lon": 150.8145},
 {"city": "Camden", "country": "Australia", "lat": -34.0545, "lon": 150.696},
 {"city": "Penrith", "country": "Australia", "lat": -33.7515, "lon": 150.6945},
-{"city": "Coleambally", "country": "Australia", "lat": -34.806, "lon": 145.8815}
+{"city": "Coleambally", "country": "Australia", "lat": -34.806, "lon": 145.8815},
+{"city": "Napoleon", "country": "United States", "lat": 41.3921, "lon": -84.1252},
+{"city": "La Habra", "country": "United States", "lat": 33.9319, "lon": -117.9462},
+{"city": "Santa Ana", "country": "United States", "lat": 33.7478, "lon": -117.8722},
+{"city": "Tustin", "country": "United States", "lat": 33.742, "lon": -117.8236},
+{"city": "North Tustin", "country": "United States", "lat": 33.7644, "lon": -117.7945},
+{"city": "Rosemead", "country": "United States", "lat": 34.0806, "lon": -118.0728},
+{"city": "Temple City", "country": "United States", "lat": 34.1072, "lon": -118.0578},
+{"city": "Alameda", "country": "United States", "lat": 37.7653, "lon": -122.242},
+{"city": "West Hartford", "country": "United States", "lat": 41.762, "lon": -72.742},
+{"city": "Hartford", "country": "United States", "lat": 41.7637, "lon": -72.6734},
+{"city": "Čukarica", "country": "Serbia", "lat": 44.6765, "lon": 20.3925}
 ]

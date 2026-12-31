@@ -4139,5 +4139,55 @@
   "key": "-16875,75347",
   "picked": "2026-12-31",
   "combine": true
+ },
+ "buildings/Napoleon": {
+  "key": "20696,-42062",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/La Habra": {
+  "key": "16965,-58973",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Santa Ana": {
+  "key": "16873,-58936",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Tustin": {
+  "key": "16871,-58911",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/North Tustin": {
+  "key": "16882,-58897",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Rosemead": {
+  "key": "17040,-59036",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Temple City": {
+  "key": "17053,-59028",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Alameda": {
+  "key": "18882,-61121",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/West Hartford": {
+  "key": "20881,-36371",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Hartford": {
+  "key": "20881,-36336",
+  "picked": "2026-12-31",
+  "combine": true
  }
 }
