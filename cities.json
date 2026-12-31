@@ -13913,6 +13913,18 @@
     "boundary": "boundaries/saint-michel-de-volangis.geojson"
   },
   {
+    "city": "Brunoy",
+    "streets": true,
+    "district": "Brunoy (whole commune)",
+    "box": [
+      48.6766,
+      2.4822,
+      48.7131,
+      2.5297
+    ],
+    "boundary": "boundaries/brunoy.geojson"
+  },
+  {
     "city": "Sunshine Coast",
     "streets": true,
     "overture": true,

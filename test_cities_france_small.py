@@ -1,4 +1,4 @@
-"""python3 test_cities_france_small.py — thirty more French communes, each tiled whole on IGN's BD TOPO (2026-12-21):
+"""python3 test_cities_france_small.py — more French communes, each tiled whole on IGN's BD TOPO (2026-12-21):
 outlines from the Etalab geo API (IGN Admin Express); no network."""
 import json
 from shapely.geometry import shape
@@ -36,6 +36,7 @@ NEW = [
     ('Cronat', 'cronat', (46.7215, 3.6845)),
     ('Rouvroy', 'rouvroy', (49.8542, 3.3181)),
     ('Saint-Michel-de-Volangis', 'saint-michel-de-volangis', (47.148, 2.4892)),
+    ('Brunoy', 'brunoy', (48.6979, 2.5044)),   # 2026-12-31, for its neighbours' bar
 ]
 
 entries = json.load(open("cities.json"))
@@ -68,3 +69,6 @@ cnames = [c["city"] for c in counts]
 for city, _, (lat, lon) in NEW:
     assert cnames.count(city) == 1 and counts[cnames.index(city)] == {"city": city, "country": "France", "lat": lat, "lon": lon}, city
 print("ok (the counts)")
+
+# The bar that searches in Mandres-les-Roses and Villecresnes find had no tile (2026-12-31).
+assert holding(48.706947, 2.527391) == ['Brunoy']
