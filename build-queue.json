@@ -794,6 +794,13 @@
    "why": "New: sixteen municipalities around Copenhagen."
   },
   {
+   "name": "heights-dk",
+   "layers": "buildings,sources",
+   "only": "Copenhagen,Gentofte",
+   "rebuild_before": "2026-12-31",
+   "why": "Overture's estimated heights where neither OpenStreetMap nor the city gives one"
+  },
+  {
    "name": "metro-am-1",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Cicero,Berwyn,Riverside (Illinois),River Forest,Glenview,Skokie,Winnetka,Maywood,Franklin Park,Des Plaines,Burbank (Illinois),La Grange,Oak Lawn,Calumet Park,Elmhurst,Calumet City",
@@ -810,6 +817,13 @@
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Amadora,Odivelas,Loures,Cascais,Sintra,Seixal",
    "why": "New: six municipalities around Lisbon, on DGT's LiDAR; the other five in metro-eu-4, for its server."
+  },
+  {
+   "name": "heights-pt",
+   "layers": "buildings,sources",
+   "only": "Lisbon,Almada,Oeiras",
+   "rebuild_before": "2026-12-31",
+   "why": "DGT's lidar heights"
   },
   {
    "name": "metro-am-3",
