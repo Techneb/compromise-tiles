@@ -865,6 +865,12 @@
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Bellevigne-en-Layon,Vibraye,Saint-Germain-de-la-Grange,Thiverval-Grignon,Plaisir,Lugny-Champagne,Sancergues,Verneuil,Champvert,Guern,Bosmoreau-les-Mines,Ásotthalom,Rača,Rovišće,Inverigo,Selkirk",
    "why": "New: eleven French communes, Ásotthalom, Rača, Rovišće, Inverigo and Selkirk, each tiled whole."
+  },
+  {
+   "name": "places-us-1",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Napoleon,La Habra,Santa Ana,Tustin,North Tustin,Rosemead,Temple City,Alameda,West Hartford,Hartford,Čukarica",
+   "why": "New: ten US towns and cities, and Čukarica beside Belgrade, each whole (#365)."
   }
  ],
  "held": [
