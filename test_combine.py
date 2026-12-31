@@ -683,7 +683,8 @@ for city, lat, lon in zip(mexican, (19.4007, 20.6419, 20.5930, 19.5096, 20.6390)
 latam = ("Valparaíso", "Viña del Mar", "Montevideo", "Rosario", "Medellín", "Cali", "Curitiba", "Belo Horizonte",
          "Recife", "Campinas", "Callao", "Guayaquil", "La Plata")   # and South American cities since 2026-12-21
 assert all(next(b for b in mt.CITY_BUILDINGS if b["city"] == city)["footprints"] is mt.osm_and_overture for city in latam)
-assert all(b["footprints"] is None for b in mt.CITY_BUILDINGS if b["city"] not in mexican + latam)
+# Greater Sydney's rows (2026-12-31, test_neighbours_sydney.py) add them to Overture's estimates.
+assert all(b["footprints"] is None or b["credit"] == "Overture" for b in mt.CITY_BUILDINGS if b["city"] not in mexican + latam)
 print("ok")
 
 # A Socrata reply with no features list raises: Oakland's floors read 0 on every CI block (2026-12-16).

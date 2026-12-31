@@ -433,6 +433,11 @@ none, this says so rather than guessing.
   ODbL v1.0, credited here under both), and from Global ML Building Footprints, "Licensed by
   Microsoft under the Open Database License" (Microsoft's own repository now states CDLA
   Permissive 2.0, credited here under the stricter ODbL). Machine-learned outlines.
+- Sydney, Parramatta, Blacktown, Cumberland, Fairfield, Canterbury-Bankstown, Strathfield, Burwood, Canada Bay,
+  Inner West, Georges River, Bayside (New South Wales), Randwick, Sutherland Shire, Northern Beaches, Mosman, Willoughby,
+  Lane Cove, Ryde, Ku-ring-gai, Hornsby, The Hills, Liverpool (New South Wales), Campbelltown, Camden, Penrith
+  (estimated heights, and building footprints where OpenStreetMap has none): Overture Maps Foundation,
+  Overture Maps buildings, with the credits given above for Canberra and San Pedro Tlaquepaque and the others.
 - Córdoba (Argentina): Municipalidad de Córdoba, Catastro, Edificaciones (licence not stated by
   the publisher).
 - Mendoza: Ciudad de Mendoza, Catastro público, Edificaciones (licence not stated by the publisher).
@@ -1016,6 +1021,11 @@ none, this says so rather than guessing.
   Yarra Ranges (each its municipality's urban area, within and just around the urban growth
   boundary): State of Victoria (Department of Transport and Planning), Vicmap Admin and Vicmap
   Planning, CC BY 4.0.
+- Parramatta, Blacktown, Cumberland, Fairfield, Canterbury-Bankstown, Strathfield, Burwood, Canada Bay,
+  Inner West, Georges River, Bayside (New South Wales), Randwick, Sutherland Shire, Northern Beaches, Mosman, Willoughby,
+  Lane Cove, Ryde, Ku-ring-gai, Hornsby, The Hills, Liverpool (New South Wales), Campbelltown, Camden, Penrith
+  (each the council area, simplified): © State of New South Wales (Spatial Services, a business unit of the
+  Department of Customer Service NSW), NSW Administrative Boundaries Theme, Local Government Area, CC BY 4.0.
 - Sunshine Coast (its built-up area): Based on Australian Bureau of Statistics data,
   Urban Centres and Localities (ASGS 2021), CC BY 4.0.
 - Durban (the main places Durban, Umhlanga and Westville), Pretoria (the main places

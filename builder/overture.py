@@ -1,5 +1,5 @@
 """Overture Places' kinds and chains on the venues of the cities whose entry says "overture": true."""
-import collections, functools, json, re, urllib.error, urllib.parse, urllib.request
+import collections, functools, json, math, re, urllib.error, urllib.parse, urllib.request
 from builder.cells import metres, padded
 from builder.names import MATCH_REACH, names_match, normalised_name
 from builder.net import SourceError
@@ -89,25 +89,35 @@ def overture_facts(osm, places):
 # The sources whose heights a row takes, each credited (README): a source Overture adds later gives nothing until it is.
 OVERTURE_HEIGHTS = {"Microsoft ML Buildings", "USGS Lidar"}   # Overture's dataset names; "OpenStreetMap" is the extract's
 
-WITH_HEIGHT = "(height IS NOT NULL OR num_floors IS NOT NULL)"
-NOT_OSM = "NOT list_contains([x.dataset for x in sources if x.property = ''], 'OpenStreetMap')"
+SQUARES = 10   # per degree: the ~11 km squares Overture's buildings are read in
+
+@functools.lru_cache(maxsize=8)
+def overture_square(ky, kx):
+    """Overture's buildings whose bbox corner lies in a 1/SQUARES° square, those overture_buildings() may want: [(corner
+    lat, corner lon, geometry as GeoJSON text, height, num_floors, [(property, dataset), …])]. A whole square at once and
+    held (2026-12-31): each scan of the bucket takes ~20 s whatever its rect, and one a block took Canberra an hour."""
+    import duckdb   # here, not at the top: the tests and every other city need no DuckDB (2.0 or later: ST_AsGeoJSON built in)
+    try:
+        con = duckdb.connect()
+        con.execute("INSTALL httpfs; LOAD httpfs; SET s3_region='us-west-2'; SET enable_progress_bar=false;")
+        rows = con.execute(f"""SELECT bbox.ymin, bbox.xmin, ST_AsGeoJSON(geometry), height, num_floors, [(x.property, x.dataset) for x in sources]
+            FROM read_parquet('s3://overturemaps-us-west-2/release/{overture_release()}/theme=buildings/type=building/*', hive_partitioning=0)
+            WHERE bbox.xmin >= ? AND bbox.xmin < ? AND bbox.ymin >= ? AND bbox.ymin < ?
+            AND (height IS NOT NULL OR num_floors IS NOT NULL OR NOT list_contains([x.dataset for x in sources if x.property = ''], 'OpenStreetMap'))""",
+                           [kx / SQUARES, (kx + 1) / SQUARES, ky / SQUARES, (ky + 1) / SQUARES]).fetchall()
+    except (duckdb.Error, OSError) as e:   # the bucket or its listing did not answer: the cell waits for the next run
+        raise SourceError(f"Overture buildings: {e}") from e
+    return [(*row[:5], [tuple(x) for x in row[5]]) for row in rows]
 
 def overture_buildings(rect, footprints=False):
     """Overture's buildings whose bbox corner lies in the rect: [(geometry as GeoJSON text, height, num_floors,
     [(property, dataset), …])], each source's property "" for the footprint, "/properties/height" for its height.
     Those with a height or floors; with footprints=True, those whose footprint is not OSM's, with or without."""
-    import duckdb   # here, not at the top: the tests and every other city need no DuckDB (2.0 or later: ST_AsGeoJSON built in)
     s, w, n, e = rect
-    try:
-        con = duckdb.connect()
-        con.execute("INSTALL httpfs; LOAD httpfs; SET s3_region='us-west-2'; SET enable_progress_bar=false;")
-        rows = con.execute(f"""SELECT ST_AsGeoJSON(geometry), height, num_floors, [(x.property, x.dataset) for x in sources]
-            FROM read_parquet('s3://overturemaps-us-west-2/release/{overture_release()}/theme=buildings/type=building/*', hive_partitioning=0)
-            WHERE bbox.xmin BETWEEN ? AND ? AND bbox.ymin BETWEEN ? AND ? AND {NOT_OSM if footprints else WITH_HEIGHT}""",
-                           [w, e, s, n]).fetchall()
-    except (duckdb.Error, OSError) as e:   # the bucket or its listing did not answer: the cell waits for the next run
-        raise SourceError(f"Overture buildings: {e}") from e
-    return [(geometry, height, floors, [tuple(x) for x in sources]) for geometry, height, floors, sources in rows]
+    wanted = (lambda h, f, src: ("", "OpenStreetMap") not in src) if footprints else (lambda h, f, src: h is not None or f is not None)
+    return [(g, h, f, src) for ky in range(math.floor(s * SQUARES), math.floor(n * SQUARES) + 1)
+            for kx in range(math.floor(w * SQUARES), math.floor(e * SQUARES) + 1)
+            for lat, lon, g, h, f, src in overture_square(ky, kx) if s <= lat <= n and w <= lon <= e and wanted(h, f, src)]
 
 def given_by(sources, field):
     """The dataset that gave a building's field ("height", "num_floors"): its own source entry, else the footprint's."""
