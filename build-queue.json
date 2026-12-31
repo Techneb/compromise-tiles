@@ -840,6 +840,24 @@
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Barreiro,Moita,Montijo,Alcochete,Vila Franca de Xira,Rudersdal,Hørsholm,Zandvoort,Edam-Volendam,Gooise Meren",
    "why": "New: the other five around Lisbon, two around Copenhagen, three around Amsterdam."
+  },
+  {
+   "name": "places-eu-1",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Klosterneuburg,St. Andrä-Wördern,Biedermannsdorf,Laxenburg,Achau,Münchendorf,Hornstein,Sierndorf,Göllersdorf,Hallwang,Kössen,Bregenz,Rankweil,Göfis,Feldkirch",
+   "why": "New: fifteen Austrian municipalities, each tiled whole."
+  },
+  {
+   "name": "places-eu-2",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Nieuwkoop,Siegbach,Murrhardt,Schwabhausen,Jettingen-Scheppach,Langdorf,Tharandt,Preist,Eisenach (Eifel),Ralingen,Gimbweiler,Nohfelden",
+   "why": "New: eleven German municipalities and Nieuwkoop, each tiled whole."
+  },
+  {
+   "name": "places-eu-3",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Bellevigne-en-Layon,Vibraye,Saint-Germain-de-la-Grange,Thiverval-Grignon,Plaisir,Lugny-Champagne,Sancergues,Verneuil,Champvert,Guern,Bosmoreau-les-Mines,Ásotthalom,Rača,Rovišće,Inverigo,Selkirk",
+   "why": "New: eleven French communes, Ásotthalom, Rača, Rovišće, Inverigo and Selkirk, each tiled whole."
   }
  ],
  "held": [
