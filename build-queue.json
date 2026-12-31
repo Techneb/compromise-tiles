@@ -815,6 +815,12 @@
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Terrebonne,Rosemère,Sainte-Thérèse,Boisbriand,Blainville,Saint-Eustache,Deux-Montagnes,Sainte-Julie,Saint-Constant,Châteauguay",
    "why": "New: the other cities round Montréal, each whole."
+  },
+  {
+   "name": "metro-am-4",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Tlalnepantla de Baz,Ecatepec de Morelos,Huixquilucan,Atizapán de Zaragoza,Cuautitlán Izcalli,Cuautitlán,Coacalco de Berriozábal,Tultitlán,Chimalhuacán,Los Reyes La Paz,Chicoloapan,Ixtapaluca,Valle de Chalco Solidaridad,Chalco",
+   "why": "New: fourteen municipalities round Mexico City, each whole."
   }
  ],
  "held": [
