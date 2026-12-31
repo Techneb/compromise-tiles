@@ -775,24 +775,6 @@
    "why": "New: sixteen municipalities around Copenhagen."
   },
   {
-   "name": "metro-eu-2",
-   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Amadora,Odivelas,Loures,Cascais,Sintra,Seixal",
-   "why": "New: six municipalities around Lisbon, on DGT's LiDAR; the other five in metro-eu-4, for its server."
-  },
-  {
-   "name": "metro-eu-3",
-   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Diemen,Ouder-Amstel,Zaanstad,Landsmeer,Oostzaan,Haarlemmermeer,Waterland,Purmerend,Aalsmeer,Uithoorn,Heemstede,Bloemendaal,Velsen,Beverwijk,Heemskerk,Wormerland",
-   "why": "New: sixteen municipalities around Amsterdam."
-  },
-  {
-   "name": "metro-eu-4",
-   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
-   "only": "Barreiro,Moita,Montijo,Alcochete,Vila Franca de Xira,Rudersdal,Hørsholm,Zandvoort,Edam-Volendam,Gooise Meren",
-   "why": "New: the other five around Lisbon, two around Copenhagen, three around Amsterdam."
-  },
-  {
    "name": "metro-am-1",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Cicero,Berwyn,Riverside (Illinois),River Forest,Glenview,Skokie,Winnetka,Maywood,Franklin Park,Des Plaines,Burbank (Illinois),La Grange,Oak Lawn,Calumet Park,Elmhurst,Calumet City",
@@ -803,6 +785,12 @@
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "São Gonçalo,Duque de Caxias,São João de Meriti,Nilópolis,Nova Iguaçu,Mesquita,Belford Roxo",
    "why": "New: seven municipalities round Rio de Janeiro."
+  },
+  {
+   "name": "metro-eu-2",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Amadora,Odivelas,Loures,Cascais,Sintra,Seixal",
+   "why": "New: six municipalities around Lisbon, on DGT's LiDAR; the other five in metro-eu-4, for its server."
   },
   {
    "name": "metro-am-3",
@@ -821,6 +809,18 @@
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Tlalnepantla de Baz,Ecatepec de Morelos,Huixquilucan,Atizapán de Zaragoza,Cuautitlán Izcalli,Cuautitlán,Coacalco de Berriozábal,Tultitlán,Chimalhuacán,Los Reyes La Paz,Chicoloapan,Ixtapaluca,Valle de Chalco Solidaridad,Chalco",
    "why": "New: fourteen municipalities round Mexico City, each whole."
+  },
+  {
+   "name": "metro-eu-3",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Diemen,Ouder-Amstel,Zaanstad,Landsmeer,Oostzaan,Haarlemmermeer,Waterland,Purmerend,Aalsmeer,Uithoorn,Heemstede,Bloemendaal,Velsen,Beverwijk,Heemskerk,Wormerland",
+   "why": "New: sixteen municipalities around Amsterdam."
+  },
+  {
+   "name": "metro-eu-4",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Barreiro,Moita,Montijo,Alcochete,Vila Franca de Xira,Rudersdal,Hørsholm,Zandvoort,Edam-Volendam,Gooise Meren",
+   "why": "New: the other five around Lisbon, two around Copenhagen, three around Amsterdam."
   }
  ],
  "held": [
