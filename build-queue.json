@@ -813,6 +813,13 @@
    "why": "New: seven municipalities round Rio de Janeiro."
   },
   {
+   "name": "heights-dk-2",
+   "layers": "buildings,sources",
+   "only": "Copenhagen",
+   "rebuild_before": "2026-12-31",
+   "why": "heights-dk failed on Copenhagen (DuckDB not installed, fixed in #372); Gentofte went through."
+  },
+  {
    "name": "metro-eu-2",
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Amadora,Odivelas,Loures,Cascais,Sintra,Seixal",
