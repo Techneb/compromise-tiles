@@ -1172,6 +1172,12 @@ assert feed(51.5300, -0.0790) != "Tower Hamlets" and feed(51.4100, -0.3000) is N
 # and Stanmore pick it; Wembley (Brent) and Eastcote (Hillingdon), both in its box, do not.
 assert feed(51.5800, -0.3350) == "Harrow" and feed(51.6170, -0.3110) == "Harrow"
 assert feed(51.5560, -0.2800) is None and feed(51.5730, -0.4000) is None
+# Barnet (2026-12-31, its Idox register read in Chrome), named in full, the credit an older app shows: North Finchley and
+# Golders Green pick it; Muswell Hill (Haringey) and Stanmore (Harrow), both in its box, do not. Points only.
+assert feed(51.6140, -0.1765) == "London Borough of Barnet" and feed(51.5725, -0.1945) == "London Borough of Barnet"
+assert feed(51.5905, -0.1435) is None and feed(51.6170, -0.3050) == "Harrow"
+with open("permits/barnet.geojson") as f: snapshot = json.load(f)
+assert len(snapshot["features"]) >= 80 and all(set(f["properties"]) == {"kind", "placed"} for f in snapshot["features"])
 # City of London (2026-12-08, its Idox register read by a script; the fixture's rect is by St Paul's): Bank and
 # Liverpool Street pick it; north of the Barbican is Islington's and Blackfriars Road Southwark's.
 assert feed(51.5134, -0.0890) == "City of London" and feed(51.5175, -0.0825) == "City of London"

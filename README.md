@@ -175,6 +175,9 @@ none, this says so rather than guessing.
   OpenStreetMap Nominatim, ODbL, and ONS postcode centres, OGL). Read by
   hand from the council's register, which a build cannot reach: it
   changes only when refreshed by hand.
+- Barnet (London): © London Borough of Barnet, pavement licences
+  (2026-12-31 snapshot; geocoded with OpenStreetMap Nominatim, ODbL, and
+  ONS postcode centres, OGL).
 - City of London: © City of London Corporation, pavement licences
   (2026-12-08 snapshot, licence not stated by the publisher; geocoded with
   OpenStreetMap Nominatim, ODbL, and ONS postcode centres, OGL).
