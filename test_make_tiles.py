@@ -436,7 +436,7 @@ assert combined([osm_one], [building(sq(0, 0, 1, 1), from_floors(4))], metres=Tr
 # the City of Melbourne (it is Yarra's), Bitsaron (Tel Aviv) in Ramat Gan's box but not in Ramat Gan.
 from make_tiles import building_source, hamburg, CITY_BUILDINGS
 at = lambda lat, lon: building_source(cells_in(lat, lon, lat + 0.0002, lon + 0.0002)[0])
-assert at(-37.8150, 144.9660) == "Melbourne" and at(-37.7990, 144.9790) == "Yarra" and at(-37.7700, 144.9610) == "OSM"
+assert at(-37.8150, 144.9660) == "Melbourne" and at(-37.7990, 144.9790) == "Yarra" and at(-37.7700, 144.9610) == "Merri-bek"   # OSM until 2026-12-31
 assert at(32.0830, 34.8130) == "Ramat Gan" and at(32.0760, 34.8000) == "Tel Aviv"
 assert at(32.0150, 34.7800) == "Holon" and at(32.1650, 34.8400) == "Herzliya" and at(53.5500, 10.0000) == "Hamburg"
 # Floors arrive as strings in Holon and Herzliya: × 3 m, blank → the 15 m default.
@@ -2318,6 +2318,14 @@ with tempfile.TemporaryDirectory() as d:
         got = row["fetch"]((0, 0, 1, 1))
         assert row["combine"] == "metres" and [b["height"] for b in got] == [8.0], got   # the far one has no roof
         assert len(asked) == len(make_tiles.YARRA_SUBURBS) and got[0]["outline"] == outline
+        # The portal down: asked once a run, every later building fails at once.
+        make_tiles._yarra.clear(); asked.clear()
+        def down(url, folder, max_days=6): asked.append(url); raise make_tiles.SourceError("HTTP 503")
+        patch(download=down)
+        for _ in range(3):
+            try: row["fetch"]((0, 0, 1, 1)); raise AssertionError("no error")
+            except make_tiles.SourceError: pass
+        assert len(asked) == 1, asked
     finally:
         patch(download=real_download, osm_buildings=real_osm_b)
         make_tiles._yarra.clear()

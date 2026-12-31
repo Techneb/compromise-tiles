@@ -1032,10 +1032,15 @@ def draw_faces(faces):
 
 def yarra_height(outline):
     """One footprint's height from the meshes, None under 4 roof pixels or under 2 m (built after 2015)."""
+    if "failed" in _yarra: raise _yarra["failed"]
     if "read" not in _yarra:
-        for name, resource in YARRA_SUBURBS.items():
-            with open(download(YARRA_3D.format(resource, name), os.path.join("extracts", "yarra3d"), max_days=365), "rb") as f:
-                draw_faces(mesh_faces(f.read()))
+        # Every file on disk before the first is drawn. One refused is not asked again this run: download()'s ten minutes
+        # of retries, once a block, ran Melbourne's job to its 290-minute cap twice (data.gov.au's 503s, 2026-12-29).
+        try: files = [download(YARRA_3D.format(resource, name), os.path.join("extracts", "yarra3d"), max_days=365)
+                      for name, resource in YARRA_SUBURBS.items()]
+        except SourceError as e: _yarra["failed"] = e; raise
+        for file in files:
+            with open(file, "rb") as f: draw_faces(mesh_faces(f.read()))
         _yarra["read"] = True
     ring = [wgs84_to_tm(p["latitude"], p["longitude"], 147, false_northing=10_000_000) for p in outline]
     heights = []

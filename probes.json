@@ -3130,5 +3130,150 @@
   "key": "-18414,-36524",
   "picked": "2026-12-28",
   "combine": true
+ },
+ "buildings/Port Phillip": {
+  "key": "-18933,72487",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Stonnington": {
+  "key": "-18924,72496",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Merri-bek": {
+  "key": "-18884,72481",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Darebin": {
+  "key": "-18885,72499",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Maribyrnong": {
+  "key": "-18900,72449",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Moonee Valley": {
+  "key": "-18882,72460",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Boroondara": {
+  "key": "-18911,72517",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Glen Eira": {
+  "key": "-18942,72502",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Bayside": {
+  "key": "-18952,72498",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Monash": {
+  "key": "-18939,72582",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Whitehorse": {
+  "key": "-18909,72561",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Hobsons Bay": {
+  "key": "-18930,72447",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Kingston (Victoria)": {
+  "key": "-18994,72531",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Manningham": {
+  "key": "-18892,72562",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Banyule": {
+  "key": "-18878,72535",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Brimbank": {
+  "key": "-18894,72416",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Maroondah": {
+  "key": "-18907,72614",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Knox": {
+  "key": "-18934,72620",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Greater Dandenong": {
+  "key": "-18993,72607",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Frankston": {
+  "key": "-19071,72562",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Wyndham": {
+  "key": "-18950,72331",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Casey": {
+  "key": "-19013,72650",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Hume": {
+  "key": "-18840,72459",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Whittlesea": {
+  "key": "-18826,72511",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Melton": {
+  "key": "-18841,72291",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Mornington Peninsula": {
+  "key": "-19109,72519",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Cardinia": {
+  "key": "-19038,72742",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Nillumbik": {
+  "key": "-18856,72574",
+  "picked": "2026-12-31",
+  "combine": true
+ },
+ "buildings/Yarra Ranges": {
+  "key": "-18878,72676",
+  "picked": "2026-12-31",
+  "combine": true
  }
 }

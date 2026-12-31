@@ -397,8 +397,11 @@ none, this says so rather than guessing.
 - Dublin: Laefer, D. F., Abuwarda, S., Vo, A.-V., Truong-Hong, L., Gharibi, H.,
   Aerial Laser and Photogrammetry Survey of Dublin City, 2015, New York
   University (CC BY 4.0); heights on OpenStreetMap's footprints.
-- Canberra, Wollongong, Venice, Verona, Padua, Brescia, Modena, Pisa, Livorno, Trento, Cagliari, Vicenza, Torri di Quartesolo,
-  Lonigo, Preganziol, Paese, Zero Branco, Carate Brianza (estimated heights):
+- Canberra, Wollongong, Venice, Verona, Padua, Brescia, Modena, Pisa, Livorno, Trento, Cagliari, Vicenza, Torri di
+  Quartesolo, Lonigo, Preganziol, Paese, Zero Branco, Carate Brianza, Port Phillip, Stonnington, Merri-bek, Darebin,
+  Maribyrnong, Moonee Valley, Boroondara, Glen Eira, Bayside, Monash, Whitehorse, Hobsons Bay, Kingston (Victoria),
+  Manningham, Banyule, Brimbank, Maroondah, Knox, Greater Dandenong, Frankston, Wyndham, Casey, Hume, Whittlesea,
+  Melton, Mornington Peninsula, Cardinia, Nillumbik, Yarra Ranges (estimated heights):
   Overture Maps Foundation, overturemaps.org, Overture Maps buildings (ODbL, the buildings
   theme's licence as Overture states it); heights on OpenStreetMap's footprints, only those
   OpenStreetMap does not give. The heights come from Global ML Building Footprints, "Licensed
@@ -989,6 +992,13 @@ none, this says so rather than guessing.
 - Hobart, Wollongong, Geelong, Cairns (each its built-up area: the Urban Centre in the
   municipality): Based on Australian Bureau of Statistics data, Urban Centres
   and Localities and Local Government Areas (ASGS 2021), CC BY 4.0.
+- Port Phillip, Stonnington, Merri-bek, Darebin, Maribyrnong, Moonee Valley, Boroondara, Glen Eira,
+  Bayside, Monash, Whitehorse, Hobsons Bay, Kingston (Victoria), Manningham, Banyule, Brimbank,
+  Maroondah, Knox, Greater Dandenong, Frankston (each its municipality),
+  Wyndham, Casey, Hume, Whittlesea, Melton, Mornington Peninsula, Cardinia, Nillumbik,
+  Yarra Ranges (each its municipality's urban area, within and just around the urban growth
+  boundary): State of Victoria (Department of Transport and Planning), Vicmap Admin and Vicmap
+  Planning, CC BY 4.0.
 - Sunshine Coast (its built-up area): Based on Australian Bureau of Statistics data,
   Urban Centres and Localities (ASGS 2021), CC BY 4.0.
 - Durban (the main places Durban, Umhlanga and Westville), Pretoria (the main places
