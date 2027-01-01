@@ -37,7 +37,15 @@ NEW = [
     ('Rouvroy', 'rouvroy', (49.8542, 3.3181)),
     ('Saint-Michel-de-Volangis', 'saint-michel-de-volangis', (47.148, 2.4892)),
     ('Brunoy', 'brunoy', (48.6979, 2.5044)),   # 2026-12-31, for its neighbours' bar
+    ('Gaillac', 'gaillac', (43.9018, 1.8967)),   # 2027-01-01, for a neighbour's bar
+    ('Lisle-sur-Tarn', 'lisle-sur-tarn', (43.8527, 1.8108)),   # 2027-01-01, for a neighbour's bar
+    ('Noé', 'noe', (43.3552, 1.2753)),   # 2027-01-01, for a neighbour's bar
+    ('Graulhet', 'graulhet', (43.7598, 1.9889)),   # 2027-01-01, for a neighbour's bar
+    ('Morcourt', 'morcourt', (49.8754, 3.3228)),   # 2027-01-01, for a neighbour's bar
 ]
+
+# Every cell keeps its buildings: a bar there that OSM lacks is what a search finds (2027-01-01).
+EVERY_CELL = {"Castelnau-d'Estrétefonds", 'Graulhet', 'Lisle-sur-Tarn', 'Noé'}
 
 entries = json.load(open("cities.json"))
 names = [e["city"] for e in entries]
@@ -47,7 +55,7 @@ for city, slug, (lat, lon) in NEW:
     e = entries[names.index(city)]
     assert names.count(city) == 1, city
     assert e == {"city": city, "streets": True, "district": f"{city} (whole commune)", "box": e["box"],
-                 "boundary": f"boundaries/{slug}.geojson"}, city
+                 "boundary": f"boundaries/{slug}.geojson", **({"every_cell": True} if city in EVERY_CELL else {})}, city
     assert shape(outline[city]).is_valid and in_france(lat, lon), city
     s, w, n, e_ = bounds(outline[city])
     box = e["box"]
@@ -72,3 +80,8 @@ print("ok (the counts)")
 
 # The bar that searches in Mandres-les-Roses and Villecresnes find had no tile (2026-12-31).
 assert holding(48.706947, 2.527391) == ['Brunoy']
+# The spots searches in Castelnau-d'Estrétefonds, Técou, Montaut and Rouvroy find, each by a wall, had no buildings (2027-01-01).
+assert holding(43.78699, 1.33983) == ["Castelnau-d'Estrétefonds"]
+assert holding(43.90020, 1.89664) == ['Gaillac'] and holding(43.85270, 1.80981) == ['Lisle-sur-Tarn']
+assert holding(43.35446, 1.27441) == ['Noé']
+assert holding(43.76591, 1.99375) == ['Graulhet'] and holding(49.87556, 3.32309) == ['Morcourt']
