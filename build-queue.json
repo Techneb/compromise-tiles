@@ -904,6 +904,12 @@
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Ásotthalom",
    "why": "Geofabrik refused the Hungarian extract in places-eu-3."
+  },
+  {
+   "name": "five-towns",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Gaillac,Lisle-sur-Tarn,Graulhet,Noé,Morcourt,Castelnau-d'Estrétefonds,Volders",
+   "why": "New: five French communes, each tiled whole; Castelnau-d'Estrétefonds and Volders again, every cell with its buildings (#375)."
   }
  ],
  "held": [
