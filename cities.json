@@ -13682,7 +13682,8 @@
       43.8272,
       1.4042
     ],
-    "boundary": "boundaries/castelnau-d-estretefonds.geojson"
+    "boundary": "boundaries/castelnau-d-estretefonds.geojson",
+    "every_cell": true
   },
   {
     "city": "N\u00e8grepelisse",
@@ -13923,6 +13924,69 @@
       2.5297
     ],
     "boundary": "boundaries/brunoy.geojson"
+  },
+  {
+    "city": "Gaillac",
+    "streets": true,
+    "district": "Gaillac (whole commune)",
+    "box": [
+      43.8663,
+      1.8363,
+      43.9575,
+      1.9432
+    ],
+    "boundary": "boundaries/gaillac.geojson"
+  },
+  {
+    "city": "Lisle-sur-Tarn",
+    "streets": true,
+    "district": "Lisle-sur-Tarn (whole commune)",
+    "box": [
+      43.8367,
+      1.6969,
+      43.9426,
+      1.8581
+    ],
+    "boundary": "boundaries/lisle-sur-tarn.geojson",
+    "every_cell": true
+  },
+  {
+    "city": "Noé",
+    "streets": true,
+    "district": "Noé (whole commune)",
+    "box": [
+      43.3398,
+      1.2469,
+      43.3891,
+      1.294
+    ],
+    "boundary": "boundaries/noe.geojson",
+    "every_cell": true
+  },
+  {
+    "city": "Graulhet",
+    "streets": true,
+    "district": "Graulhet (whole commune)",
+    "box": [
+      43.7159,
+      1.9307,
+      43.8024,
+      2.0644
+    ],
+    "boundary": "boundaries/graulhet.geojson",
+    "every_cell": true
+  },
+  {
+    "city": "Morcourt",
+    "streets": true,
+    "district": "Morcourt (whole commune)",
+    "box": [
+      49.8639,
+      3.3099,
+      49.8926,
+      3.3656
+    ],
+    "boundary": "boundaries/morcourt.geojson"
   },
   {
     "city": "Sunshine Coast",
@@ -14177,7 +14241,8 @@
       47.3005,
       11.5949
     ],
-    "boundary": "boundaries/volders.geojson"
+    "boundary": "boundaries/volders.geojson",
+    "every_cell": true
   },
   {
     "city": "San Pietro Clarenza",

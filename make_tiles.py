@@ -217,8 +217,11 @@ def small_place_keys(cells, rect):
         small |= keys
     return small
 
-def shaded_keys(cells, out, rect):
-    """The cells a buildings tile is written for: near a venue or terrace (shade_keys), or in a small place. None: every cell."""
+def shaded_keys(cells, out, rect, every_cell=False):
+    """The cells a buildings tile is written for: near a venue or terrace (shade_keys), or in a small place. None: every cell.
+    `every_cell`, the entry's own word: a town of five venues or more whose bar OSM lacks (Castelnau-d'Estrétefonds,
+    Volders, 2027-01-01) keeps them all, in the weekly run and its prune too."""
+    if every_cell: return {c.key for c in cells}
     points = shade_points(cells, out)
     small = small_place_keys(cells, rect) if points is not None else None
     return None if small is None else shade_keys(points) | small
@@ -438,7 +441,7 @@ def extract_areas(url, entries):
     crop of it holds (crop())."""
     return [area(e, 0.5) for e in entries if entry_extract(e) == url]
 
-def run(label, rect, out, block, layers, extracts, departements=None, boundary=None, city=None, city_entries=(), overture=False):
+def run(label, rect, out, block, layers, extracts, departements=None, boundary=None, city=None, city_entries=(), overture=False, every_cell=False):
     started = time.monotonic()
     cells, coarse, wide = cells_in(*rect), cells_in(*rect, scale=COARSE), cells_in(*rect, scale=MAIN)
     if boundary:  # a box around a municipality keeps only the cells inside its boundary, and the venue cells over them
@@ -469,7 +472,7 @@ def run(label, rect, out, block, layers, extracts, departements=None, boundary=N
     french = "/europe/france" in pbf
     sources_only = set(layers) <= {"sources", "venues", "streets-main", "places", "boundaries", "transit"}
     shaded = None   # the cells a buildings tile is written for (shade_keys); None: every cell
-    if "buildings" in layers and (shaded := shaded_keys(cells, out, rect)) is not None:
+    if "buildings" in layers and (shaded := shaded_keys(cells, out, rect, every_cell)) is not None:
         log(f"{label}: buildings for {sum(c.key in shaded for c in cells)} of {len(cells)} cells, those near a venue or terrace or in a small place")
     if "venues" in layers:
         for c in coarse:
@@ -513,7 +516,7 @@ def run(label, rect, out, block, layers, extracts, departements=None, boundary=N
     # ponytail: a new area's first weekly run builds all its cells' buildings here, inside the same 290 minutes.
     if "terraces-v2" in layers and "buildings" not in layers and store.LISTED is not None:
         mine = [c for c in cells if c.key not in outside]
-        keys = shaded_keys(mine, out, rect) if mine else None
+        keys = shaded_keys(mine, out, rect, every_cell) if mine else None
         if keys is not None:
             top = [c for c in mine if c.key in keys and f"tiles/buildings-v2/{c.key}.json" not in store.LISTED
                    and not done(out, "buildings-v2", c)]
@@ -538,9 +541,10 @@ def entry_layers(entry, layers):
 
 def main():
     a = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    a.add_argument("--cities", help="a cities.json: [{city, district?, lat, lon, half_km}] or [{city, district?, box: [s, w, n, e], departements?, boundary?, streets?, overture?}]"
+    a.add_argument("--cities", help="a cities.json: [{city, district?, lat, lon, half_km}] or [{city, district?, box: [s, w, n, e], departements?, boundary?, streets?, overture?, every_cell?}]"
                    " (boundary: a GeoJSON Polygon or MultiPolygon file, relative to the cities.json, whose cells alone are built;"
-                   " streets: true for an area whose streets/ tiles are built, none otherwise; overture: true for Overture Places on its venues)")
+                   " streets: true for an area whose streets/ tiles are built, none otherwise; overture: true for Overture Places on its venues;"
+                   " every_cell: true for a town whose every cell keeps its buildings, near a mapped venue or not)")
     a.add_argument("--city", help="a label: feeds are picked per cell, by commune or box"); a.add_argument("--lat", type=float); a.add_argument("--lon", type=float)
     a.add_argument("--half-km", type=float, default=0.5)
     a.add_argument("--block", type=int, default=3, help="cells per side asked of a source at once (default 3)")
@@ -580,7 +584,8 @@ def main():
         # boundaries/ is the city's, built from all its flagged entries' areas at the first.
         city_entries = [e for e in entries if e["city"] == entry["city"] and "boundaries" in entry_layers(e, ["boundaries"])]
         n, f, b = run(label, area(entry, args.half_km), args.out, args.block, layers, args.extracts,
-                   entry.get("departements"), entry["_boundary"], entry["city"], city_entries, entry.get("overture") is True)
+                   entry.get("departements"), entry["_boundary"], entry["city"], city_entries, entry.get("overture") is True,
+                   entry.get("every_cell") is True)
         total += n
         failures += [(label,) + x for x in f]
         buildings.append((label,) + b)

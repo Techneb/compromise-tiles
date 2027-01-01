@@ -2267,6 +2267,7 @@ fake.venues = table([v for vs in fake.venues.values() for v in vs] + [venue(48.7
 assert small_place_keys(cells, (48.69, 2.54, 48.73, 2.57)) == keys   # five venues inside the box: not small, nothing to read past it
 fake.areas = broken
 assert small_place_keys(cells, (48.69, 2.54, 48.73, 2.57)) is None   # communes not read: the caller keeps every cell
+assert make_tiles.shaded_keys(cells, None, None, every_cell=True) == {c.key for c in cells}   # the entry's "every_cell": nothing read
 patch(_osm=None)
 print("ok (small places)")
 
