@@ -898,6 +898,12 @@
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Napoleon,La Habra,Santa Ana,Tustin,North Tustin,Rosemead,Temple City,Alameda,West Hartford,Hartford,Čukarica",
    "why": "New: ten US towns and cities, and Čukarica beside Belgrade, each whole (#365)."
+  },
+  {
+   "name": "retry-asotthalom",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Ásotthalom",
+   "why": "Geofabrik refused the Hungarian extract in places-eu-3."
   }
  ],
  "held": [
