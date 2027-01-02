@@ -910,6 +910,12 @@
    "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
    "only": "Gaillac,Lisle-sur-Tarn,Graulhet,Noé,Morcourt,Castelnau-d'Estrétefonds,Volders",
    "why": "New: five French communes, each tiled whole; Castelnau-d'Estrétefonds and Volders again, every cell with its buildings (#375)."
+  },
+  {
+   "name": "volders-neighbours",
+   "layers": "buildings,terraces-v2,venues,streets,streets-main,places,boundaries,transit,sources",
+   "only": "Wattens,Tulfes,Bouloc",
+   "why": "New: the spots 4 km out of Volders and Castelnau-d'Estrétefonds, each area tiled whole (#376)."
   }
  ],
  "held": [
