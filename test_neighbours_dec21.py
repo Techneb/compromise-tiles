@@ -26,6 +26,8 @@ NEW = {
     "Derendingen": ("derendingen", (47.198, 7.588), "swiss"),
     "Vyšší Brod": ("vyssi-brod", (48.617, 14.311), "czechia"),
     "Volders": ("volders", (47.2873, 11.5697), "austria"),
+    "Wattens": ("wattens", (47.2936, 11.5907), "austria"),   # 2027-01-02, for Volders' spots
+    "Tulfes": ("tulfes", (47.2584, 11.5343), "austria"),   # 2027-01-02, for Volders' spots
     "San Pietro Clarenza": ("san-pietro-clarenza", (37.5686, 15.0233), "sitr"),
     "Alessandria della Rocca": ("alessandria-della-rocca", (37.5691, 13.4534), "sitr"),
     "Vicenza": ("vicenza", (45.5467, 11.5475), "estimated"),
@@ -91,4 +93,8 @@ for city, (slug, (lat, lon), kind) in NEW.items():
         assert (rows[0]["boundary"] is None) == (slug is None), city
         assert rows[0]["combine"] == ("floors" if kind in ("estimated", "google") else
                                       "metres" if kind in ("flanders", "wallonia", "lidar", "czechia", "austria") else None), city
+# The spots a search in Volders finds 4 km out, where the sun filter widens to, had no tile (2027-01-02).
+for spot in ((47.29175, 11.59254), (47.29115, 11.5932), (47.29482, 11.58737), (47.29775, 11.5887), (47.28913, 11.59477), (47.2986, 11.58042)):
+    assert holding(*spot) == ["Wattens"], spot
+assert holding(47.26761, 11.5454) == ["Tulfes"]
 print("ok", len(NEW))
