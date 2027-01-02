@@ -42,10 +42,11 @@ NEW = [
     ('Noé', 'noe', (43.3552, 1.2753)),   # 2027-01-01, for a neighbour's bar
     ('Graulhet', 'graulhet', (43.7598, 1.9889)),   # 2027-01-01, for a neighbour's bar
     ('Morcourt', 'morcourt', (49.8754, 3.3228)),   # 2027-01-01, for a neighbour's bar
+    ('Bouloc', 'bouloc', (43.7814, 1.4052)),   # 2027-01-02, for a neighbour's bars
 ]
 
 # Every cell keeps its buildings: a bar there that OSM lacks is what a search finds (2027-01-01).
-EVERY_CELL = {"Castelnau-d'Estrétefonds", 'Graulhet', 'Lisle-sur-Tarn', 'Noé'}
+EVERY_CELL = {"Castelnau-d'Estrétefonds", 'Bouloc', 'Graulhet', 'Lisle-sur-Tarn', 'Noé'}
 
 entries = json.load(open("cities.json"))
 names = [e["city"] for e in entries]
@@ -85,3 +86,4 @@ assert holding(43.78699, 1.33983) == ["Castelnau-d'Estrétefonds"]
 assert holding(43.90020, 1.89664) == ['Gaillac'] and holding(43.85270, 1.80981) == ['Lisle-sur-Tarn']
 assert holding(43.35446, 1.27441) == ['Noé']
 assert holding(43.76591, 1.99375) == ['Graulhet'] and holding(49.87556, 3.32309) == ['Morcourt']
+assert holding(43.77739, 1.40554) == ['Bouloc'] and holding(43.78031, 1.40534) == ['Bouloc']   # Castelnau's, 4 km out (2027-01-02)

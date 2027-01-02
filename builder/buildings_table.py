@@ -405,6 +405,8 @@ CITY_BUILDINGS = [
         ("2024", "1127-14"), ("2024", "1127-21"), ("2024", "1127-23"))])),
     building_row("Vyšší Brod", (48.5518, 48.681), (14.219, 14.3937), boundary=boundary("vyssi-brod"), combine="metres", fetch=czechia),
     building_row("Volders", (47.1708, 47.3005), (11.5403, 11.5949), boundary=boundary("volders"), combine="metres", fetch=austria),
+    building_row("Wattens", (47.2425, 47.3031), (11.5777, 11.6186), boundary=boundary("wattens"), combine="metres", fetch=austria),
+    building_row("Tulfes", (47.1708, 47.2816), (11.5109, 11.5633), boundary=boundary("tulfes"), combine="metres", fetch=austria),
     building_row("San Pietro Clarenza", (37.5493, 37.5845), (15.0096, 15.0393), boundary=boundary("san-pietro-clarenza"), fetch=sitr_dbtrs(45)),
     building_row("Alessandria della Rocca", (37.4836, 37.6027), (13.407, 13.5129), boundary=boundary("alessandria-della-rocca"), fetch=sitr_dbtrs(45)),
     estimated_row("Vicenza", (45.4834, 45.6091), (11.4856, 11.615), boundary=boundary("vicenza")),

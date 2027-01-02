@@ -470,7 +470,7 @@ none, this says so rather than guessing.
   (estimated heights, and building footprints where OpenStreetMap has none): Google, Open Buildings 2.5D Temporal
   Dataset, under CC BY 4.0, with the credits given above for Lima and the others; Overture Maps Foundation, Overture
   Maps buildings, with the credits given above for San Pedro Tlaquepaque and the others.
-- Graz, Linz, Salzburg, Innsbruck, Klagenfurt, Villach, Wels, Volders,
+- Graz, Linz, Salzburg, Innsbruck, Klagenfurt, Villach, Wels, Volders, Wattens, Tulfes,
   Klosterneuburg, St. Andrä-Wördern, Biedermannsdorf, Laxenburg, Achau, Münchendorf, Hornstein, Sierndorf, Göllersdorf, Hallwang, Kössen, Bregenz, Rankweil, Göfis, Feldkirch: Bundesamt für Eich- und Vermessungswesen (BEV), ALS-DOM and ALS-DGM
   Höhenraster 1 m (Stichtag 15.09.2025), CC BY 4.0; heights on OpenStreetMap's
   footprints.
@@ -716,7 +716,7 @@ none, this says so rather than guessing.
 - Liège, Namur, Mons, Tubize: SPF Finances - AGDP, Limites administratives wallonnes (through the SPW), CC BY 4.0.
 - Luxembourg, Esch-sur-Alzette: Administration du Cadastre et de la Topographie, Limites administratives, CC0.
 - Ljubljana, Maribor: Geodetska uprava Republike Slovenije, Register prostorskih enot, občine (CC BY 4.0).
-- Poitiers, Dunkerque, Quimper, Saint-Nazaire, Chambéry, Vannes, Valenciennes, Saint-Denis (La Réunion), Saint-Pierre (La Réunion), Chalon-sur-Saône, Belfort, Narbonne, Meaux, Castres, Torcy, Sélestat, Le Pecq, Montesson, Figeac, Grenade, Jouy-en-Josas, Castelnau-d'Estrétefonds, Nègrepelisse, Saint-Mathieu-de-Tréviers, Bièvres, Les Molières, Dieupentale, Giroussens, Triguères, Kogenheim, Berry-Bouy, Técou, Castelnau-de-Montmiral, Bruch, Montalzat, Montaut, Bolsenheim, Anzême, Cronat, Rouvroy, Saint-Michel-de-Volangis, Brunoy, Gaillac, Lisle-sur-Tarn, Noé, Graulhet, Morcourt,
+- Poitiers, Dunkerque, Quimper, Saint-Nazaire, Chambéry, Vannes, Valenciennes, Saint-Denis (La Réunion), Saint-Pierre (La Réunion), Chalon-sur-Saône, Belfort, Narbonne, Meaux, Castres, Torcy, Sélestat, Le Pecq, Montesson, Figeac, Grenade, Jouy-en-Josas, Castelnau-d'Estrétefonds, Nègrepelisse, Saint-Mathieu-de-Tréviers, Bièvres, Les Molières, Dieupentale, Giroussens, Triguères, Kogenheim, Berry-Bouy, Técou, Castelnau-de-Montmiral, Bruch, Montalzat, Montaut, Bolsenheim, Anzême, Cronat, Rouvroy, Saint-Michel-de-Volangis, Brunoy, Gaillac, Lisle-sur-Tarn, Noé, Graulhet, Morcourt, Bouloc,
   Bellevigne-en-Layon, Vibraye, Saint-Germain-de-la-Grange, Thiverval-Grignon, Plaisir, Lugny-Champagne, Sancergues, Verneuil, Champvert, Guern, Bosmoreau-les-Mines: Etalab geo API (IGN Admin Express), Licence Ouverte 2.0.
 - 's-Hertogenbosch, Amersfoort, Leeuwarden, Alkmaar, Zwolle, Enschede, Dordrecht, Weert, Nederweert, Sneek (Súdwest-Fryslân), Nieuwkoop: CBS, Wijken en buurten 2025 (gemeenten, through PDOK), CC BY 4.0.
 - Selkirk (the settlement): National Records of Scotland, Settlement Boundaries, © Crown copyright and database right,
@@ -1100,7 +1100,7 @@ none, this says so rather than guessing.
   © OpenStreetMap contributors, ODbL (each municipality's
   administrative boundary).
 - Pärnu, Žilina, Nitra, Košice, Prešov, Split, Rijeka, Dubrovnik, Novi Sad, Piraeus, Cluj-Napoca, Timișoara, Brașov,
-  Banja Luka, Mostar, Podgorica, Valletta (the Port and Eastern regions), Durrës, Shkodër, Kaunas, Craiova, Kfar Saba, Volders,
+  Banja Luka, Mostar, Podgorica, Valletta (the Port and Eastern regions), Durrës, Shkodër, Kaunas, Craiova, Kfar Saba, Volders, Wattens, Tulfes,
   Vicenza, Torri di Quartesolo, Lonigo, Preganziol, Paese, Zero Branco, Carate Brianza, San Pietro Clarenza,
   Alessandria della Rocca, Ásotthalom, Rača, Rovišće, Inverigo: © OpenStreetMap
   Alessandria della Rocca, Čukarica (less what Belgrade's outline holds): © OpenStreetMap

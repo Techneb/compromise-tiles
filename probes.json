@@ -3007,6 +3007,16 @@
   "picked": "2026-12-21",
   "combine": true
  },
+ "buildings/Wattens": {
+  "key": "23646,5795",
+  "picked": "2027-01-02",
+  "combine": true
+ },
+ "buildings/Tulfes": {
+  "key": "23629,5767",
+  "picked": "2027-01-02",
+  "combine": true
+ },
  "buildings/San Pietro Clarenza": {
   "key": "18784,7511",
   "picked": "2026-12-21"

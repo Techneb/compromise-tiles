@@ -13989,6 +13989,19 @@
     "boundary": "boundaries/morcourt.geojson"
   },
   {
+    "city": "Bouloc",
+    "streets": true,
+    "district": "Bouloc (whole commune)",
+    "box": [
+      43.7711,
+      1.379,
+      43.8205,
+      1.4595
+    ],
+    "boundary": "boundaries/bouloc.geojson",
+    "every_cell": true
+  },
+  {
     "city": "Sunshine Coast",
     "streets": true,
     "overture": true,
@@ -14242,6 +14255,32 @@
       11.5949
     ],
     "boundary": "boundaries/volders.geojson",
+    "every_cell": true
+  },
+  {
+    "city": "Wattens",
+    "streets": true,
+    "district": "Wattens (whole municipality)",
+    "box": [
+      47.2425,
+      11.5777,
+      47.3031,
+      11.6186
+    ],
+    "boundary": "boundaries/wattens.geojson",
+    "every_cell": true
+  },
+  {
+    "city": "Tulfes",
+    "streets": true,
+    "district": "Tulfes (whole municipality)",
+    "box": [
+      47.1708,
+      11.5109,
+      47.2816,
+      11.5633
+    ],
+    "boundary": "boundaries/tulfes.geojson",
     "every_cell": true
   },
   {
